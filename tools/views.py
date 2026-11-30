@@ -27,7 +27,9 @@ SKIP_CH = {"darthacking", "butler_works"}     # 공시·리포트 기계 요약 
 MARK = re.compile(r"생각|판단|봅니다|보입니다|보인다|본다|의견|개인적|관점|전망|예상|우려|기대|주의|경계|결론|코멘트|핵심은|중요한 건|중요한 것은|같습니다|듯합니다|듯 합니다|할 듯|일 듯|가능성|시나리오|확률|바닥|고점|과열|저평가|고평가|비중|리스크|기회|전략|대응")
 NEWSY = re.compile(r"^\s*(✅|\[속보\]|\[단독\]|▶|■)|n\.news\.naver\.com|https?://\S+\s*$")
 FIRST = re.compile(r"안녕하세요|개인적|제 생각|생각됩니다|생각합니다|생각입니다|저는|필자|봅니다|같습니다|코멘트|사견|개인 의견|느낌")          # 글쓴이 본인 목소리
-HOUSE = re.compile(r"핵심 뷰|자산배분|전략|전망|Outlook|outlook|\((JPM|GS|MS|UBS|Citi|BofA|노무라|CLSA|맥쿼리|번스타인)\)|피드백|후기")           # 하우스 뷰·탐방 후기
+HOUSE = re.compile(r"핵심 뷰|하우스 뷰|자산배분|전략|전망|Outlook|outlook|\((JPM|GS|MS|UBS|Citi|BofA|노무라|CLSA|맥쿼리|번스타인)\)|피드백|후기"
+                   r"|시황|스트래티지스트|전략가|센터장|투자전략|주간 전망|월간 전망|마감 코멘트|모닝 코멘트|데일리|Daily|Weekly")           # 하우스 뷰·증권사 시황·탐방 후기 (2026-11-30 시황·전략가 말 추가)
+AHEAD = re.compile(r"전망|예상|시나리오|앞으로|향후|다음 주|다음주|내년|연말|하반기|상반기|1분기|2분기|3분기|4분기|목표|타깃|레벨|밴드|상단|하단")   # 앞으로의 전망 말 (2026-11-30)
 AUTO = re.compile(r"^\s*\[(✨ 리서치 요약|종목 토론실[^\]]*|입법|공시[^\]]*)\]|^\s*\[?✨")                                   # 기계 요약 머리말
 STANCE = ("긍정", "부정", "중립", "경계")
 
@@ -57,7 +59,8 @@ def candidates(hours, top):
         hits = MARK.findall(body)
         newsy = bool(NEWSY.search(t)) and len(body) < 400
         first, house = len(FIRST.findall(body)), bool(HOUSE.search(body[:300]))
-        score = (min(len(hits), 10) + min(len(set(hits)), 6) + (2 if len(body) > 600 else 0) + min(first, 3) * 4 + (4 if house else 0)
+        ahead = min(len(set(AHEAD.findall(body))), 3)    # 2026-11-30 사용자 요청: 앞으로의 전망·하우스 뷰(증권사 시황·전략가)를 더 앞에
+        score = (min(len(hits), 10) + min(len(set(hits)), 6) + (2 if len(body) > 600 else 0) + min(first, 3) * 4 + (6 if house else 0) + ahead * 2
                  - (4 if newsy else 0) - (3 if x.get("type") == "schedule" else 0) - (10 if AUTO.search(t) else 0)
                  - (7 if x.get("type") in ("report", "earnings") and not first and not house else 0))   # 개별 종목 리포트 요약은 리포트 정리가 맡음
         if score >= 8:
