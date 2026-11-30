@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""매일 값 점검 (2026-11-30 사용자 확정 — 계산 오류를 사용자보다 먼저 잡는다, 토큰 0).
+
+그동안 신호 누락(11/18·19·24 · 11/27 이수스페셜티케미컬), 꼬리 처리 오류(셀트리온 11/26), 매매 보드 20개 잘림을
+모두 사용자가 먼저 찾았다. 화면 모양만 보고 값이 맞는지는 자동으로 보지 않았기 때문이다. 이 도구가 두 가지를 본다.
+
+  python3 tools/selfcheck.py daily [--send]   # 마지막 확정 목록을 '백테스트와 같은 계산'으로 다시 세어 감시 목록·보드와 비교
+  python3 tools/selfcheck.py fixtures         # 고정 시험 문제(지난 오류 사례) — 코드를 고칠 때 돌린다
+  python3 tools/selfcheck.py add-fixture --code 068270 --asof 20261126 --name 셀트리온_꼬리   # 시험 문제 추가(일봉 저장)
+
+daily (웹 배포 회차마다 부르지만 같은 목록은 한 번만 본다 — data/selfcheck/latest.json):
+  ① 정식 신호: backtest.scan(그날 봉 하나만)으로 고른 '돌파' 종목  vs  감시 목록 signals  → 서로 빠진 종목
+  ② 매매 보드: 감시 목록에서 기준가가 있는 종목이 web/core.json(보드 재료)에 다 들어갔나
+  ③ 고정 시험 문제가 모두 통과하나
+  하나라도 어긋나면 --send일 때 텔레그램 🛠 [점검 알림]. 모두 맞으면 조용히 기록만 남긴다.
+규칙을 바꾸는 도구가 아니다. 두 계산이 달라진 '이유'는 사람이(Claude가) 들여다봐야 한다.
+"""
+import argparse
+import json
+import sys
+import time
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import screener as S  # noqa: E402
+from common import DATA  # noqa: E402
+from naver_quote import KST  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = DATA / "selfcheck"
+FIX = ROOT / "tests" / "fixtures"
+
+
+def latest_list():
+    fs = sorted((DATA / "bus").glob("*/screener.json"))
+    return json.loads(fs[-1].read_text(encoding="utf-8")) if fs else None
+
+
+def recount(as_of, workers=4):
+    """백테스트(tools/backtest.py scan)와 같은 계산으로 as_of 하루의 정식 신호(돌파)를 다시 센다."""
+    import backtest as B
+    uni = S.universe_pool()
+
+    def one(s):
+        rows = [r for r in S.fetch_daily(s["code"]) if r["date"] <= as_of]
+        return s, rows
+    with ThreadPoolExecutor(workers) as ex:
+        data = [x for x in ex.map(one, uni) if len(x[1]) >= 262 and x[1][-1]["date"] == as_of]
+    # RS 백분위 (backtest와 같은 식: 12M 20% / 6M 30% / 3M 50%) — 그날 하나만
+    raw = {}
+    for s, rows in data:
+        c = [r["close"] for r in rows]
+        raw[s["code"]] = 0.2 * (c[-1] / c[-250] - 1) + 0.3 * (c[-1] / c[-126] - 1) + 0.5 * (c[-1] / c[-63] - 1)
+    order = sorted(raw.values())
+    import bisect
+    rank = {k: round(bisect.bisect_right(order, x) / len(order) * 99) for k, x in raw.items()}
+    rs_at = lambda d, code: rank.get(code) if d == as_of else None  # noqa: E731
+    try:
+        import sector_etf
+        k = [r for r in sector_etf.daily("KOSPI", "코스피", 60)["rows"] if r["date"] <= as_of]
+        kc = [r["close"] for r in k]
+        bench_ok = {as_of: kc[-1] > sum(kc[-20:]) / 20}
+    except Exception:
+        bench_ok = {}
+    from sector_map import custom_map
+    cmap = custom_map()
+    ind = {s["code"]: (cmap.get(s["code"]) or "네이버:" + (s.get("industry") or "")) for s, _ in data}
+    chg = {s["code"]: rows[-1]["close"] / rows[-2]["close"] - 1 for s, rows in data}
+    members = defaultdict(list)
+    for c, g in ind.items():
+        members[g].append(c)
+
+    def ia_at(code, day):
+        xs = [chg[c] for c in members[ind[code]] if c != code]
+        label, share, med = S.industry_action(xs)
+        return {"ia": label, "ia_group": ind[code], "ia_peers": len(xs), "ia_up_share": share, "ia_median": med}
+    R = B.rules()
+    out = []
+    for s, rows in data:
+        for t in B.scan(s, rows, rs_at, bench_ok, R, ia_at, require_ia=True, all_signals=True, last_only=True):
+            if t["date"] == as_of and t["kind"].endswith("돌파") and "매물대 돌파" != t["kind"]:
+                out.append({"code": s["code"], "name": s["name"], "rs": t.get("rs"), "vol_ratio": t.get("vol_ratio"), "ia": t.get("ia"), "setups": t.get("setups")})
+    return out, len(data)
+
+
+def fixtures():
+    """고정 시험 문제: tests/fixtures/*.json — {"name","code","asof","rows":[…],"expect":{…}}"""
+    res = []
+    for f in sorted(FIX.glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        rows, ex, why = d["rows"], d.get("expect") or {}, []
+        a = S.analyze(rows)
+        prev = S.analyze(rows[:-1])
+        ev, vr = S.today_events(rows, prev)
+        b, pb = a.get("base") or {}, prev.get("base") or {}
+        if "setups_has" in ex and not set(ex["setups_has"]) <= set(a.get("setups") or []):
+            why.append(f"셋업 {a.get('setups')} (기대 {ex['setups_has']} 포함)")
+        if "pivot" in ex and b.get("pivot") != ex["pivot"]:
+            why.append(f"기준가 {b.get('pivot')} (기대 {ex['pivot']})")
+        if "prev_pivot" in ex and pb.get("pivot") != ex["prev_pivot"]:
+            why.append(f"어제까지 기준가 {pb.get('pivot')} (기대 {ex['prev_pivot']})")
+        if "event" in ex and ex["event"] not in ev:
+            why.append(f"오늘 일 {ev} (기대 '{ex['event']}' 포함)")
+        if "no_event" in ex and ex["no_event"] in ev:
+            why.append(f"오늘 일 {ev} ('{ex['no_event']}'가 없어야 함)")
+        res.append({"name": d["name"], "ok": not why, "why": why, "note": d.get("note", "")})
+    return res
+
+
+def add_fixture(code, asof, name, expect, note):
+    rows = [r for r in S.fetch_daily(code) if r["date"] <= asof]
+    if not rows or rows[-1]["date"] != asof:
+        raise SystemExit(f"{code} {asof} 봉이 없습니다")
+    FIX.mkdir(parents=True, exist_ok=True)
+    f = FIX / f"{name}.json"
+    f.write_text(json.dumps({"name": name, "code": code, "asof": asof, "note": note, "expect": expect, "rows": rows[-400:]}, ensure_ascii=False), encoding="utf-8")
+    return str(f.relative_to(ROOT))
+
+
+def daily(send=False, force=False):
+    L = latest_list()
+    if not L:
+        return {"skip": "감시 목록 없음"}
+    as_of = L["as_of"]
+    OUT.mkdir(parents=True, exist_ok=True)
+    last = OUT / "latest.json"
+    if not force and last.exists() and json.loads(last.read_text(encoding="utf-8")).get("as_of") == as_of \
+            and json.loads(last.read_text(encoding="utf-8")).get("made_at_list") == L.get("made_at"):
+        return {"skip": f"{as_of} 목록은 이미 점검함"}
+    t0 = time.time()
+    exp, n = recount(as_of)
+    got = {x["code"]: x["stock"] for x in L.get("signals") or []}
+    expc = {x["code"]: x for x in exp}
+    only_bt = [f"{x['name']}(RS {x['rs']} · 거래량 {x['vol_ratio']}배 · {x['ia']})" for c, x in expc.items() if c not in got]
+    only_list = [got[c] for c in got if c not in expc]
+    board_miss = []
+    try:
+        core = {x["code"] for x in json.loads((ROOT / "web" / "core.json").read_text(encoding="utf-8"))["items"]}
+        if json.loads((ROOT / "web" / "core.json").read_text(encoding="utf-8")).get("as_of") == as_of:
+            board_miss = [x["stock"] for x in L.get("watch") or [] if (x.get("levels") or {}).get("breakout") and x["code"] not in core]
+    except Exception:
+        pass
+    fx = fixtures()
+    fx_bad = [f"{r['name']}: {'; '.join(r['why'])}" for r in fx if not r["ok"]]
+    ok = not (only_bt or only_list or board_miss or fx_bad)
+    rep = {"as_of": as_of, "made_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "made_at_list": L.get("made_at"), "seconds": round(time.time() - t0),
+           "universe": n, "ok": ok, "signals_list": sorted(got.values()), "signals_recount": sorted(x["name"] for x in exp),
+           "only_recount": only_bt, "only_list": only_list, "board_miss": board_miss, "fixtures": f"{sum(r['ok'] for r in fx)}/{len(fx)}", "fixtures_bad": fx_bad}
+    last.write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+    if send and not ok:
+        d = f"{as_of[4:6]}/{as_of[6:]}"
+        lines = [f"🛠 [점검 알림] 감시 목록 값 점검 {d} — 두 계산이 다릅니다"]
+        if only_bt:
+            lines.append("• 백테스트 계산에만 있는 신호(목록에서 빠짐?): " + ", ".join(only_bt))
+        if only_list:
+            lines.append("• 목록에만 있는 신호: " + ", ".join(only_list))
+        if board_miss:
+            lines.append("• 매매 보드에서 빠진 종목: " + ", ".join(board_miss))
+        if fx_bad:
+            lines.append("• 고정 시험 문제 실패: " + " / ".join(fx_bad))
+        lines.append("Claude에게 '점검 알림 확인해줘'라고 하면 원인을 찾습니다 · 출처: 네이버 일봉(비공식)")
+        try:
+            from telegram_send import send as tg
+            tg("\n".join(lines))
+        except Exception as e:
+            rep["send_error"] = type(e).__name__
+    return rep
+
+
+def main():
+    p = argparse.ArgumentParser(description="매일 값 점검 (토큰 0)")
+    p.add_argument("cmd", choices=["daily", "fixtures", "add-fixture"])
+    p.add_argument("--send", action="store_true")
+    p.add_argument("--force", action="store_true")
+    p.add_argument("--code"); p.add_argument("--asof"); p.add_argument("--name"); p.add_argument("--note", default="")
+    p.add_argument("--expect", default="{}", help='예: {"setups_has":["A"],"pivot":220000}')
+    a = p.parse_args()
+    if a.cmd == "daily":
+        r = daily(a.send, a.force)
+    elif a.cmd == "fixtures":
+        r = fixtures()
+        print(json.dumps(r, ensure_ascii=False, indent=1))
+        sys.exit(0 if all(x["ok"] for x in r) else 1)
+    else:
+        r = {"saved": add_fixture(a.code, a.asof, a.name, json.loads(a.expect), a.note)}
+    print(json.dumps(r, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()

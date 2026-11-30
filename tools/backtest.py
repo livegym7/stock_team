@@ -113,7 +113,7 @@ def simulate(rows, i, R):
     return {"r": round(realized, 2), "exit": None, "days": len(rows) - 1 - i, "how": "보유 중(평가)", "took": took, "be": be}
 
 
-def scan(stock, rows, rs_at, bench_ok, R, ia_at=None, require_ia=True, cap_at=None, all_signals=False):
+def scan(stock, rows, rs_at, bench_ok, R, ia_at=None, require_ia=True, cap_at=None, all_signals=False, last_only=False):
     """한 종목의 과거 신호와 거래. require_ia면 돌파는 인더스트리 액션(업종 동반 상승)일 때만.
     cap_at(i)를 주면 시총 관문을 그날 시총(억)으로 판단한다(backtest_long.py). 없으면 지금 시총.
     all_signals면 보유 중에도 뜨는 신호를 모두 낸다(계좌 시뮬레이션이 무엇을 살지 고름)."""
@@ -123,7 +123,7 @@ def scan(stock, rows, rs_at, bench_ok, R, ia_at=None, require_ia=True, cap_at=No
     c = [r["close"] for r in rows]
     lo = [r["low"] for r in rows]
     multi = S.RULES.get("breakout_mode") == "multi"
-    for i in range(260, len(rows)):
+    for i in range(max(260, len(rows) - 1) if last_only else 260, len(rows)):   # last_only = 마지막 봉만 (tools/selfcheck.py 매일 값 점검, 2026-11-30)
         if i <= busy_until:
             continue
         vol50 = sum(v[i - 50:i]) / 50

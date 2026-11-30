@@ -82,6 +82,7 @@
 | 주간 리뷰 | 금 16:47 | Opus 전략 데스크 |
 | 전략 보고서 | 토 09:07 | Opus 전략 데스크 |
 | 웹 배포 · 장중 알림 | 위 '웹' 절 | 깃허브(토큰 0) |
+| 매일 값 점검(확정 목록 신호를 백테스트 계산으로 다시 셈 + 보드 누락 + 고정 시험 문제, 어긋날 때만 🛠 텔레그램) | 확정 목록이 새로 나온 웹 배포 회차(보통 평일 21:10) | 깃허브(토큰 0, `selfcheck.py`) |
 
 - 전용 대화: Sonnet 데스크 `session_0122SASEgvzcy9RLXRVs53fs` · Opus 전략 데스크 `session_0122SASDV279Yx9jPF6BddAT` · Haiku `session_0122SASCA8mmXsLqgWRMNFm9` · Sonnet 리서치 데스크 `session_0122SASBt8bkHzv3iiiMfwKu`. 대화의 모델은 못 바꾼다(바꾸려면 새 대화에 예약을 다시 묶는다).
 - 예약 지시문 글은 그 예약이 묶인 대화에서만 고칠 수 있다. 그래서 **스킬 문서(`.claude/skills/`)가 지시문보다 우선**이다.
@@ -117,7 +118,7 @@
 | 리포트·자료실 | `naver_research.py`(목록·전문 글자, 원문 저장 안 함) · `research_cards.py`(카드 깔때기) · `research.py`(드라이브 딥리서치) · `report_digest.py`(리포트 재료 + 공용 현재가 함수) |
 | 종목 | `stock_profile.py`(기본 카드) · `stock_cards.py`(깊은 카드) · `stock_memo.py`(종목 메모) · `stock_check.py`(점검표: 희석 위험·이익의 질·주가에 반영된 기대, 토큰 0) · `fundamentals.py`(실적·컨센서스) · `consensus_hist.py`(컨센서스 추이: 월말 기록 2025-02~, `data/consensus/hist.json`) · `flow_osc.py`(수급 오실레이터) |
 | 시장·업종 | `market_pulse.py`(시황·수급·경제지표) · `macro_board.py`(매크로 캔들·유동성) · `macro_extra.py`(수출·메모리·유동성) · `sector_radar.py`(주도 섹터 레이더) · `sector_track.py`(업종 발자취) · `sector_etf.py`(지수·섹터 ETF 통계) · `etf_board.py` · `value_top.py`(거래대금 상위) · `hot_now.py night|hot|themes`(나스닥 선물·EWY / 검색 상위 100 / 오늘 급등 테마) · `new_highs.py`(신고가) · `calendar_fetch.py`(일정) · `sector_map.py`(업종 분류 점검) |
-| 감시·매매 | `screener.py [--pool --send]`(감시 목록, 규칙 숫자 원본) · `alerts.py`(장중 알림) · `risk.py`(R·CR·E, 수량 계산) · `trades.py buy\|sell\|stop\|review` |
+| 감시·매매 | `screener.py [--pool --send]`(감시 목록, 규칙 숫자 원본) · `alerts.py`(장중 알림) · `risk.py`(R·CR·E, 수량 계산) · `trades.py buy\|sell\|stop\|review` · `selfcheck.py daily\|fixtures\|add-fixture`(매일 값 점검 · 고정 시험 문제 `tests/fixtures/`) |
 | 검증실 | `backtest.py [--scorecard]`(돌파 규칙 3년 + 성적표·신호 건수) · `backtest_exit.py`(본전 손절 시점 비교) · `backtest_ibs.py`(부록 지수 되돌림) · `backtest_long.py`(5년·10년 · 상장폐지 종목 포함 · 그날 시총 · `--portfolio` 계좌 · `--zone` 매물대 · `--fund` 그때 발표된 실적 · `--fwd` 다음 분기 실적(컨센서스 최대치) · `--cons` 진짜 컨센서스(2025-03~) · `--vol` 거래량 문턱 · `--ext` 끝물 급등 가려내기(이미 올라온 폭별) · `--clx` 보유 중 끝물 급등 때 팔기 vs 지금 규칙 · `--ia` 업종 묶음, 재료 `dart_fin_hist.py`·`consensus_hist.py`) — 모두 비교 자료 |
 | 글쓰기 재료 | `checkpoint.py prep\|save\|send` · `live_brief.py prep\|save` · `insight.py`(체크포인트 재료·형식 검사에 쓰임) · `strategy_prep.py prep\|score\|pool\|save` · `strategy_tf.py prep\|narr-template\|render\|pool\|tg` · `depth.py [set lean\|deep]` |
 | 웹·전송 | `web_build.py [--only channels\|analysis\|monitoring]` · `web_site.py` · `telegram_send.py [--test\|--file]` |
@@ -135,6 +136,7 @@
 
 ## 작업 방식
 - 기능을 하나 끝내면 실제로 실행해 확인하고 `docs/progress.md`에 남긴다. 확인하지 못한 것은 못 했다고 말한다.
+- **값이 맞는지를 먼저 본다**(2026-11-30): 감시 목록·백테스트 계산(`screener`·`backtest`)을 고치면 `python3 tools/selfcheck.py fixtures`가 모두 통과하는지 확인하고 올린다. 사용자가 찾은 계산 오류는 고친 뒤 `selfcheck.py add-fixture`로 그 날·그 종목을 시험 문제로 남긴다. 🛠 [점검 알림]이 오면 두 계산이 왜 다른지부터 찾는다.
 - 화면을 고쳤으면 로컬에서 화면을 직접 찍어 보고 푸시한다. 푸시 뒤 웹 배포가 시작됐는지 확인한다.
 - 새 기능을 덧붙일 때는 **같은 일을 하던 옛 코드·문구를 그 자리에서 지운다**(옛것을 남겨 두고 덮지 않는다).
 - 기업 카드의 섹터는 `config/sector_taxonomy.toml`의 세부 섹터 안에서만 고른다. 기업 카드 정보는 `data/companies.json`.
