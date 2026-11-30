@@ -84,7 +84,7 @@
 | 웹 배포 · 장중 알림 | 위 '웹' 절 | 깃허브(토큰 0) |
 | 매일 값 점검(확정 목록 신호를 백테스트 계산으로 다시 셈 + 보드 누락 + 고정 시험 문제, 어긋날 때만 🛠 텔레그램) | 확정 목록이 새로 나온 웹 배포 회차(보통 평일 21:10) | 깃허브(토큰 0, `selfcheck.py`) |
 
-- 전용 대화: Sonnet 데스크 `session_0122SASEgvzcy9RLXRVs53fs` · Opus 전략 데스크 `session_0122SASDV279Yx9jPF6BddAT` · Haiku `session_0122SASCA8mmXsLqgWRMNFm9` · Sonnet 리서치 데스크 `session_0122SASBt8bkHzv3iiiMfwKu`. 대화의 모델은 못 바꾼다(바꾸려면 새 대화에 예약을 다시 묶는다).
+- 전용 대화: Sonnet 데스크 `session_0122SASEgvzcy9RLXRVs53fs` · Opus 전략 데스크 `session_0122SASDV279Yx9jPF6BddAT` · Haiku `session_0122SASCA8mmXsLqgWRMNFm9` · Sonnet 리서치 데스크 `session_0122SASBt8bkHzv3iiiMfwKu` · **매매 복기 데스크**(Opus, 예약 없음 — 사용자가 직접 열어 매매 일지로 복기·분석, 결과는 `reports/review/`) `session_0122SASAvKXsV1gzGxVMPNGz`. 대화의 모델은 못 바꾼다(바꾸려면 새 대화에 예약을 다시 묶는다).
 - 예약 지시문 글은 그 예약이 묶인 대화에서만 고칠 수 있다. 그래서 **스킬 문서(`.claude/skills/`)가 지시문보다 우선**이다.
 - **예약을 지금 한 번 돌릴 때**: `fire_trigger`는 쓰지 않는다(저장소 없는 새 대화로 가서 실패). `create_trigger`에 `run_once_at`(2~3분 뒤) + `persistent_session_id`(그 데스크)를 넣어 1회 예약을 만들고, 몇 분 뒤 실제로 도는지 확인한다.
 - **텔레그램으로 가는 것**: 체크포인트 07·12·18시 + 장중 즉시 알림(상한 없음 · 보유 종목 + 감시 목록 종목(기준가가 없어도 매물대가 있으면 포함)이 기준가나 최대 매물대를 넘으면 딱지(기준가·매물대·거래량·동행·펀더 ✓/✗)와 함께 — 웹 신호 줄과 같음 + 기준가 근접은 관찰 풀·핵심 후보만) + 주간 리뷰(금) + 전략 보고서 요약(토) + 실패 알림. 나머지는 웹에만 남긴다(`config/features.toml [telegram]`). **메시지 첫 줄은 종류를 대괄호로 적는다**(2026-11-24): 🧭 [체크포인트] · 🚨 [보유 종목 알림] · 🔔 [돌파 알림] · 👀 [기준가 근접] · 🧩 [부록 알림] · 🗓️ [주간 리뷰] · 📊 [전략 보고서] · 🛠 [점검 알림] — 장중 알림은 종류별로 메시지를 따로 보낸다(`alerts.group_msgs`). 보유 종목이 나온 채널 글은 텔레그램으로 보내지 않고 웹 알림 센터에만 남긴다.
