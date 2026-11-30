@@ -535,7 +535,7 @@ h1{font-size:22px;font-weight:800;letter-spacing:-.6px}h2{font-size:19px;font-we
 .pph{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.pph .ppl{margin-left:auto;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--accent);color:var(--on-accent,#fff);text-decoration:none}.pph .ppx{font-size:13px;padding:0 2px}
 #totop{position:fixed;right:16px;bottom:24px;z-index:30;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:19px;box-shadow:0 6px 18px -8px rgb(0 0 0/.35);cursor:pointer}
 @media(max-width:820px){#totop{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
-.rtoc{position:sticky;top:104px;z-index:12;background:color-mix(in srgb,var(--background,var(--bg)) 94%,transparent);backdrop-filter:blur(8px);padding:6px 0;margin-bottom:10px;flex-wrap:nowrap;overflow-x:auto}
+.rtoc{position:relative;z-index:1;background:color-mix(in srgb,var(--background,var(--bg)) 94%,transparent);backdrop-filter:blur(8px);padding:6px 0;margin-bottom:10px;flex-wrap:nowrap;overflow-x:auto}
 @media(max-width:820px){.rtoc{top:0}}
 .pfold>summary{display:flex;gap:8px;align-items:baseline;cursor:pointer;list-style:none;padding:2px 0}.pfold>summary::-webkit-details-marker{display:none}.pfold .ph{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pfold[open] .ph{white-space:normal;font-weight:600}
 .pfold>summary>.pill{flex:none}.morebtn{margin:10px 0}
@@ -2101,8 +2101,8 @@ function hotTab(){const items=hotItems();
   const tbl=(rows,key,base)=>{const n=moreN(key,base);return `<div class="tw"><table class="slist hott">${head}${rows.slice(0,n).map(row).join("")}</table></div>${moreBtn(key,Math.min(n,rows.length),rows.length,10)}`};
   const sec=(x,i)=>`<h3 class="tbh">${esc(x.g)} <small class="muted">${x.v.length}종목 · 평균 <span class="${cls(x.avg)}">${pc(x.avg,1)}</span></small></h3>${tbl(x.v,"hot_"+x.g,5)}`;
   const TH=hotThemes(),th=TH.themes||[];
-  return `${th.length?`<div class="tbnm">⚡ <b>오늘 급등 테마</b> ${th.map(x=>`<span class="nm hotg" data-hotth="${esc(x.theme)}" role="button" tabindex="0" title="누르면 종목 목록"><b>${esc(x.theme)}</b> <span class="up">${x.limit_up?`상한가 ${x.limit_up} · `:""}+10%↑ ${x.up_n}</span></span>`).join("")} <small class="muted">${esc(String(TH.at||"").slice(5))}</small></div>`:""}
-   <div class="tbnm">🔥 <b>지금 몰리는 업종</b> ${big.filter(x=>x.sum>0).slice(0,8).map(x=>`<span class="nm hotg" data-hotg="${esc(x.g)}" role="button" tabindex="0" title="누르면 종목 목록"><b>${esc(x.g)} ${x.v.length}</b> <span class="${cls(x.avg)}">${pc(x.avg,1)}</span></span>`).join("")||'<span class="muted">같이 오르는 업종이 없습니다</span>'}</div>
+  return `${th.length?`<div class="tbnm">⚡ <b>오늘 급등 테마</b> ${th.map(x=>`<span class="nm hotg" data-hotth="${esc(x.theme)}" role="button" tabindex="0"><b>${esc(x.theme)}</b> <span class="up">${x.limit_up?`상한가 ${x.limit_up} · `:""}+10%↑ ${x.up_n}</span></span>`).join("")} <small class="muted">${esc(String(TH.at||"").slice(5))}</small></div>`:""}
+   <div class="tbnm">🔥 <b>지금 몰리는 업종</b> ${big.filter(x=>x.sum>0).slice(0,8).map(x=>`<span class="nm hotg" data-hotg="${esc(x.g)}" role="button" tabindex="0"><b>${esc(x.g)} ${x.v.length}</b> <span class="${cls(x.avg)}">${pc(x.avg,1)}</span></span>`).join("")||'<span class="muted">같이 오르는 업종이 없습니다</span>'}</div>
    ${big.map(sec).join("")}
    ${rest.length?`<details class="fold" data-fold="hotEtc" ${ui.hotEtc?"open":""}><summary class="foldh">기타 <small class="muted">${rest.length}종목 · 한두 종목뿐인 업종 · +5%↑ 종목 먼저</small></summary>${tbl(rest,"hot_etc",10)}</details>`:""}
    ${src(`검색 상위 100(ETF·우선주 제외) · ${((D.hotLive&&(D.hotLive.items||[]).length?D.hotLive:D.hot)||{}).made_at||""} · 업종 = 내 분류, 3종목 이상 모인 업종만 표로 · 순서 = 종목 수 × 평균 등락 · 내 목록 = 보유 / 관찰 풀 / 감시 목록 / 목록 밖 · 화면이 열려 있으면 1분마다 갱신 · 급등 테마 = 네이버 테마 안에서 +10%↑ 3종목 이상(소형주 포함, 배포 때 + 장중 20분마다) · 표시만, 판단은 본인 · 출처: 네이버 금융(비공식)`)}`}
