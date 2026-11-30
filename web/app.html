@@ -2670,7 +2670,7 @@ function candleChart(all,o){
     const fs=Math.max(8,(o.fs||10)*0.85),halo=`stroke="var(--panel)" stroke-width="2.5" paint-order="stroke"`;
     Object.values(M).forEach(m=>{const buy=m.type=="buy",col=buy?"var(--up)":"var(--down)",r=R[m.i],cx=x(m.i),qty=m.L.reduce((a,t)=>a+(t.qty||0),0),px=m.L.reduce((a,t)=>a+(t.price||0)*(t.qty||0),0)/(qty||1);
       const tip=m.L.map(t=>`${(t.date||"").slice(5).replace("-","/")} ${buy?"매수":"매도"} ${t.qty||""}주 @${w(t.price)}${t.r!=null?` · ${t.r>0?"+":""}${t.r}R`:""}${t.reason?" · "+t.reason:t.note?" · "+t.note:""}`).join("\n");
-      const mini=o.tr_mini,yb=buy?Math.min(PT+ph-2,y(r[3])+(mini?3:5)):Math.max(PT+2,y(r[2])-(mini?3:5)),s2=mini?3:4;
+      const mini=o.tr_mini,gap=mini?8:11,yb=buy?Math.min(PT+ph-2,y(r[3])+gap):Math.max(PT+2,y(r[2])-gap),s2=mini?3:4;
       if(mini){g+=`<path class="trm" d="M${(cx-s2).toFixed(1)} ${(yb+(buy?s2*1.7:-s2*1.7)).toFixed(1)} L${cx.toFixed(1)} ${yb.toFixed(1)} L${(cx+s2).toFixed(1)} ${(yb+(buy?s2*1.7:-s2*1.7)).toFixed(1)}Z" fill="${col}" stroke="var(--panel)" stroke-width=".6"><title>${esc(tip)}</title></path>`;return}   // 팝업(작은 차트): 화살표만 — 빨강 ▲ 매수 / 파랑 ▼ 매도
       g+=`<g class="trm"><title>${esc(tip)}</title><line x1="${(cx-cw/2-2).toFixed(1)}" x2="${(cx+cw/2+2).toFixed(1)}" y1="${y(px).toFixed(1)}" y2="${y(px).toFixed(1)}" stroke="var(--fg)" stroke-width="1.2"/>
         <path d="M${(cx-s2).toFixed(1)} ${(yb+(buy?s2*1.6:-s2*1.6)).toFixed(1)} L${cx.toFixed(1)} ${yb.toFixed(1)} L${(cx+s2).toFixed(1)} ${(yb+(buy?s2*1.6:-s2*1.6)).toFixed(1)}Z" fill="${col}"/>
