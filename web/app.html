@@ -2670,7 +2670,8 @@ function candleChart(all,o){
     const fs=Math.max(8,(o.fs||10)*0.85),halo=`stroke="var(--panel)" stroke-width="2.5" paint-order="stroke"`;
     Object.values(M).forEach(m=>{const buy=m.type=="buy",col=buy?"var(--up)":"var(--down)",r=R[m.i],cx=x(m.i),qty=m.L.reduce((a,t)=>a+(t.qty||0),0),px=m.L.reduce((a,t)=>a+(t.price||0)*(t.qty||0),0)/(qty||1);
       const tip=m.L.map(t=>`${(t.date||"").slice(5).replace("-","/")} ${buy?"매수":"매도"} ${t.qty||""}주 @${w(t.price)}${t.r!=null?` · ${t.r>0?"+":""}${t.r}R`:""}${t.reason?" · "+t.reason:t.note?" · "+t.note:""}`).join("\n");
-      const yb=buy?Math.min(PT+ph-2,y(r[3])+5):Math.max(PT+2,y(r[2])-5),s2=4;
+      const mini=o.tr_mini,yb=buy?Math.min(PT+ph-2,y(r[3])+(mini?3:5)):Math.max(PT+2,y(r[2])-(mini?3:5)),s2=mini?3:4;
+      if(mini){g+=`<path class="trm" d="M${(cx-s2).toFixed(1)} ${(yb+(buy?s2*1.7:-s2*1.7)).toFixed(1)} L${cx.toFixed(1)} ${yb.toFixed(1)} L${(cx+s2).toFixed(1)} ${(yb+(buy?s2*1.7:-s2*1.7)).toFixed(1)}Z" fill="${col}" stroke="var(--panel)" stroke-width=".6"><title>${esc(tip)}</title></path>`;return}   // 팝업(작은 차트): 화살표만 — 빨강 ▲ 매수 / 파랑 ▼ 매도
       g+=`<g class="trm"><title>${esc(tip)}</title><line x1="${(cx-cw/2-2).toFixed(1)}" x2="${(cx+cw/2+2).toFixed(1)}" y1="${y(px).toFixed(1)}" y2="${y(px).toFixed(1)}" stroke="var(--fg)" stroke-width="1.2"/>
         <path d="M${(cx-s2).toFixed(1)} ${(yb+(buy?s2*1.6:-s2*1.6)).toFixed(1)} L${cx.toFixed(1)} ${yb.toFixed(1)} L${(cx+s2).toFixed(1)} ${(yb+(buy?s2*1.6:-s2*1.6)).toFixed(1)}Z" fill="${col}"/>
         <text x="${cx.toFixed(1)}" y="${(buy?yb+s2*1.6+fs:yb-s2*1.6-2).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="800" fill="${col}" ${halo}>${buy?"B":"S"}</text>
@@ -2819,10 +2820,10 @@ function showPop(t,sub){   // sub = ETF 팝업 안에서 띄우는 두 번째 �
   }else{left=Math.min(Math.max(8,r.left),innerWidth-pw-8);top=r.bottom+6;if(top+ph>innerHeight-8)top=Math.max(8,r.top-ph-6)}
   top=Math.max(8,Math.min(top,innerHeight-ph-8));P.style.left=left+"px";P.style.top=top+"px"};
   place();
-  ohlcGet(c.code).then(rows=>{if((sub?pop2For:popFor)!=c.code)return;if(c.pseudo&&rows&&rows.length&&!c.trend.price){c.trend=trendFrom(rows,c.trend.rs);if(sub)pop2For=null;else popFor=null;showPop(t,sub);return}const el=$("#"+CID);if(!el)return;const draw=()=>{const e2=$("#"+CID);if(e2&&rows)e2.innerHTML=candleChart(liveRow(rows,liveQuote(c.code)),{w:HOVER?430:260,h:popChartH(P),n:200,ma:[20,60],vp:true,pv:pivotOf(c.code),axis:false,dates:true,label:true})};
+  ohlcGet(c.code).then(rows=>{if((sub?pop2For:popFor)!=c.code)return;if(c.pseudo&&rows&&rows.length&&!c.trend.price){c.trend=trendFrom(rows,c.trend.rs);if(sub)pop2For=null;else popFor=null;showPop(t,sub);return}const el=$("#"+CID);if(!el)return;const draw=()=>{const e2=$("#"+CID);if(e2&&rows)e2.innerHTML=candleChart(liveRow(rows,liveQuote(c.code)),{w:HOVER?430:260,h:popChartH(P),n:200,ma:[20,60],vp:true,pv:pivotOf(c.code),tr:((D.trades||{}).log||[]).filter(t=>t.code==c.code),tr_mini:true,axis:false,dates:true,label:true})};
    if(rows&&HTTP){const q0=liveQuote(c.code),fresh=q0&&q0.open&&q0.at&&(Date.now()-new Date(String(q0.at).slice(0,16)+":00+09:00"))<90000;
      if(!fresh)fetch("api/quote?codes="+c.code,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const q=j&&(j.quotes||{})[c.code];if(!q||(sub?pop2For:popFor)!=c.code)return;D.live=D.live||{};D.live.quotes=Object.assign(D.live.quotes||{},{[c.code]:q});draw();place()}).catch(()=>{})}
-   el.innerHTML=rows?candleChart(liveRow(rows,liveQuote(c.code)),{w:HOVER?430:260,h:popChartH(P),n:200,ma:[20,60],vp:true,pv:pivotOf(c.code),axis:false,dates:true,label:true}):`<div class="muted" style="font-size:12px;padding:30px 0;text-align:center">차트 없음</div>`;place()});
+   el.innerHTML=rows?candleChart(liveRow(rows,liveQuote(c.code)),{w:HOVER?430:260,h:popChartH(P),n:200,ma:[20,60],vp:true,pv:pivotOf(c.code),tr:((D.trades||{}).log||[]).filter(t=>t.code==c.code),tr_mini:true,axis:false,dates:true,label:true}):`<div class="muted" style="font-size:12px;padding:30px 0;text-align:center">차트 없음</div>`;place()});
 }
 function hidePop2(){const P=$("#pop2");if(P){P.hidden=true;pop2For=null}}
 /* 업종 이름 마우스오버 → 주요 종목 팝업 (2026-11-15 사용자 확정): 표의 업종 칸 글자가 레이더 업종 이름과 같으면 */
