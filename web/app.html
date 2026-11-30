@@ -2171,7 +2171,7 @@ function highsTab(){
   return `<div class="sub" style="margin-top:-6px">${live?`<b>장중 ${esc(String(use.made_at).slice(11))}</b> 참고 목록 (20분마다, 09:20~15:40) · 확정은 장 마감 후`:`<b>${esc(fmtYmd(use.as_of))} 마감</b> 확정 목록`} · ${esc(use.rule||"")} · 대상 ${use.universe||"-"}종목</div>
   <div class="grid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:12px">
    <div class="bx" style="padding:12px 14px"><div class="muted" style="font-size:12px">${live?"지금까지":"오늘"} 신고가</div><div style="font-size:22px;font-weight:700"><span class="num">${n60}</span> <small class="muted" style="font-size:12px">60일</small> · <span class="num">${n200}</span> <small class="muted" style="font-size:12px">200일</small></div>${bars}</div>
-   <div class="bx" style="padding:12px 14px"><div class="muted" style="font-size:12px;margin-bottom:6px">업종별 (60일 신고가 많은 순)</div>${(use.groups||[]).slice(0,8).map(g=>`<div style="display:flex;gap:8px;font-size:13px;padding:2px 0"><b style="min-width:7em">${esc(g.group)}</b><span class="num">${g.n60}</span><small class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(g.names.slice(0,5).join(", "))}</small></div>`).join("")||`<div class="muted">없음</div>`}</div>
+   <div class="bx" style="padding:12px 14px"><div class="muted" style="font-size:12px;margin-bottom:6px">업종별 (60일 신고가 많은 순)</div>${(use.groups||[]).slice(0,8).map(g=>`<div style="display:flex;gap:8px;font-size:13px;padding:2px 0"><b style="min-width:7em">${esc(g.group)}</b><span class="num">${g.n60}</span><small class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${g.names.slice(0,5).map(n=>`<span data-pop="${esc(n)}">${esc(n)}</span>`).join(", ")}</small></div>`).join("")||`<div class="muted">없음</div>`}</div>
   </div>
   <div class="chips" style="margin-bottom:8px">${chip("hw",60,"60일",win==60)}${chip("hw",200,"200일",win==200)}
    ${live?"":`<span style="width:10px"></span>${chip("hr","today","오늘",rng=="today")}${chip("hr","r5","최근 5일",rng=="r5")}`}
@@ -2776,7 +2776,10 @@ function etfPop(a,ev){   // ETF 구성종목 상위 10 (2026-11-13, 네이버 ET
     P.querySelectorAll("[data-ec]").forEach(td=>{const q=Q[td.dataset.ec];if(q&&q.change_pct!=null){td.className="num "+cls(q.change_pct);td.textContent=pc(q.change_pct,2)}});
     const e=$("#etfqt");if(e)e.textContent=Object.keys(Q).length?j.at.slice(11)+" 현재가":"마지막 갱신 기준"}).catch(()=>{const e=$("#etfqt");if(e)e.textContent="마지막 갱신 기준"});
   popAt(P,a,ev)}
-function popTarget(el){const t=el&&el.closest&&el.closest("[data-cq],b.stk,[data-pop]");if(!t||t.closest("#pop"))return null;const n=(t.dataset.cq||t.dataset.pop||t.textContent||"").trim();
+/* 종목 팝업은 어디서나 같게 (2026-11-30 사용자 확정 "종목명이 뜨는 곳은 모두 공통"): 이름표(b.stk·data-pop·data-cq)에 더해 종목 페이지로 가는 링크(href="#s코드")도 마우스를 올리면(휴대폰은 한 번 누르면) 팝업 — 전략 보고서 '이번 주 매매 대상' 등 */
+function popTarget(el){const t=el&&el.closest&&el.closest("[data-cq],b.stk,[data-pop],a[href^='#s']");if(!t||t.closest("#pop"))return null;
+  const hc=!t.dataset.cq&&!t.dataset.pop&&t.matches("a[href^='#s']")&&(t.getAttribute("href").match(/^#s(\w{6})$/)||[])[1];if(hc){const c=stockByCode(hc);return c?{el:t,c}:null}
+  const n=(t.dataset.cq||t.dataset.pop||t.textContent||"").trim();
   const c=stockByName(n)||stockByName(n.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}.)]+$/gu,"").trim());return c?{el:t,c}:null}   // 이름 앞뒤 이모지(🔴·⭐ 등)는 떼고 찾음 (2026-11-15 실적 탭)
 let pop2For=null;
 /* 팝업 차트 높이 (2026-11-16 사용자 확정): PC는 오른쪽 정보 칸 높이에 맞춰 차트 아래 빈칸 없앰 · 팝업 크기는 그대로 · 휴대폰은 165 그대로 */
