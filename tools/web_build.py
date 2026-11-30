@@ -259,7 +259,7 @@ def watch():
         y["base"] = {k: b.get(k) for k in ("pivot", "pivot_date", "days", "depth_pct", "stage1_pct", "giveback_pct", "vol_dryup")} if b else None
         return y
     return {"as_of": d.get("as_of"), "made_at": d.get("made_at"), "count": d.get("count"), "rules": d.get("rules"), "ia_rule": _ia_rule(),
-            "source": d.get("source"), "watch": [slim(x) for x in d.get("watch", [])],
+            "source": d.get("source"), "crossed": d.get("crossed"), "watch": [slim(x) for x in d.get("watch", [])],
             "running": [slim(x) for x in d.get("running", [])], "near_miss": [slim(x) for x in d.get("near_miss", [])[:15]],
             "signals": [slim(x) for x in d.get("signals", [])], "re_signals": [slim(x) for x in d.get("re_signals", [])], "zone_signals": [slim(x) for x in d.get("zone_signals", [])], "pp_signals": [slim(x) for x in d.get("pp_signals", [])], "candidates": [slim(x) for x in d.get("candidates", [])]}
 

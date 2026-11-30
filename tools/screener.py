@@ -423,6 +423,8 @@ def run(codes_info, workers=4, cut=None):
             "setups": a.get("setups", []), "run_pct": a.get("run_pct"), "base": a.get("base"), "today": ev, "vol_ratio": vr,
             "stage": "1stage 진행 중" if not a.get("base") else "2stage 조정 중",
             # 트리거 (2026-11-27, 표시·비교용): trig = 목록 기준일 봉의 트리거 7개, tg_next = 다음 거래일 장중에 화면·알림이 다시 셀 재료
+            # 어제까지의 선 (2026-12-01): 거래량과 상관없이 '오늘 종가로 넘은 선'을 적어 두려고 — 아래 crossed
+            "prev_lines": {"기준가": prev.get("handle_high", (prev.get("base") or {}).get("pivot")) if prev.get("base") and prev.get("setups") else None, "60일 신고가": hi60},
             "trig": triggers(rows, prev, bool(vr and vr >= RULES["breakout_vol"]), ia == "동반 상승", mkt_ok),
             "tg_next": {"atr20": atr20(rows), "hi250": max(r["high"] for r in rows[-250:]), "vcp": "C" in (a.get("setups") or []), "mkt": mkt_ok},
         }
@@ -698,7 +700,31 @@ def main():
             r["rebreak"] = rb
             if crossed and (r.get("vol_ratio") or 0) >= RULES["breakout_vol"]:
                 r["today"] = list(r["today"]) + ["재돌파"]
-    payload = {"source": "네이버 일봉 (비공식)", "as_of": as_of, "made_at": datetime.now(KST).isoformat(timespec="seconds"),
+    # 넘은 종목 (2026-12-01 사용자 지적 — 루닛이 11/30에 60일 신고가를 넘었는데 그날 목록에서 빠지면서 다음 날 '어제 넘음'에 안 보임):
+    #   매매 보드 대상(직전 목록의 감시·달리는 종목 + 관찰 풀 + 이번 목록)에서 어제 종가 ≤ 선 < 오늘 종가인 종목을 거래량과 상관없이 적는다.
+    #   화면의 '어제 넘음' 묶음이 이 목록을 쓴다(표시만 — 정식 신호 조건은 그대로).
+    board = set(pool_codes)
+    prev_files = [f for f in sorted((ROOT / "data" / "bus").glob("*/screener.json")) if f.parent.name.replace("-", "") < as_of]
+    if prev_files:
+        try:
+            pj = json.loads(prev_files[-1].read_text(encoding="utf-8"))
+            board |= {x["code"] for k in ("watch", "running", "signals", "zone_signals") for x in pj.get(k) or []}
+        except Exception:
+            pass
+    crossed = []
+    for r in results:
+        if r["code"] not in board and not (r["gate_pass"] and (r["setups"] or r["today"] or r["stage"] == "1stage 진행 중")):
+            continue
+        pc, c = r.get("prev_close"), r["close"]
+        if pc is None:
+            continue
+        L = dict(r.get("prev_lines") or {})
+        L["매물대"] = (r.get("max_zone_prev") or {}).get("top")
+        hit = {k: v for k, v in L.items() if v and pc <= v < c}
+        if hit:
+            crossed.append({"code": r["code"], "stock": r["stock"], "group": r.get("group"), "rs": r.get("rs"), "close": c, "vol_ratio": r.get("vol_ratio"),
+                            "lines": hit, "formal": r.get("tier") == "신호"})
+    payload = {"source": "네이버 일봉 (비공식)", "as_of": as_of, "crossed": crossed, "made_at": datetime.now(KST).isoformat(timespec="seconds"),
                "final": True,   # 굳은 봉으로만 만든다(위 cut). 옛 16:07 잠정 목록(final=false)은 2026-11-25에 없앰
                "rules": RULES, "count": len(results), "scope": "pool" if a.pool else "all", "pool_size": len(pool_codes),
                "signals": [r for r in results if r["tier"] == "신호"],

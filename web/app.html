@@ -2504,10 +2504,11 @@ function sigList(){const W=D.watch||{},out=[],seen=new Set();
     if(!e){e={code,name:names[code]||code,px:n.px,bo:false,zb:false,vr:n.vr,ia:n.ia,f:fund(code),when:n.live?"장중":fmtYmd(p.d)+" 확정"};out.push(e)}e.nh=true});
   return out}
 /* 어제 넘음 (2026-11-28 사용자 요청, 깡토 5강 "오늘 못 샀으면 내일 사도 된다. 대신 일주일 뒤는 안 된다"): 확정 정식 신호를 다음 거래일 장중에도 한 묶음으로 남긴다 */
-function ydList(){const W=D.watch||{};if(!liveOn())return [];const M={},add=(code,name,k)=>{(M[code]=M[code]||{code,name,d:W.as_of,k:[]}).k.push(k)};   // 2026-12-01 사용자 확정: 어제 🔴 묶음에 있던 종목 모두(정식 · 매물대 돌파 · 60일 신고가), 정식은 딱지로 구분
+function ydList(){const W=D.watch||{};if(!liveOn())return [];
+  /* 2026-12-01: 확정 목록의 crossed(그날 종가로 선을 넘은 보드 종목 — 거래량과 상관없이, 그날 목록에서 빠진 종목도 포함)를 쓴다. 루닛이 11/30에 넘고도 다음 날 안 보이던 것 */
+  if(W.crossed)return W.crossed.map(x=>({code:x.code,name:x.stock,group:x.group,rs:x.rs,close:x.close,d:W.as_of,k:Object.keys(x.lines||{}),L:x.lines||{},formal:!!x.formal})).sort((a,b)=>b.formal-a.formal);
+  const M={},add=(code,name,k)=>{(M[code]=M[code]||{code,name,d:W.as_of,k:[],L:{}}).k.push(k)};   // 옛 목록(crossed 없음)용
   (W.signals||[]).forEach(x=>add(x.code,x.stock,"정식"));(W.zone_signals||[]).forEach(x=>add(x.code,x.stock,"매물대"));
-  const names={};((D.watch_pool||{}).themes||[]).forEach(th=>(th.stocks||[]).forEach(s=>names[s.code]=s.name));(((D.tf_core||{}).items)||[]).forEach(x=>names[x.code]=names[x.code]||x.name);(((D.watch||{}).running)||[]).forEach(x=>names[x.code]=names[x.code]||x.stock);
-  Object.entries(D.pool55||{}).forEach(([code,p])=>{if(p.x&&p.d==W.as_of)add(code,names[code]||(M[code]||{}).name||code,"60일 신고가")});
   return Object.values(M).map(y=>({...y,formal:y.k.includes("정식")})).sort((a,b)=>b.formal-a.formal)}
 /* 60일 신고가까지: 장중(새 거래일 시세)이면 어제까지 60일 고점과 현재가, 아니면 마지막 거래일 기준 */
 /* 규칙 숫자 (2026-11-25): 원본은 tools/screener.py RULES·IA_RULE — 감시 목록이 실어 준 값을 읽는다. 뒤의 숫자는 자료가 없을 때만 쓰는 예비 값 */
@@ -2538,8 +2539,8 @@ function liveSigs(){return ((D.tf_core||{}).items||[]).map(liveSig).filter(Boole
 function tbRows(){const pool={};((D.watch_pool||{}).themes||[]).forEach(th=>(th.stocks||[]).forEach(s=>{pool[s.code]={name:s.name,group:s.group,th:th.id,thn:(th.name||"").replace(/^🌳\s*/,"")}}));
   const comp=Object.fromEntries((D.companies||[]).map(c=>[c.code,c])),core=Object.fromEntries(((D.tf_core||{}).items||[]).map(x=>[x.code,x])),run=Object.fromEntries((((D.watch||{}).running)||[]).filter(r=>(r.rs||0)>=70||pool[r.code]).map(r=>[r.code,r])),codes=[...new Set([...Object.keys(core).filter(c=>bkOf(core[c])),...Object.keys(pool),...Object.keys(run),...ydList().map(y=>y.code)])];   // run = 쉬는 구간 없이 오르는 종목(기준가 없음) — 기다림 묶음에 함께
   const SG=Object.fromEntries(sigList().map(s=>[s.code,s])),YD=Object.fromEntries(ydList().filter(y=>!SG[y.code]).map(y=>[y.code,y])),k=kstNow(),fr=Math.min(1,Math.max(.05,((k.getUTCHours()-9)*60+k.getUTCMinutes())/390));
-  return codes.map(code=>{const rn=run[code],x=core[code]||(rn?{name:rn.stock,group:rn.group,rs:rn.rs,close:rn.close}:{}),pl=pool[code],n5=p55(code),q=liveQuote(code),px=(q&&q.price)||x.close||(n5&&n5.px)||nowPx(code).p,u=(D.uni||{})[code],sg=SG[code];
-    const lines=[["기준가",(YD[code]&&x.broke)||bkOf(x)],["매물대",zoneOf(x)],["60일 신고가",n5&&n5.base]].filter(l=>l[1]&&px).map(([n,v])=>({n,v,d:(v/px-1)*100}));
+  return codes.map(code=>{const rn=run[code],yd0=YD[code],x=core[code]||(rn?{name:rn.stock,group:rn.group,rs:rn.rs,close:rn.close}:yd0?{name:yd0.name,group:yd0.group,rs:yd0.rs,close:yd0.close}:{}),pl=pool[code],n5=p55(code),q=liveQuote(code),px=(q&&q.price)||x.close||(n5&&n5.px)||nowPx(code).p,u=(D.uni||{})[code],sg=SG[code];
+    const yL=(YD[code]||{}).L||{},lines=[["기준가",yL["기준가"]||(YD[code]&&x.broke)||bkOf(x)],["매물대",yL["매물대"]||zoneOf(x)],["60일 신고가",yL["60일 신고가"]||(n5&&n5.base)]].filter(l=>l[1]&&px).map(([n,v])=>({n,v,d:(v/px-1)*100}));
     const above=lines.filter(l=>l.d>0).sort((a,b)=>a.d-b.d),next=above[0]||null;
     const lv=liveOn()&&q&&q.vol,vr=sg&&sg.vr!=null?sg.vr:lv&&(x.vol50||(D.pool55||{})[code]&&D.pool55[code].v50)?q.vol/fr/(x.vol50||D.pool55[code].v50):n5&&!n5.live?n5.vr:null;
     const L=x.code?liveIA(x):null,ia=sg&&sg.ia!=null?sg.ia:L?L.ok:x.code?!!x.ia:n5?n5.ia:null;
@@ -2552,7 +2553,7 @@ function tbStrip(R,home){const S=R.filter(r=>r.sg),more=home?' <a class="nm more
   return `<div class="tbnm">🔔 <b>${sigDayName()} ${S.length}</b> ${S.map(nm).join("")}${yd}${more}</div>`}   // 이름에 마우스를 올리면(휴대폰은 한 번 누르면) 종목 팝업, 한 번 더 누르면 종목 페이지 (2026-11-26)
 function tradeBoard(){const all=tbRows(),ths=((D.watch_pool||{}).themes||[]),f=ui.tbf||"all",R=all.filter(r=>f=="all"||(f=="out"?!r.pl:r.pl&&r.pl.th==f));
   const fd=c=>{const s=(D.fscore||{})[c];return s?fdots({ftype:s.t,fitems:s.i.map(([k,ok,t])=>({k,ok,t}))},1):'<span class="muted">-</span>'};
-  const row=r=>`<tr class="${r.sg?"sgrow":r.yd?"ydrow":""}" data-go-s="${r.code}"><td class="l"><b data-pop="${esc(r.name)}" class="stk">${esc(r.name)}</b>${r.yd&&r.yd.formal?' <span class="sgt t1" title="정식 신호: 기준가 돌파 + 거래량 1.5배 + 업종 동행">정식</span>':""}${r.yd?` <small class="muted">${r.yd.k.filter(k=>k!="정식").join(" · ")}</small>`:""}<br><small class="muted">${esc(r.group)}${r.pl?` · ${esc(r.pl.th)} ${esc(r.pl.thn)}`:""}</small></td>${pxCells(r.code)}<td class="num">${r.rs??"-"}</td>
+  const row=r=>`<tr class="${r.sg?"sgrow":r.yd?"ydrow":""}" data-go-s="${r.code}"><td class="l"><b data-pop="${esc(r.name)}" class="stk">${esc(r.name)}</b>${r.yd&&r.yd.formal?' <span class="sgt t1" title="정식 신호: 기준가 돌파 + 거래량 1.5배 + 업종 동행">정식</span>':""}${r.yd?` <small class="muted">${r.yd.k.join(" · ")}</small>`:""}<br><small class="muted">${esc(r.group)}${r.pl?` · ${esc(r.pl.th)} ${esc(r.pl.thn)}`:""}</small></td>${pxCells(r.code)}<td class="num">${r.rs??"-"}</td>
     ${[["기준가","bo","t1"],["매물대","zb","t2"],["60일 신고가","nh","t6"]].map(([n,k,c])=>{const l=r.lines.find(x=>x.n==n);if(!l)return n=="기준가"&&r.norest?`<td class="num muted" title="쉬는 구간 없이 오르는 중입니다. 쉬는 구간이 생기면 기준가가 정해집니다"><small>쉬는 구간 없음</small></td>`:`<td class="num muted">-</td>`;const g=-l.d,hit=r.sg&&r.sg[k];
       return `<td class="num" title="${n} ${w(l.v)}">${hit?`<span class="sgt ${c}">${g>=0?"+":""}${g.toFixed(1)}%</span>`:`<span class="${g>=0?"up":"down"}">${g>=0?"+":""}${g.toFixed(1)}%</span>`}</td>`}).join("")}
     <td class="num ${r.vr!=null&&r.vr>=RU().vol?"up":""}">${r.vr!=null?r.vr.toFixed(1)+"배":"-"}</td><td>${secTag(r.group,1)||'<span class="muted">-</span>'}${r.ia==null?"":` <small class="${r.ia?"up":"down"}">${r.ia?"동행":"나 홀로"}</small>`}</td><td>${fd(r.code)}</td></tr>`;
@@ -2889,7 +2890,7 @@ document.addEventListener("click",e=>{
 window.addEventListener("scroll",()=>{if(!HOVER)return;hidePop()},{passive:true});
 /* ---------- 화면이 열려 있는 동안 1분마다 시세 (웹에서만, /api/quote) ---------- */
 let LIST_CODES=[];
-function quoteCodes(){const s=new Set(((D.risk||{}).positions||[]).map(p=>p.code));((D.watch_pool||{}).themes||[]).forEach(th=>(th.stocks||[]).forEach(x=>s.add(x.code)));((D.tf_core||{}).items||[]).forEach(x=>s.add(x.code));if(ui.sc)s.add(ui.sc);   // 오늘 핵심 후보도 1분 시세 (2026-11-16)
+function quoteCodes(){const s=new Set(((D.risk||{}).positions||[]).map(p=>p.code));((D.watch_pool||{}).themes||[]).forEach(th=>(th.stocks||[]).forEach(x=>s.add(x.code)));((D.tf_core||{}).items||[]).forEach(x=>s.add(x.code));((D.watch||{}).crossed||[]).forEach(x=>s.add(x.code));if(ui.sc)s.add(ui.sc);   // 오늘 핵심 후보도 1분 시세 (2026-11-16)
   if(route()=="stock"&&!ui.sc&&(!ui.kt||ui.kt=="list"))LIST_CODES.forEach(c=>s.add(c));
   if(route()=="stock"&&ui.kt=="etf")((D.etfb||{}).items||[]).forEach(x=>s.add(x.code));
   if(route()=="stock"&&ui.kt=="setup")((D.tf_core||{}).items||[]).forEach(x=>s.add(x.code));
