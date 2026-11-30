@@ -2644,11 +2644,11 @@ function candleChart(all,o){
     bins.forEach((v,j)=>{if(!v)return;const y1=y(vl+(j+1)*bs),y2=y(vl+j*bs),bw=v/mx*pw*0.95;
       const [f,op]=hot.has(j)?["var(--up)",0.22]:j==cur?["#e8a33d",0.25]:["var(--muted)",0.2];
       g+=`<rect x="${PL}" y="${(y1+0.5).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,y2-y1-1).toFixed(1)}" fill="${f}" fill-opacity="${op}"/>`})}
-  /* 격자 (시안 2026-11-30 사용자 요청): 가로 = 딱 떨어지는 가격 4~5줄(1·2·2.5·5 × 10ⁿ 간격), 세로 = 달이 바뀌는 봉마다. 연하게, 캔들 뒤에 */
+  /* 격자 (2026-11-30 사용자 확정, 더 연하게): 가로 = 딱 떨어지는 가격 4~5줄(1·2·2.5·5 × 10ⁿ 간격), 세로 = 달이 바뀌는 봉마다. 연하게, 캔들 뒤에 */
   {const raw=(hi-lo)/5,mag=Math.pow(10,Math.floor(Math.log10(raw))),stp=[1,2,2.5,5,10].map(k=>k*mag).find(v=>v>=raw)||raw,ticks=[];
    for(let v=Math.ceil(lo/stp)*stp;v<=hi;v+=stp)ticks.push(v);
-   ticks.forEach(v=>{g+=`<line x1="${PL}" x2="${PL+pw}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="var(--line)" stroke-width=".7"/>`;if(o.axis)g+=`<text x="${W-PR+4}" y="${(y(v)+3.5).toFixed(1)}" font-size="${o.fs||10}" fill="var(--muted)">${fax(v)}</text>`});
-   const gb=PT+ph+(VH?VH+4:0);R.forEach((r,i)=>{if(i>0&&r[0].slice(4,6)!=R[i-1][0].slice(4,6)){const gx=(x(i)-step/2).toFixed(1);g+=`<line x1="${gx}" x2="${gx}" y1="${PT}" y2="${gb}" stroke="var(--line)" stroke-width=".7"/>`}})}
+   ticks.forEach(v=>{g+=`<line x1="${PL}" x2="${PL+pw}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="var(--line)" stroke-width=".6" stroke-opacity=".5"/>`;if(o.axis)g+=`<text x="${W-PR+4}" y="${(y(v)+3.5).toFixed(1)}" font-size="${o.fs||10}" fill="var(--muted)">${fax(v)}</text>`});
+   const gb=PT+ph+(VH?VH+4:0);R.forEach((r,i)=>{if(i>0&&r[0].slice(4,6)!=R[i-1][0].slice(4,6)){const gx=(x(i)-step/2).toFixed(1);g+=`<line x1="${gx}" x2="${gx}" y1="${PT}" y2="${gb}" stroke="var(--line)" stroke-width=".6" stroke-opacity=".5"/>`}})}
   if(VH){const val=r=>o.vlab=="거래량"?r[5]:r[4]*r[5],vm=Math.max(...R.map(val))||1,vb=PT+ph+4+VH;
     g+=`<line x1="${PL}" x2="${PL+pw}" y1="${vb}" y2="${vb}" stroke="var(--line)"/>`;
     R.forEach((r,i)=>{const hgt=val(r)/vm*VH;g+=`<rect x="${(x(i)-cw/2).toFixed(1)}" y="${(vb-hgt).toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(.5,hgt).toFixed(1)}" fill="${r[4]>=r[1]?"var(--up)":"var(--down)"}" fill-opacity=".45"/>`});
