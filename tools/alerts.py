@@ -317,6 +317,12 @@ def live_snapshot(state, ev, now):
         out["hot_themes"] = _timed("live.themes", hot_now.themes)
     except Exception as e:
         out["hot_themes_error"] = type(e).__name__
+    try:                                   # '오늘' 화면 거래대금 상위 20이 장중에도 바뀌게 (2026-12-01 사용자 요청, 토큰 0 · 4초쯤) — 30위까지만 가볍게
+        import value_top
+        v = _timed("live.vtop", value_top.fetch)
+        out["vtop"] = {"made_at": v.get("made_at"), "items": [{k: x.get(k) for k in ("code", "name", "chg", "value_eok", "price")} for x in (v.get("items") or [])[:30]]}
+    except Exception as e:
+        out["vtop_error"] = type(e).__name__
     return out
 
 
