@@ -11,6 +11,7 @@ import glob
 import json
 import re
 import statistics
+import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -24,11 +25,60 @@ KIND = {"morning": "아침 브리핑", "report_brief_am": "리포트 브리핑 �
         "strategy": "전략 보고서", "deep_research": "딥리서치", "checkpoint": "체크포인트"}
 
 
+BUILD_LOG = {"errors": [], "slow": []}   # 조용한 실패 잡기 (2026-12-01): safe()가 삼킨 오류와 오래 걸린 칸을 모아 둔다 → build_health()
+
+
+def _safe_label():
+    """safe()를 부른 줄에서 '무엇을 만들다 실패했나' 이름을 뽑는다 (예: data["pulse"] = safe(…) → pulse)."""
+    import linecache
+    fr = sys._getframe(2)
+    line = linecache.getline(fr.f_code.co_filename, fr.f_lineno).strip()
+    m = re.search(r'\["(\w+)"\][^=]*=\s*safe|"(\w+)":\s*safe|(\w+)\s*=\s*safe|safe\(\s*(?:lambda:\s*)?([\w.]+)', line)
+    return next((g for g in (m.groups() if m else ()) if g), None) or line[:50]
+
+
 def safe(fn, default=None):
+    import time as _t
+    t0, label = _t.time(), _safe_label()
     try:
         return fn()
-    except Exception as e:  # 한 칸이 실패해도 나머지는 만든다
+    except Exception as e:  # 한 칸이 실패해도 나머지는 만든다 — 대신 무엇이 실패했는지 남긴다
+        BUILD_LOG["errors"].append({"what": label, "err": f"{type(e).__name__}: {str(e)[:120]}"})
         return default if default is not None else {"error": str(e)[:200]}
+    finally:
+        if _t.time() - t0 >= 3:
+            BUILD_LOG["slow"].append([label, round(_t.time() - t0)])
+
+
+CORE_PARTS = {"market": "국내 지수", "risk": "보유 종목·계좌", "watch": "감시 목록", "channels": "채널 글"}   # 비면 바로 알릴 핵심 칸
+
+
+def build_health(data, only=None):
+    """만든 화면 데이터가 멀쩡한지 본다 → data/cache/build_health.json (selfcheck.py build가 읽어 텔레그램으로 알림).
+    ① safe()가 삼킨 오류 ② 핵심 칸이 비었는지 ③ 같은 칸이 몇 번 연속 실패했는지(streak). 화면에는 D.build_health로 실린다."""
+    core = []
+    kr = (data.get("market") or {}).get("kr") if isinstance(data.get("market"), dict) else None
+    if not kr or not all((x or {}).get("price") or (x or {}).get("close") or (x or {}).get("now") for x in kr):
+        core.append("market")
+    r = data.get("risk")
+    if not isinstance(r, dict) or "error" in r or ((load_toml("positions.toml") or {}).get("positions") and not r.get("positions")):
+        core.append("risk")
+    w = data.get("watch")
+    if not isinstance(w, dict) or not w.get("as_of"):
+        core.append("watch")
+    if not data.get("channels"):
+        core.append("channels")
+    errs = BUILD_LOG["errors"] + [{"what": k, "err": str(v["error"])[:120]} for k, v in data.items()
+                                  if isinstance(v, dict) and set(v) == {"error"} and k not in {e["what"] for e in BUILD_LOG["errors"]}]
+    f = DATA / "cache" / "build_health.json"
+    prev = safe(lambda: json.loads(f.read_text(encoding="utf-8")), {}) if f.exists() else {}
+    bad = sorted({e["what"] for e in errs} | set(core))
+    streak = {k: (prev.get("streak") or {}).get(k, 0) + 1 for k in bad}
+    h = {"at": data.get("built_at"), "only": only, "errors": errs[:30], "core": core, "core_names": [CORE_PARTS[k] for k in core],
+         "streak": streak, "slow": sorted(BUILD_LOG["slow"], key=lambda x: -x[1])[:12], "notified": prev.get("notified")}
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(h, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {k: h[k] for k in ("at", "errors", "core", "core_names", "streak")}
 
 
 def market(live):
@@ -745,9 +795,9 @@ THUMBS = DATA / "cache" / "thumbs"
 
 
 def thumb(url, key, width):
-    """텔레그램 사진을 작게 줄여 페이지 안에 넣을 data 주소로 (웹 화면은 외부 사진 주소를 못 불러오므로).
+    """텔레그램 사진을 작게 줄여 사진 파일로 남기고 그 주소("t/이름.jpg")를 돌려준다.
+    2026-12-01: 전에는 사진을 글자(base64)로 바꿔 화면 데이터 안에 넣어 첫 화면이 약 1.2MB 무거웠다 → 파일로 따로 두고 보일 때만 받는다(web_site.py가 site/t/로 복사).
     한 번 받은 것은 data/cache/thumbs에 남겨 다시 받지 않는다. 사진 처리 도구(PIL)가 없거나 실패하면 None."""
-    import base64
     import hashlib
     f = THUMBS / (hashlib.sha1(key.encode()).hexdigest()[:16] + f"_{width}.jpg")
     if not f.exists():
@@ -760,7 +810,7 @@ def thumb(url, key, width):
             im.save(f, "JPEG", quality=55, optimize=True)
         except Exception:
             return None
-    return "data:image/jpeg;base64," + base64.b64encode(f.read_bytes()).decode()
+    return "t/" + f.name
 
 
 def channel_feed(t, allp, hours=72, img_hours=24, img_budget=180):
@@ -768,6 +818,9 @@ def channel_feed(t, allp, hours=72, img_hours=24, img_budget=180):
     now = datetime.now(KST)
     since, img_since = now - timedelta(hours=hours), now - timedelta(hours=img_hours)
     rows, used = [], 0
+    for f in (THUMBS.glob("*.jpg") if THUMBS.exists() else []):   # 닷새 지난 사진 파일은 지운다 (캐시가 끝없이 커지지 않게)
+        if now.timestamp() - f.stat().st_mtime > 5 * 86400:
+            f.unlink(missing_ok=True)
     for x in sorted(allp, key=lambda p: p["time"], reverse=True):
         tm = datetime.fromisoformat(x["time"])
         if tm < since or x.get("dup_of") or x["type"] == "other":
@@ -1293,7 +1346,7 @@ def main():
         return
     # 장중이면 보유 종목·감시 목록 알림도 확인 (깃허브 자동 실행이 늦을 때 대비, 토큰 0)
     safe(lambda: _alerts_backup(now))
-    blob = write_html(data)
+    blob = write_html(data, only=a.only)
     print(json.dumps({"built_at": data["built_at"], "out": "web/index.html", "kb": round(len(blob) / 1024),
                       "briefs": len(brief_rows), "companies": len(comp_list), "channels": len(data["channels"]),
                       "watch": len((data["watch"] or {}).get("watch", []))}, ensure_ascii=False))
@@ -1389,7 +1442,7 @@ def write_ohlc(data):
     return embed
 
 
-def write_html(data):
+def write_html(data, only=None):
     # Claude 인사이트 (2026-11-11): 채널 며칠 치를 종합한 해석 — tools/insight.py save 가 씀. 어떤 갱신이든 최신 파일을 실음
     # 알림 센터 (2026-11-12): 깃허브 알림 작업이 보낸 메시지 기록 (alert-state 브랜치)
     try:
@@ -1501,6 +1554,10 @@ def write_html(data):
     data["stock_checks"] = safe(lambda: json.loads((DATA / "stock_checks.json").read_text(encoding="utf-8")), {})   # 종목 점검표 (2026-11-23, tools/stock_check.py)
     data["brief_missed"] = safe(lambda: __import__("live_brief").missed(data), [])   # 놓친 것 점검 (2026-11-15, 토큰 0)
     WEB.mkdir(exist_ok=True)
+    try:   # 조용한 실패 잡기 (2026-12-01): 삼킨 오류·빈 핵심 칸을 기록 (알림은 selfcheck.py build)
+        data["build_health"] = build_health(data, only)
+    except Exception as e:
+        data["build_health"] = {"at": data.get("built_at"), "errors": [{"what": "build_health", "err": type(e).__name__}], "core": [], "core_names": [], "streak": {}}
     LAST.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     tpl = (WEB / "app.html").read_text(encoding="utf-8")
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")

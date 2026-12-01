@@ -6,6 +6,7 @@
 
   python3 tools/selfcheck.py daily [--send]   # 마지막 확정 목록을 '백테스트와 같은 계산'으로 다시 세어 감시 목록·보드와 비교
   python3 tools/selfcheck.py fixtures         # 고정 시험 문제(지난 오류 사례) — 코드를 고칠 때 돌린다
+  python3 tools/selfcheck.py build [--send]   # 화면 자료 만들기가 조용히 실패한 칸이 있나 (web_build가 남긴 기록을 읽음)
   python3 tools/selfcheck.py add-fixture --code 068270 --asof 20261126 --name 셀트리온_꼬리   # 시험 문제 추가(일봉 저장)
 
 daily (웹 배포 회차마다 부르지만 같은 목록은 한 번만 본다 — data/selfcheck/latest.json):
@@ -170,9 +171,46 @@ def daily(send=False, force=False):
     return rep
 
 
+def build(send=False):
+    """화면 데이터 만들기(web_build)가 조용히 실패한 칸이 있는지 본다 (2026-12-01, 토큰 0).
+    web_build가 남긴 data/cache/build_health.json을 읽어, ① 핵심 칸(국내 지수·보유 종목·감시 목록·채널 글)이 비었거나
+    ② 같은 칸이 2회 연속 실패하면 텔레그램 🛠 [점검 알림]. 같은 내용은 다시 보내지 않고, 핵심 칸이 아니면 6시간에 한 번만 보낸다."""
+    f = DATA / "cache" / "build_health.json"
+    if not f.exists():
+        return {"skip": "build_health.json 없음"}
+    h = json.loads(f.read_text(encoding="utf-8"))
+    core = h.get("core") or []
+    twice = sorted(k for k, n in (h.get("streak") or {}).items() if n >= 2 and k not in core)
+    bad = sorted(core) + twice
+    nt = h.get("notified") or {}
+    now = datetime.now(KST)
+    recent = nt.get("at") and (now - datetime.fromisoformat(nt["at"])).total_seconds() < 6 * 3600
+    need = bool(bad) and bad != nt.get("bad") and (bool(set(core) - set(nt.get("bad") or [])) or not recent)
+    rep = {"at": h.get("at"), "core": h.get("core_names") or [], "twice": twice, "errors": len(h.get("errors") or []), "slow": h.get("slow"), "notify": need}
+    if not bad and nt.get("bad"):
+        h["notified"] = None   # 다 나았으면 기록을 지워, 다시 고장 나면 또 알린다
+        f.write_text(json.dumps(h, ensure_ascii=False, indent=1), encoding="utf-8")
+    if need and send:
+        why = {e["what"]: e["err"] for e in h.get("errors") or []}
+        lines = [f"🛠 [점검 알림] 화면 자료 만들기 일부 실패 — {h.get('at')}"]
+        if core:
+            lines.append("• 핵심 자료가 비었습니다: " + ", ".join(h.get("core_names") or core))
+        if twice:
+            lines.append("• 2회 연속 실패: " + ", ".join(f"{k}({why.get(k, '빈 값')[:40]})" for k in twice[:8]))
+        lines.append("화면은 그대로 올라갔고, 실패한 칸은 지난 값이거나 비어 있습니다. Claude에게 '점검 알림 확인해줘'라고 하면 원인을 찾습니다.")
+        try:
+            from telegram_send import send as tg
+            tg("\n".join(lines))
+            h["notified"] = {"at": now.isoformat(timespec="seconds"), "bad": bad}
+            f.write_text(json.dumps(h, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception as e:
+            rep["send_error"] = type(e).__name__
+    return rep
+
+
 def main():
     p = argparse.ArgumentParser(description="매일 값 점검 (토큰 0)")
-    p.add_argument("cmd", choices=["daily", "fixtures", "add-fixture"])
+    p.add_argument("cmd", choices=["daily", "fixtures", "add-fixture", "build"])
     p.add_argument("--send", action="store_true")
     p.add_argument("--force", action="store_true")
     p.add_argument("--code"); p.add_argument("--asof"); p.add_argument("--name"); p.add_argument("--note", default="")
@@ -180,6 +218,8 @@ def main():
     a = p.parse_args()
     if a.cmd == "daily":
         r = daily(a.send, a.force)
+    elif a.cmd == "build":
+        r = build(a.send)
     elif a.cmd == "fixtures":
         r = fixtures()
         print(json.dumps(r, ensure_ascii=False, indent=1))

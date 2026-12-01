@@ -63,6 +63,15 @@ def build(placeholder=False):
         shutil.copytree(WEB / "c", SITE / "c")
     if not placeholder and (WEB / "f").exists():   # 수급 오실레이터 그림 데이터
         shutil.copytree(WEB / "f", SITE / "f")
+    if not placeholder:   # 채널 사진(작게 줄인 것): 화면 데이터가 가리키는 파일만 site/t/로 (2026-12-01 — 화면 데이터 안에 글자로 넣던 것을 파일로 뺌)
+        import re
+        names = set(re.findall(r'"t/([0-9a-f]{16}_\d+\.jpg)"', body))
+        if names:
+            (SITE / "t").mkdir()
+            for n in names:
+                f = ROOT / "data" / "cache" / "thumbs" / n
+                if f.exists():
+                    shutil.copy(f, SITE / "t" / n)
     if not placeholder and (WEB / "core.json").exists():   # 핵심 후보(펀더+기술) — 장중 알림이 🎯 표시에 씀 (2026-11-14)
         shutil.copy(WEB / "core.json", SITE / "core.json")
     if not placeholder:   # 지난 전략 보고서 본문 (누를 때만 받음, 2026-11-15)
@@ -83,7 +92,7 @@ def build(placeholder=False):
         "background_color": "#fafafa", "theme_color": "#18181b",
         "icons": [{"src": "/icon-512.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable"},
                   {"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml"}]}, ensure_ascii=False), encoding="utf-8")
-    (SITE / "_headers").write_text("/*\n  Cache-Control: no-store\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n", encoding="utf-8")
+    (SITE / "_headers").write_text("/*\n  Cache-Control: no-store\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n/t/*\n  ! Cache-Control\n  Cache-Control: private, max-age=604800\n", encoding="utf-8")
     (SITE / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     kb = sum(f.stat().st_size for f in SITE.rglob("*") if f.is_file()) // 1024
     return {"site": "site/", "placeholder": placeholder, "kb": kb, "at": now}

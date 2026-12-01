@@ -59,6 +59,32 @@ def kofia(obj, days=420):
 
 def liquidity():
     """단위 억 원. 예탁금·미수금·반대매매(금액·비중%) / 신용융자 전체·코스피·코스닥. 1년 범위 안 위치(0~100)."""
+    # 하루에 한 번 나오는 자료라 6시간 동안은 받아 둔 것을 쓴다 (2026-12-01: 배포마다 새로 받느라 약 50초씩 걸렸음)
+    from common import DATA
+    cf = DATA / "cache" / "kofia_liquidity.json"
+    c = None
+    try:
+        c = json.loads(cf.read_text(encoding="utf-8"))
+        if (datetime.now(KST) - datetime.fromisoformat(c["at"])).total_seconds() < 6 * 3600 and c.get("data"):
+            return c["data"]
+    except Exception:
+        pass
+    try:
+        out = _liquidity()
+    except Exception:
+        if c and c.get("data"):   # 새로 못 받으면 받아 둔 것이라도 보여 준다 (자료의 as_of 날짜는 그대로 표시됨)
+            return c["data"]
+        raise
+    if out:
+        try:
+            cf.parent.mkdir(parents=True, exist_ok=True)
+            cf.write_text(json.dumps({"at": datetime.now(KST).isoformat(timespec="seconds"), "data": out}, ensure_ascii=False), encoding="utf-8")
+        except Exception:
+            pass
+    return out
+
+
+def _liquidity():
     a, b = kofia("STATSCU0100000060BO"), {x["TMPV1"]: x for x in kofia("STATSCU0100000070BO")}
     eok = lambda v: round(v / 100) if v is not None else None
     ser = [{"date": x["TMPV1"], "deposit": eok(x.get("TMPV2")), "misu": eok(x.get("TMPV5")), "forced": eok(x.get("TMPV6")), "forced_pct": x.get("TMPV7"),

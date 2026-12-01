@@ -38,7 +38,40 @@ concurrency:
   cancel-in-progress: false   # 긴 전체 계산을 중간에 끊지 않고 다음 실행은 기다림
 
 jobs:
+  # 중복 실행 막기 (2026-12-01): Cloudflare Worker가 제시각에 이미 깨웠으면, 뒤늦게 온 깃허브 예약 실행은 바로 끝낸다.
+  # Worker가 멈춘 날에는 깨운 기록이 없으므로 예약 실행이 그대로 돈다(예비 역할 유지). 사람이 누른 실행·푸시 실행은 막지 않는다.
+  dup:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: read
+    outputs:
+      skip: ${{ steps.c.outputs.skip }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCHED: ${{ github.event.schedule }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/workflows/web-deploy.yml/runs?event=workflow_dispatch&per_page=10" --jq '.workflow_runs[]|select(.conclusion!="failure" and .conclusion!="cancelled")|.created_at' > runs.txt || true
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os
+          from datetime import datetime, timedelta, timezone
+          now = datetime.now(timezone.utc)
+          m, h = os.environ.get("SCHED", "").split()[:2]
+          if m.isdigit() and h.isdigit():   # 이 예약이 원래 돌았어야 할 시각(가장 최근의 그 시:분)
+              slot = now.replace(hour=int(h), minute=int(m), second=0, microsecond=0)
+              slot = slot if slot <= now else slot - timedelta(days=1)
+          else:
+              slot = now - timedelta(minutes=45)
+          runs = [datetime.fromisoformat(x.strip().replace("Z", "+00:00")) for x in open("runs.txt") if x.strip()]
+          print("skip=" + ("1" if any(r >= slot - timedelta(minutes=5) for r in runs) else "0"))
+          PY
+          cat "$GITHUB_OUTPUT"
   deploy:
+    needs: dup
+    if: always() && needs.dup.outputs.skip != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -67,7 +100,7 @@ jobs:
       - name: 데이터 만들기
         if: steps.gate.outputs.ready == '1'
         run: |
-          python3 tools/tg_channel.py collect || true
+          # 채널 글 수집은 아래 web_build.py가 한다 (2026-12-01: 여기서 한 번 더 하던 것을 없앰 — 같은 일을 두 번 해서 회차마다 약 2분 40초가 더 걸렸음)
           H=$(TZ=Asia/Seoul date +%H)
           # 기업 메뉴 RS·가격 흐름·수익률은 시총 2천억↑ 전 종목 일봉 캐시가 있어야 계산된다 (없으면 비어 보임, 2026-11-11 수정)
           # 처음(캐시 없음)엔 전부 받고, 16시 회차엔 장마감 봉으로 전부 새로 받는다 (2~4분)
@@ -102,6 +135,8 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           timeout 600 python3 tools/selfcheck.py daily --send > /dev/null || echo "값 점검 실패(배포는 계속)"
+          # 조용한 실패 잡기 (2026-12-01): 화면 자료 중 핵심 칸이 비었거나 같은 칸이 2회 연속 실패하면 텔레그램. 오래 걸린 칸도 기록에 남긴다
+          python3 tools/selfcheck.py build --send || echo "자료 점검 실패(배포는 계속)"
           if [ -f data/selfcheck/latest.json ]; then
             git add data/selfcheck/latest.json
             if ! git diff --cached --quiet; then

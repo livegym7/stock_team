@@ -431,16 +431,49 @@ def backfill(channel, store, since, max_pages=400):
     return added
 
 
-def collect_all(since=None):
+RETAG_DAYS = 7   # 평소에는 최근 7일 글만 다시 분류·중복 판정한다 (2026-12-01)
+
+
+def retag(stores, full=False):
+    """저장된 글의 분류(enrich)와 중복 표시(mark_duplicates)를 다시 한다.
+    전에는 수집할 때마다 저장된 글 전부(1만 6천여 개)를 다시 했고, 글이 쌓일수록 느려졌다(2026-12-01: 한 번에 약 2분 40초, 배포마다 두 번).
+    중복 판정은 48시간 안의 글끼리만 하므로, 평소에는 최근 RETAG_DAYS일(+ 판정에 필요한 앞 2일) 글만 다시 한다.
+    분류 규칙을 바꿨을 때는 full=True(`tg_channel.py collect --full`)로 전부 다시 한다."""
+    everything = [p for s in stores.values() for p in s.values()]
+    if full:
+        for p in everything:
+            enrich(p)
+        mark_duplicates(everything)
+        return len(everything)
+    now = datetime.now(KST)
+    cut = (now - timedelta(days=RETAG_DAYS)).isoformat()
+    ctx = (now - timedelta(days=RETAG_DAYS + 2)).isoformat()   # 앞 2일: 판정 재료로만 쓰고 그 글들의 표시는 그대로 둔다
+    part = [p for p in everything if p["time"] >= ctx]
+    keep = {id(p): (p.get("dup_of"), list(p.get("also_in") or [])) for p in part if p["time"] < cut}
+    for p in part:
+        if p["time"] >= cut or "type" not in p:
+            enrich(p)
+    mark_duplicates(part)
+    for p in part:
+        if id(p) in keep:   # 재료로만 쓴 글: 원래 표시를 되살리고, 이번에 새로 붙은 '함께 올린 채널'만 더한다
+            d, also = keep[id(p)]
+            if d:
+                p["dup_of"] = d
+            merged = also + [c for c in p.get("also_in") or [] if c not in also]
+            if merged:
+                p["also_in"] = merged
+            else:
+                p.pop("also_in", None)
+    return len(part)
+
+
+def collect_all(since=None, full=False):
     stores, counts = {}, {}
     for ch in channels():
         stores[ch["id"]], counts[ch["id"]] = collect(ch["id"], int(ch.get("max_pages", 10)), ch.get("filter"))
         if since:
             counts[ch["id"]] += backfill(ch["id"], stores[ch["id"]], since)
-    everything = [p for s in stores.values() for p in s.values()]
-    for p in everything:  # 분류 규칙이 바뀌어도 저장된 글에 반영되도록 다시 분류
-        enrich(p)
-    mark_duplicates(everything)
+    retag(stores, full=full or bool(since))   # 분류 규칙이 바뀌면 --full로 저장된 글 전부에 반영
     for ch, s in stores.items():
         save_store(ch, s)
     return counts
@@ -532,6 +565,7 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     cl = sub.add_parser("collect")
     cl.add_argument("--since", help="이 날짜(YYYY-MM-DD)까지 지난 글도 거슬러 받기")
+    cl.add_argument("--full", action="store_true", help="저장된 글 전부를 다시 분류·중복 판정 (분류 규칙을 바꿨을 때)")
     s = sub.add_parser("show")
     s.add_argument("--hours", type=int, default=24)
     s.add_argument("--type", choices=list(CATEGORIES))
@@ -549,7 +583,7 @@ def main():
     a = p.parse_args()
 
     if a.cmd == "collect":
-        for ch, n in collect_all(a.since).items():
+        for ch, n in collect_all(a.since, full=a.full).items():
             print(f"{ch}: 새 글 {n}개")
     elif a.cmd == "show":
         show(a.hours, a.type, a.watchlist)
