@@ -2062,7 +2062,7 @@ function hotStrips(big){big=big||hotGroups();const TH=hotThemes(),th=TH.themes||
   return `${th.length?line("th","⚡ <b>오늘 급등 테마</b>",th.map(x=>`<span class="nm hotg" data-hotth="${esc(x.theme)}" role="button" tabindex="0"><b>${esc(x.theme)}</b> <span class="up">${x.limit_up?`상한가 ${x.limit_up} · `:""}+10%↑ ${x.up_n}</span></span>`).join(""),` <small class="muted">${esc(String(TH.at||"").slice(5))}</small>`):""}
    ${line("gr","🔥 <b>지금 몰리는 업종</b>",big.filter(x=>x.sum>0).slice(0,8).map(x=>`<span class="nm hotg" data-hotg="${esc(x.g)}" role="button" tabindex="0"><b>${esc(x.g)} ${x.v.length}</b> <span class="${cls(x.avg)}">${pc(x.avg,1)}</span></span>`).join("")||'<span class="muted">같이 오르는 업종이 없습니다</span>')}`}
 function stripFit(){document.querySelectorAll(".tbnm.one").forEach(el=>{const b=el.querySelector(".hsx");if(!b)return;b.hidden=!el.classList.contains("open")&&el.scrollWidth<=el.clientWidth+1})}   // 한 줄에 다 들어가면 '더 보기' 버튼을 숨긴다
-function vtopMini(n=20){const B=D.vtop||{},Lv=(D.live||{}).vtop,V=Lv&&(Lv.items||[]).length&&String(Lv.made_at||"")>String(B.made_at||"")?Lv:B,L=(V.items||[]).slice(0,n);if(!L.length)return "";   // 장중에는 20분 스냅샷(live.json)의 새 순위를 쓴다 (2026-12-01)
+function vtopMini(n=20){const B=D.vtop||{},V=[D.vtopLive,(D.live||{}).vtop,B].filter(x=>x&&(x.items||[]).length).sort((a,b)=>String(b.made_at||"").localeCompare(String(a.made_at||"")))[0]||B,L=(V.items||[]).slice(0,n);if(!L.length)return "";   // 가장 새 값: 1분 시세의 순위(화면이 열려 있는 장중) > 20분 스냅샷 > 배포 때 값 (2026-12-01)
   const rsOf=Object.fromEntries((B.items||[]).map(x=>[x.code,x.rs])),rs=o=>o.rs??rsOf[o.code]??(((D.uni||{})[o.code]||[])[2])??(((stockByCode(o.code)||{}).trend||{}).rs)??null;   // 거래대금 상위 20 간략 표 ('오늘' 화면, 2026-12-01 사용자 요청)
   const row=(o,i)=>{const q=liveQuote(o.code),chg=q&&q.change_pct!=null?q.change_pct:o.chg;return `<tr data-go-s="${o.code}"><td class="num muted">${i+1}</td><td class="l"><b class="stk" data-pop="${esc(o.name)}">${esc(o.name)}</b></td><td class="num ${cls(chg)}">${pc(chg,2)}</td><td class="num">${o.value_eok?w(o.value_eok)+"억":"-"}</td><td class="num">${rs(o)??"-"}</td></tr>`};
   const tb=(A,off)=>`<table class="vmini"><tr><th></th><th class="l">종목</th><th>오늘</th><th>거래대금</th><th>RS</th></tr>${A.map((o,i)=>row(o,i+off)).join("")}</table>`;
@@ -2877,7 +2877,7 @@ function pollQuotes(force){
   if(!/^https?:/.test(location.protocol)||document.hidden)return;
   const k=kstNow(),hm=k.getUTCHours()*100+k.getUTCMinutes(),wd=k.getUTCDay();
   if(!force&&(wd==0||wd==6||hm<855||hm>1545))return;
-  const top=route()=="stock"&&ui.kt=="vtop";   // 거래대금 탭을 보고 있으면 순위도 함께 (2026-11-13)
+  const top=(route()=="stock"&&ui.kt=="vtop")||route()=="home";   // 거래대금 탭이나 '오늘'(거래대금 상위 20)을 보고 있으면 순위도 함께 (2026-11-13 · 12-01)
   fetch("api/quote?flows=1&world=1"+(top?"&top=1":"")+"&codes="+quoteCodes().join(","),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.top&&j.top.length)D.vtopLive={made_at:j.at,items:j.top};if(j&&j.world)applyWorld(j.world);if(j&&j.markets&&j.markets.length){applyQuote(j);if(!busy())liveRender()}}).catch(()=>{});
 }
 /* 1분 시세가 들어올 때 다시 그리기 (2026-11-16): 소식(정리·채널 원문)은 가격이 없어 띠만 바꾸고 화면은 그대로,
