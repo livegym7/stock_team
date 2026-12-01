@@ -40,7 +40,7 @@ def load_state(path):
 
 
 def breakout_watch(now, sent, limit=40):
-    """전날 감시 목록(신호·후보·대기)의 기준가를 장중 현재가와 비교.
+    """전날 감시 목록(확정 신호 + 감시 목록 = 매매 보드에 뜨는 종목)의 기준가를 장중 현재가와 비교.
     근접: 알림가(기준가 −2%) 이상 / 돌파 중: 기준가 이상 → 예상 거래량(지금까지 거래량 ÷ 장 경과 비율)이 50일 평균의 몇 배인지 함께."""
     import glob
     from common import http_get
@@ -50,11 +50,15 @@ def breakout_watch(now, sent, limit=40):
         return []
     d = json.loads(Path(files[-1]).read_text(encoding="utf-8"))
     items = []
-    for tier, key in (("✅신호", "signals"), ("👀후보", "candidates"), ("대기", "watch")):
+    seen = set()   # 화면(매매 보드)에 뜨는 종목만: 확정 신호 + 감시 목록. 관문 미달 종목(거래대금·RS·시총 필수)은 알리지 않는다 (2026-12-01 사용자 확정 — 전에는 '후보' 40개를 따로 읽어 거래대금 미달 종목까지 알림이 갔음)
+    for key in ("signals", "watch"):
         for x in d.get(key) or []:
             lv = x.get("levels") or {}
+            if x["code"] in seen or x.get("gate_pass") is False:
+                continue
             if lv.get("breakout") or (x.get("max_zone") or {}).get("top"):   # 기준가가 없어도 최대 매물대가 있으면 본다 — 웹 '오늘 넘음'과 같은 대상 (2026-11-25)
-                items.append((tier, x))
+                seen.add(x["code"])
+                items.append(({"신호": "✅신호", "후보": "👀후보"}.get(x.get("tier"), "대기"), x))
     core = {}
     for cp in (os.environ.get("CORE_JSON") or "", str(Path(__file__).resolve().parent.parent / "web" / "core.json")):   # 핵심 후보(펀더 2/3↑+기술 2/3↑, 2026-11-14)
         try:
