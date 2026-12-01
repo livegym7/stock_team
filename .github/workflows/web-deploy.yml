@@ -101,6 +101,8 @@ jobs:
         if: steps.gate.outputs.ready == '1'
         run: |
           # 채널 글 수집은 아래 web_build.py가 한다 (2026-12-01: 여기서 한 번 더 하던 것을 없앰 — 같은 일을 두 번 해서 회차마다 약 2분 40초가 더 걸렸음)
+          # 기다리는 동안 올라온 커밋(앞 회차가 만든 확정 목록·새 글)을 먼저 받는다 — 안 받으면 이미 있는 목록을 또 만들고 푸시에서 부딪힌다 (2026-12-01)
+          git pull -q --rebase origin main || { git rebase --abort 2>/dev/null || true; echo "최신 커밋 받기 실패(그대로 진행)"; }
           H=$(TZ=Asia/Seoul date +%H)
           # 기업 메뉴 RS·가격 흐름·수익률은 시총 2천억↑ 전 종목 일봉 캐시가 있어야 계산된다 (없으면 비어 보임, 2026-11-11 수정)
           # 처음(캐시 없음)엔 전부 받고, 16시 회차엔 장마감 봉으로 전부 새로 받는다 (2~4분)
@@ -116,7 +118,9 @@ jobs:
             for f in data/bus data/radar/latest.json; do [ -e "$f" ] && git add "$f"; done
             if ! git diff --cached --quiet; then
               git -c user.name="balance-lab-bot" -c user.email="bot@users.noreply.github.com" commit -qm "감시 목록 확정 (20시 마감 가격 기준)" || true
-              git push -q origin HEAD:main || { git stash -q; git pull -q --rebase origin main && git push -q origin HEAD:main; git stash pop -q; } || echo "확정 목록 푸시 실패"
+              # 푸시가 막히면(그 사이 다른 커밋이 올라옴) 다시 얹어 본다. 얹다가 충돌하면(다른 회차가 같은 목록을 먼저 올림) 내 커밋을 버리고 올라와 있는 것을 쓴다.
+              # 2026-12-01: 충돌을 그대로 둔 채 넘어가 목록 파일에 충돌 표시가 남았고, 그 파일을 읽던 다음 단계가 깨져 배포가 실패했다(477번).
+              git push -q origin HEAD:main || { git stash -q || true; if git pull -q --rebase origin main; then git push -q origin HEAD:main || echo "확정 목록 푸시 실패"; else git rebase --abort || true; git reset -q --hard origin/main; echo "다른 회차가 먼저 올린 목록을 씁니다"; fi; git stash pop -q || true; }
             fi
           fi
           timeout 120 python3 tools/backtest.py --scorecard > /dev/null || true   # 감시 목록 성적표 + '실제 신호 30건' 세기 (2026-11-20, 11/5 이후 멈춰 있던 것)
@@ -141,7 +145,7 @@ jobs:
             git add data/selfcheck/latest.json
             if ! git diff --cached --quiet; then
               git -c user.name="balance-lab-bot" -c user.email="bot@users.noreply.github.com" commit -qm "매일 값 점검" || true
-              git push -q origin HEAD:main || { git stash -q; git pull -q --rebase origin main && git push -q origin HEAD:main; git stash pop -q; } || echo "점검 기록 푸시 실패"
+              git push -q origin HEAD:main || { git stash -q || true; if git pull -q --rebase origin main; then git push -q origin HEAD:main || echo "점검 기록 푸시 실패"; else git rebase --abort || true; git reset -q --hard origin/main; fi; git stash pop -q || true; }
             fi
           fi
       - name: 데이터 캐시 저장
