@@ -463,9 +463,30 @@ def link_items(d, day):
     return n, hit
 
 
+def save_time(file=None):
+    """저장 시각 고르기: 글에 적힌 시각("at") > 화면 데이터가 만들어진 시각 중 더 늦은 것. 그 시각이 2시간 넘게 묵었으면 지금 시각.
+    2026-12-01: 화면 데이터 새로고침이 시간 안에 끝나지 못한 날, 그 시각이 아침 06:49에 멈춰 10·12·15시 정리가 모두 topics_0649로 덮어써졌다
+    (내용은 새것인데 화면에는 '06:49'로 보이고 지난 회차 모습이 사라짐)."""
+    now = datetime.now(KST)
+    cands = []
+    try:
+        cands.append(str(json.loads(Path(file).read_text(encoding="utf-8")).get("at") or "") if file else "")
+    except Exception:
+        pass
+    try:
+        cands.append(str(json.loads(LAST.read_text(encoding="utf-8")).get("built_at") or ""))
+    except Exception:
+        pass
+    ok = sorted(c[:16] for c in cands if re.fullmatch(r"\d{4}-\d\d-\d\d \d\d:\d\d", c[:16]) and c[:16] <= now.strftime("%Y-%m-%d %H:%M"))
+    at = ok[-1] if ok else ""
+    if not at or (now - datetime.strptime(at, "%Y-%m-%d %H:%M").replace(tzinfo=KST)).total_seconds() > 2 * 3600:
+        at = now.strftime("%Y-%m-%d %H:%M")
+    return at
+
+
 def save(kind, file, at=None):
     # 파일 이름 시각 = 정리에 쓴 데이터 시각 (그 뒤에 수집된 글은 다음 정리가 '새 글'로 받는다)
-    at = at or json.loads(LAST.read_text(encoding="utf-8")).get("built_at") or datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+    at = at or save_time(file if kind == "topics" else None)
     folder, hm = ROOT / "reports" / at[:10], f"{at[11:13]}{at[14:16]}"
     folder.mkdir(parents=True, exist_ok=True)
     if kind == "topics":   # 주제 카드 (2026-11-20 사용자 확정): JSON 하나 → 웹 '소식 › 정리' + 옛 형식 글 두 개 자동 생성 + 전문가 견해 저장

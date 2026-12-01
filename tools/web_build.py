@@ -33,7 +33,7 @@ def _safe_label():
     import linecache
     fr = sys._getframe(2)
     line = linecache.getline(fr.f_code.co_filename, fr.f_lineno).strip()
-    m = re.search(r'\["(\w+)"\][^=]*=\s*safe|"(\w+)":\s*safe|(\w+)\s*=\s*safe|safe\(\s*(?:lambda:\s*)?([\w.]+)', line)
+    m = re.search(r'\["(\w+)"\]\s*=\s*safe|"(\w+)":\s*safe|(\w+)\s*=\s*safe|safe\(\s*(?:lambda:\s*)?([\w.]+)', line)
     return next((g for g in (m.groups() if m else ()) if g), None) or line[:50]
 
 
@@ -1441,7 +1441,8 @@ def write_ohlc(data):
     return embed
 
 
-def write_html(data, only=None):
+def write_html(data, only=None, light=False):
+    # light=True(채널만 새로고침): 시세·매크로처럼 밖에서 받아 오는 무거운 칸은 지난 값을 그대로 둔다 (2026-12-01 — 자동 글쓰기 대화의 "채널만" 새로고침이 2분 30초 걸려 시간 제한에 걸렸고, 그날 소식 정리 시각이 아침에 멈췄음. 이 칸들은 웹 배포 회차가 새로 받는다)
     # Claude 인사이트 (2026-11-11): 채널 며칠 치를 종합한 해석 — tools/insight.py save 가 씀. 어떤 갱신이든 최신 파일을 실음
     # 알림 센터 (2026-11-12): 깃허브 알림 작업이 보낸 메시지 기록 (alert-state 브랜치)
     try:
@@ -1452,16 +1453,16 @@ def write_html(data, only=None):
     except Exception:
         pass
     # 차트 데이터 (2026-11-13): 코스피·코스닥 일봉 260개 + 종목별 일봉 파일(web/c/코드.json, 마우스오버 팝업·종목 페이지용, 웹에서만 필요할 때 받음)
-    data["index_daily"] = safe(index_daily, {})
+    if not (light and data.get("index_daily")): data["index_daily"] = safe(index_daily, {})
     import strategy_tf   # 핵심 후보 매일 갱신(2026-11-14 1차): 감시 목록 × 실적 → D.tf_core + web/core.json(장중 알림이 읽음)
     data["tf_core"] = safe(strategy_tf.core_list)
     import backtest_ibs   # 부록 · 지수 되돌림 현황판 재료 (2026-11-18, 토큰 0)
-    data["ibs_board"] = safe(backtest_ibs.board)
+    if not (light and data.get("ibs_board")): data["ibs_board"] = safe(backtest_ibs.board)
     import macro_board   # 시장 › 매크로 재료: 해외 지수·피어·금리·미국 산업 대표 종목 일봉 + 유동성·레버리지 (2026-11-19, 토큰 0)
-    data["macro_board"] = safe(macro_board.build)
+    if not (light and data.get("macro_board")): data["macro_board"] = safe(macro_board.build)
     import sector_track   # 업종 지도 발자취: 지난 60거래일 업종 강도 다시 계산 (2026-11-19, 토큰 0, 약 10초)
-    data["sector_track"] = safe(sector_track.build)
-    data["tf_market"] = safe(lambda: strategy_tf.market_fragments(strategy_tf.daily_market()))   # 시장(탑다운) 탭·오늘 국면 추적판 (2026-11-14 2차, 약 10초)
+    if not (light and data.get("sector_track")): data["sector_track"] = safe(sector_track.build)
+    if not (light and data.get("tf_market")): data["tf_market"] = safe(lambda: strategy_tf.market_fragments(strategy_tf.daily_market()))   # 시장(탑다운) 탭·오늘 국면 추적판 (2026-11-14 2차, 약 10초)
     if data.get("tf_core"):
         safe(lambda: (WEB / "core.json").write_text(json.dumps(data["tf_core"], ensure_ascii=False), encoding="utf-8"))
     import fundamentals   # 실적·밸류에이션 (2026-11-13): 네이버 재무·컨센서스 캐시 → D.fund, 네이버 기준 서프라이즈 → D.fund_sur
@@ -1469,9 +1470,9 @@ def write_html(data, only=None):
     data["index_rs"] = safe(lambda: json.loads((DATA / "radar" / "company_rs.json").read_text(encoding="utf-8")).get("_KOSPI", {}).get("rs_hist"))   # 코스피 RS 12주
     # 신고가 모아보기 (2026-11-13): 마감 확정 목록 + 장중 비교용 기준선 web/highs_base.json (깃허브 알림 작업이 20분마다 site/highs_live.json)
     import new_highs
-    data["highs"] = safe(new_highs.eod)
-    data["vtop"] = safe(lambda: vtop_enrich(__import__("value_top").fetch()))   # 거래대금 상위 100 (2026-11-13)
-    data["etfb"] = safe(lambda: __import__("etf_board").fetch())   # ETF 시세판 (2026-11-13)
+    if not (light and data.get("highs")): data["highs"] = safe(new_highs.eod)
+    if not (light and data.get("vtop")): data["vtop"] = safe(lambda: vtop_enrich(__import__("value_top").fetch()))   # 거래대금 상위 100 (2026-11-13)
+    if not (light and data.get("etfb")): data["etfb"] = safe(lambda: __import__("etf_board").fetch())   # ETF 시세판 (2026-11-13)
     safe(lambda: (WEB / "highs_base.json").write_text(json.dumps(new_highs.base(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8"))
     data["ohlc"] = safe(lambda: write_ohlc(data), {})
     # 수급 오실레이터 (2026-11-13, 후보 B): 캐시로 계산 → web/f/코드.json(종목 페이지 그림) + 요약 P
@@ -1545,8 +1546,8 @@ def write_html(data, only=None):
     data["pool55"] = safe(_pool55)
     # 나스닥 선물·EWY + 지금 주목받는 종목(검색 상위 30) + 업종 묶음표 (2026-11-24, tools/hot_now.py — 화면이 열려 있으면 /api/quote가 1분마다 갈아 끼움)
     data["night"] = safe(lambda: __import__("hot_now").night())
-    data["hot"] = safe(lambda: __import__("hot_now").hot())
-    data["hot_themes"] = safe(lambda: __import__("hot_now").themes())     # 주목 탭 맨 위 '오늘 급등 테마' 줄 (장중에는 20분 스냅샷 live.json이 새 값을 실어 줌)
+    if not (light and data.get("hot")): data["hot"] = safe(lambda: __import__("hot_now").hot())
+    if not (light and data.get("hot_themes")): data["hot_themes"] = safe(lambda: __import__("hot_now").themes())     # 주목 탭 맨 위 '오늘 급등 테마' 줄 (장중에는 20분 스냅샷 live.json이 새 값을 실어 줌)
     data["grp"] = safe(lambda: __import__("sector_map").custom_map(), {})
     # 깊이 모드 자료 (2026-11-20): 종목 메모(코드 → 메모)
     data["stock_memos"] = safe(lambda: {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in (DATA / "stock_memos").glob("*.json")}, {})
@@ -1618,7 +1619,7 @@ def partial(part, now):
         data.setdefault("parts", {})["channels"] = stamp
         info = {"new_posts": new}
     data["built_at"] = max(data.get("built_at", ""), stamp)
-    write_html(data)
+    write_html(data, only=part, light=True)
     print(json.dumps({"part": part, "at": stamp, **info, "channels": len(data["channels"])}, ensure_ascii=False))
 
 
