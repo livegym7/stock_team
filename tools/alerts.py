@@ -39,7 +39,7 @@ def load_state(path):
         return {}
 
 
-def breakout_watch(now, sent, limit=40):
+def breakout_watch(now, sent, limit=80):   # 매매 보드(core_list)와 같은 상한 (2026-12-01: 40이면 감시 목록이 많은 날 뒤쪽 종목 알림이 빠짐)
     """전날 감시 목록(확정 신호 + 감시 목록 = 매매 보드에 뜨는 종목)의 기준가를 장중 현재가와 비교.
     근접: 알림가(기준가 −2%) 이상 / 돌파 중: 기준가 이상 → 예상 거래량(지금까지 거래량 ÷ 장 경과 비율)이 50일 평균의 몇 배인지 함께."""
     import glob

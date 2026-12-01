@@ -234,23 +234,24 @@ def summary():
 
 
 def _kospi_regime_by_date():
-    """날짜 → 코스피 20일선 위/아래 (그날 신호등 대용). 네이버 일봉(비공식)."""
+    """날짜 → 그날의 신호등(초록·노랑·빨강). 정의는 common.regime_light 한 곳 — 화면 '오늘'·전략 보고서와 같다.
+    2026-12-01: 전에는 '코스피 20일선 위/아래' 두 단계로만 나눠, 20일선 아래지만 기울기가 위인 노랑 날도 빨강으로 셌다. 네이버 일봉(비공식)."""
+    from common import regime_light_from_closes
     try:
         import sector_etf
-        rows = sector_etf.daily("KOSPI", "코스피", 400)["rows"]
+        rows = sector_etf.daily("KOSPI", "코스피", 520)["rows"]
     except Exception:
         return {}
     out, closes = {}, []
     for r in rows:
         closes.append(r["close"])
-        if len(closes) >= 20:
-            ma = sum(closes[-20:]) / 20
-            out[f"{r['date'][:4]}-{r['date'][4:6]}-{r['date'][6:]}"] = "green" if r["close"] > ma else "red"
+        if len(closes) >= 125:   # 정배열(20 > 60 > 120일선)과 20일선 기울기까지 판정할 만큼 쌓인 날부터
+            out[f"{r['date'][:4]}-{r['date'][4:6]}-{r['date'][6:]}"] = regime_light_from_closes(closes[-130:])
     return out
 
 
 def review():
-    """매매 복기 (토큰 0): 연속 손절 묶음, 같은 날 몰아 매수, 규칙 준수율, 신호등(진입일 코스피 20일선)별 R, 배울 점 자동 문장.
+    """매매 복기 (토큰 0): 연속 손절 묶음, 같은 날 몰아 매수, 규칙 준수율, 신호등(진입일의 초록·노랑·빨강)별 R, 배울 점 자동 문장.
     숫자는 data/trades/trades.jsonl 기준. 판단은 사용자가 한다."""
     s = summary()
     closed = sorted(s["closed"], key=lambda x: (x["close"], x["open"]))
@@ -276,7 +277,7 @@ def review():
         clusters[t["open"]].append(t)
     same_day = [{"date": d, "names": [t["name"] for t in ts], "sum_r": round(sum(t["r"] or 0 for t in ts), 2)} for d, ts in clusters.items() if len(ts) >= 2]
     by_regime = {}
-    for k in ("green", "red", None):
+    for k in ("green", "yellow", "red", None):
         xs = [t["r"] for t in closed if t.get("regime_at_entry") == k and t["r"] is not None]
         if xs:
             by_regime[k or "unknown"] = {"n": len(xs), "avg_r": round(sum(xs) / len(xs), 2), "win": sum(1 for r in xs if r > 0)}
@@ -305,7 +306,7 @@ def review():
     if worse:
         lessons.append(f"손절가보다 더 잃은 거래 {len(worse)}건 ({', '.join(t['name'] + ' ' + str(t['r']) + 'R' for t in worse)}). 갭하락·늦은 체결 — 실적·이벤트 전 보유 여부와 장 시작 직후 대응을 점검.")
     if by_regime.get("red") and by_regime["red"]["n"] >= 2:
-        lessons.append(f"코스피 20일선 아래(🔴)에서 진입한 {by_regime['red']['n']}건 평균 {by_regime['red']['avg_r']}R. 국면이 나쁠 때 결과가 나쁜지 계속 세어 본다(규칙 재검토 2027-01 재료).")
+        lessons.append(f"빨간불(🔴 코스피 20일선 아래 + 기울기도 아래)에서 진입한 {by_regime['red']['n']}건 평균 {by_regime['red']['avg_r']}R. 국면이 나쁠 때 결과가 나쁜지 계속 세어 본다(규칙 재검토 2027-01 재료).")
     exp = round(sum(rs) / len(rs), 2) if rs else None
     return {"at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "n": len(closed), "win_rate": round(sum(1 for r in rs if r > 0) / len(rs) * 100) if rs else None,
             "expectancy_r": exp, "sum_r": round(sum(rs), 2) if rs else 0, "pnl_won": sum(t["pnl_won"] for t in closed),

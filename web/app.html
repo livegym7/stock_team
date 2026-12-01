@@ -799,7 +799,6 @@ details.tfsub{margin:10px 0}
 <script>
 let D = /*__DATA__*/null;
 /* 새로고침으로 받은 더 최신 데이터가 이 브라우저에 있으면 그걸 쓴다 */
-try{const c=JSON.parse(localStorage.getItem("tr-data")||"null");if(c&&D&&c.built_at>D.built_at)D=c}catch(e){}
 /* 메뉴 5개 (2026-11-10 다시 설계): 질문 하나에 메뉴 하나 — 오늘(지금 장은?) · 흐름(무슨 얘기·리포트?) · 전략(어디서 싸우나?) · 내 매매(내 돈·규칙·복기) · 더보기(일정·설정) */
 const MENU=[["home","오늘","◎"],["flow","시장","≡"],["news","소식","✉"],["stock","종목","◇"],["strategy","전략","◐"],["trade","내 매매","₩"],["more","더보기","⚙"]];   // 2026-11-14 2차: 탑다운 순서(오늘·시장·종목·전략·내 매매), 더보기는 ⚙   // 2026-11-12 Balance Lab 2.0: 종목 메뉴 신설, 흐름 → 시장
 // 옛 메뉴 id → 새 메뉴 + 탭 (기존 링크·data-go 호환)
@@ -1537,7 +1536,7 @@ const GLOSS={
   ["RS","상대강도. 전체 종목 중 몇 등인지 백분위(0~99). 12개월 20% · 6개월 30% · 3개월 50% 가중 수익률"],
   ["1stage / 2stage","1stage = 조정 없이 오르는 구간, 2stage = 쉬면서 베이스(조정 구간)를 만드는 중. 2stage에서 셋업이 생김"],
   ["기준가 · 알림가 · 손절가","기준가 = 돌파할 가격(조정 구간 고점), 알림가 = 기준가 −2%(미리 보기 시작), 손절가 = 진입가 −8%(1R)"],
-  ["거래량 페이스","오늘 누적 거래량 ÷ (20일 평균 × 장 경과 비율). 1.5배 이상이면 돌파 거래량 기준 충족 예상"]]};
+  ["거래량 페이스","오늘 누적 거래량 ÷ (50일 평균 × 장 경과 비율). 1.5배 이상이면 돌파 거래량 기준 충족 예상"]]};
 function glossary(open){
   return `<details class="panel gloss" ${open&&ui.gl!==false?"open":""} style="margin-top:12px"><summary><h3 style="display:inline">용어 설명 · 신호와 셋업</h3></summary>
   <div class="grid g2" style="margin-top:10px">
@@ -2180,7 +2179,7 @@ function highsTab(){
    ${L&&E?`<span style="width:10px"></span>${chip("hm",live?"eod":"live",live?"직전 마감 보기":"장중 보기",false)}`:""}</div>
   ${it.length?`<div class="tw"><table class="slist"><tr>${th("name","종목",1)}${th("close",live?"현재가":"종가")}${th("chg","오늘")}${th("rs","RS")}${th("vol_x",live?"거래량 배수*":"거래량 배수")}${live?th("hold","상태"):th("c20","20일 내 횟수")}${th("to_52w","52주 고점 대비")}</tr>
    ${it.map(x=>`<tr class="click" data-cq="${esc(x.name)}"><td class="l"><b class="stk">${esc(x.name)}</b>${x.held?" ⭐":""}${x.pool?" 🎯":""}${x.new?" 🆕":""}${(x.today||[]).includes(200)?' <span class="pill">200일</span>':""}<br><small class="muted">${esc(x.group||"")}</small></td><td class="num"><b>${w(x.close)}</b></td><td class="num ${cls(x.chg)}">${pc(x.chg,2)}</td><td class="num">${x.rs??"-"}</td><td class="num">${x.vol_x!=null?x.vol_x.toFixed(1)+"배":"-"}</td><td>${live?(x.hold?'🟢 버팀':'⚪ 밀림'):`<span class="num">${(x.count20||{})[win]??"-"}</span>${(x.count20||{})[win]==1?' <small class="muted">처음</small>':""}`}</td><td class="num">${x.to_52w<0?x.to_52w.toFixed(1)+"%":"고점"}</td></tr>`).join("")}</table></div>`:`<div class="empty">조건에 맞는 종목이 없습니다</div>`}
-  ${src((live?"* 거래량 배수 = 지금까지 거래량 ÷ (20일 평균 × 이 시각까지 보통 지나는 비율), 시간 보정 추정 · 🟢 버팀 = 현재가도 직전 60일 최고가 위, ⚪ 밀림 = 고가만 넘고 내려옴 · 🆕 = 직전 20분 회차 이후 새로 들어옴 · ":"20일 내 횟수 = 최근 20거래일 동안 이 신고가가 몇 번 나왔나(1 = 처음) · ")+"⭐ 보유 🎯 관찰 풀 · 종목에 마우스를 올리면 차트 · 출처: 네이버 일봉·현재가(비공식) · 판단은 본인")}`;
+  ${src((live?"* 거래량 배수 = 지금까지 거래량 ÷ (50일 평균 × 장 경과 비율), 시간 보정 추정 · 🟢 버팀 = 현재가도 직전 60일 최고가 위, ⚪ 밀림 = 고가만 넘고 내려옴 · 🆕 = 직전 20분 회차 이후 새로 들어옴 · ":"20일 내 횟수 = 최근 20거래일 동안 이 신고가가 몇 번 나왔나(1 = 처음) · ")+"⭐ 보유 🎯 관찰 풀 · 종목에 마우스를 올리면 차트 · 출처: 네이버 일봉·현재가(비공식) · 판단은 본인")}`;
 }
 
 /* ---------- ③ 전략: 보고서 · 자료실 · 부록 (관찰 풀은 종목 › 매매 보드에 합침) ---------- */
@@ -2311,7 +2310,7 @@ function perfBox(){   // 3차(2026-11-14): 성적 분석 — 누적 R 곡선 · 
    <text x="40" y="${+y(0)+4}" text-anchor="end" font-size="10" fill="var(--muted)">0R</text><text x="40" y="${+y(E[E.length-1].cum)+4}" text-anchor="end" font-size="10" fill="var(--muted)">${E[E.length-1].cum}R</text><text x="44" y="${H-4}" font-size="10" fill="var(--muted)">매매 순서 →</text></svg>`;
   const Hs=R.r_hist||[],m=Math.max(1,...Hs.map(h=>h.n)),bw=(W-20)/Math.max(1,Hs.length);
   const hist=`<svg viewBox="0 0 ${W} 180" width="100%" role="img" aria-label="R 분포">${Hs.map((h,i)=>{const bh=h.n/m*120;return `<rect x="${(10+i*bw+(bw-Math.min(70,bw-12))/2).toFixed(1)}" y="${(148-bh).toFixed(1)}" width="${Math.min(70,bw-12).toFixed(1)}" height="${bh.toFixed(1)}" fill="${h.win?"var(--up)":"var(--down)"}" opacity=".8"/><text x="${(10+i*bw+bw/2).toFixed(1)}" y="${(142-bh).toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--muted)">${h.n}</text><text x="${(10+i*bw+bw/2).toFixed(1)}" y="166" text-anchor="middle" font-size="11" fill="var(--muted)">${h.label}</text>`}).join("")}</svg>`;
-  const reg={green:"진입 국면 🟢 (코스피 20일선 위)",red:"진입 국면 🔴 (20일선 아래)",unknown:"진입 국면 ?"},row=(k,v)=>`<tr><td class="l">${k}</td><td class="num">${v.n}</td><td class="num ${cls(v.avg_r)}">${v.avg_r>0?"+":""}${v.avg_r}R</td><td class="num">${Math.round(v.win/v.n*100)}%</td></tr>`;
+  const reg={green:"진입 국면 🟢 초록",yellow:"진입 국면 🟡 노랑",red:"진입 국면 🔴 빨강",unknown:"진입 국면 ?"},row=(k,v)=>`<tr><td class="l">${k}</td><td class="num">${v.n}</td><td class="num ${cls(v.avg_r)}">${v.avg_r>0?"+":""}${v.avg_r}R</td><td class="num">${Math.round(v.win/v.n*100)}%</td></tr>`;
   const fp=Object.entries(R.by_fp||{}).sort((a,b)=>b[0]-a[0]),gp=Object.entries(R.by_group||{});
   return `<div class="panel" style="margin-top:12px"><h2>📊 성적 분석 <small class="muted">누적 R · ${esc(R.at||"")}</small></h2>
    <div class="grid g4" style="margin-bottom:8px"><div class="tile"><span>누적</span><b class="${cls(R.sum_r)}">${R.sum_r>0?"+":""}${R.sum_r}R</b></div><div class="tile"><span>기대값 (거래당)</span><b class="${cls(R.expectancy_r)}">${R.expectancy_r>0?"+":""}${R.expectancy_r}R</b></div><div class="tile"><span>3R↑ 큰 시세</span><b>${R.big_wins||0}건</b></div><div class="tile"><span>평균 보유</span><b>${R.avg_hold_days??"-"}일</b></div></div>
@@ -2323,14 +2322,14 @@ function perfBox(){   // 3차(2026-11-14): 성적 분석 — 누적 R 곡선 · 
    <div class="src">작은 손절 여러 번을 큰 시세 한 번으로 만회하는 전략이라 승률보다 곡선의 기울기와 3R↑ 칸이 핵심입니다 · 출처: data/trades/trades.jsonl · 판단은 본인</div></div>`}
 function reviewBox(){
   const R=D.trade_review; if(!R||R.error)return "";
-  const reg={green:"🟢 20일선 위",red:"🔴 20일선 아래",unknown:"?"};
+  const reg={green:"🟢 초록",yellow:"🟡 노랑",red:"🔴 빨강",unknown:"?"};
   return `<div class="panel" style="margin-top:12px"><h2>📒 매매 복기 <small class="muted">${esc(R.at||"")} · 숫자만, 판단은 본인</small></h2>
    <div class="grid g4" style="margin-bottom:10px"><div class="tile"><span>끝난 거래 · 승률</span><b>${R.n}건 · ${R.win_rate==null?"-":R.win_rate+"%"}</b></div>
     <div class="tile"><span>거래당 평균 R (기대값)</span><b class="${cls(R.expectancy_r)}">${R.expectancy_r==null?"-":(R.expectancy_r>0?"+":"")+R.expectancy_r+"R"}</b><small class="muted"> 합계 ${R.sum_r>0?"+":""}${R.sum_r}R</small></div>
     <div class="tile"><span>연속 손절 (최대 · 지금)</span><b class="${R.current_loss_streak>=3?"down":""}">${R.max_loss_streak} · ${R.current_loss_streak}</b></div>
     <div class="tile"><span>규칙 지킴 · 손절가보다 더 잃음</span><b>${R.rule_ok_pct==null?"-":R.rule_ok_pct+"%"} · ${R.worse_than_stop}건</b></div></div>
    ${(R.lessons||[]).length?`<h3>배울 점 (자동 정리)</h3>${R.lessons.map(x=>`<div class="insrow">- ${tint(x)}</div>`).join("")}`:""}
-   ${Object.keys(R.by_regime||{}).length?`<h3 style="margin-top:10px">신호등별 성적 <small class="muted">진입일 코스피 20일선 기준</small></h3><div class="chips">${Object.entries(R.by_regime).map(([k,v])=>`<span class="pill">${reg[k]||k} · ${v.n}건 · 평균 ${v.avg_r>0?"+":""}${v.avg_r}R · 승 ${v.win}</span>`).join("")}</div>`:""}
+   ${Object.keys(R.by_regime||{}).length?`<h3 style="margin-top:10px">신호등별 성적 <small class="muted">진입일의 신호등 · 초록 = 20일선 위 + 정배열 / 노랑 = 20일선 위이거나 기울기 위 / 빨강 = 나머지</small></h3><div class="chips">${Object.entries(R.by_regime).map(([k,v])=>`<span class="pill">${reg[k]||k} · ${v.n}건 · 평균 ${v.avg_r>0?"+":""}${v.avg_r}R · 승 ${v.win}</span>`).join("")}</div>`:""}
    ${(R.same_day_clusters||[]).length?`<h3 style="margin-top:10px">같은 날 몰아 매수</h3>${R.same_day_clusters.map(c=>`<div class="insrow"><span class="num">${esc(c.date)}</span> ${esc(c.names.join(", "))} → <b class="${cls(c.sum_r)}">${c.sum_r>0?"+":""}${c.sum_r}R</b></div>`).join("")}`:""}
    <div class="src">${esc(R.source||"")} · 연속 손절 3건 뒤 하루 쉬기·신호등별 노출은 2027-01 규칙 재검토 재료(지금은 표시만)</div></div>`;
 }

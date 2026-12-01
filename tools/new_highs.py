@@ -5,7 +5,7 @@
 웹에만 표시(텔레그램 없음). 장 마감 확정 + 장중 20분마다(09:20~15:40, 깃허브 알림 작업) 참고용.
 
   python3 tools/new_highs.py eod                  # 일봉 캐시로 계산 → JSON (web_build가 D.highs로 넣음)
-  python3 tools/new_highs.py base --out x.json    # 장중 비교용 기준선 (종목별 직전 60·200일 최고가, 20일 평균 거래량)
+  python3 tools/new_highs.py base --out x.json    # 장중 비교용 기준선 (종목별 직전 60·200일 최고가, 50일 평균 거래량)
   python3 tools/new_highs.py live --base x.json --out y.json   # 장중: 네이버 현재가와 비교 (토큰 0)
 
 Claude 토큰을 쓰지 않는다. 주문 기능 없음. 시세는 네이버(비공식).
@@ -107,11 +107,12 @@ def eod():
         if not recent:
             continue
         r, p = rows[i], rows[i - 1]
-        v20 = sum(x["volume"] for x in rows[i - 20:i]) / 20 or 1
+        vb = rows[max(0, i - 50):i]
+        v50 = (sum(x["volume"] for x in vb) / len(vb) if vb else 0) or 1   # 50일 평균 — 매매 보드·알림·감시 목록과 같은 기준 (2026-12-01: 전에는 20일 평균)
         hi250 = max(x["high"] for x in rows[-250:])
         items.append({"code": code, **s, "rs": rsm.get(code, s["rs"]), "date": r["date"], "close": r["close"], "high": r["high"],
                       "chg": round((r["close"] / p["close"] - 1) * 100, 2),
-                      "vol_x": round(r["volume"] / v20, 2),
+                      "vol_x": round(r["volume"] / v50, 2),
                       "today": flags, "recent5": recent,
                       "hold": r["close"] >= max(x["high"] for x in rows[i - 60:i]) if flags else None,   # 종가도 직전 60일 최고가 위
                       "count20": {str(n): streak(rows, i, n) for n in WINDOWS},
@@ -149,15 +150,15 @@ def base():
             rows = rows[:-1]
         out[code] = {"n": s["name"], "g": s["group"], "rs": rsm.get(code, s["rs"]), "p": int(s["pool"]), "h": int(s["held"]),
                      "h60": max(r["high"] for r in rows[-60:]), "h200": max(r["high"] for r in rows[-200:]) if len(rows) >= 200 else None,
-                     "v20": round(sum(r["volume"] for r in rows[-20:]) / 20), "c": rows[-1]["close"], "d": rows[-1]["date"],
+                     "v50": round(sum(r["volume"] for r in rows[-50:]) / len(rows[-50:])), "c": rows[-1]["close"], "d": rows[-1]["date"],
                      "hi250": max(r["high"] for r in rows[-250:])}
     return {"made_at": now.strftime("%Y-%m-%d %H:%M"), "stocks": out}
 
 
 def vol_frac(now):
-    """장 시작부터 지금까지 하루 거래량의 대략 몇 %가 지났나 (장 초반에 몰리는 모양을 단순 근사)."""
+    """장 경과 비율(9:00~15:30, 직선) — 매매 보드·장중 알림과 같은 식 (2026-12-01: 전에는 장 초반 쏠림을 넣은 다른 식이라 같은 종목의 배수가 탭마다 달랐음)."""
     m = (now.hour * 60 + now.minute) - 9 * 60
-    return min(1.0, max(0.08, (max(m, 1) / 390) ** 0.7))
+    return min(1.0, max(0.05, m / 390))
 
 
 def live(base_path, out_path, prev_path=None):
@@ -193,8 +194,9 @@ def live(base_path, out_path, prev_path=None):
         flags = [n for n in WINDOWS if s.get(f"h{n}") and high > s[f"h{n}"]]
         if not flags:
             continue
+        v50 = s.get("v50") or s.get("v20")   # 옛 기준선 파일(v20)도 읽는다 — 다음 배포부터 v50
         items.append({"code": code, "name": s["n"], "group": s["g"], "rs": s["rs"], "pool": bool(s["p"]), "held": bool(s["h"]),
-                      "close": price, "high": high, "chg": chg, "vol_x": round(vol / (s["v20"] * f), 2) if s["v20"] else None,
+                      "close": price, "high": high, "chg": chg, "vol_x": round(vol / (v50 * f), 2) if v50 else None,
                       "today": flags, "recent5": flags, "hold": price > s["h60"], "new": bool(prev) and code not in prev,
                       "to_52w": round((price / max(s["hi250"], high) - 1) * 100, 1)})
     o = {"made_at": now.strftime("%Y-%m-%d %H:%M"), "mode": "live", "quoted": len(q), "universe": len(st),

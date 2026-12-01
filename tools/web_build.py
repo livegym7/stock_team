@@ -301,7 +301,7 @@ def watch():
     d = json.loads(Path(files[-1]).read_text(encoding="utf-8"))
     keep = ["stock", "code", "market", "sector", "close", "date", "rs", "value20_eok", "off_high_pct", "checks",
             "gate_score", "setups", "run_pct", "today", "vol_ratio", "stage", "levels", "overhead_zone",
-            "tier", "missing", "group", "ia", "ia_up_share", "gate_miss", "trig", "rebreak"]   # trig·rebreak = 트리거·재돌파(2026-11-27, 표시만)
+            "tier", "missing", "group", "ia", "ia_up_share", "gate_miss", "trig", "rebreak", "vol50"]   # trig·rebreak = 트리거·재돌파(2026-11-27, 표시만)
     def slim(x):
         y = {k: x.get(k) for k in keep}
         b = x.get("base") or {}
@@ -391,8 +391,7 @@ def insights(W, etf, allp, by_stock, now):
         pivot, alert = lv.get("breakout"), lv.get("alert")
         if not pivot or not price or not x.get("value20_eok") or (live and not live.get("volume")):
             continue  # 거래 없는 종목(신규 상장·거래정지)은 뺀다
-        vols = [d["volume"] for d in safe(lambda: screener.fetch_daily(x["code"]), [])[-21:-1]]
-        avgv = sum(vols) / len(vols) if vols else None
+        avgv = x.get("vol50")   # 감시 목록이 실어 준 50일 평균 거래량 — 매매 보드·알림과 같은 기준 (2026-12-01: 전에는 여기만 20일 평균을 따로 받아 계산)
         pace = round(live.get("volume", 0) / (avgv * frac), 2) if avgv and live.get("volume") else None
         dist = round((pivot / price - 1) * 100, 1)
         if price >= pivot:

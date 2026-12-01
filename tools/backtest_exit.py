@@ -7,7 +7,7 @@
 
   python3 tools/backtest_exit.py [--limit 200]      # → data/backtest/exit_compare.json
 
-한계: backtest.py와 같음(생존 편향·수수료 미반영·일봉만). 일봉이라 같은 날 '2R 도달'과 '본전 이탈'의 순서는 모른다 →
+한계: backtest.py와 같음(생존 편향·일봉만). 수수료·세금은 왕복 0.23%를 매도 금액에 매김(2026-12-01부터). 일봉이라 같은 날 '2R 도달'과 '본전 이탈'의 순서는 모른다 →
       손절가는 도달한 다음 날부터 올린 것으로 계산(그날 안의 되돌림은 원래 손절가로 판정).
 """
 import argparse, json, sys, tempfile
@@ -32,28 +32,29 @@ def make_sim(be_at, lock):
         entry = rows[i]["close"]; unit = entry * R["one_r"]
         stop = entry - unit; target = entry + R["take_r"] * unit
         c = [r["close"] for r in rows]
-        took, moved, realized, left, peak = False, False, 0.0, 1.0, 0.0
+        took, moved, realized, left, peak, be = False, False, 0.0, 1.0, 0.0, None
+        fee = lambda frac, px: frac * px * R.get("cost", 0.0) / unit   # 매도 금액 × 비용률(왕복 0.23%)을 R 단위로 — backtest.py와 같은 식 (2026-12-01: 전에는 비용을 빼지 않았음)  # noqa: E731
         for j in range(i + 1, len(rows)):
             r = rows[j]
             if r["low"] <= stop:
                 px = min(r["open"], stop)
-                realized += left * (px - entry) / unit
+                realized += left * (px - entry) / unit - fee(left, px)
                 how = "본전 청산" if took else ("일찍 올린 손절가 청산" if moved else "손절")
-                return {"r": round(realized, 2), "exit": r["date"], "days": j - i, "how": how, "took": took, "mfe": round(peak, 2)}
+                return {"r": round(realized, 2), "exit": r["date"], "days": j - i, "how": how, "took": took, "be": be, "mfe": round(peak, 2)}
             peak = max(peak, (r["high"] - entry) / unit)
             if not took and r["high"] >= target:
                 px = max(r["open"], target)
-                realized += R["take_pct"] * (px - entry) / unit
-                left -= R["take_pct"]; took, stop = True, max(stop, entry)
+                realized += R["take_pct"] * (px - entry) / unit - fee(R["take_pct"], px)
+                left -= R["take_pct"]; took, stop, be = True, max(stop, entry), r["date"]
             if be_at and not moved and r["high"] >= entry + be_at * unit:
                 moved = True; stop = max(stop, entry + lock * unit)   # 다음 날부터 적용
             if took and j >= R["trail_ma"]:
                 ma = sum(c[j - R["trail_ma"] + 1:j + 1]) / R["trail_ma"]
                 if c[j] < ma:
-                    realized += left * (c[j] - entry) / unit
-                    return {"r": round(realized, 2), "exit": r["date"], "days": j - i, "how": f"{R['trail_ma']}일선 이탈", "took": True, "mfe": round(peak, 2)}
-        realized += left * (rows[-1]["close"] - entry) / unit
-        return {"r": round(realized, 2), "exit": None, "days": len(rows) - 1 - i, "how": "보유 중(평가)", "took": took, "mfe": round(peak, 2)}
+                    realized += left * (c[j] - entry) / unit - fee(left, c[j])
+                    return {"r": round(realized, 2), "exit": r["date"], "days": j - i, "how": f"{R['trail_ma']}일선 이탈", "took": True, "be": be, "mfe": round(peak, 2)}
+        realized += left * (rows[-1]["close"] - entry) / unit - fee(left, rows[-1]["close"])
+        return {"r": round(realized, 2), "exit": None, "days": len(rows) - 1 - i, "how": "보유 중(평가)", "took": took, "be": be, "mfe": round(peak, 2)}
     return simulate
 
 
@@ -80,7 +81,7 @@ def main():
         B.OUT, B.simulate = keep_out, keep_sim
     out = {"made_at": B.datetime.now(B.KST).strftime("%Y-%m-%d %H:%M"), "period": period, "universe": universe, "variants": rows,
            "note": "비교 자료 — 매매 규칙(3R에서 절반 익절 + 본전)은 2027-01-31까지 고정. 손절가는 조건에 닿은 다음 날부터 올린 것으로 계산.",
-           "limits": ["지금 시총 2천억↑ 종목만(생존 편향)", "수수료·세금·슬리피지 미반영", "일봉만 사용(같은 날 순서 모름)", "같은 자료로 여러 안을 골라 보는 것이라 실제는 차이가 더 작을 수 있음"],
+           "limits": ["지금 시총 2천억↑ 종목만(생존 편향)", "수수료·세금은 왕복 0.23% 반영(슬리피지는 미반영)", "일봉만 사용(같은 날 순서 모름)", "같은 자료로 여러 안을 골라 보는 것이라 실제는 차이가 더 작을 수 있음"],
            "source": "네이버 일봉(수정주가, 비공식) · 계산 Claude"}
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
