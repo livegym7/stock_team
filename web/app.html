@@ -644,7 +644,7 @@ table.sortt th{cursor:pointer;user-select:none} table.sortt th:hover{color:var(-
 .fsr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;padding:3px 0;border-top:1px dashed var(--line)}.fsr b{min-width:128px}
 .fsm{font-size:11px;border-radius:999px;padding:1px 8px;min-width:54px;text-align:center}.fsm.on{background:color-mix(in srgb,var(--up) 12%,transparent);color:var(--up);font-weight:700}.fsm.off{background:color-mix(in srgb,var(--down) 12%,transparent);color:var(--down)}.fsm.na{background:var(--line);color:var(--muted)}
 .sgt{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:0 6px;margin-right:3px;color:#fff;white-space:nowrap}
-.ydl{margin-left:8px;font-size:12px;color:var(--muted);font-weight:600}tr.ydrow td{background:color-mix(in srgb,#e8590c 6%,transparent)}
+.tbl1,.tbl2{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;width:100%}.tbnm.two{display:block}.tbl2{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}.tbl2 .nm b{font-weight:500}.tbl2h{font-weight:600;font-size:12.5px;white-space:nowrap}tr.ydrow td{background:color-mix(in srgb,#e8590c 6%,transparent)}
 .mytr{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--muted);margin:4px 0 2px}.mytr b{color:var(--fg)}.mytr i{font-style:normal}.mytr span{white-space:nowrap}
 .sgt.t1{background:#d6336c}.sgt.t2{background:#e8590c}.sgt.t3{background:#7048e8}.sgt.t4{background:#2f9e6e}.sgt.t5{background:#1c7ed6}.sgt.t6{background:#0c8599}
 tr.sgrow>td{background:color-mix(in srgb,#d6336c 6%,transparent)}
@@ -2547,9 +2547,9 @@ function tbRows(){const pool={};((D.watch_pool||{}).themes||[]).forEach(th=>(th.
    .sort((a,b)=>a.st-b.st||((a.next?a.next.d:999)-(b.next?b.next.d:999)))}
 function tbStrip(R,home){const S=R.filter(r=>r.sg),more=home?' <a class="nm more" href="#stock" data-kt="setup">매매 보드 ›</a>':"";   // 신호 줄 (2026-11-24 사용자 확정 B안): 이름과 오늘 등락만, 조건은 아래 표에서
   const nm=r=>{const n=nowPx(r.code);return `<a href="#s${r.code}" class="nm" data-pop="${esc(r.name)}"><b>${esc(r.name)}</b> <span class="${cls(n.chg)}">${pc(n.chg,1)}</span></a>`},Y=R.filter(r=>r.yd).sort((a,b)=>b.yd.formal-a.yd.formal);
-  const yd=Y.length?` <span class="ydl">${fmtYmd((D.watch||{}).as_of||"")} 넘음 ${Y.length}</span> ${Y.slice(0,6).map(nm).join("")}${Y.length>6?` <small class="muted">+${Y.length-6}</small>`:""}`:"";   // 다음 거래일 장중: 어제 확정 신호도 같은 줄에 (2026-11-28)
-  if(!S.length)return `<div class="tbnm${yd?"":" none"}">🔔 오늘 선을 넘은 종목이 없습니다${yd}${more}</div>`;
-  return `<div class="tbnm">🔔 <b>${sigDayName()} ${S.length}</b> ${S.map(nm).join("")}${yd}${more}</div>`}   // 이름에 마우스를 올리면(휴대폰은 한 번 누르면) 종목 팝업, 한 번 더 누르면 종목 페이지 (2026-11-26)
+  const yd=Y.length?`<div class="tbl2"><span class="tbl2h">🟠 ${fmtYmd((D.watch||{}).as_of||"")} 넘음 ${Y.length}</span>${Y.slice(0,6).map(nm).join("")}${Y.length>6?`<small class="muted">+${Y.length-6}</small>`:""}</div>`:"";   // 다음 거래일 장중: 어제 넘은 종목은 아랫줄에 따로 (2026-12-01 사용자 확정 — 한 줄에 이으면 모두 '오늘 넘음'으로 읽힘)
+  const top=S.length?`🔔 <b>${sigDayName()} ${S.length}</b> ${S.map(nm).join("")}`:`<span class="muted">🔔 오늘 선을 넘은 종목이 없습니다</span>`;
+  return `<div class="tbnm${S.length||yd?"":" none"}${yd?" two":""}"><div class="tbl1">${top}${more}</div>${yd}</div>`}   // 이름에 마우스를 올리면(휴대폰은 한 번 누르면) 종목 팝업, 한 번 더 누르면 종목 페이지 (2026-11-26)
 function tradeBoard(){const all=tbRows(),ths=((D.watch_pool||{}).themes||[]),f=ui.tbf||"all",R=all.filter(r=>f=="all"||(f=="out"?!r.pl:r.pl&&r.pl.th==f));
   const fd=c=>{const s=(D.fscore||{})[c];return s?fdots({ftype:s.t,fitems:s.i.map(([k,ok,t])=>({k,ok,t}))},1):'<span class="muted">-</span>'};
   const row=r=>`<tr class="${r.sg?"sgrow":r.yd?"ydrow":""}" data-go-s="${r.code}"><td class="l"><b data-pop="${esc(r.name)}" class="stk">${esc(r.name)}</b>${r.yd&&r.yd.formal?' <span class="sgt t1" title="정식 신호: 기준가 돌파 + 거래량 1.5배 + 업종 동행">정식</span>':""}${r.yd?` <small class="muted">${r.yd.k.join(" · ")}</small>`:""}<br><small class="muted">${esc(r.group)}${r.pl?` · ${esc(r.pl.th)} ${esc(r.pl.thn)}`:""}</small></td>${pxCells(r.code)}<td class="num">${r.rs??"-"}</td>
