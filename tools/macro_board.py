@@ -48,9 +48,9 @@ def kofia(obj, days=420):
     req = urllib.request.Request("https://freesis.kofia.or.kr/meta/getMetaDataList.do", data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0", "Referer": "https://freesis.kofia.or.kr/"})
     err = None
-    for _ in range(4):   # 응답이 중간에 잘려 오는 일이 있어 다시 시도
+    for _ in range(3):   # 응답이 중간에 잘려 오는 일이 있어 다시 시도
         try:
-            return sorted(json.loads(urllib.request.urlopen(req, timeout=25).read().decode("utf-8")).get("ds1") or [], key=lambda x: x["TMPV1"])
+            return sorted(json.loads(urllib.request.urlopen(req, timeout=12).read().decode("utf-8")).get("ds1") or [], key=lambda x: x["TMPV1"])
         except Exception as e:
             err = e
             import time; time.sleep(1.5)
@@ -65,13 +65,20 @@ def liquidity():
     c = None
     try:
         c = json.loads(cf.read_text(encoding="utf-8"))
-        if (datetime.now(KST) - datetime.fromisoformat(c["at"])).total_seconds() < 6 * 3600 and c.get("data"):
+        if (datetime.now(KST) - datetime.fromisoformat(c["at"])).total_seconds() < 6 * 3600 and c.get("data") and not c.get("fail"):
             return c["data"]
     except Exception:
         pass
+    if c and c.get("fail") and (datetime.now(KST) - datetime.fromisoformat(c["at"])).total_seconds() < 3 * 3600:
+        raise RuntimeError("금융투자협회 자료를 최근 3시간 안에 받지 못함 — 다시 시도하지 않음")   # 깃허브에서는 응답이 안 와 회차마다 약 110초를 기다렸다 (2026-12-01)
     try:
         out = _liquidity()
     except Exception:
+        try:   # 실패도 적어 둔다: 3시간 동안은 다시 기다리지 않는다 (build()가 지난번 값을 대신 씀)
+            cf.parent.mkdir(parents=True, exist_ok=True)
+            cf.write_text(json.dumps({"at": datetime.now(KST).isoformat(timespec="seconds"), "fail": True, "data": (c or {}).get("data")}, ensure_ascii=False), encoding="utf-8")
+        except Exception:
+            pass
         if c and c.get("data"):   # 새로 못 받으면 받아 둔 것이라도 보여 준다 (자료의 as_of 날짜는 그대로 표시됨)
             return c["data"]
         raise

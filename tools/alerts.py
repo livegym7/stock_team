@@ -185,8 +185,8 @@ def check(state, now):
     import risk
     from report_digest import live_prices
     pos = positions()
-    ev = risk.evaluate(pos)
-    quotes = live_prices([p["code"] for p in pos])
+    ev = _timed("check.risk", lambda: risk.evaluate(pos))
+    quotes = _timed("check.quotes", lambda: live_prices([p["code"] for p in pos]))
     today = now.strftime("%Y-%m-%d")
     sent = set(state.get("sent", {}).get(today, []))
     out = []
@@ -215,7 +215,7 @@ def check(state, now):
     # 감시 목록 장중 돌파·근접 (전날 확정 감시 목록의 기준가 기준, 규칙만으로 판단)
     try:
         from common import load_toml
-        out_b = breakout_watch(now, sent) if (load_toml("features.toml") or {}).get("monitoring", True) else []   # 모니터링 중단 중엔 돌파 알림 끔
+        out_b = _timed("check.breakout", lambda: breakout_watch(now, sent)) if (load_toml("features.toml") or {}).get("monitoring", True) else []   # 모니터링 중단 중엔 돌파 알림 끔
         for key, text in out_b:
             if key not in sent and text in out:   # 같은 줄(기준가·매물대·규칙 충족 동시)은 한 번만
                 sent.add(key)
@@ -310,14 +310,26 @@ def live_snapshot(state, ev, now):
     pool = []
     for th in (load_toml("watch_pool.toml") or {}).get("themes", []):
         pool += [s.get("code") for s in th.get("stocks", []) if s.get("code")]
-    out["quotes"] = live_prices(pool + [p["code"] for p in ev["positions"]])
+    out["quotes"] = _timed("live.quotes", lambda: live_prices(pool + [p["code"] for p in ev["positions"]]))
     out["alerts"] = (state.get("log") or {}).get(now.strftime("%Y-%m-%d"), [])
     try:                                   # 주목 탭 '오늘 급등 테마' 줄 (2026-11-26, 토큰 0 · 10초쯤)
         import hot_now
-        out["hot_themes"] = hot_now.themes()
+        out["hot_themes"] = _timed("live.themes", hot_now.themes)
     except Exception as e:
         out["hot_themes_error"] = type(e).__name__
     return out
+
+
+TIMES = {}   # 단계별 걸린 시간(초) — 실행 기록에 남겨 어디가 느린지 본다 (2026-12-01)
+
+
+def _timed(name, fn):
+    import time as _t
+    t0 = _t.time()
+    try:
+        return fn()
+    finally:
+        TIMES[name] = round(TIMES.get(name, 0) + _t.time() - t0, 1)
 
 
 def main():
@@ -334,7 +346,7 @@ def main():
     if a.collect:
         import tg_channel
         try:
-            tg_channel.collect_all()
+            _timed("collect", tg_channel.collect_all)
         except Exception:
             pass
     state = load_state(a.state)
@@ -350,7 +362,7 @@ def main():
             pass
     import copy
     log_before = copy.deepcopy(state.get("log") or {})
-    msgs, ev = check(state, now)
+    msgs, ev = _timed("check", lambda: check(state, now))
     if a.dry:   # 연습 실행은 보낸 알림이 아니므로 알림 센터 기록에 남기지 않음
         state["log"] = log_before
     sent = False
@@ -368,10 +380,10 @@ def main():
     if a.live:
         try:
             Path(a.live).parent.mkdir(parents=True, exist_ok=True)
-            Path(a.live).write_text(json.dumps(live_snapshot(state, ev, now), ensure_ascii=False), encoding="utf-8")
+            Path(a.live).write_text(json.dumps(_timed("live", lambda: live_snapshot(state, ev, now)), ensure_ascii=False), encoding="utf-8")
         except Exception as e:
             print(json.dumps({"live_error": type(e).__name__}))
-    print(json.dumps({"at": now.strftime("%Y-%m-%d %H:%M"), "alerts": msgs, "sent": sent}, ensure_ascii=False, indent=1))
+    print(json.dumps({"at": now.strftime("%Y-%m-%d %H:%M"), "alerts": msgs, "sent": sent, "seconds": TIMES}, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
