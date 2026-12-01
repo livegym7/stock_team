@@ -146,6 +146,90 @@ def themes_line():
                       for x in t["themes"]) + f" (출처: {t['source']} {t['at']})"
 
 
+def focus(min_n=3, min_avg=2.0, top_groups=6):
+    """주목 메뉴에 뜨는 것 + 그 이유를 찾을 재료 (2026-12-01 사용자 요청: "왜 오르는지 알아야 지속성을 판단할 수 있다", 토큰 0).
+    ① 오늘 급등 테마(themes) ② 지금 몰리는 업종(검색 상위 100에서 같은 업종 3종목↑ · 평균 +2%↑ — 화면 '주목' 탭과 같은 묶음)
+    각각에 오늘 채널 글 가운데 테마 이름이나 그 종목 이름이 나온 글을 3건까지 붙인다(여러 채널이 다룬 글 · 최근 글 먼저).
+    글이 없으면 posts가 빈 목록 — 글 쓰는 쪽이 "원인 확인 안 됨"이라고 쓴다. 글감용이며 매매 규칙이 아니다."""
+    T = themes()
+    H = hot()
+    by = {}
+    for x in H.get("items") or []:
+        if x.get("g"):
+            by.setdefault(x["g"], []).append(x)
+    groups = []
+    for g, L in by.items():
+        avg = sum(x.get("chg") or 0 for x in L) / len(L)
+        if len(L) >= min_n and avg >= min_avg:
+            groups.append({"group": g, "n": len(L), "avg": round(avg, 1),
+                           "stocks": [{"name": x["name"], "code": x["code"], "chg": x.get("chg")} for x in sorted(L, key=lambda x: -(x.get("chg") or 0))[:6]]})
+    groups.sort(key=lambda x: -x["n"] * x["avg"])
+    groups = groups[:top_groups]
+    try:
+        import tg_channel
+        today = datetime.now(KST).strftime("%Y-%m-%d")
+        posts = [p for p in tg_channel.recent_posts(30) if p["time"][:10] == today and p.get("type") != "other"]
+    except Exception:
+        posts = []
+
+    def related(keys, names):
+        """그 테마·업종이 '주인공'인 글만: 테마·업종 낱말이 글에 있거나, 글의 주인공 종목(잡힌 종목 앞 2개)이 그 묶음의 종목일 때.
+        종목을 여럿 나열한 모음 글(8종목↑)은 낱말이 맞을 때만. 줄은 낱말·종목 이름이 나온 줄을 보여 준다."""
+        hit = []
+        for p in posts:
+            tx = p.get("text") or ""
+            st = [s["name"] for s in p.get("stocks") or []]
+            k = [w for w in keys if w and w in tx]
+            main = [n for n in st[:2] if n in names]
+            if not k and (not main or len(st) >= 8):
+                continue
+            lines = [l.strip() for l in tx.split("\n") if len(l.strip()) >= 8]
+            want = k + main
+            head = next((l for l in lines if any(w in l for w in want)), lines[0] if lines else "")[:100]
+            hit.append((-(len(k) * 3 + len(main) * 2), -len(p.get("also_in") or []), p["time"], head, p))
+        hit.sort(key=lambda z: z[:3])
+        out, seen = [], set()
+        for _, _, _, head, p in hit:
+            if head and head not in seen:
+                seen.add(head)
+                out.append({"t": p["time"][11:16], "src": p["channel"], "head": head, "also": len(p.get("also_in") or [])})
+            if len(out) >= 3:
+                break
+        return out
+    GENERIC = {"하반기", "상반기", "신규상장", "관련주", "테마", "기타", "국내", "해외"}
+    ok = lambda w: w not in GENERIC and (len(w) >= 3 if w.isascii() else len(w) >= 2)   # noqa: E731
+    import re as _re
+    for x in T.get("themes") or []:
+        nm = _re.sub(r"\(.*?\)", "", x["theme"]).strip()
+        keys = {w for w in [nm, *_re.findall(r"\(([^)]+)\)", x["theme"]), *[w for w in nm.split() if len(w) >= 3]] if ok(w) and not _re.fullmatch(r"\d{4}", w)}
+        x["posts"] = related(keys, {s["name"] for s in x["stocks"]})
+    for g in groups:
+        keys = {w for w in _re.split(r"[/·()\s]+", g["group"]) if ok(w)}
+        g["posts"] = related(keys, {s["name"] for s in g["stocks"]})
+    return {"at": T.get("at"), "themes": T.get("themes") or [], "groups": groups,
+            "source": "네이버 테마 · 검색 상위 100(비공식) · 채널 글은 2차 자료", "rule": f"테마 = {T.get('rule')} / 업종 = 검색 상위 100에서 같은 업종 {min_n}종목↑ · 평균 +{min_avg:g}%↑"}
+
+
+def focus_block():
+    """글쓰기 재료용 글 묶음 (소식 정리 prep이 넣는다)."""
+    try:
+        F = focus()
+    except Exception as e:
+        return f"집계 실패({type(e).__name__})"
+    L = []
+    def posts(P):
+        return "\n".join(f"      · {p['t']} {p['src']}{' (+' + str(p['also']) + '채널)' if p['also'] else ''}: {p['head']}" for p in P) if P else "      · 관련 채널 글 없음 → 원인 확인 안 됨"
+    for x in F["themes"]:
+        L.append(f"  ⚡ 테마 {x['theme']} — +10%↑ {x['up_n']}종목·상한가 {x['limit_up']} (평균 {x['avg']:+.1f}%): "
+                 + ", ".join(f"{s['name']} {s['chg']:+.1f}%{' [내 목록]' if s.get('mine') else ''}" for s in x["stocks"]) + "\n" + posts(x["posts"]))
+    for g in F["groups"]:
+        L.append(f"  🔥 업종 {g['group']} — 검색 상위 {g['n']}종목 · 평균 {g['avg']:+.1f}%: "
+                 + ", ".join(f"{s['name']} {(s['chg'] or 0):+.1f}%" for s in g["stocks"]) + "\n" + posts(g["posts"]))
+    if not L:
+        return f"없음 ({F['rule']} · {F['at']})"
+    return "\n".join(L) + f"\n  (기준: {F['rule']} · {F['at']} · 출처: {F['source']})"
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "night"
-    print(json.dumps(night() if cmd == "night" else themes() if cmd == "themes" else hot(), ensure_ascii=False, indent=1))
+    print(json.dumps(night() if cmd == "night" else themes() if cmd == "themes" else focus() if cmd == "focus" else hot(), ensure_ascii=False, indent=1))

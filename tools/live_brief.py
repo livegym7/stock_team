@@ -194,13 +194,13 @@ def prep():
                           + {"above": " 예상 상회", "below": " 예상 하회", "inline": " 부합"}.get(e.get("surprise"), "") for e in ev) or "없음"
     try:      # 오늘 급등 테마(네이버 테마 안에서 +10%↑ 3종목 이상, 토큰 0) — 시장에서 실제로 움직인 것을 카드에서 놓치지 않게
         import hot_now
-        theme_line = hot_now.themes_line() if now.weekday() < 5 and hm >= "09:20" else "장 시작 전·휴장(전 거래일 값이라 쓰지 않음)"
+        theme_line = "\n" + hot_now.focus_block() if now.weekday() < 5 and hm >= "09:20" else "장 시작 전·휴장(전 거래일 값이라 쓰지 않음)"   # 급등 테마 + 몰리는 업종 + 관련 채널 글(왜 오르나, 2026-12-01)
     except Exception as e:
         theme_line = f"집계 실패({type(e).__name__})"
     common = f"""[지금 시각] {day} {hm} (한국시간) · 데이터 기준 {D.get('built_at')}
 [시장 온도계 · {P.get('at', '-')} 네이버] {thermo or '-'}
 [업종 등락] {ind_line}
-[오늘 급등 테마 · 자동 집계] {theme_line}
+[주목 테마·업종 · 자동 집계 — ⚡ 오늘 급등 테마 / 🔥 지금 몰리는 업종 + 관련 채널 글] {theme_line}
 [업종 수급 큰 곳] {flow_line}
 [최근 26시간 발표된 경제지표 · TradingView] {econ_line}
 [시장 · {mk_note}] {mk_line}
