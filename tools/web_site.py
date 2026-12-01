@@ -81,6 +81,9 @@ def build(placeholder=False):
             strategy_tf.write_issue_files(SITE / "r")
         except Exception as e:
             print("지난 호 파일 실패:", e)
+    uj = ROOT / "data" / "cache" / "universe.json"
+    if not placeholder and uj.exists():   # 종목 목록(이름·코드·시총): 장중 알림 작업이 이 파일을 받아 쓴다 — 전에는 알림 때마다 새로 내려받아 약 2분이 걸렸음 (2026-12-01)
+        shutil.copy(uj, SITE / "universe.json")
     if not placeholder and (WEB / "highs_base.json").exists():   # 장중 신고가 비교 기준선 (alerts.yml이 읽음)
         shutil.copy(WEB / "highs_base.json", SITE / "highs_base.json")
     shutil.copy(WEB / "brand" / "balance-lab-icon-1024.png", SITE / "icon-512.png")

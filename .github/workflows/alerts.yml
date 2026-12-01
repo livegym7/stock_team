@@ -70,7 +70,10 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           CORE_JSON: site/core.json   # 핵심 후보(펀더+기술) 🎯 표시 (2026-11-14)
-        run: python3 tools/alerts.py --collect --state "$RUNNER_TEMP/st/state.json" --live "$RUNNER_TEMP/live.json"
+        run: |
+          # 종목 목록은 마지막 웹 배포가 받아 둔 것을 쓴다 (2026-12-01: 없으면 4,400종목을 새로 받느라 약 2분)
+          if [ -f site/universe.json ]; then mkdir -p data/cache && cp site/universe.json data/cache/universe.json; fi
+          python3 tools/alerts.py --collect --state "$RUNNER_TEMP/st/state.json" --live "$RUNNER_TEMP/live.json"
       # ---- 웹 화면 장중 가격 스냅샷 (2026-11-12, Balance Lab 2.0): 마지막 웹 배포 폴더에 live.json만 바꿔 다시 올림 ----
       - uses: actions/setup-node@v4
         if: steps.site.outputs.cache-matched-key != ''
