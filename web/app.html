@@ -465,7 +465,7 @@ h1{font-size:22px;font-weight:800;letter-spacing:-.6px}h2{font-size:19px;font-we
 .hg2 .opr,.hg2 .news .nw,.hg2 .tsch>div,.hg2 .hpos,.hg2 .bmore,.hg2 .ret,.hg2 .secd{padding-left:0;padding-right:0}
 .hg2 .opr .t{font-size:15px}.hg2 .opr:first-of-type .t{font-size:19px;font-weight:600}.hg2 .opr .k{font-size:12.5px;color:var(--muted);font-weight:600}
 .hg2 .news .nt b{font-size:15px}.hg2 .news .nn{color:var(--muted)}
-.dayline{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:2px 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;font-size:13px}.dayline .k{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}.dayline b{font-size:15px;font-weight:600;flex:1;min-width:0}.hg2>.hl>.tbnm{margin:0}
+.hg2 .hpos{padding-block:6px}.hg2 .hpos .h b,.hg2 .hpos .pr{font-size:13px}.hg2 .hpos .pr small{font-size:12px}.hg2 .hpos .s{font-size:12px;margin-top:0;line-height:1.45}.tbnm.one{flex-wrap:nowrap;overflow:hidden;position:relative;white-space:nowrap}.tbnm.one>*{flex:none}.tbnm.one.open{flex-wrap:wrap;white-space:normal;padding-right:84px}.tbnm.one .hsx{position:absolute;right:0;top:0;bottom:0;padding:0 12px 0 22px;border:0;font:inherit;font-size:12px;font-weight:600;color:var(--accent);cursor:pointer;background:linear-gradient(90deg,transparent,var(--bg) 18px)}.tbnm.one.open .hsx{bottom:auto;height:36px;background:none}.hstrips{display:grid;gap:8px;margin:0 0 6px}.hg2 .qt th:nth-child(4){width:92px}.hg2 .qt td:last-child,.hg2 .qt th:last-child{padding-right:0}.hstrips .tbnm{margin:0}.vm2{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.vmini{width:100%;font-size:13px;border-collapse:collapse;table-layout:fixed}.vmini th{font-size:11px;font-weight:500;color:var(--muted);padding:3px 4px;text-align:right}.vmini th.l,.vmini td.l{text-align:left}.vmini td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vmini tr{cursor:pointer}.vmini th:first-child,.vmini td:first-child{width:26px;font-size:11px;padding-left:0;padding-right:6px;text-overflow:clip}.vmini th:nth-child(3),.vmini td:nth-child(3){width:68px}.vmini th:nth-child(4),.vmini td:nth-child(4){width:78px}.vmini th:nth-child(5),.vmini td:nth-child(5){width:36px}@media(max-width:560px){.vm2{grid-template-columns:1fr}}
 .hg2 .tsch>div{padding-block:7px;font-size:13px;border-bottom:1px solid var(--line)}.hg2 .tsch>div:last-child{border-bottom:0}.hg2 .tsch .num{color:var(--muted)}
 .hg2 .bmore{font-weight:600}
 .hhdr h1{font-size:28px}.hhdr .sgtxt{font-weight:600}
@@ -840,7 +840,6 @@ function route(){let h=location.hash.slice(1);
 const stripH1=h=>h.replace(/<h1[^>]*>[\s\S]*?<\/h1>/,"").replace(/^(\s*<div class="sub"[^>]*>[\s\S]*?<\/div>)/,"");
 
 /* ---------- 오늘 ---------- */
-function latestOpinion(){return (D.briefs||[]).find(b=>b.opinion)}
 function spark(d,W=54,H=30){
   if(!d||!d.c||d.c.length<3)return "";
   const c=d.c,n=c.length,base=d.base??c[d.split-1]??c[0];
@@ -981,14 +980,6 @@ function thermoTable(){
 function sentLines(t){
   const parts=String(t||"").split(/(?<=[다요음함됨임죠]\.|[다요음함됨임죠]\)\.|\d\.)\s+(?=\S)/u).map(x=>x.trim()).filter(Boolean);
   return parts.map(x=>`<span class="sl">${tint(x)}</span>`).join("");
-}
-function opinionRows(op){
-  const lines=op.opinion.replace(/^💡[^\n]*\n?/,"").split(/\n+/).map(x=>x.trim()).filter(Boolean);
-  const rows=[];lines.forEach(l=>{if(!/^[-•·]/.test(l)&&rows.length){rows[rows.length-1].t+="\n"+l;return}rows.push({t:l.replace(/^[-•·]\s*/,"")})});
-  return rows.map((r,i)=>{let k="",t=r.t;const m=t.match(/^([^:：\d🔄]{2,8})[:：]\s*/);
-    if(m){k=m[1];t=t.slice(m[0].length)}else if(/^🔄/u.test(t)){k="변화";t=t.replace(/^🔄\s*/u,"")}else if(/⭐/.test(t))k="내 종목";else if(i==0)k="핵심";
-    if(!k)k=i==0?"핵심":"추가";
-    return `<div class="opr"><div class="k">${esc(k)}</div><div class="t">${sentLines(t)}</div></div>`}).join("");
 }
 function acctBox(){
   const r=D.risk; if(!r||r.error)return `<div class="bx"><div class="bh">내 계좌</div><div class="empty" style="margin:10px">리스크 계산 실패</div></div>`;
@@ -1628,14 +1619,11 @@ function trackerBar(){   // 국면 추적판 8칸(2026-11-15 ADR 추가) — 7�
    ${it("신고가 / 신저가",k.high52!=null?`${k.high52} / ${k.low52}`:"-","","코스피 · 네이버 집계")}
    ${T.adr!=null?it("ADR 20일 (코스피)",`<span class="${T.adr>=120?"up":T.adr<=75?"down":""}">${(+T.adr).toFixed(0)}</span>`,`<div class="tbar"><i style="width:${Math.min(100,Math.max(0,(T.adr-50)/100*100))}%"></i><em style="left:50%"></em></div>`,`${T.adr>=120?"과열":T.adr<=75?"침체(바닥권)":T.adr<90?"침체권 근처":"보통"}${T.adr_prev!=null?" · 5일 전 "+(+T.adr_prev).toFixed(0):""} · 120↑ 과열 75↓ 침체`):""}
    ${it("외국인 5일",`<span class="${cls(T.f5)}">${(T.f5/10000>=0?"+":"")+(T.f5/10000).toFixed(2)}조</span>`,"",`기관 ${(T.i5/10000>=0?"+":"")+(T.i5/10000).toFixed(2)}조 · 코스피`)}</div></details>`}
-function dayLine(){   // 오늘의 시장 한 줄: 가장 최근 체크포인트·정리의 💡 의견 첫 줄을 그대로 (2026-12-01 사용자 요청, 토큰 0)
-  const b=latestOpinion();if(!b)return "";const t=briefLine(b);if(!t)return "";
-  return `<a class="dayline" href="#news"><span class="k">오늘의 시장</span><b>${esc(t)}</b><small class="muted num">${esc((b.date||"").slice(5).replace("-","/"))} ${esc(b.time||"")} ›</small></a>`}
-function viewHome2(){   // 2026-12-01 사용자 확정(간소화): 시장 상태 + 한 줄 요약 / 신호 줄 · 할 일 · 일정 | 수급 · 내 계좌 · 보유 종목만. 체크포인트·소식·핵심 후보·신고가·알림 줄은 각 메뉴에서 본다
-  return `${regimeHead()}${trackerBar()}${dayLine()}
+function viewHome2(){   // 2026-12-01 사용자 확정(간소화): 시장 상태 → 급등 테마·몰리는 업종 두 줄 / 왼쪽 = 거래대금 상위 20 · 할 일 · 일정 | 오른쪽 = 수급 · 내 계좌 · 보유 종목. 신호 줄(오늘 넘음)·체크포인트·소식·핵심 후보는 각 메뉴에서 본다
+  return `${regimeHead()}${trackerBar()}<div class="hstrips">${hotStrips()}</div>
   <div class="hg2">
    <div class="hl">
-    ${tbStrip(tbRows(),1)}
+    ${vtopMini()}
     ${statusBoard()}
     ${upcomingBox()}
    </div>
@@ -2066,6 +2054,19 @@ function hotThPop(a,ev){const T=hotThemes(),x=(T.themes||[]).find(t=>t.theme==a.
      return `<tr><td class="l">${c?`<span class="esub" data-sub="${esc(o.code)}"><b>${esc(o.name)}</b></span>`:`<b>${esc(o.name)}</b>`}</td><td class="num ${cls(o.chg)}">${pc(o.chg,2)}</td><td class="num">${o.cap_eok?w(o.cap_eok)+"억":"-"}</td><td class="num">${o.mine?'<span class="htag h1">내 목록</span>':""}</td></tr>`}).join("")}</table>
    <div class="src" style="margin-top:4px">오른 순 6종목까지 · 소형주 포함 · ${esc(T.at||"")} · 출처: 네이버 테마(비공식)</div>`;
   popAt(P,a,ev)}
+function hotGroups(){const G={};hotItems().forEach(o=>(G[o.g]=G[o.g]||[]).push(o));   // 검색 상위 100을 업종으로 묶음 (3종목↑만 = '몰리는 업종' 후보)
+  return Object.entries(G).map(([g,v])=>({g,v:v.sort((a,b)=>a.rank-b.rank),avg:v.reduce((a,o)=>a+(o.chg||0),0)/v.length,sum:v.reduce((a,o)=>a+(o.chg||0),0)})).sort((a,b)=>b.sum-a.sum||b.v.length-a.v.length).filter(x=>x.v.length>=3&&x.g!="분류 없음")}
+function hotStrips(big){big=big||hotGroups();const TH=hotThemes(),th=TH.themes||[],O=ui.hsx||{};   // ⚡ 오늘 급등 테마 · 🔥 지금 몰리는 업종 (주목 탭 · '오늘' 화면 공용). 한 줄로 보이고, 넘치면 '더 보기'로 펼친다 (2026-12-01 사용자 확정)
+  const line=(k,head,body,tail)=>`<div class="tbnm one${O[k]?" open":""}" data-hsk="${k}">${head} ${body}${tail||""}<button class="hsx" data-hsx="${k}" hidden>${O[k]?"접기 ▴":"더 보기 ▾"}</button></div>`;
+  setTimeout(stripFit,0);
+  return `${th.length?line("th","⚡ <b>오늘 급등 테마</b>",th.map(x=>`<span class="nm hotg" data-hotth="${esc(x.theme)}" role="button" tabindex="0"><b>${esc(x.theme)}</b> <span class="up">${x.limit_up?`상한가 ${x.limit_up} · `:""}+10%↑ ${x.up_n}</span></span>`).join(""),` <small class="muted">${esc(String(TH.at||"").slice(5))}</small>`):""}
+   ${line("gr","🔥 <b>지금 몰리는 업종</b>",big.filter(x=>x.sum>0).slice(0,8).map(x=>`<span class="nm hotg" data-hotg="${esc(x.g)}" role="button" tabindex="0"><b>${esc(x.g)} ${x.v.length}</b> <span class="${cls(x.avg)}">${pc(x.avg,1)}</span></span>`).join("")||'<span class="muted">같이 오르는 업종이 없습니다</span>')}`}
+function stripFit(){document.querySelectorAll(".tbnm.one").forEach(el=>{const b=el.querySelector(".hsx");if(!b)return;b.hidden=!el.classList.contains("open")&&el.scrollWidth<=el.clientWidth+1})}   // 한 줄에 다 들어가면 '더 보기' 버튼을 숨긴다
+function vtopMini(n=20){const V=D.vtop||{},L=(V.items||[]).slice(0,n);if(!L.length)return "";   // 거래대금 상위 20 간략 표 ('오늘' 화면, 2026-12-01 사용자 요청)
+  const row=(o,i)=>{const q=nowPx(o.code),chg=q.chg??o.chg;return `<tr data-go-s="${o.code}"><td class="num muted">${i+1}</td><td class="l"><b class="stk" data-pop="${esc(o.name)}">${esc(o.name)}</b></td><td class="num ${cls(chg)}">${pc(chg,2)}</td><td class="num">${o.value_eok?w(o.value_eok)+"억":"-"}</td><td class="num">${o.rs??"-"}</td></tr>`};
+  const tb=(A,off)=>`<table class="vmini"><tr><th></th><th class="l">종목</th><th>오늘</th><th>거래대금</th><th>RS</th></tr>${A.map((o,i)=>row(o,i+off)).join("")}</table>`;
+  const h=Math.ceil(L.length/2);
+  return `<div class="bx"><div class="bh">거래대금 상위 ${L.length}<em>${ageTag(V.made_at,"거래대금")} · ETF·우선주 제외 · 네이버</em></div><div class="vm2">${tb(L.slice(0,h),0)}${tb(L.slice(h),h)}</div><a class="bmore" href="#stock" data-kt="vtop">거래대금 상위 100 전체 보기 ›</a></div>`}
 function hotTab(){const items=hotItems();
   if(!items.length)return `<div class="empty">주목 종목 자료가 아직 없습니다 (다음 웹 배포 때 채워집니다)</div>`;
   const G={};items.forEach(o=>(G[o.g]=G[o.g]||[]).push(o));
@@ -2075,9 +2076,7 @@ function hotTab(){const items=hotItems();
   const row=o=>`<tr data-go-s="${o.code}"><td class="l"><b data-pop="${esc(o.name)}" class="stk">${esc(o.name)}</b><br><small class="muted">${esc(o.g)}</small></td><td class="num"><b>${w(o.price)}</b></td><td class="num ${cls(o.chg)}">${pc(o.chg,2)}</td><td class="num">${o.rs??"-"}</td><td class="num">${o.rank}위</td><td class="num">${o.value_eok?w(o.value_eok)+"억":"-"}</td><td class="num"><span class="htag h${["보유","관찰 풀","감시 목록","목록 밖"].indexOf(o.tag)}">${o.tag}</span></td></tr>`;
   const tbl=(rows,key,base)=>{const n=moreN(key,base);return `<div class="tw"><table class="slist hott">${head}${rows.slice(0,n).map(row).join("")}</table></div>${moreBtn(key,Math.min(n,rows.length),rows.length,10)}`};
   const sec=(x,i)=>`<h3 class="tbh">${esc(x.g)} <small class="muted">${x.v.length}종목 · 평균 <span class="${cls(x.avg)}">${pc(x.avg,1)}</span></small></h3>${tbl(x.v,"hot_"+x.g,5)}`;
-  const TH=hotThemes(),th=TH.themes||[];
-  return `${th.length?`<div class="tbnm">⚡ <b>오늘 급등 테마</b> ${th.map(x=>`<span class="nm hotg" data-hotth="${esc(x.theme)}" role="button" tabindex="0"><b>${esc(x.theme)}</b> <span class="up">${x.limit_up?`상한가 ${x.limit_up} · `:""}+10%↑ ${x.up_n}</span></span>`).join("")} <small class="muted">${esc(String(TH.at||"").slice(5))}</small></div>`:""}
-   <div class="tbnm">🔥 <b>지금 몰리는 업종</b> ${big.filter(x=>x.sum>0).slice(0,8).map(x=>`<span class="nm hotg" data-hotg="${esc(x.g)}" role="button" tabindex="0"><b>${esc(x.g)} ${x.v.length}</b> <span class="${cls(x.avg)}">${pc(x.avg,1)}</span></span>`).join("")||'<span class="muted">같이 오르는 업종이 없습니다</span>'}</div>
+  return `${hotStrips(big)}
    ${big.map(sec).join("")}
    ${rest.length?`<details class="fold" data-fold="hotEtc" ${ui.hotEtc?"open":""}><summary class="foldh">기타 <small class="muted">${rest.length}종목 · 한두 종목뿐인 업종 · +5%↑ 종목 먼저</small></summary>${tbl(rest,"hot_etc",10)}</details>`:""}
    ${src(`검색 상위 100(ETF·우선주 제외) · ${((D.hotLive&&(D.hotLive.items||[]).length?D.hotLive:D.hot)||{}).made_at||""} · 업종 = 내 분류, 3종목 이상 모인 업종만 표로 · 순서 = 종목 수 × 평균 등락 · 내 목록 = 보유 / 관찰 풀 / 감시 목록 / 목록 밖 · 화면이 열려 있으면 1분마다 갱신 · 급등 테마 = 네이버 테마 안에서 +10%↑ 3종목 이상(소형주 포함, 배포 때 + 장중 20분마다) · 표시만, 판단은 본인 · 출처: 네이버 금융(비공식)`)}`}
@@ -2516,11 +2515,11 @@ function tbRows(){const pool={};((D.watch_pool||{}).themes||[]).forEach(th=>(th.
     const L=x.code?liveIA(x):null,ia=sg&&sg.ia!=null?sg.ia:L?L.ok:x.code?!!x.ia:n5?n5.ia:null;
     return {code,name:x.name||(pl||{}).name||(YD[code]||{}).name||code,group:x.group||(pl||{}).group||"",pl,px,rs:x.rs??(u&&u[2]!=null?u[2]:((comp[code]||{}).trend||{}).rs??null),next,lines,vr,ia,sg,yd:YD[code]||null,norest:!!rn&&!bkOf(x),st:sg?0:YD[code]?0.5:next&&next.d<=3?1:2}})
    .sort((a,b)=>a.st-b.st||((a.next?a.next.d:999)-(b.next?b.next.d:999)))}
-function tbStrip(R,home){const S=R.filter(r=>r.sg),more=home?' <a class="nm more" href="#stock" data-kt="setup">매매 보드 ›</a>':"";   // 신호 줄 (2026-11-24 사용자 확정 B안): 이름과 오늘 등락만, 조건은 아래 표에서
+function tbStrip(R){const S=R.filter(r=>r.sg);   // 신호 줄 (2026-11-24 사용자 확정 B안): 이름과 오늘 등락만, 조건은 아래 표에서
   const nm=r=>{const n=nowPx(r.code);return `<a href="#s${r.code}" class="nm" data-pop="${esc(r.name)}"><b>${esc(r.name)}</b> <span class="${cls(n.chg)}">${pc(n.chg,1)}</span></a>`},Y=R.filter(r=>r.yd).sort((a,b)=>b.yd.formal-a.yd.formal);
   const yd=Y.length?`<div class="tbl2"><span class="tbl2h">🟠 ${fmtYmd((D.watch||{}).as_of||"")} 넘음 ${Y.length}</span>${Y.slice(0,6).map(nm).join("")}${Y.length>6?`<small class="muted">+${Y.length-6}</small>`:""}</div>`:"";   // 다음 거래일 장중: 어제 넘은 종목은 아랫줄에 따로 (2026-12-01 사용자 확정 — 한 줄에 이으면 모두 '오늘 넘음'으로 읽힘)
   const top=S.length?`🔔 <b>${sigDayName()} ${S.length}</b> ${S.map(nm).join("")}`:`<span class="muted">🔔 오늘 선을 넘은 종목이 없습니다</span>`;
-  return `<div class="tbnm${S.length||yd?"":" none"}${yd?" two":""}"><div class="tbl1">${top}${more}</div>${yd}</div>`}   // 이름에 마우스를 올리면(휴대폰은 한 번 누르면) 종목 팝업, 한 번 더 누르면 종목 페이지 (2026-11-26)
+  return `<div class="tbnm${S.length||yd?"":" none"}${yd?" two":""}"><div class="tbl1">${top}</div>${yd}</div>`}   // 이름에 마우스를 올리면(휴대폰은 한 번 누르면) 종목 팝업, 한 번 더 누르면 종목 페이지 (2026-11-26)
 function tradeBoard(){const all=tbRows(),ths=((D.watch_pool||{}).themes||[]),f=ui.tbf||"all",R=all.filter(r=>f=="all"||(f=="out"?!r.pl:r.pl&&r.pl.th==f));
   const fd=c=>{const s=(D.fscore||{})[c];return s?fdots({ftype:s.t,fitems:s.i.map(([k,ok,t])=>({k,ok,t}))},1):'<span class="muted">-</span>'};
   const row=r=>`<tr class="${r.sg?"sgrow":r.yd?"ydrow":""}" data-go-s="${r.code}"><td class="l"><b data-pop="${esc(r.name)}" class="stk">${esc(r.name)}</b>${r.yd&&r.yd.formal?' <span class="sgt t1" title="정식 신호: 기준가 돌파 + 거래량 1.5배 + 업종 동행">정식</span>':""}${r.yd?` <small class="muted">${r.yd.k.join(" · ")}</small>`:""}<br><small class="muted">${esc(r.group)}${r.pl?` · ${esc(r.pl.th)} ${esc(r.pl.thn)}`:""}</small></td>${pxCells(r.code)}<td class="num">${r.rs??"-"}</td>
@@ -2912,7 +2911,7 @@ function render(){
       bar.innerHTML=hs.map((h,i)=>{if(h.dataset.tl)return `<button class="chip" data-toc="rptsec${i}">${esc(h.dataset.tl)}</button>`;const x=h.cloneNode(true);x.querySelectorAll("small").forEach(s=>s.remove());return `<button class="chip" data-toc="rptsec${i}">${esc((t=>{const c=t.replace(/\s+[·(].*$/,"");return (c.replace(/^\S+\s*/,"").length<5?t.replace(/\s+·\s+/,"·").replace(/\s+[·(].*$/,""):c).slice(0,20)})(x.textContent.trim().replace(/\s+/g," ")))}</button>`}).join("");   // 2026-11-14: 설명(작은 글씨)·날짜 빼고 짧게
       const first=TFR||document.querySelector(".view section.rpt");first&&first.parentNode.insertBefore(bar,first)}}
   if(r=="trade")calc();
-  tbFix();slistCards();applySorts();document.querySelectorAll(".dtabs .dtab.on").forEach(b=>{const r=b.parentNode;r.scrollLeft=Math.max(0,b.offsetLeft-r.offsetLeft-(r.clientWidth-b.offsetWidth)+8)});   // 소식 버튼 줄: 고른 버튼이 보이게 (휴대폰)
+  tbFix();slistCards();applySorts();stripFit();document.querySelectorAll(".dtabs .dtab.on").forEach(b=>{const r=b.parentNode;r.scrollLeft=Math.max(0,b.offsetLeft-r.offsetLeft-(r.clientWidth-b.offsetWidth)+8)});   // 소식 버튼 줄: 고른 버튼이 보이게 (휴대폰)
 }
 function slistCards(){
   document.querySelectorAll(".view table.slist").forEach(t=>{   // 휴대폰 카드 표 (2026-11-14 2차): 머리글 이름을 칸마다 붙여 600px 아래에서 카드로
@@ -2951,6 +2950,7 @@ document.addEventListener("click",e=>{
   const ft=e.target.closest("[data-ft]"); if(ft){const v=ft.dataset.ft;
     if(STOCK_TABS.some(([k])=>k==v)){ui.kt=v;ui.sc=null;save();if(v=="vtop"||v=="etf")setTimeout(()=>pollQuotes(),50);if(v=="hot")setTimeout(pollNight,50);e.preventDefault();if(location.hash!="#stock")location.hash="stock";else render();return}   // 옛 시장 탭(신고가·거래대금·실적·ETF) → 종목
     if(["digest","reports","channels","news"].includes(v)){if(v!="news")ui.nt=v;save();e.preventDefault();location.hash="news";return}else ui.ft=v;save();if(ft.tagName=="A"){e.preventDefault();location.hash="flow"}render();return}
+  const hsx=e.target.closest("[data-hsx]"); if(hsx){const k=hsx.dataset.hsx;ui.hsx={...(ui.hsx||{}),[k]:!(ui.hsx||{})[k]};save();render();return}
   const tbf=e.target.closest("[data-tbf]"); if(tbf){ui.tbf=tbf.dataset.tbf;save();render();return}
   const kt=e.target.closest("[data-kt]"); if(kt){ui.kt=kt.dataset.kt;ui.sc=null;save();if(ui.kt=="vtop"||ui.kt=="etf")setTimeout(()=>pollQuotes(),50);if(ui.kt=="hot")setTimeout(pollNight,50);if(location.hash!="#stock")location.hash="stock";else render();return}
   const nt=e.target.closest("[data-nt]"); if(nt){ui.nt=nt.dataset.nt;save();render();return}
