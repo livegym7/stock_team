@@ -6,16 +6,10 @@ name: 웹 배포 (Cloudflare)
 
 on:
   workflow_dispatch:
-  push:                       # 2026-11-23 밤: 저장소가 공개인 동안은 액션이 무료라 푸시 때마다 배포를 다시 켬(사용자 확정).
-    branches: [main]          # ※ 12/1 비공개로 되돌릴 때는 아래 경로를 config/positions.toml · functions/** · config/web.toml 만 남긴다 (비공개 한도 월 2,000분)
+  push:                       # 2026-12-01: 비공개 전환에 맞춰 다시 줄임(비공개는 액션 월 2,000분 한도). 글·보고서·화면 틀은 정시 회차나 수동 실행으로 올라간다
+    branches: [main]
     paths:
-      - "reports/**"              # 체크포인트·소식 정리·주간 리뷰·감시 목록
-      - "data/stock_memos/**"     # 종목 메모
-      - "data/strategy/latest.json"
-      - "data/strategy/tf/latest.json"
-      - "config/watch_pool.toml"
       - "config/positions.toml"   # 샀어/팔았어 기록
-      - "web/app.html"            # 화면 틀
       - "functions/**"            # 시세 중계(Cloudflare 함수)
       - "config/web.toml"
   schedule:                     # 한국 시각 기준, 글이 써지는 시각 약 20분 뒤 (화면 수정은 모아서 올리고 필요하면 수동 실행)
