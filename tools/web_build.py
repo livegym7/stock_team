@@ -1473,6 +1473,8 @@ def write_html(data, only=None, light=False):
     if not (light and data.get("ibs_board")): data["ibs_board"] = safe(backtest_ibs.board)
     import macro_board   # 시장 › 매크로 재료: 해외 지수·피어·금리·미국 산업 대표 종목 일봉 + 유동성·레버리지 (2026-11-19, 토큰 0)
     if not (light and data.get("macro_board")): data["macro_board"] = safe(macro_board.build)
+    import intraday_flow   # 장중 투자자 수급 흐름: 누적 순매수 1분 선 + 지수 (2026-12-02, 다음 금융 비공식, 토큰 0)
+    if not (light and data.get("iflow")): data["iflow"] = safe(intraday_flow.board, {})
     import sector_track   # 업종 지도 발자취: 지난 60거래일 업종 강도 다시 계산 (2026-11-19, 토큰 0, 약 10초)
     if not (light and data.get("sector_track")): data["sector_track"] = safe(sector_track.build)
     if not (light and data.get("tf_market")): data["tf_market"] = safe(lambda: strategy_tf.market_fragments(strategy_tf.daily_market()))   # 시장(탑다운) 탭·오늘 국면 추적판 (2026-11-14 2차, 약 10초)

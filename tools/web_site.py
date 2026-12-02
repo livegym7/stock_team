@@ -81,6 +81,11 @@ def build(placeholder=False):
             strategy_tf.write_issue_files(SITE / "r")
         except Exception as e:
             print("지난 호 파일 실패:", e)
+    fi = sorted((ROOT / "data" / "flow_intraday").glob("*.json"))[-30:]
+    if not placeholder and fi:   # 지난 날의 장중 수급 흐름 (날짜 버튼을 누를 때만 받음, 2026-12-02)
+        (SITE / "iflow").mkdir()
+        for f in fi:
+            shutil.copy(f, SITE / "iflow" / f.name)
     uj = ROOT / "data" / "cache" / "universe.json"
     if not placeholder and uj.exists():   # 종목 목록(이름·코드·시총): 장중 알림 작업이 이 파일을 받아 쓴다 — 전에는 알림 때마다 새로 내려받아 약 2분이 걸렸음 (2026-12-01)
         shutil.copy(uj, SITE / "universe.json")

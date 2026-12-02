@@ -87,6 +87,16 @@ def days(n=30):
     return sorted((p.stem for p in OUT.glob("*.json")), reverse=True)[:n]
 
 
+def board():
+    """화면에 싣는 것: 오늘 흐름(못 받았거나 쉬는 날이면 마지막으로 쌓아 둔 날) + 쌓아 둔 날짜 목록."""
+    res = fetch()
+    ds = days()
+    if not res.get("markets") and ds:
+        res = json.loads((OUT / (ds[0] + ".json")).read_text(encoding="utf-8"))
+    res["days"] = ds
+    return res
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "save":
         print(json.dumps(save(), ensure_ascii=False))

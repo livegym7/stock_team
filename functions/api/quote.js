@@ -1,7 +1,7 @@
 // Balance Lab 시세 중계 (Cloudflare Pages Function, 2026-11-13 사용자 확정)
 // 화면이 열려 있는 동안 1분마다 부름 → 네이버(비공식) 현재가를 받아 그대로 돌려줌. Claude 토큰 0, 주문 기능 없음, 키 없음.
 // 같은 주소라 Cloudflare Access 로그인 잠금이 그대로 적용된다.
-// GET /api/quote?codes=005930,000660&flows=1&world=1&night=1&hot=1
+// GET /api/quote?codes=005930,000660&flows=1&world=1&night=1&hot=1&iflow=1
 const H = { "User-Agent": "Mozilla/5.0", "Referer": "https://finance.naver.com/" };
 const num = s => { const v = parseFloat(String(s ?? "").replace(/,/g, "")); return isNaN(v) ? null : v; };
 async function j(url) {
@@ -76,6 +76,23 @@ export async function onRequestGet({ request }) {
     const T = await j("https://m.stock.naver.com/api/stocks/searchTop/all?page=1&pageSize=100");
     const items = ((T && T.stocks) || []).map((s, i) => ({ rank: i + 1, code: s.itemCode, name: s.stockName, price: num(s.closePrice), chg: num(s.fluctuationsRatio), value_eok: Math.round((num(s.accumulatedTradingValue) || 0) / 100), end: s.stockEndType })).filter(s => s.end == "stock" && s.code && /0$/.test(s.code));
     if (items.length) out.hot = { made_at: now, items };
+  }
+  // 장중 투자자 수급 흐름 (2026-12-02): ?iflow=1 → 코스피·코스닥의 개인·외국인·기관 누적 순매수(억 원) + 지수, 1분 간격 (다음 금융 비공식 — tools/intraday_flow.py와 같은 모양)
+  if (u.searchParams.get("iflow") === "1") {
+    const dj = async (path, m) => { try { const r = await fetch("https://finance.daum.net/api/" + path, { headers: { "User-Agent": "Mozilla/5.0", "Referer": "https://finance.daum.net/domestic/investors/" + m }, cf: { cacheTtl: 30, cacheEverything: true } }); return r.ok ? ((await r.json()).data || []) : []; } catch (e) { return []; } };
+    const eok = v => v == null ? null : Math.round(v / 1e8);
+    const mk = {};
+    await Promise.all(["KOSPI", "KOSDAQ"].map(async m => {
+      const [inv, idx] = await Promise.all([dj(`investor/${m}/times?page=1&perPage=600&pagination=true`, m), dj(`market_index/times?page=1&perPage=600&market=${m}&pagination=true`, m)]);
+      if (!inv.length) return;
+      const px = {}; idx.forEach(r => { px[r.date.slice(11, 16)] = r.tradePrice; });
+      const o = { date: null, t: [], f: [], i: [], p: [], x: [] }; let last = null;
+      inv.sort((a, b) => a.date < b.date ? -1 : 1).forEach(r => { const hm = r.date.slice(11, 16); last = px[hm] ?? last; o.date = r.date.slice(0, 10);
+        o.t.push(hm); o.f.push(eok(r.foreignStraightPurchasePrice)); o.i.push(eok(r.institutionStraightPurchasePrice)); o.p.push(eok(r.individualStraightPurchasePrice)); o.x.push(last); });
+      mk[m] = o;
+    }));
+    const ds = Object.values(mk).map(o => o.date).sort();
+    if (ds.length) out.iflow = { at: now, date: ds[ds.length - 1], source: "다음 금융(비공식) · 거래소 잠정치 · 1분 간격", markets: mk };
   }
   return new Response(JSON.stringify(out), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 }

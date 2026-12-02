@@ -785,6 +785,12 @@ details.srcd{display:inline}details.srcd>summary{display:inline;cursor:pointer;t
 .tgg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.tgt{font-size:12.5px;font-weight:700;margin-bottom:2px}.tgt small{font-weight:400}
 .tgr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(96px,auto) 26px;gap:8px;align-items:center;padding:5px 2px;border-bottom:1px dashed var(--line);font-size:12.5px;color:inherit;text-decoration:none;min-height:36px}.tgr:last-child{border-bottom:0}.tgr .n{min-width:0;display:flex;flex-direction:column}.tgr .n b,.tgr .n small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tgr .n small{font-size:11px}.tgr .num{text-align:right;white-space:nowrap}.tgr .f{display:flex;flex-direction:row;align-items:center;gap:5px;white-space:nowrap}.tgr .f br{display:none}.tgr .f>*{display:inline-flex}
 details.tfsub{margin:10px 0}
+/* 장중 투자자 수급 흐름 (2026-12-02) */
+.ifs{display:block;width:100%;height:auto}.ifs .g{stroke:var(--line);stroke-width:1;opacity:.6}.ifs .z{stroke:var(--faint);stroke-width:1}.ifs .gt{font-size:10.5px;fill:var(--faint)}.ifs .xt{font-size:10.5px;fill:var(--faint);text-anchor:middle}
+.ifs .ln{fill:none;stroke-width:2;stroke-linejoin:round}.ifs .ix{fill:none;stroke:var(--faint);stroke-width:1.2;opacity:.75}.ifs .et{font-size:11px;font-weight:700}
+.ifl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;padding:4px 10px 6px;color:var(--muted)}.ifl i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.ifh{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px 8px}.ifh .ifc{margin:0}.ifh .ifc .bh,.ifh .ifc .bh span,.ifh .ifc .bh b{font-size:13px}.ifh .ifc .bh{padding:6px 8px 0;margin:0}
+@media(max-width:820px){.ifh{grid-template-columns:1fr}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bl-icon" viewBox="0 0 1024 1024"><defs><linearGradient id="blbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52525b"/><stop offset="1" stop-color="#18181b"/></linearGradient><linearGradient id="blgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="1024" height="1024" rx="232" fill="url(#blbg)"/><rect width="1024" height="1024" rx="232" fill="url(#blgl)"/><path d="M352 262 V762 M352 262 H528 A122 122 0 0 1 528 506 H352 M352 506 H574 A128 128 0 0 1 574 762 H352" fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round" stroke-width="104"/><circle cx="742" cy="290" r="44" fill="#6d7dff"/></symbol></svg>
@@ -1624,6 +1630,7 @@ function viewHome2(){   // 2026-12-01 사용자 확정(간소화): 시장 상태
   <div class="hg2">
    <div class="hl">
     ${vtopMini()}
+    ${iflowHome()}
     ${statusBoard()}
     ${upcomingBox()}
    </div>
@@ -2000,11 +2007,46 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-tsel]"),b=
   else if(b){ui.tper=+b.dataset.tper;save();render()}else if(c){ui.tsort=c.dataset.tsort;save();trkRefresh();render()}
   else if(e.target.closest("[data-tclr]")){ui.tsel=[];save();render()}
   else if(e.target.closest("[data-tplay]")){if(TRK_T){clearInterval(TRK_T);TRK_T=null;render()}else{const {n,i}=trkState();ui.tdi=i>=n-1?Math.max(0,n-41):i;TRK_T=setInterval(()=>{const s=trkState();if(s.i>=s.n-1||!document.getElementById("trkbox")){clearInterval(TRK_T);TRK_T=null;ui.tdi=null;render();return}ui.tdi=s.i+1;trkRefresh()},350);render()}}});
+/* ---------- 장중 투자자 수급 흐름 (2026-12-02 사용자 확정, 표시만): 시장 › 수급 맨 위 + '오늘' 거래대금 상위 20 아래.
+   누적 순매수(억 원) 선 3개 + 지수(회색, 높낮이만). 재료 = tools/intraday_flow.py(다음 금융 비공식, 배포 때) · 장중엔 /api/quote?iflow=1 로 1분마다 · 지난 날은 iflow/날짜.json ---------- */
+const IFC={f:["외국인","#e0323a"],p:["개인","#a43bd6"],i:["기관","#e8900c"]},IFD={};let IFSEL=null;
+function iflowNow(){const a=D.iflow||{},b=D.iflowLive;return b&&b.markets&&(b.date||"")>=(a.date||"")?{...a,...b}:a}
+function iflowData(){return IFSEL&&IFD[IFSEL]?IFD[IFSEL]:iflowNow()}
+function iflowSvg(m,W){const H=W>400?250:210,L=8,R=W>400?104:96,T=10,B=22,n=m.t.length;
+  const mm=s=>{const [h,k]=s.split(":");return h*60+ +k},x0=540,x1=Math.max(930,mm(m.t[n-1])),XM=t=>L+(t-x0)/(x1-x0)*(W-L-R),X=s=>XM(mm(s));
+  const all=[...m.f,...m.i,...m.p].filter(v=>v!=null),hi=Math.max(0,...all),lo=Math.min(0,...all),pad=(hi-lo)*.06||1,Y=v=>T+(hi+pad-v)/(hi-lo+2*pad)*(H-T-B);
+  const xs=m.x.filter(v=>v!=null),xh=Math.max(...xs),xl=Math.min(...xs),YX=v=>T+6+(xh-v)/((xh-xl)||1)*(H-T-B-12);
+  const path=(A,y)=>{let d="",on=0;A.forEach((v,k)=>{if(v==null){on=0;return}d+=(on?"L":"M")+X(m.t[k]).toFixed(1)+" "+y(v).toFixed(1);on=1});return d};
+  const step=[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000].find(s=>(hi-lo)/s<=5)||100000,gl=[];for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)gl.push(v);
+  const hrs=[];for(let t=600;t<=x1;t+=60)hrs.push(t);
+  const ends=Object.keys(IFC).map(k=>({k,v:m[k][n-1]??0})).map(e=>({...e,y:Y(e.v)})).sort((a,b)=>a.y-b.y);
+  for(let r=0;r<4;r++)for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<15){const mid=(ends[k].y+ends[k-1].y)/2;ends[k-1].y=mid-7.5;ends[k].y=mid+7.5}
+  const xe=X(m.t[n-1]);
+  return `<svg class="ifs" viewBox="0 0 ${W} ${H}" role="img" aria-label="장중 투자자 누적 순매수">
+   ${gl.map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="${v==0?"z":"g"}"/><text x="${L+2}" y="${(Y(v)-3).toFixed(1)}" class="gt">${v==0?"0":w(v)}</text>`).join("")}
+   ${hrs.map(t=>`<line x1="${XM(t).toFixed(1)}" x2="${XM(t).toFixed(1)}" y1="${T}" y2="${H-B}" class="g"/><text x="${XM(t).toFixed(1)}" y="${H-7}" class="xt">${t/60|0}시</text>`).join("")}
+   ${xs.length>1?`<path d="${path(m.x,YX)}" class="ix"/>`:""}
+   ${Object.entries(IFC).map(([k,[,c]])=>`<path d="${path(m[k],Y)}" style="stroke:${c}" class="ln"/>`).join("")}
+   ${ends.map(e=>`<circle cx="${xe.toFixed(1)}" cy="${Y(e.v).toFixed(1)}" r="3" style="fill:${IFC[e.k][1]}"/><text x="${W-R+8}" y="${(e.y+4).toFixed(1)}" class="et" style="fill:${IFC[e.k][1]}">${IFC[e.k][0]} ${e.v>0?"+":""}${w(e.v)}</text>`).join("")}
+  </svg>`}
+function iflowCard(F,code,name,W){const m=(F.markets||{})[code];if(!m||!m.t||m.t.length<2)return `<div class="bx ifc"><div class="bh"><span>${name}</span></div><div class="empty" style="margin:10px">장중 수급 자료가 없습니다</div></div>`;
+  const n=m.t.length,xe=m.x[n-1],live=F===iflowNow(),mk=live?((D.pulse||{}).markets||[]).find(k=>k.market==code)||{}:{};
+  return `<div class="bx ifc"><div class="bh"><span>${name} <b class="num">${fp(xe)}</b>${mk.change_pct!=null?` <b class="num ${cls(mk.change_pct)}">${pc(mk.change_pct,2)}</b>`:""}</span><em>${esc(m.t[n-1])} 기준</em></div>${iflowSvg(m,W)}</div>`}
+function iflowLegend(){return `<div class="ifl">${Object.values(IFC).map(([nm,c])=>`<span><i style="background:${c}"></i>${nm}</span>`).join("")}<span><i style="background:var(--faint)"></i>지수</span></div>`}
+function iflowBox(){const N=iflowNow(),F=iflowData();if(!N.markets&&!(N.days||[]).length)return "";const sel=F.date||"",W=innerWidth>820?560:360;
+  const ds=[...new Set([N.date,...(N.days||[])].filter(Boolean))].sort().reverse().slice(0,10),md=x=>`${+x.slice(5,7)}/${+x.slice(8)}`;
+  return `<div class="panel" style="margin-bottom:12px"><h2>장중 투자자 수급 흐름 <small class="muted">누적 순매수 · 억 원</small></h2>
+   <div class="chips" style="margin:6px 0 4px">${ds.map(x=>`<button class="chip ${x==sel?"on":""}" data-ifd="${esc(x)}">${md(x)}</button>`).join("")}</div>${iflowLegend()}
+   <div class="grid g2">${iflowCard(F,"KOSPI","코스피",W)}${iflowCard(F,"KOSDAQ","코스닥",W)}</div>
+   ${src(`선 = 그 시각까지 쌓인 순매수 금액 · 회색 = 지수(높낮이만, 눈금 없음) · 장중엔 1분마다 · 지난 날은 날짜를 눌러 봄(${md(ds[ds.length-1]||sel||"2026-12-02")}부터 쌓음) · 출처: ${esc(F.source||N.source||"")}`)}</div>`}
+function iflowHome(){const F=iflowNow();if(!F.markets||!Object.keys(F.markets).length)return "";
+  return `<div class="bx"><div class="bh"><span>장중 투자자 수급 흐름</span><em>${esc((F.date||"").slice(5).replace("-","/"))} · 누적 순매수(억 원) · 다음 금융 · <a href="#flow" data-ifgo="1">지난 날 ›</a></em></div>${iflowLegend()}
+   <div class="ifh">${iflowCard(F,"KOSPI","코스피",360)}${iflowCard(F,"KOSDAQ","코스닥",360)}</div></div>`}
 function viewFlow(){   // 2026-11-14 2차: 시장 = 매일 보는 탑다운(매크로 → 국면·시장 폭 → 수급 → 업종 지도) + 소식
   let t=ui.ft||"macro";
   if(["digest","reports","channels","news"].includes(t)){if(t!="news")ui.nt=t;ui.ft="macro";save();setTimeout(()=>{location.hash="news"},0);t="macro"}
   if(!MKT_TABS.some(([v])=>v==t))t="macro";
-  const body=t=="macro"?macroTab():t=="sectors"?sectorsTab():tfMarket(t);
+  const body=t=="macro"?macroTab():t=="sectors"?sectorsTab():(t=="flows"?iflowBox():"")+tfMarket(t);
   return `<h1>시장</h1>
   <div class="chips tabs" style="margin-bottom:10px">${MKT_TABS.map(([v,n])=>`<button class="chip ${t==v?"on":""}" data-ft="${v}">${n}</button>`).join("")}</div>${body}`;
 }
@@ -2970,8 +3012,9 @@ function pollQuotes(force){
   if(!/^https?:/.test(location.protocol)||document.hidden)return;
   const k=kstNow(),hm=k.getUTCHours()*100+k.getUTCMinutes(),wd=k.getUTCDay();
   if(!force&&(wd==0||wd==6||hm<855||hm>1545))return;
+  const ifl=route()=="home"||(route()=="flow"&&ui.ft=="flows");   // 장중 수급 흐름을 보고 있으면 1분 값도 함께 (2026-12-02)
   const top=(route()=="stock"&&ui.kt=="vtop")||route()=="home";   // 거래대금 탭이나 '오늘'(거래대금 상위 20)을 보고 있으면 순위도 함께 (2026-11-13 · 12-01)
-  fetch("api/quote?flows=1&world=1"+(top?"&top=1":"")+"&codes="+quoteCodes().join(","),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.top&&j.top.length)D.vtopLive={made_at:j.at,items:j.top};if(j&&j.world)applyWorld(j.world);if(j&&j.markets&&j.markets.length){applyQuote(j);if(!busy())liveRender()}}).catch(()=>{});
+  fetch("api/quote?flows=1&world=1"+(top?"&top=1":"")+(ifl?"&iflow=1":"")+"&codes="+quoteCodes().join(","),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.iflow&&j.iflow.markets)D.iflowLive=j.iflow;if(j&&j.top&&j.top.length)D.vtopLive={made_at:j.at,items:j.top};if(j&&j.world)applyWorld(j.world);if(j&&j.markets&&j.markets.length){applyQuote(j);if(!busy())liveRender()}}).catch(()=>{});
 }
 /* 1분 시세가 들어올 때 다시 그리기 (2026-11-16): 소식(정리·채널 원문)은 가격이 없어 띠만 바꾸고 화면은 그대로,
    다른 화면은 펼쳐 둔 칸(details)과 스크롤 위치를 기억했다가 다시 그린 뒤 되돌림 → 읽던 리포트 정리가 접히던 문제 */
@@ -3048,6 +3091,8 @@ document.addEventListener("click",e=>{
   const tcx=e.target.closest("[data-tcx]"); if(tcx){e.preventDefault();ui.tc=null;save();render();scrollTo(0,0);return}
   const tc=e.target.closest("[data-tc]"); if(tc&&!e.target.closest("[data-pop]")){ui.tc=tc.dataset.tc;ui.tt="log";save();location.hash="#trade";render();scrollTo(0,0);return}
   const pm=e.target.closest("[data-pm]"); if(pm){ui.pm=pm.dataset.pm;ui.pk=null;save();render();return}
+  const ifd=e.target.closest("[data-ifd]"); if(ifd){const d=ifd.dataset.ifd;if(d==iflowNow().date){IFSEL=null;render()}else if(IFD[d]){IFSEL=d;render()}else fetch("iflow/"+d+".json").then(r=>r.ok?r.json():null).then(j=>{if(j&&j.markets){IFD[d]=j;IFSEL=d;render()}}).catch(()=>{});return}
+  const ifgo=e.target.closest("[data-ifgo]"); if(ifgo){ui.ft="flows";save()}
   const pk=e.target.closest("[data-pk]"); if(pk){ui.pk=pk.dataset.pk;save();render();return}
   const hsx=e.target.closest("[data-hsx]"); if(hsx){const k=hsx.dataset.hsx;ui.hsx={...(ui.hsx||{}),[k]:!(ui.hsx||{})[k]};save();render();return}
   const tbf=e.target.closest("[data-tbf]"); if(tbf){ui.tbf=tbf.dataset.tbf;save();render();return}
