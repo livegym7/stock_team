@@ -124,6 +124,8 @@ jobs:
             fi
           fi
           timeout 120 python3 tools/backtest.py --scorecard > /dev/null || true   # 감시 목록 성적표 + '실제 신호 30건' 세기 (2026-11-20, 11/5 이후 멈춰 있던 것)
+          # 매매 복기 재료 (2026-12-02): 새 매매 기록이 있거나 장 마감 뒤 첫 회차일 때만 다시 만든다(그 밖엔 몇 초). 결과는 캐시에 두고 화면이 읽는다
+          timeout 420 python3 tools/trade_features.py --if-stale --out data/cache/review_features.json || true
           timeout 200 python3 tools/fundamentals.py update --budget 150 || true   # 실적·밸류에이션(2026-11-13): 네이버 재무·컨센서스, 실적 시즌은 하루·그 밖은 7일 지난 것부터
           if [ ! -f web/last_data.json ] || [ "$H" = "07" ]; then
             python3 tools/web_build.py

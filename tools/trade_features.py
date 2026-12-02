@@ -2,6 +2,7 @@
 """매매 복기 재료 (토큰 0, 주문 기능 없음, 2026-12-01 사용자 요청): 매수 한 건마다 '그날 알 수 있었던' 기술 데이터를 한 줄로 모은다.
 
   python3 tools/trade_features.py            # → data/trades/review_features.json (+ 요약 JSON 출력)
+  python3 tools/trade_features.py --if-stale --out data/cache/review_features.json   # 웹 배포용: 새 매매 기록이 있거나 장 마감 뒤 첫 회차일 때만 다시 만듦
 
 모으는 것(매수일 기준으로 다시 계산 — 선·평균은 어제까지의 봉, 산 날 값은 그날 봉):
   가격·이평선 / 기준가·최대 매물대·신고가 선 대비 위치 / 거래량 / 수급 오실레이터·직전 5일 수급 / 코스피·코스닥 위치·시장 폭 /
@@ -83,7 +84,24 @@ def flows(code, day, buy_i_date):
             "day_f_pct": t and round(t["f"] / sh * 100, 3), "day_i_pct": t and round(t["i"] / sh * 100, 3)}
 
 
+def stale(out):
+    """다시 만들어야 하나: 결과 파일이 없거나, 그 뒤에 매매 기록이 생겼거나, 오늘 장 마감(16:10) 뒤로 아직 안 만들었으면."""
+    try:
+        made = json.loads(Path(out).read_text(encoding="utf-8"))["made_at"]
+    except Exception:
+        return True
+    last = max((json.loads(x).get("at") or "")[:16].replace("T", " ") for x in (DATA / "trades" / "trades.jsonl").read_text(encoding="utf-8").splitlines() if x.strip())
+    now = datetime.now(NQ.KST)
+    return last > made or (now.strftime("%H:%M") >= "16:10" and made < now.strftime("%Y-%m-%d 16:10")) or made[:10] < (now.strftime("%Y-%m-%d") if now.strftime("%H:%M") >= "16:10" else "0")
+
+
 def main():
+    global OUT
+    if "--out" in sys.argv:
+        OUT = Path(sys.argv[sys.argv.index("--out") + 1])
+    if "--if-stale" in sys.argv and not stale(OUT):
+        print(json.dumps({"skip": "최신 — 다시 만들지 않음", "out": str(OUT)}, ensure_ascii=False))
+        return
     L = [json.loads(x) for x in (DATA / "trades" / "trades.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
     buys = [b for b in L if b["type"] == "buy" and b.get("book") != "addon"]
     sells = defaultdict(list)
@@ -273,15 +291,17 @@ def main():
             day_ = f"{W['as_of'][:4]}-{W['as_of'][4:6]}-{W['as_of'][6:]}"
             nx_ = nxt and f"{nxt[:4]}-{nxt[4:6]}-{nxt[6:]}"
             got = any(b["code"] == x["code"] and b["date"] in (day_, nx_) for b in buys)
+            held = any(r["code"] == x["code"] and r["buy_date"] < day_ and (not r.get("exit") or r["exit"]["date"] >= day_) for r in out)   # 신호 전에 이미 들고 있던 종목 (2026-12-02: 코스맥스 11/25가 '안 삼'으로 잘못 보였음)
             aft_ = d["rows"][i + 1:]
             stop_ = cc[i] * (1 - S.RULES["one_r"])
-            sigs.append({"date": day_, "name": x["stock"], "code": x["code"], "close": cc[i], "bought": got,
+            sigs.append({"date": day_, "name": x["stock"], "code": x["code"], "close": cc[i], "bought": got, "held": held,
                          "d5": pct(cc[i + 5], cc[i]) if i + 5 < len(cc) else None, "d20": pct(cc[i + 20], cc[i]) if i + 20 < len(cc) else None,
                          "now": pct(cc[-1], cc[i]), "mfe": pct(max([r["high"] for r in aft_] + [cc[i]]), cc[i]),
                          "stopped": any(r["low"] <= stop_ for r in aft_), "days": len(aft_)})
     res = {"signals": sigs, "made_at": datetime.now(NQ.KST).strftime("%Y-%m-%d %H:%M"), "source": "네이버 증권 일봉·투자자 동향(비공식) · 계산은 감시 목록과 같은 함수",
            "limits": ["일봉만 사용(산 시각의 장중 흐름 없음)", "RS·업종 묶음은 지금 종목 목록·지금 분류 기준", "수급은 장 마감 확정치", "표본이 적어 패턴은 가설일 뿐 — 매매 규칙 아님"],
            "n": len(out), "rows": out}
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"saved": str(OUT), "n": len(out), "made_at": res["made_at"]}, ensure_ascii=False))
 
