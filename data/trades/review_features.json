@@ -1,5 +1,163 @@
 {
- "made_at": "2026-12-01 11:34",
+ "signals": [
+  {
+   "date": "2026-11-10",
+   "name": "지니언스",
+   "code": "263860",
+   "close": 25800.0,
+   "bought": false,
+   "d5": 41.9,
+   "d20": null,
+   "now": 81.2,
+   "mfe": 97.7,
+   "stopped": false,
+   "days": 16
+  },
+  {
+   "date": "2026-11-10",
+   "name": "삼성에스디에스",
+   "code": "018260",
+   "close": 231500.0,
+   "bought": false,
+   "d5": -3.2,
+   "d20": null,
+   "now": -6.5,
+   "mfe": 4.8,
+   "stopped": true,
+   "days": 16
+  },
+  {
+   "date": "2026-11-11",
+   "name": "지니언스",
+   "code": "263860",
+   "close": 25800.0,
+   "bought": false,
+   "d5": 39.3,
+   "d20": null,
+   "now": 81.2,
+   "mfe": 97.7,
+   "stopped": false,
+   "days": 15
+  },
+  {
+   "date": "2026-11-11",
+   "name": "네오셈",
+   "code": "253590",
+   "close": 15740.0,
+   "bought": false,
+   "d5": -16.3,
+   "d20": null,
+   "now": -19.9,
+   "mfe": 8.3,
+   "stopped": true,
+   "days": 15
+  },
+  {
+   "date": "2026-11-18",
+   "name": "안랩",
+   "code": "053800",
+   "close": 104200.0,
+   "bought": false,
+   "d5": 51.5,
+   "d20": null,
+   "now": 58.9,
+   "mfe": 88.7,
+   "stopped": false,
+   "days": 10
+  },
+  {
+   "date": "2026-11-18",
+   "name": "원익홀딩스",
+   "code": "030530",
+   "close": 35800.0,
+   "bought": true,
+   "d5": -24.7,
+   "d20": null,
+   "now": -10.2,
+   "mfe": 2.9,
+   "stopped": true,
+   "days": 10
+  },
+  {
+   "date": "2026-11-19",
+   "name": "동국제약",
+   "code": "086450",
+   "close": 26600.0,
+   "bought": true,
+   "d5": -3.2,
+   "d20": null,
+   "now": -0.4,
+   "mfe": 0.4,
+   "stopped": true,
+   "days": 9
+  },
+  {
+   "date": "2026-11-19",
+   "name": "아모레퍼시픽",
+   "code": "090430",
+   "close": 141000.0,
+   "bought": false,
+   "d5": 4.0,
+   "d20": null,
+   "now": -0.1,
+   "mfe": 8.4,
+   "stopped": false,
+   "days": 9
+  },
+  {
+   "date": "2026-11-24",
+   "name": "심텍홀딩스",
+   "code": "036710",
+   "close": 6290.0,
+   "bought": false,
+   "d5": 11.3,
+   "d20": null,
+   "now": 16.9,
+   "mfe": 21.6,
+   "stopped": true,
+   "days": 6
+  },
+  {
+   "date": "2026-11-25",
+   "name": "코스맥스",
+   "code": "192820",
+   "close": 329500.0,
+   "bought": false,
+   "d5": 0.0,
+   "d20": null,
+   "now": 0.0,
+   "mfe": 5.6,
+   "stopped": false,
+   "days": 5
+  },
+  {
+   "date": "2026-11-27",
+   "name": "이수스페셜티케미컬",
+   "code": "457190",
+   "close": 86600.0,
+   "bought": false,
+   "d5": null,
+   "d20": null,
+   "now": -4.5,
+   "mfe": 5.9,
+   "stopped": false,
+   "days": 3
+  },
+  {
+   "date": "2026-11-30",
+   "name": "지니언스",
+   "code": "263860",
+   "close": 48400.0,
+   "bought": false,
+   "d5": null,
+   "d20": null,
+   "now": -3.4,
+   "mfe": 5.4,
+   "stopped": false,
+   "days": 2
+  }
+ ],
+ "made_at": "2026-12-02 12:12",
  "source": "네이버 증권 일봉·투자자 동향(비공식) · 계산은 감시 목록과 같은 함수",
  "limits": [
   "일봉만 사용(산 시각의 장중 흐름 없음)",
@@ -7,9 +165,71 @@
   "수급은 장 마감 확정치",
   "표본이 적어 패턴은 가설일 뿐 — 매매 규칙 아님"
  ],
- "n": 16,
+ "n": 18,
  "rows": [
   {
+   "decision": {},
+   "exit": {
+    "date": "2026-11-05",
+    "price": 203000,
+    "reason": "손절",
+    "sells": [
+     {
+      "date": "2026-11-05",
+      "qty": 13,
+      "price": 203000,
+      "r": -1.02,
+      "pnl_won": -234000,
+      "reason": "손절"
+     }
+    ],
+    "pnl_won": -234000,
+    "ret_pct": -8.1,
+    "day_chg": -9.0,
+    "x20": -11.1,
+    "x60": -18.9,
+    "vs_buy_pivot": -29.1,
+    "pivot_then": 249000,
+    "vs_hi60": -29.5,
+    "vol_ratio": 1.37,
+    "flow": {
+     "osc_p_prev": 78.3,
+     "osc_p_day": 63.3,
+     "osc_rising": false,
+     "f5_pct": -0.1,
+     "i5_pct": 0.057,
+     "p5_pct": 0.056,
+     "fi5_pct": -0.043,
+     "fi_buy_days5": 2,
+     "fi_streak": 0,
+     "day_f_pct": -0.099,
+     "day_i_pct": 0.001
+    },
+    "kospi": {
+     "close": 5383.8,
+     "x20": -7.0,
+     "x60": -16.7,
+     "x120": -23.7,
+     "light": "red",
+     "day_chg": -5.3,
+     "ret5": -9.3,
+     "ret20": -20.9,
+     "off_60d_high": -25.4,
+     "after1": -6.0,
+     "after3": -2.7,
+     "after5": -0.8
+    },
+    "post": {
+     "d5": 1.7,
+     "d20": null,
+     "high20_vs_exit": 6.4,
+     "low20_vs_exit": -18.2,
+     "back_above_buy": false,
+     "days_seen": 19
+    }
+   },
+   "mfe_day": 2,
+   "stops": [],
    "name": "삼성전자",
    "code": "005930",
    "buy_date": "2026-11-02",
@@ -64,7 +284,7 @@
      "정배열(일봉)",
      "정배열(주봉)"
     ],
-    "rs": 86,
+    "rs": 87,
     "zone_low": 253600,
     "zone_top": 277780,
     "buy_vs_zone_top": -20.4,
@@ -88,9 +308,9 @@
     "osc_p_day": 93.3,
     "osc_rising": true,
     "f5_pct": -0.0,
-    "i5_pct": 0.079,
+    "i5_pct": 0.08,
     "p5_pct": -0.065,
-    "fi5_pct": 0.079,
+    "fi5_pct": 0.08,
     "fi_buy_days5": 3,
     "fi_streak": 1,
     "day_f_pct": 0.009,
@@ -126,7 +346,7 @@
      "after5": -13.0
     },
     "above20_pct": 18,
-    "new_high60_n": 13
+    "new_high60_n": 12
    },
    "sector": {
     "group": "반도체(메모리·대형)",
@@ -135,7 +355,7 @@
     "ia_median": 6.4,
     "radar_rank": 7,
     "radar_score": 69,
-    "radar_rank_5d_ago": 42,
+    "radar_rank_5d_ago": 40,
     "radar_n": 48
    },
    "fund": {
@@ -156,7 +376,7 @@
     "mae_all_pct": -24.9,
     "post_exit10_high_vs_buy": -2.3,
     "post_exit10_low_vs_exit": -11.7,
-    "now_vs_buy": -11.1
+    "now_vs_buy": -11.8
    },
    "record": {
     "qty": 13,
@@ -171,6 +391,68 @@
    }
   },
   {
+   "decision": {},
+   "exit": {
+    "date": "2026-11-05",
+    "price": 70100,
+    "reason": "손절",
+    "sells": [
+     {
+      "date": "2026-11-05",
+      "qty": 39,
+      "price": 70100,
+      "r": -1.02,
+      "pnl_won": -241800,
+      "reason": "손절"
+     }
+    ],
+    "pnl_won": -241800,
+    "ret_pct": -8.1,
+    "day_chg": -15.5,
+    "x20": 1.6,
+    "x60": 23.9,
+    "vs_buy_pivot": null,
+    "pivot_then": null,
+    "vs_hi60": -23.6,
+    "vol_ratio": 1.49,
+    "flow": {
+     "osc_p_prev": 96.7,
+     "osc_p_day": 91.7,
+     "osc_rising": true,
+     "f5_pct": 0.259,
+     "i5_pct": 0.961,
+     "p5_pct": -1.181,
+     "fi5_pct": 1.22,
+     "fi_buy_days5": 4,
+     "fi_streak": 2,
+     "day_f_pct": 0.66,
+     "day_i_pct": -0.436
+    },
+    "kospi": {
+     "close": 5383.8,
+     "x20": -7.0,
+     "x60": -16.7,
+     "x120": -23.7,
+     "light": "red",
+     "day_chg": -5.3,
+     "ret5": -9.3,
+     "ret20": -20.9,
+     "off_60d_high": -25.4,
+     "after1": -6.0,
+     "after3": -2.7,
+     "after5": -0.8
+    },
+    "post": {
+     "d5": 19.0,
+     "d20": null,
+     "high20_vs_exit": 32.2,
+     "low20_vs_exit": -28.4,
+     "back_above_buy": true,
+     "days_seen": 19
+    }
+   },
+   "mfe_day": 2,
+   "stops": [],
    "name": "티에프이",
    "code": "425420",
    "buy_date": "2026-11-02",
@@ -243,10 +525,10 @@
     "osc_p_prev": 100.0,
     "osc_p_day": 100.0,
     "osc_rising": true,
-    "f5_pct": -1.211,
-    "i5_pct": 3.272,
-    "p5_pct": -1.949,
-    "fi5_pct": 2.061,
+    "f5_pct": -1.209,
+    "i5_pct": 3.267,
+    "p5_pct": -1.946,
+    "fi5_pct": 2.058,
     "fi_buy_days5": 4,
     "fi_streak": 4,
     "day_f_pct": -0.03,
@@ -282,7 +564,7 @@
      "after5": -13.0
     },
     "above20_pct": 18,
-    "new_high60_n": 13
+    "new_high60_n": 12
    },
    "sector": {
     "group": "반도체 테스트·후공정",
@@ -291,7 +573,7 @@
     "ia_median": 3.2,
     "radar_rank": 1,
     "radar_score": 81,
-    "radar_rank_5d_ago": 30,
+    "radar_rank_5d_ago": 29,
     "radar_n": 48
    },
    "fund": {
@@ -312,7 +594,7 @@
     "mae_all_pct": -34.2,
     "post_exit10_high_vs_buy": 21.5,
     "post_exit10_low_vs_exit": -17.0,
-    "now_vs_buy": -23.1
+    "now_vs_buy": -22.7
    },
    "record": {
     "qty": 39,
@@ -327,6 +609,68 @@
    }
   },
   {
+   "decision": {},
+   "exit": {
+    "date": "2026-11-06",
+    "price": 24900,
+    "reason": "장초반 갭하락, 손절가 아래 손절",
+    "sells": [
+     {
+      "date": "2026-11-06",
+      "qty": 105,
+      "price": 24900,
+      "r": -1.54,
+      "pnl_won": -367500,
+      "reason": "장초반 갭하락, 손절가 아래 손절"
+     }
+    ],
+    "pnl_won": -367500,
+    "ret_pct": -12.3,
+    "day_chg": -4.8,
+    "x20": -13.9,
+    "x60": -20.1,
+    "vs_buy_pivot": -33.6,
+    "pivot_then": 37500,
+    "vs_hi60": -35.4,
+    "vol_ratio": 2.5,
+    "flow": {
+     "osc_p_prev": 6.7,
+     "osc_p_day": 11.7,
+     "osc_rising": true,
+     "f5_pct": -1.54,
+     "i5_pct": -0.012,
+     "p5_pct": 1.516,
+     "fi5_pct": -1.552,
+     "fi_buy_days5": 0,
+     "fi_streak": 0,
+     "day_f_pct": -0.321,
+     "day_i_pct": 0.293
+    },
+    "kospi": {
+     "close": 5059.69,
+     "x20": -11.4,
+     "x60": -21.4,
+     "x120": -28.1,
+     "light": "red",
+     "day_chg": -6.0,
+     "ret5": -11.7,
+     "ret20": -23.6,
+     "off_60d_high": -29.9,
+     "after1": -0.8,
+     "after3": 6.2,
+     "after5": 4.6
+    },
+    "post": {
+     "d5": -4.8,
+     "d20": null,
+     "high20_vs_exit": 4.4,
+     "low20_vs_exit": -26.8,
+     "back_above_buy": false,
+     "days_seen": 18
+    }
+   },
+   "mfe_day": 1,
+   "stops": [],
    "name": "한화솔루션",
    "code": "009830",
    "buy_date": "2026-11-04",
@@ -380,7 +724,7 @@
      "정배열(주봉)",
      "RS"
     ],
-    "rs": 60,
+    "rs": 61,
     "zone_low": 31550,
     "zone_top": 35034,
     "buy_vs_zone_top": -18.9,
@@ -405,14 +749,14 @@
     "osc_p_prev": 3.3,
     "osc_p_day": 5.0,
     "osc_rising": false,
-    "f5_pct": -1.045,
-    "i5_pct": -0.637,
-    "p5_pct": 1.686,
-    "fi5_pct": -1.682,
+    "f5_pct": -1.04,
+    "i5_pct": -0.634,
+    "p5_pct": 1.679,
+    "fi5_pct": -1.674,
     "fi_buy_days5": 0,
     "fi_streak": 0,
-    "day_f_pct": -0.563,
-    "day_i_pct": 0.309
+    "day_f_pct": -0.561,
+    "day_i_pct": 0.308
    },
    "market": {
     "kospi": {
@@ -443,16 +787,16 @@
      "after3": -10.6,
      "after5": -1.4
     },
-    "above20_pct": 26,
-    "new_high60_n": 14
+    "above20_pct": 25,
+    "new_high60_n": 13
    },
    "sector": {
     "group": "신재생에너지",
     "ia": "동반 상승",
     "ia_up_share": 100,
     "ia_median": 5.7,
-    "radar_rank": 17,
-    "radar_score": 59,
+    "radar_rank": 23,
+    "radar_score": 52,
     "radar_rank_5d_ago": 47,
     "radar_n": 48
    },
@@ -474,7 +818,7 @@
     "mae_all_pct": -35.8,
     "post_exit10_high_vs_buy": -8.5,
     "post_exit10_low_vs_exit": -23.3,
-    "now_vs_buy": -20.8
+    "now_vs_buy": -18.8
    },
    "record": {
     "qty": 105,
@@ -489,6 +833,68 @@
    }
   },
   {
+   "decision": {},
+   "exit": {
+    "date": "2026-11-05",
+    "price": 114500,
+    "reason": "손절",
+    "sells": [
+     {
+      "date": "2026-11-05",
+      "qty": 24,
+      "price": 114500,
+      "r": -1.0,
+      "pnl_won": -240000,
+      "reason": "손절"
+     }
+    ],
+    "pnl_won": -240000,
+    "ret_pct": -8.0,
+    "day_chg": -18.7,
+    "x20": -11.9,
+    "x60": -10.2,
+    "vs_buy_pivot": -37.3,
+    "pivot_then": 182600,
+    "vs_hi60": -37.3,
+    "vol_ratio": 1.87,
+    "flow": {
+     "osc_p_prev": 56.7,
+     "osc_p_day": 43.3,
+     "osc_rising": true,
+     "f5_pct": -0.872,
+     "i5_pct": -0.005,
+     "p5_pct": 0.857,
+     "fi5_pct": -0.877,
+     "fi_buy_days5": 1,
+     "fi_streak": 0,
+     "day_f_pct": -0.466,
+     "day_i_pct": -0.588
+    },
+    "kospi": {
+     "close": 5383.8,
+     "x20": -7.0,
+     "x60": -16.7,
+     "x120": -23.7,
+     "light": "red",
+     "day_chg": -5.3,
+     "ret5": -9.3,
+     "ret20": -20.9,
+     "off_60d_high": -25.4,
+     "after1": -6.0,
+     "after3": -2.7,
+     "after5": -0.8
+    },
+    "post": {
+     "d5": 6.2,
+     "d20": null,
+     "high20_vs_exit": 15.3,
+     "low20_vs_exit": -23.7,
+     "back_above_buy": true,
+     "days_seen": 19
+    }
+   },
+   "mfe_day": 1,
+   "stops": [],
    "name": "심텍",
    "code": "222800",
    "buy_date": "2026-11-04",
@@ -568,14 +974,14 @@
     "osc_p_prev": 58.3,
     "osc_p_day": 56.7,
     "osc_rising": true,
-    "f5_pct": -0.92,
+    "f5_pct": -0.921,
     "i5_pct": -0.03,
-    "p5_pct": 0.928,
-    "fi5_pct": -0.95,
+    "p5_pct": 0.929,
+    "fi5_pct": -0.951,
     "fi_buy_days5": 1,
     "fi_streak": 0,
-    "day_f_pct": -0.66,
-    "day_i_pct": 0.596
+    "day_f_pct": -0.661,
+    "day_i_pct": 0.597
    },
    "market": {
     "kospi": {
@@ -606,17 +1012,17 @@
      "after3": -10.6,
      "after5": -1.4
     },
-    "above20_pct": 26,
-    "new_high60_n": 14
+    "above20_pct": 25,
+    "new_high60_n": 13
    },
    "sector": {
     "group": "반도체 기판·전자부품",
     "ia": "동반 상승",
-    "ia_up_share": 45,
-    "ia_median": 1.4,
-    "radar_rank": 26,
-    "radar_score": 49,
-    "radar_rank_5d_ago": 14,
+    "ia_up_share": 50,
+    "ia_median": 1.7,
+    "radar_rank": 40,
+    "radar_score": 28,
+    "radar_rank_5d_ago": 13,
     "radar_n": 48
    },
    "fund": {
@@ -637,7 +1043,7 @@
     "mae_all_pct": -29.8,
     "post_exit10_high_vs_buy": 6.0,
     "post_exit10_low_vs_exit": -23.7,
-    "now_vs_buy": -6.7
+    "now_vs_buy": -4.8
    },
    "record": {
     "qty": 24,
@@ -652,6 +1058,68 @@
    }
   },
   {
+   "decision": {},
+   "exit": {
+    "date": "2026-11-06",
+    "price": 463500,
+    "reason": "장초반 갭하락, 손절가 아래 손절",
+    "sells": [
+     {
+      "date": "2026-11-06",
+      "qty": 5,
+      "price": 463500,
+      "r": -1.89,
+      "pnl_won": -412500,
+      "reason": "장초반 갭하락, 손절가 아래 손절"
+     }
+    ],
+    "pnl_won": -412500,
+    "ret_pct": -15.1,
+    "day_chg": -7.0,
+    "x20": -13.8,
+    "x60": -12.7,
+    "vs_buy_pivot": -22.8,
+    "pivot_then": 600000,
+    "vs_hi60": -22.8,
+    "vol_ratio": 1.66,
+    "flow": {
+     "osc_p_prev": 41.7,
+     "osc_p_day": 48.3,
+     "osc_rising": false,
+     "f5_pct": -0.295,
+     "i5_pct": 0.147,
+     "p5_pct": 0.177,
+     "fi5_pct": -0.148,
+     "fi_buy_days5": 2,
+     "fi_streak": 0,
+     "day_f_pct": -0.066,
+     "day_i_pct": -0.061
+    },
+    "kospi": {
+     "close": 5059.69,
+     "x20": -11.4,
+     "x60": -21.4,
+     "x120": -28.1,
+     "light": "red",
+     "day_chg": -6.0,
+     "ret5": -11.7,
+     "ret20": -23.6,
+     "off_60d_high": -29.9,
+     "after1": -0.8,
+     "after3": 6.2,
+     "after5": 4.6
+    },
+    "post": {
+     "d5": 3.6,
+     "d20": null,
+     "high20_vs_exit": 10.5,
+     "low20_vs_exit": -17.9,
+     "back_above_buy": false,
+     "days_seen": 18
+    }
+   },
+   "mfe_day": 1,
+   "stops": [],
    "name": "삼성SDI",
    "code": "006400",
    "buy_date": "2026-11-04",
@@ -730,10 +1198,10 @@
     "osc_p_prev": 56.7,
     "osc_p_day": 48.3,
     "osc_rising": true,
-    "f5_pct": -0.695,
+    "f5_pct": -0.696,
     "i5_pct": 0.269,
     "p5_pct": 0.417,
-    "fi5_pct": -0.426,
+    "fi5_pct": -0.427,
     "fi_buy_days5": 2,
     "fi_streak": 0,
     "day_f_pct": 0.125,
@@ -768,17 +1236,17 @@
      "after3": -10.6,
      "after5": -1.4
     },
-    "above20_pct": 26,
-    "new_high60_n": 14
+    "above20_pct": 25,
+    "new_high60_n": 13
    },
    "sector": {
     "group": "2차전지",
     "ia": "동반 상승",
     "ia_up_share": 96,
     "ia_median": 7.3,
-    "radar_rank": 15,
-    "radar_score": 63,
-    "radar_rank_5d_ago": 32,
+    "radar_rank": 13,
+    "radar_score": 64,
+    "radar_rank_5d_ago": 34,
     "radar_n": 48
    },
    "fund": {
@@ -799,7 +1267,7 @@
     "mae_all_pct": -30.3,
     "post_exit10_high_vs_buy": -6.2,
     "post_exit10_low_vs_exit": -14.2,
-    "now_vs_buy": -10.4
+    "now_vs_buy": -14.6
    },
    "record": {
     "qty": 5,
@@ -814,6 +1282,68 @@
    }
   },
   {
+   "decision": {},
+   "exit": {
+    "date": "2026-11-18",
+    "price": 72400,
+    "reason": "손절가 도달, 매도",
+    "sells": [
+     {
+      "date": "2026-11-18",
+      "qty": 19,
+      "price": 72400,
+      "r": -1.0,
+      "pnl_won": -119700,
+      "reason": "손절가 도달, 매도"
+     }
+    ],
+    "pnl_won": -119700,
+    "ret_pct": -8.0,
+    "day_chg": 2.4,
+    "x20": -4.4,
+    "x60": 15.4,
+    "vs_buy_pivot": -21.1,
+    "pivot_then": null,
+    "vs_hi60": -21.9,
+    "vol_ratio": 1.39,
+    "flow": {
+     "osc_p_prev": 15.0,
+     "osc_p_day": 10.0,
+     "osc_rising": false,
+     "f5_pct": 0.34,
+     "i5_pct": 0.033,
+     "p5_pct": -0.422,
+     "fi5_pct": 0.373,
+     "fi_buy_days5": 2,
+     "fi_streak": 0,
+     "day_f_pct": -0.427,
+     "day_i_pct": 0.404
+    },
+    "kospi": {
+     "close": 5067.44,
+     "x20": -6.9,
+     "x60": -18.8,
+     "x120": -26.2,
+     "light": "red",
+     "day_chg": 2.0,
+     "ret5": -5.7,
+     "ret20": -11.7,
+     "off_60d_high": -29.3,
+     "after1": 1.4,
+     "after3": -7.1,
+     "after5": -7.3
+    },
+    "post": {
+     "d5": -29.4,
+     "d20": null,
+     "high20_vs_exit": 5.5,
+     "low20_vs_exit": -30.7,
+     "back_above_buy": false,
+     "days_seen": 10
+    }
+   },
+   "mfe_day": 2,
+   "stops": [],
    "name": "티에프이",
    "code": "425420",
    "buy_date": "2026-11-11",
@@ -888,14 +1418,14 @@
     "osc_p_prev": 51.7,
     "osc_p_day": 31.7,
     "osc_rising": false,
-    "f5_pct": 0.229,
-    "i5_pct": 0.353,
-    "p5_pct": -0.517,
-    "fi5_pct": 0.582,
+    "f5_pct": 0.228,
+    "i5_pct": 0.351,
+    "p5_pct": -0.514,
+    "fi5_pct": 0.579,
     "fi_buy_days5": 4,
     "fi_streak": 0,
-    "day_f_pct": -0.161,
-    "day_i_pct": 0.15
+    "day_f_pct": -0.16,
+    "day_i_pct": 0.149
    },
    "market": {
     "kospi": {
@@ -926,7 +1456,7 @@
      "after3": -5.6,
      "after5": -6.0
     },
-    "above20_pct": 37,
+    "above20_pct": 36,
     "new_high60_n": 17
    },
    "sector": {
@@ -936,7 +1466,7 @@
     "ia_median": 17.5,
     "radar_rank": 27,
     "radar_score": 44,
-    "radar_rank_5d_ago": 27,
+    "radar_rank_5d_ago": 25,
     "radar_n": 48
    },
    "fund": {
@@ -957,7 +1487,7 @@
     "mae_all_pct": -36.2,
     "post_exit10_high_vs_buy": -2.9,
     "post_exit10_low_vs_exit": -30.7,
-    "now_vs_buy": -25.4
+    "now_vs_buy": -25.0
    },
    "record": {
     "qty": 19,
@@ -972,6 +1502,68 @@
    }
   },
   {
+   "decision": {},
+   "exit": {
+    "date": "2026-11-13",
+    "price": 178300,
+    "reason": "1R(처음 손절가) 도달, 장중 매도",
+    "sells": [
+     {
+      "date": "2026-11-13",
+      "qty": 7,
+      "price": 178300,
+      "r": -1.01,
+      "pnl_won": -109200,
+      "reason": "1R(처음 손절가) 도달, 장중 매도"
+     }
+    ],
+    "pnl_won": -109200,
+    "ret_pct": -8.0,
+    "day_chg": -4.0,
+    "x20": -0.7,
+    "x60": -9.0,
+    "vs_buy_pivot": -24.1,
+    "pivot_then": 235000,
+    "vs_hi60": -24.1,
+    "vol_ratio": 2.23,
+    "flow": {
+     "osc_p_prev": 100.0,
+     "osc_p_day": 90.0,
+     "osc_rising": true,
+     "f5_pct": 0.251,
+     "i5_pct": 0.284,
+     "p5_pct": -0.52,
+     "fi5_pct": 0.535,
+     "fi_buy_days5": 4,
+     "fi_streak": 0,
+     "day_f_pct": -0.037,
+     "day_i_pct": -0.219
+    },
+    "kospi": {
+     "close": 5290.53,
+     "x20": -4.5,
+     "x60": -16.4,
+     "x120": -23.7,
+     "light": "red",
+     "day_chg": -1.0,
+     "ret5": 4.6,
+     "ret20": -6.7,
+     "off_60d_high": -26.7,
+     "after1": -3.6,
+     "after3": -4.2,
+     "after5": -7.9
+    },
+    "post": {
+     "d5": -9.8,
+     "d20": null,
+     "high20_vs_exit": 0.0,
+     "low20_vs_exit": -18.7,
+     "back_above_buy": false,
+     "days_seen": 13
+    }
+   },
+   "mfe_day": 1,
+   "stops": [],
    "name": "NAVER",
    "code": "035420",
    "buy_date": "2026-11-11",
@@ -1026,7 +1618,7 @@
      "RS",
      "1stage 상승"
     ],
-    "rs": 54,
+    "rs": 55,
     "zone_low": 193600,
     "zone_top": 221200,
     "buy_vs_zone_top": -12.3,
@@ -1050,9 +1642,9 @@
     "osc_p_day": 100.0,
     "osc_rising": true,
     "f5_pct": 0.566,
-    "i5_pct": 0.562,
-    "p5_pct": -1.1,
-    "fi5_pct": 1.128,
+    "i5_pct": 0.563,
+    "p5_pct": -1.101,
+    "fi5_pct": 1.129,
     "fi_buy_days5": 4,
     "fi_streak": 4,
     "day_f_pct": 0.03,
@@ -1087,7 +1679,7 @@
      "after3": -5.6,
      "after5": -6.0
     },
-    "above20_pct": 37,
+    "above20_pct": 36,
     "new_high60_n": 17
    },
    "sector": {
@@ -1118,7 +1710,7 @@
     "mae_all_pct": -25.3,
     "post_exit10_high_vs_buy": -8.0,
     "post_exit10_low_vs_exit": -18.7,
-    "now_vs_buy": -15.1
+    "now_vs_buy": -14.5
    },
    "record": {
     "qty": 7,
@@ -1133,6 +1725,72 @@
    }
   },
   {
+   "decision": {
+    "theme": null,
+    "thesis": "실적 호조와 목표가 상향 리포트 이후, 주요 매물대를 뚫는 모습에 매수 (사용자 설명)",
+    "invalid": null
+   },
+   "exit": {
+    "date": "2026-12-02",
+    "price": 49050,
+    "reason": "교체매매: 보유 종목 중 상대적으로 힘이 약하고 주도 섹터가 아니라 판단",
+    "sells": [
+     {
+      "date": "2026-12-02",
+      "qty": 22,
+      "price": 49050,
+      "r": 1.11,
+      "pnl_won": 88000,
+      "reason": "교체매매: 보유 종목 중 상대적으로 힘이 약하고 주도 섹터가 아니라 판단"
+     }
+    ],
+    "pnl_won": 88000,
+    "ret_pct": 8.9,
+    "day_chg": -0.1,
+    "x20": 9.1,
+    "x60": 20.5,
+    "vs_buy_pivot": 11.5,
+    "pivot_then": 54900,
+    "vs_hi60": -10.7,
+    "vol_ratio": 0.35,
+    "flow": {
+     "osc_p_prev": 85.0,
+     "osc_p_day": 85.0,
+     "osc_rising": true,
+     "f5_pct": -0.305,
+     "i5_pct": 1.361,
+     "p5_pct": -1.087,
+     "fi5_pct": 1.056,
+     "fi_buy_days5": 4,
+     "fi_streak": 0,
+     "day_f_pct": null,
+     "day_i_pct": null
+    },
+    "kospi": {
+     "close": 5335.01,
+     "x20": 4.9,
+     "x60": -10.3,
+     "x120": -19.1,
+     "light": "yellow",
+     "day_chg": 1.0,
+     "ret5": 13.6,
+     "ret20": -6.1,
+     "off_60d_high": -25.6,
+     "after1": null,
+     "after3": null,
+     "after5": null
+    },
+    "post": {
+     "d5": null,
+     "d20": null,
+     "high20_vs_exit": null,
+     "low20_vs_exit": null,
+     "back_above_buy": null,
+     "days_seen": 0
+    }
+   },
+   "mfe_day": 4,
+   "stops": [],
    "name": "JYP Ent.",
    "code": "035900",
    "buy_date": "2026-11-12",
@@ -1140,11 +1798,11 @@
    "seed": false,
    "note": null,
    "result": {
-    "status": "보유 중",
+    "status": "끝남",
     "r": 1.11,
     "win": true,
-    "exit_date": null,
-    "hold_days": 13
+    "exit_date": "2026-12-02",
+    "hold_days": 14
    },
    "price": {
     "buy": 45050,
@@ -1215,11 +1873,11 @@
     "osc_rising": true,
     "f5_pct": 0.338,
     "i5_pct": 0.153,
-    "p5_pct": -0.466,
+    "p5_pct": -0.465,
     "fi5_pct": 0.491,
     "fi_buy_days5": 3,
     "fi_streak": 0,
-    "day_f_pct": 0.372,
+    "day_f_pct": 0.371,
     "day_i_pct": 0.11
    },
    "market": {
@@ -1251,7 +1909,7 @@
      "after3": -6.7,
      "after5": -1.7
     },
-    "above20_pct": 30,
+    "above20_pct": 29,
     "new_high60_n": 18
    },
    "sector": {
@@ -1260,8 +1918,8 @@
     "ia_up_share": 100,
     "ia_median": 4.3,
     "radar_rank": 2,
-    "radar_score": 93,
-    "radar_rank_5d_ago": 5,
+    "radar_score": 92,
+    "radar_rank_5d_ago": 4,
     "radar_n": 48
    },
    "fund": {
@@ -1282,7 +1940,7 @@
     "mae_all_pct": -5.9,
     "post_exit10_high_vs_buy": null,
     "post_exit10_low_vs_exit": null,
-    "now_vs_buy": 8.9
+    "now_vs_buy": 9.0
    },
    "record": {
     "qty": 22,
@@ -1300,6 +1958,72 @@
    }
   },
   {
+   "decision": {
+    "theme": "반도체장비",
+    "thesis": "기준가 돌파",
+    "invalid": "기준가 하향 돌파, 또는 매수가 대비 -8% 이상 하락"
+   },
+   "exit": {
+    "date": "2026-11-20",
+    "price": 32450,
+    "reason": "손절가 근처 체결 (키움 체결통보)",
+    "sells": [
+     {
+      "date": "2026-11-20",
+      "qty": 28,
+      "price": 32450,
+      "r": -1.01,
+      "pnl_won": -79800,
+      "reason": "손절가 근처 체결 (키움 체결통보)"
+     }
+    ],
+    "pnl_won": -79800,
+    "ret_pct": -8.1,
+    "day_chg": -12.4,
+    "x20": 10.1,
+    "x60": 26.4,
+    "vs_buy_pivot": -5.9,
+    "pivot_then": 37300,
+    "vs_hi60": -11.7,
+    "vol_ratio": 1.26,
+    "flow": {
+     "osc_p_prev": 66.7,
+     "osc_p_day": 45.0,
+     "osc_rising": true,
+     "f5_pct": -0.627,
+     "i5_pct": 1.069,
+     "p5_pct": -0.485,
+     "fi5_pct": 0.442,
+     "fi_buy_days5": 3,
+     "fi_streak": 0,
+     "day_f_pct": -0.175,
+     "day_i_pct": -0.207
+    },
+    "kospi": {
+     "close": 4869.96,
+     "x20": -9.7,
+     "x60": -21.2,
+     "x120": -28.6,
+     "light": "red",
+     "day_chg": -5.2,
+     "ret5": -7.9,
+     "ret20": -12.3,
+     "off_60d_high": -32.1,
+     "after1": -3.3,
+     "after3": -3.5,
+     "after5": 0.9
+    },
+    "post": {
+     "d5": -10.8,
+     "d20": null,
+     "high20_vs_exit": 13.6,
+     "low20_vs_exit": -17.9,
+     "back_above_buy": false,
+     "days_seen": 8
+    }
+   },
+   "mfe_day": 1,
+   "stops": [],
    "name": "원익홀딩스",
    "code": "030530",
    "buy_date": "2026-11-18",
@@ -1377,14 +2101,14 @@
     "osc_p_prev": 38.3,
     "osc_p_day": 58.3,
     "osc_rising": true,
-    "f5_pct": -0.32,
-    "i5_pct": 0.865,
-    "p5_pct": -0.527,
-    "fi5_pct": 0.545,
+    "f5_pct": -0.321,
+    "i5_pct": 0.867,
+    "p5_pct": -0.529,
+    "fi5_pct": 0.546,
     "fi_buy_days5": 4,
     "fi_streak": 1,
-    "day_f_pct": 0.451,
-    "day_i_pct": 0.393
+    "day_f_pct": 0.452,
+    "day_i_pct": 0.395
    },
    "market": {
     "kospi": {
@@ -1421,11 +2145,11 @@
    "sector": {
     "group": "반도체 장비",
     "ia": "동반 상승",
-    "ia_up_share": 87,
-    "ia_median": 4.4,
+    "ia_up_share": 86,
+    "ia_median": 4.8,
     "radar_rank": 31,
-    "radar_score": 44,
-    "radar_rank_5d_ago": 32,
+    "radar_score": 42,
+    "radar_rank_5d_ago": 36,
     "radar_n": 48
    },
    "fund": null,
@@ -1433,7 +2157,7 @@
     "d1": -1.0,
     "d3": -7.5,
     "d5": -23.7,
-    "d10": null,
+    "d10": -8.9,
     "excess5_vs_kospi": -16.4,
     "mfe_hold_pct": 0.6,
     "mae_hold_pct": -14.3,
@@ -1442,7 +2166,7 @@
     "mae_all_pct": -24.5,
     "post_exit10_high_vs_buy": 4.4,
     "post_exit10_low_vs_exit": -17.9,
-    "now_vs_buy": -4.8
+    "now_vs_buy": -8.9
    },
    "record": {
     "qty": 28,
@@ -1459,6 +2183,72 @@
    }
   },
   {
+   "decision": {
+    "theme": "한한령 해제·관광객",
+    "thesis": "엔저 속 화장품 실적 개선 기대, 기준가 통과",
+    "invalid": "-1R(손절가 24,288원) 도달 시 깨짐"
+   },
+   "exit": {
+    "date": "2026-11-26",
+    "price": 24250,
+    "reason": "체결통보(키움), 손절가 근처 체결",
+    "sells": [
+     {
+      "date": "2026-11-26",
+      "qty": 37,
+      "price": 24250,
+      "r": -1.02,
+      "pnl_won": -79550,
+      "reason": "체결통보(키움), 손절가 근처 체결"
+     }
+    ],
+    "pnl_won": -79550,
+    "ret_pct": -8.1,
+    "day_chg": 4.0,
+    "x20": -0.7,
+    "x60": 5.7,
+    "vs_buy_pivot": -6.9,
+    "pivot_then": 31250,
+    "vs_hi60": -9.5,
+    "vol_ratio": 1.0,
+    "flow": {
+     "osc_p_prev": 56.7,
+     "osc_p_day": 31.7,
+     "osc_rising": false,
+     "f5_pct": 0.4,
+     "i5_pct": 0.242,
+     "p5_pct": -0.572,
+     "fi5_pct": 0.642,
+     "fi_buy_days5": 4,
+     "fi_streak": 3,
+     "day_f_pct": 0.263,
+     "day_i_pct": -0.214
+    },
+    "kospi": {
+     "close": 4711.21,
+     "x20": -9.3,
+     "x60": -22.1,
+     "x120": -29.6,
+     "light": "red",
+     "day_chg": 0.3,
+     "ret5": -8.3,
+     "ret20": -20.7,
+     "off_60d_high": -34.3,
+     "after1": 4.3,
+     "after3": 12.2,
+     "after5": null
+    },
+    "post": {
+     "d5": null,
+     "d20": null,
+     "high20_vs_exit": 10.1,
+     "low20_vs_exit": 3.3,
+     "back_above_buy": true,
+     "days_seen": 4
+    }
+   },
+   "mfe_day": 4,
+   "stops": [],
    "name": "동국제약",
    "code": "086450",
    "buy_date": "2026-11-19",
@@ -1536,12 +2326,12 @@
     "osc_p_day": 68.3,
     "osc_rising": true,
     "f5_pct": 0.159,
-    "i5_pct": 0.651,
-    "p5_pct": -0.829,
-    "fi5_pct": 0.81,
+    "i5_pct": 0.65,
+    "p5_pct": -0.827,
+    "fi5_pct": 0.809,
     "fi_buy_days5": 4,
     "fi_streak": 4,
-    "day_f_pct": 0.234,
+    "day_f_pct": 0.233,
     "day_i_pct": 0.142
    },
    "market": {
@@ -1581,8 +2371,8 @@
     "ia": "동반 상승",
     "ia_up_share": 45,
     "ia_median": 1.8,
-    "radar_rank": 20,
-    "radar_score": 54,
+    "radar_rank": 21,
+    "radar_score": 53,
     "radar_rank_5d_ago": 9,
     "radar_n": 48
    },
@@ -1600,11 +2390,11 @@
     "mfe_hold_pct": 0.9,
     "mae_hold_pct": -8.3,
     "mfe_hold_r": 0.12,
-    "mfe_all_pct": 0.9,
+    "mfe_all_pct": 1.1,
     "mae_all_pct": -8.3,
-    "post_exit10_high_vs_buy": 0.9,
+    "post_exit10_high_vs_buy": 1.1,
     "post_exit10_low_vs_exit": 3.3,
-    "now_vs_buy": -2.8
+    "now_vs_buy": 0.4
    },
    "record": {
     "qty": 37,
@@ -1621,6 +2411,14 @@
    }
   },
   {
+   "decision": {
+    "theme": null,
+    "thesis": null,
+    "invalid": null
+   },
+   "exit": null,
+   "mfe_day": 3,
+   "stops": [],
    "name": "코스맥스",
    "code": "192820",
    "buy_date": "2026-11-23",
@@ -1629,10 +2427,10 @@
    "note": null,
    "result": {
     "status": "보유 중",
-    "r": 1.4,
+    "r": 1.93,
     "win": true,
     "exit_date": null,
-    "hold_days": 6
+    "hold_days": 7
    },
    "price": {
     "buy": 285500,
@@ -1745,7 +2543,7 @@
     "ia_median": -1.4,
     "radar_rank": 4,
     "radar_score": 85,
-    "radar_rank_5d_ago": 25,
+    "radar_rank_5d_ago": 28,
     "radar_n": 48
    },
    "fund": {
@@ -1766,7 +2564,7 @@
     "mae_all_pct": -4.2,
     "post_exit10_high_vs_buy": null,
     "post_exit10_low_vs_exit": null,
-    "now_vs_buy": 11.2
+    "now_vs_buy": 15.4
    },
    "record": {
     "qty": 3,
@@ -1784,6 +2582,72 @@
    }
   },
   {
+   "decision": {
+    "theme": null,
+    "thesis": null,
+    "invalid": null
+   },
+   "exit": {
+    "date": "2026-11-25",
+    "price": 166200,
+    "reason": "체결통보(키움), 손절가 근처 체결",
+    "sells": [
+     {
+      "date": "2026-11-25",
+      "qty": 5,
+      "price": 166200,
+      "r": -1.0,
+      "pnl_won": -72500,
+      "reason": "체결통보(키움), 손절가 근처 체결"
+     }
+    ],
+    "pnl_won": -72500,
+    "ret_pct": -8.0,
+    "day_chg": -8.7,
+    "x20": -18.8,
+    "x60": -29.7,
+    "vs_buy_pivot": -33.3,
+    "pivot_then": 249000,
+    "vs_hi60": -42.0,
+    "vol_ratio": 1.23,
+    "flow": {
+     "osc_p_prev": 33.3,
+     "osc_p_day": 33.3,
+     "osc_rising": false,
+     "f5_pct": -0.024,
+     "i5_pct": 0.014,
+     "p5_pct": 0.007,
+     "fi5_pct": -0.01,
+     "fi_buy_days5": 3,
+     "fi_streak": 2,
+     "day_f_pct": -0.099,
+     "day_i_pct": -0.016
+    },
+    "kospi": {
+     "close": 4697.51,
+     "x20": -10.6,
+     "x60": -22.8,
+     "x120": -30.2,
+     "light": "red",
+     "day_chg": -6.2,
+     "ret5": -7.3,
+     "ret20": -21.9,
+     "off_60d_high": -34.5,
+     "after1": 0.3,
+     "after3": 11.1,
+     "after5": 13.6
+    },
+    "post": {
+     "d5": 17.3,
+     "d20": null,
+     "high20_vs_exit": 21.8,
+     "low20_vs_exit": 1.7,
+     "back_above_buy": true,
+     "days_seen": 5
+    }
+   },
+   "mfe_day": 1,
+   "stops": [],
    "name": "삼성전자",
    "code": "005930",
    "buy_date": "2026-11-23",
@@ -1863,8 +2727,8 @@
     "osc_p_prev": 43.3,
     "osc_p_day": 33.3,
     "osc_rising": false,
-    "f5_pct": -0.159,
-    "i5_pct": 0.012,
+    "f5_pct": -0.16,
+    "i5_pct": 0.013,
     "p5_pct": 0.141,
     "fi5_pct": -0.147,
     "fi_buy_days5": 1,
@@ -1909,8 +2773,8 @@
     "ia": "나 홀로",
     "ia_up_share": 0,
     "ia_median": 0.5,
-    "radar_rank": 42,
-    "radar_score": 21,
+    "radar_rank": 40,
+    "radar_score": 23,
     "radar_rank_5d_ago": 48,
     "radar_n": 48
    },
@@ -1928,11 +2792,11 @@
     "mfe_hold_pct": 7.2,
     "mae_hold_pct": -8.1,
     "mfe_hold_r": 0.9,
-    "mfe_all_pct": 8.7,
+    "mfe_all_pct": 12.1,
     "mae_all_pct": -8.1,
-    "post_exit10_high_vs_buy": 8.7,
+    "post_exit10_high_vs_buy": 12.1,
     "post_exit10_low_vs_exit": 1.7,
-    "now_vs_buy": 8.7
+    "now_vs_buy": 7.9
    },
    "record": {
     "qty": 5,
@@ -1950,6 +2814,14 @@
    }
   },
   {
+   "decision": {
+    "theme": null,
+    "thesis": null,
+    "invalid": null
+   },
+   "exit": null,
+   "mfe_day": 7,
+   "stops": [],
    "name": "심텍",
    "code": "222800",
    "buy_date": "2026-11-23",
@@ -1958,10 +2830,10 @@
    "note": null,
    "result": {
     "status": "보유 중",
-    "r": 1.37,
+    "r": 1.66,
     "win": true,
     "exit_date": null,
-    "hold_days": 6
+    "hold_days": 7
    },
    "price": {
     "buy": 104600,
@@ -2071,11 +2943,11 @@
    "sector": {
     "group": "반도체 기판·전자부품",
     "ia": "동반 상승",
-    "ia_up_share": 64,
-    "ia_median": 3.3,
-    "radar_rank": 25,
-    "radar_score": 49,
-    "radar_rank_5d_ago": 12,
+    "ia_up_share": 70,
+    "ia_median": 3.6,
+    "radar_rank": 17,
+    "radar_score": 58,
+    "radar_rank_5d_ago": 10,
     "radar_n": 48
    },
    "fund": {
@@ -2089,14 +2961,14 @@
     "d5": 7.3,
     "d10": null,
     "excess5_vs_kospi": -3.6,
-    "mfe_hold_pct": 11.8,
+    "mfe_hold_pct": 19.4,
     "mae_hold_pct": -6.8,
-    "mfe_hold_r": 1.47,
-    "mfe_all_pct": 11.8,
+    "mfe_hold_r": 2.43,
+    "mfe_all_pct": 19.4,
     "mae_all_pct": -6.8,
     "post_exit10_high_vs_buy": null,
     "post_exit10_low_vs_exit": null,
-    "now_vs_buy": 11.0
+    "now_vs_buy": 13.3
    },
    "record": {
     "qty": 9,
@@ -2115,6 +2987,14 @@
    }
   },
   {
+   "decision": {
+    "theme": "로봇 (휴머노이드·삼성 로봇 기대)",
+    "thesis": "CES 기대감·삼성 휴머노이드 기대로 로봇 테마 동반 상승, 거래량 동반 기준가·매물대 돌파",
+    "invalid": "-1R(손절가 57,960원) 도달 시 깨짐 (3R 도달 시 익절 검토)"
+   },
+   "exit": null,
+   "mfe_day": 4,
+   "stops": [],
    "name": "삼현",
    "code": "437730",
    "buy_date": "2026-11-24",
@@ -2123,10 +3003,10 @@
    "note": null,
    "result": {
     "status": "보유 중",
-    "r": 1.37,
+    "r": 0.97,
     "win": true,
     "exit_date": null,
-    "hold_days": 5
+    "hold_days": 6
    },
    "price": {
     "buy": 63000,
@@ -2190,9 +3070,9 @@
     "osc_p_day": 98.3,
     "osc_rising": true,
     "f5_pct": -0.469,
-    "i5_pct": 1.879,
+    "i5_pct": 1.878,
     "p5_pct": -1.422,
-    "fi5_pct": 1.41,
+    "fi5_pct": 1.409,
     "fi_buy_days5": 2,
     "fi_streak": 1,
     "day_f_pct": 0.188,
@@ -2211,7 +3091,7 @@
      "off_60d_high": -30.2,
      "after1": -6.2,
      "after3": -1.8,
-     "after5": 7.3
+     "after5": 5.6
     },
     "kosdaq": {
      "close": 665.88,
@@ -2225,7 +3105,7 @@
      "off_60d_high": -27.8,
      "after1": -2.3,
      "after3": 6.5,
-     "after5": 11.9
+     "after5": 9.9
     },
     "above20_pct": 24,
     "new_high60_n": 10
@@ -2237,7 +3117,7 @@
     "ia_median": 8.2,
     "radar_rank": 5,
     "radar_score": 82,
-    "radar_rank_5d_ago": 38,
+    "radar_rank_5d_ago": 37,
     "radar_n": 48
    },
    "fund": {
@@ -2248,9 +3128,9 @@
    "after": {
     "d1": -7.3,
     "d3": -3.8,
-    "d5": 11.0,
+    "d5": 10.0,
     "d10": null,
-    "excess5_vs_kospi": 3.7,
+    "excess5_vs_kospi": 4.4,
     "mfe_hold_pct": 18.7,
     "mae_hold_pct": -7.8,
     "mfe_hold_r": 2.34,
@@ -2258,7 +3138,7 @@
     "mae_all_pct": -7.8,
     "post_exit10_high_vs_buy": null,
     "post_exit10_low_vs_exit": null,
-    "now_vs_buy": 11.0
+    "now_vs_buy": 7.8
    },
    "record": {
     "qty": 15,
@@ -2275,6 +3155,14 @@
    }
   },
   {
+   "decision": {
+    "theme": "로봇 (CES·삼성 휴머노이드 기대)",
+    "thesis": "로봇 테마 기대감, 매물대 돌파",
+    "invalid": null
+   },
+   "exit": null,
+   "mfe_day": 2,
+   "stops": [],
    "name": "레인보우로보틱스",
    "code": "277810",
    "buy_date": "2026-11-28",
@@ -2283,10 +3171,10 @@
    "note": "기록일이 휴장일 — 직전 거래일 봉으로 계산",
    "result": {
     "status": "보유 중",
-    "r": 1.49,
+    "r": 0.97,
     "win": true,
     "exit_date": null,
-    "hold_days": 2
+    "hold_days": 3
    },
    "price": {
     "buy": 528000,
@@ -2353,14 +3241,14 @@
     "osc_p_prev": 100.0,
     "osc_p_day": 100.0,
     "osc_rising": true,
-    "f5_pct": -0.638,
-    "i5_pct": 1.134,
-    "p5_pct": -0.48,
-    "fi5_pct": 0.496,
+    "f5_pct": -0.639,
+    "i5_pct": 1.136,
+    "p5_pct": -0.481,
+    "fi5_pct": 0.497,
     "fi_buy_days5": 2,
     "fi_streak": 1,
     "day_f_pct": 0.054,
-    "day_i_pct": 0.342
+    "day_i_pct": 0.343
    },
    "market": {
     "kospi": {
@@ -2374,7 +3262,7 @@
      "ret20": -14.2,
      "off_60d_high": -31.5,
      "after1": 6.2,
-     "after3": null,
+     "after3": 8.5,
      "after5": null
     },
     "kosdaq": {
@@ -2388,7 +3276,7 @@
      "ret20": -2.1,
      "off_60d_high": -23.1,
      "after1": 3.9,
-     "after3": null,
+     "after3": 3.6,
      "after5": null
     },
     "above20_pct": 54,
@@ -2401,7 +3289,7 @@
     "ia_median": 6.6,
     "radar_rank": 4,
     "radar_score": 88,
-    "radar_rank_5d_ago": 33,
+    "radar_rank_5d_ago": 32,
     "radar_n": 48
    },
    "fund": {
@@ -2411,18 +3299,18 @@
    },
    "after": {
     "d1": 9.3,
-    "d3": null,
+    "d3": 7.8,
     "d5": null,
     "d10": null,
     "excess5_vs_kospi": null,
-    "mfe_hold_pct": 12.9,
+    "mfe_hold_pct": 13.6,
     "mae_hold_pct": 0.0,
-    "mfe_hold_r": 1.61,
-    "mfe_all_pct": 12.9,
+    "mfe_hold_r": 1.7,
+    "mfe_all_pct": 13.6,
     "mae_all_pct": 0.0,
     "post_exit10_high_vs_buy": null,
     "post_exit10_low_vs_exit": null,
-    "now_vs_buy": 11.9
+    "now_vs_buy": 7.8
    },
    "record": {
     "qty": 2,
@@ -2440,6 +3328,14 @@
    }
   },
   {
+   "decision": {
+    "theme": "바이오 (중국 규제 테마)",
+    "thesis": "중국 규제 테마 상승, 기준가 돌파. 12월 금리 인상(0.25%p) 가능성 부각으로 주목",
+    "invalid": null
+   },
+   "exit": null,
+   "mfe_day": 2,
+   "stops": [],
    "name": "셀트리온",
    "code": "068270",
    "buy_date": "2026-11-28",
@@ -2448,10 +3344,10 @@
    "note": "기록일이 휴장일 — 직전 거래일 봉으로 계산",
    "result": {
     "status": "보유 중",
-    "r": -0.03,
-    "win": false,
+    "r": 0.03,
+    "win": true,
     "exit_date": null,
-    "hold_days": 2
+    "hold_days": 3
    },
    "price": {
     "buy": 221000,
@@ -2539,7 +3435,7 @@
      "ret20": -14.2,
      "off_60d_high": -31.5,
      "after1": 6.2,
-     "after3": null,
+     "after3": 8.5,
      "after5": null
     },
     "kosdaq": {
@@ -2553,7 +3449,7 @@
      "ret20": -2.1,
      "off_60d_high": -23.1,
      "after1": 3.9,
-     "after3": null,
+     "after3": 3.6,
      "after5": null
     },
     "above20_pct": 54,
@@ -2564,9 +3460,9 @@
     "ia": "동반 상승",
     "ia_up_share": 88,
     "ia_median": 6.2,
-    "radar_rank": 6,
+    "radar_rank": 5,
     "radar_score": 84,
-    "radar_rank_5d_ago": 13,
+    "radar_rank_5d_ago": 14,
     "radar_n": 48
    },
    "fund": {
@@ -2576,7 +3472,7 @@
    },
    "after": {
     "d1": 0.5,
-    "d3": null,
+    "d3": 0.2,
     "d5": null,
     "d10": null,
     "excess5_vs_kospi": null,
@@ -2587,7 +3483,7 @@
     "mae_all_pct": -1.8,
     "post_exit10_high_vs_buy": null,
     "post_exit10_low_vs_exit": null,
-    "now_vs_buy": -0.2
+    "now_vs_buy": 0.2
    },
    "record": {
     "qty": 4,
@@ -2600,6 +3496,347 @@
     "same_day_buys": 2,
     "tags": [
      "근거 없음",
+     "🔴 국면 진입"
+    ]
+   }
+  },
+  {
+   "decision": {
+    "theme": "연료전지 (블룸에너지·스페이스X 납품 소식)",
+    "thesis": "블룸에너지 스페이스X 납품 계약으로 연료전지 대장주 동반 상승, 매물대 강한 돌파·전고점 터치·이평선 수렴. 시장 상승이 쉴 때 비반도체주 상승 가능성",
+    "invalid": "-1R(손절가 111,780원) 도달 시 깨짐 (3R 도달 시 익절 검토)"
+   },
+   "exit": null,
+   "mfe_day": 1,
+   "stops": [],
+   "name": "비나텍",
+   "code": "126340",
+   "buy_date": "2026-12-01",
+   "bar_date": "20261201",
+   "seed": false,
+   "note": null,
+   "result": {
+    "status": "보유 중",
+    "r": 0.32,
+    "win": true,
+    "exit_date": null,
+    "hold_days": 1
+   },
+   "price": {
+    "buy": 121500,
+    "close": 123400.0,
+    "day_chg": 28.3,
+    "gap": 26.8,
+    "buy_pos_in_range": 83,
+    "dcr": 98,
+    "x5": 32.9,
+    "x10": 36.6,
+    "x20": 37.7,
+    "x60": 42.3,
+    "x120": 49.3,
+    "ma20_slope5": -2.9,
+    "ma60_slope10": 5.0,
+    "aligned_day": true,
+    "aligned_week": true,
+    "above_ma_n": 5,
+    "pre5": 8.3,
+    "pre20": 1.6,
+    "pre60": 58.7,
+    "off_52w_high": -40.6,
+    "from_52w_low": 181.2,
+    "atr14_pct": 8.9,
+    "stop_in_atr": 0.9
+   },
+   "levels": {
+    "pivot": 121500,
+    "buy_vs_pivot": 0.0,
+    "close_vs_pivot": 1.6,
+    "base_days": 27,
+    "base_depth": 45.6,
+    "giveback": 71,
+    "stage1": 181,
+    "no_base": false,
+    "setups": [],
+    "gate_miss": [],
+    "rs": 96,
+    "zone_low": 75460,
+    "zone_top": 91590,
+    "buy_vs_zone_top": 32.7,
+    "zone_pos": "위",
+    "buy_vs_hi60": 0.0,
+    "close_over_hi60": true,
+    "buy_vs_hi200": -40.6,
+    "close_over_hi250": false,
+    "signal": "돌파(조건 미달)",
+    "events": [
+     "돌파",
+     "H"
+    ]
+   },
+   "volume": {
+    "ratio": 4.57,
+    "value_eok": 1137,
+    "value20_eok": 206,
+    "dryup": 0.68,
+    "pre5_ratio": 0.69
+   },
+   "flow": {
+    "osc_p_prev": 93.3,
+    "osc_p_day": 90.0,
+    "osc_rising": true,
+    "f5_pct": -1.251,
+    "i5_pct": 1.247,
+    "p5_pct": -0.035,
+    "fi5_pct": -0.004,
+    "fi_buy_days5": 2,
+    "fi_streak": 0,
+    "day_f_pct": 0.07,
+    "day_i_pct": 0.577
+   },
+   "market": {
+    "kospi": {
+     "close": 5284.58,
+     "x20": 3.5,
+     "x60": -11.4,
+     "x120": -20.1,
+     "light": "yellow",
+     "day_chg": 1.2,
+     "ret5": 5.6,
+     "ret20": -6.4,
+     "off_60d_high": -26.3,
+     "after1": 1.0,
+     "after3": null,
+     "after5": null
+    },
+    "kosdaq": {
+     "close": 731.72,
+     "x20": 8.1,
+     "x60": -4.6,
+     "x120": -9.2,
+     "light": "yellow",
+     "day_chg": -0.7,
+     "ret5": 9.9,
+     "ret20": 3.9,
+     "off_60d_high": -20.6,
+     "after1": 0.4,
+     "after3": null,
+     "after5": null
+    },
+    "above20_pct": 73,
+    "new_high60_n": 40
+   },
+   "sector": {
+    "group": "전력기기",
+    "ia": "동반 상승",
+    "ia_up_share": 69,
+    "ia_median": 4.2,
+    "radar_rank": 14,
+    "radar_score": 65,
+    "radar_rank_5d_ago": 35,
+    "radar_n": 48
+   },
+   "fund": {
+    "op_m1": -16.7,
+    "op_m3": -48.9,
+    "eps_growth": null
+   },
+   "after": {
+    "d1": 2.6,
+    "d3": null,
+    "d5": null,
+    "d10": null,
+    "excess5_vs_kospi": null,
+    "mfe_hold_pct": 12.4,
+    "mae_hold_pct": 0.0,
+    "mfe_hold_r": 1.55,
+    "mfe_all_pct": 12.4,
+    "mae_all_pct": 0.0,
+    "post_exit10_high_vs_buy": null,
+    "post_exit10_low_vs_exit": null,
+    "now_vs_buy": 2.6
+   },
+   "record": {
+    "qty": 8,
+    "stop": 111780,
+    "risk_won": 77760,
+    "risk_pct": 0.53,
+    "has_theme": true,
+    "has_thesis": true,
+    "has_invalid": true,
+    "same_day_buys": 1,
+    "tags": [
+     "🔴 국면 진입"
+    ]
+   }
+  },
+  {
+   "decision": {
+    "theme": "반도체 (바닥 반등)",
+    "thesis": "바닥을 찍고 전저점을 돌파하는 흐름. 자사주 매입·반도체 바닥론 등 우호적 시황",
+    "invalid": "-1R(손절가 1,198,760원) 도달 시 깨짐 (3R 도달 시 익절 검토)"
+   },
+   "exit": null,
+   "mfe_day": null,
+   "stops": [],
+   "name": "SK하이닉스",
+   "code": "000660",
+   "buy_date": "2026-12-02",
+   "bar_date": "20261202",
+   "seed": false,
+   "note": null,
+   "result": {
+    "status": "보유 중",
+    "r": -0.15,
+    "win": false,
+    "exit_date": null,
+    "hold_days": 0
+   },
+   "price": {
+    "buy": 1303000,
+    "close": 1287000.0,
+    "day_chg": 0.1,
+    "gap": 1.4,
+    "buy_pos_in_range": 37,
+    "dcr": 2,
+    "x5": 14.0,
+    "x10": 14.5,
+    "x20": 10.7,
+    "x60": -10.8,
+    "x120": -24.0,
+    "ma20_slope5": -6.3,
+    "ma60_slope10": -5.8,
+    "aligned_day": false,
+    "aligned_week": false,
+    "above_ma_n": 3,
+    "pre5": 15.5,
+    "pre20": -9.1,
+    "pre60": -20.3,
+    "off_52w_high": -56.4,
+    "from_52w_low": 160.1,
+    "atr14_pct": 7.3,
+    "stop_in_atr": 1.1
+   },
+   "levels": {
+    "pivot": 1587000,
+    "buy_vs_pivot": -17.9,
+    "close_vs_pivot": -18.9,
+    "base_days": 23,
+    "base_depth": 36.8,
+    "giveback": 52,
+    "stage1": 239,
+    "no_base": false,
+    "setups": [
+     "A"
+    ],
+    "gate_miss": [
+     "정배열(일봉)",
+     "정배열(주봉)",
+     "고점 위치"
+    ],
+    "rs": 75,
+    "zone_low": 1669400,
+    "zone_top": 1889000,
+    "buy_vs_zone_top": -31.0,
+    "zone_pos": "아래",
+    "buy_vs_hi60": -32.7,
+    "close_over_hi60": false,
+    "buy_vs_hi200": -56.4,
+    "close_over_hi250": false,
+    "signal": "없음",
+    "events": []
+   },
+   "volume": {
+    "ratio": 0.57,
+    "value_eok": 27462,
+    "value20_eok": 47423,
+    "dryup": 1.07,
+    "pre5_ratio": 1.22
+   },
+   "flow": {
+    "osc_p_prev": 83.3,
+    "osc_p_day": 83.3,
+    "osc_rising": true,
+    "f5_pct": 0.209,
+    "i5_pct": -0.215,
+    "p5_pct": -0.332,
+    "fi5_pct": -0.006,
+    "fi_buy_days5": 3,
+    "fi_streak": 0,
+    "day_f_pct": null,
+    "day_i_pct": null
+   },
+   "market": {
+    "kospi": {
+     "close": 5335.01,
+     "x20": 4.9,
+     "x60": -10.3,
+     "x120": -19.1,
+     "light": "yellow",
+     "day_chg": 1.0,
+     "ret5": 13.6,
+     "ret20": -6.1,
+     "off_60d_high": -25.6,
+     "after1": null,
+     "after3": null,
+     "after5": null
+    },
+    "kosdaq": {
+     "close": 734.64,
+     "x20": 8.4,
+     "x60": -4.1,
+     "x120": -8.7,
+     "light": "yellow",
+     "day_chg": 0.4,
+     "ret5": 12.9,
+     "ret20": 2.8,
+     "off_60d_high": -20.3,
+     "after1": null,
+     "after3": null,
+     "after5": null
+    },
+    "above20_pct": 71,
+    "new_high60_n": 21
+   },
+   "sector": {
+    "group": "반도체(메모리·대형)",
+    "ia": "나 홀로",
+    "ia_up_share": 33,
+    "ia_median": 1.0,
+    "radar_rank": 25,
+    "radar_score": 43,
+    "radar_rank_5d_ago": 42,
+    "radar_n": 48
+   },
+   "fund": {
+    "op_m1": 0.9,
+    "op_m3": 6.4,
+    "eps_growth": 537.2
+   },
+   "after": {
+    "d1": null,
+    "d3": null,
+    "d5": null,
+    "d10": null,
+    "excess5_vs_kospi": null,
+    "mfe_hold_pct": 0.0,
+    "mae_hold_pct": 0.0,
+    "mfe_hold_r": 0.0,
+    "mfe_all_pct": 0.0,
+    "mae_all_pct": 0.0,
+    "post_exit10_high_vs_buy": null,
+    "post_exit10_low_vs_exit": null,
+    "now_vs_buy": -1.2
+   },
+   "record": {
+    "qty": 1,
+    "stop": 1198760,
+    "risk_won": 104240,
+    "risk_pct": 0.7,
+    "has_theme": true,
+    "has_thesis": true,
+    "has_invalid": true,
+    "same_day_buys": 1,
+    "tags": [
      "🔴 국면 진입"
     ]
    }

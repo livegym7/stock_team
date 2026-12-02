@@ -198,7 +198,26 @@ def main():
         rd = radar(day).get((g or "").replace("네이버:", ""))
         d5 = days[max(0, days.index(day) - 5)] if day in days else None
         rd5 = radar(d5).get((g or "").replace("네이버:", "")) if d5 else None
+        # 청산 시점 (2026-12-02 사용자 요청 — 거래 카드: 진입뿐 아니라 팔 때의 자리·수급·그 뒤 움직임도)
+        exitf = None
+        if sold:
+            xp = sold["price"]
+            xa = S.analyze(rows[:xi]) if xi > 60 else {}
+            xb = xa.get("base") or {}
+            pe = lambda n: pct(c[xi + n], xp) if xi + n < len(c) else None  # noqa: E731
+            post20 = rows[xi + 1:xi + 21]
+            exitf = {"date": sold["date"], "price": xp, "reason": sold.get("reason") or sold.get("note"), "sells": [{"date": x["date"], "qty": x["qty"], "price": x["price"], "r": x.get("r"), "pnl_won": x.get("pnl_won"), "reason": x.get("reason") or x.get("note")} for x in acc],
+                     "pnl_won": sum((x.get("pnl_won") or 0) for x in acc), "ret_pct": pct(sum(x["price"] * x["qty"] for x in acc) / max(1, sum(x["qty"] for x in acc)), p),
+                     "day_chg": pct(c[xi], c[xi - 1]), "x20": pct(xp, ma(c, 20, xi - 1)), "x60": pct(xp, ma(c, 60, xi - 1)), "vs_buy_pivot": pct(xp, base.get("pivot")),
+                     "pivot_then": xb.get("pivot"), "vs_hi60": pct(xp, max(h[xi - 60:xi])), "vol_ratio": round(v[xi] / (sum(v[xi - 50:xi]) / 50), 2) if sum(v[xi - 50:xi]) else None,
+                     "flow": flows(code, ds[xi], ds[xi]), "kospi": index_feat(kospi, ds[xi]),
+                     "post": {"d5": pe(5), "d20": pe(20), "high20_vs_exit": pct(max(x["high"] for x in post20), xp) if post20 else None,
+                              "low20_vs_exit": pct(min(x["low"] for x in post20), xp) if post20 else None,
+                              "back_above_buy": any(x["close"] > p for x in post20) if post20 else None, "days_seen": len(post20)}}
+        mfe_i = max(range(len(hold)), key=lambda k: hold[k]["high"]) if hold else None
         row = {
+            "decision": b.get("decision") or {}, "exit": exitf, "mfe_day": (mfe_i + 1) if mfe_i is not None else None,
+            "stops": [{"date": x["date"], "stop": x.get("stop"), "from": x.get("stop_then")} for x in L if x["type"] == "stop" and x.get("code") == code and x["date"] >= b["date"] and (not sold or x["date"] <= sold["date"])],
             "name": b["name"], "code": code, "buy_date": b["date"], "bar_date": day, "seed": bool(b.get("seed")),
             "note": ("일지 시작 보유분 — 실제 매수일 불확실" if b.get("seed") else "기록일이 휴장일 — 직전 거래일 봉으로 계산" if day != want else None),
             "result": {"status": "끝남" if sold else "보유 중", "r": rr, "win": rr > 0, "exit_date": sold and sold["date"], "hold_days": (xi - i) if sold else len(aft)},
@@ -237,7 +256,30 @@ def main():
                        "has_invalid": bool((b.get("decision") or {}).get("invalid")), "same_day_buys": sum(1 for x in buys if x["date"] == b["date"]), "tags": b.get("tags") or []},
         }
         out.append(row)
-    res = {"made_at": datetime.now(NQ.KST).strftime("%Y-%m-%d %H:%M"), "source": "네이버 증권 일봉·투자자 동향(비공식) · 계산은 감시 목록과 같은 함수",
+    # 정식 신호 가운데 사지 않은 것과 그 뒤 결과 — 기간 정산의 '놓친 것' (비교 자료, 2026-12-02)
+    sigs = []
+    for f in sorted((DATA / "bus").glob("*/screener.json")):
+        try:
+            W = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for x in W.get("signals") or []:
+            d = data.get(x["code"])
+            i = d and d["idx"].get(W.get("as_of"))
+            if i is None:
+                continue
+            cc = [r["close"] for r in d["rows"]]
+            nxt = d["rows"][i + 1]["date"] if i + 1 < len(cc) else None
+            day_ = f"{W['as_of'][:4]}-{W['as_of'][4:6]}-{W['as_of'][6:]}"
+            nx_ = nxt and f"{nxt[:4]}-{nxt[4:6]}-{nxt[6:]}"
+            got = any(b["code"] == x["code"] and b["date"] in (day_, nx_) for b in buys)
+            aft_ = d["rows"][i + 1:]
+            stop_ = cc[i] * (1 - S.RULES["one_r"])
+            sigs.append({"date": day_, "name": x["stock"], "code": x["code"], "close": cc[i], "bought": got,
+                         "d5": pct(cc[i + 5], cc[i]) if i + 5 < len(cc) else None, "d20": pct(cc[i + 20], cc[i]) if i + 20 < len(cc) else None,
+                         "now": pct(cc[-1], cc[i]), "mfe": pct(max([r["high"] for r in aft_] + [cc[i]]), cc[i]),
+                         "stopped": any(r["low"] <= stop_ for r in aft_), "days": len(aft_)})
+    res = {"signals": sigs, "made_at": datetime.now(NQ.KST).strftime("%Y-%m-%d %H:%M"), "source": "네이버 증권 일봉·투자자 동향(비공식) · 계산은 감시 목록과 같은 함수",
            "limits": ["일봉만 사용(산 시각의 장중 흐름 없음)", "RS·업종 묶음은 지금 종목 목록·지금 분류 기준", "수급은 장 마감 확정치", "표본이 적어 패턴은 가설일 뿐 — 매매 규칙 아님"],
            "n": len(out), "rows": out}
     OUT.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
