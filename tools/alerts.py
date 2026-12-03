@@ -312,6 +312,8 @@ def live_snapshot(state, ev, now):
         pool += [s.get("code") for s in th.get("stocks", []) if s.get("code")]
     out["quotes"] = _timed("live.quotes", lambda: live_prices(pool + [p["code"] for p in ev["positions"]]))
     out["alerts"] = (state.get("log") or {}).get(now.strftime("%Y-%m-%d"), [])
+    if state.get("futflow"):
+        out["futflow"] = state["futflow"]   # 코스피200 선물 수급 점들 (화면이 배포 때 값·1분 값과 합쳐 그림)
     try:                                   # 주목 탭 '오늘 급등 테마' 줄 (2026-11-26, 토큰 0 · 10초쯤)
         import hot_now
         out["hot_themes"] = _timed("live.themes", hot_now.themes)
@@ -380,6 +382,11 @@ def main():
             foot = f"\n\n리스크: E {ev['E_pct']}% · CR {ev['CR_pct']}% (한도 {ev['CR_limit_pct']}%)" if kind == "hold" else ""
             send(f"{title} · {now.strftime('%m/%d %H:%M')} · {len(lines)}건\n" + "\n".join(lines) + foot + "\n출처: 네이버 현재가(비공식) · 판단은 본인이 합니다")
         sent = True
+    try:   # 코스피200 선물 수급 한 점을 기록에 쌓는다 (2026-12-03 — 하루치 흐름을 주는 곳이 없어 20분마다 적어 선을 만듦, 화면의 장중 수급 흐름 셋째 장)
+        import intraday_flow
+        _timed("futflow", lambda: intraday_flow.fut_series(state))
+    except Exception as e:
+        print(json.dumps({"futflow_error": type(e).__name__}))
     if not a.dry:
         Path(a.state).parent.mkdir(parents=True, exist_ok=True)
         Path(a.state).write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")

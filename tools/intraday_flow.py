@@ -4,6 +4,10 @@
 코스피·코스닥의 개인·외국인·기관 누적 순매수(억 원)와 지수를 1분 간격으로 받는다.
 출처: 다음 금융(비공식) — 오늘 하루치만 준다. 그래서 장이 끝난 뒤 `save`로 날짜별 파일을 쌓는다.
 
+코스피200 선물(2026-12-03)은 하루치 흐름을 주는 곳이 없고 네이버가 "지금 누적 값"만 준다(장중 1분마다 바뀜).
+그래서 받을 때마다 한 점씩 적어 선을 만든다: 장중 알림 작업(20분마다)이 알림 기록(state["futflow"])에 쌓고,
+웹 배포는 그 기록(alert-state 브랜치)을 읽어 싣고, 화면이 열려 있으면 1분마다 점을 더 잇는다.
+
 사용법:
     python3 tools/intraday_flow.py            # 오늘 흐름을 JSON으로 출력
     python3 tools/intraday_flow.py save       # data/flow_intraday/날짜.json 으로 저장(장 마감 뒤 회차)
@@ -50,6 +54,62 @@ def market(m):
     return out
 
 
+def _num(s):
+    try:
+        return float(str(s).replace(",", "").replace("+", ""))
+    except (TypeError, ValueError):
+        return None
+
+
+def fut_now():
+    """코스피200 선물의 지금 값 한 점: 개인·외국인·기관 누적 순매수(억 원) + 선물 가격. 출처: 네이버(비공식). 장 전·쉬는 날은 None."""
+    now = datetime.now(KST)
+    hm = now.strftime("%H:%M")
+    ua = {"Referer": "https://m.stock.naver.com/"}
+    d = json.loads(http_get("https://m.stock.naver.com/api/index/FUT/integration", timeout=15, headers=ua)).get("dealTrendInfo") or {}
+    if d.get("bizdate") != now.strftime("%Y%m%d") or hm < "08:45":
+        return None
+    px = {}
+    try:
+        px = (json.loads(http_get("https://polling.finance.naver.com/api/realtime/domestic/index/FUT", timeout=15, headers=ua)).get("datas") or [{}])[0]
+    except Exception:
+        pass
+    return {"date": now.strftime("%Y-%m-%d"), "t": min(hm, "15:45"), "f": _num(d.get("foreignValue")), "i": _num(d.get("institutionalValue")),
+            "p": _num(d.get("personalValue")), "x": _num(px.get("closePrice")), "chg": _num(px.get("fluctuationsRatio"))}
+
+
+def _alert_state_fut():
+    """장중 알림 작업이 쌓아 둔 선물 점들(alert-state 브랜치의 state.json). 못 읽으면 None."""
+    import subprocess
+    try:
+        subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", "alert-state"], cwd=ROOT, timeout=40, check=True, capture_output=True)
+        raw = subprocess.run(["git", "show", "FETCH_HEAD:state.json"], cwd=ROOT, timeout=20, check=True, capture_output=True).stdout
+        return json.loads(raw).get("futflow")
+    except Exception:
+        return None
+
+
+def fut_series(state=None):
+    """선물 선: 쌓아 둔 점들에 지금 값 한 점을 더한다(같은 분은 덮어씀). state를 주면 거기에 쌓고(장중 알림), 안 주면 알림 기록을 읽기만 한다(웹 배포)."""
+    base = state.get("futflow") if state is not None else _alert_state_fut()
+    try:
+        pt = fut_now()
+    except Exception:
+        pt = None
+    today = datetime.now(KST).strftime("%Y-%m-%d")
+    s = base if base and base.get("date") == today and base.get("t") else {"date": today, "t": [], "f": [], "i": [], "p": [], "x": []}
+    if pt and not (s["t"] and s["t"][-1] > pt["t"]):
+        if s["t"] and s["t"][-1] == pt["t"]:   # 같은 분에 또 받았으면 그 점을 새 값으로
+            for k in "tfipx":
+                s[k].pop()
+        for k in "tfipx":
+            s[k].append(pt[k])
+        s["chg"] = pt.get("chg")
+    if state is not None:
+        state["futflow"] = s
+    return s if s["t"] else None
+
+
 def fetch():
     res = {"at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "source": SOURCE, "markets": {}}
     for m in MARKETS:
@@ -61,6 +121,13 @@ def fetch():
             res.setdefault("errors", []).append(f"{m}: {type(e).__name__}")
     ds = [d["date"] for d in res["markets"].values()]
     res["date"] = max(ds) if ds else None
+    try:   # 코스피200 선물: 알림 작업이 쌓은 점 + 지금 한 점 (네이버 비공식)
+        fut = fut_series()
+        if fut and (res["date"] in (None, fut["date"])):
+            res["markets"]["FUT"] = fut
+            res["date"] = fut["date"]
+    except Exception as e:
+        res.setdefault("errors", []).append(f"FUT: {type(e).__name__}")
     return res
 
 

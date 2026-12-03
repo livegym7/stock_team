@@ -91,6 +91,11 @@ export async function onRequestGet({ request }) {
         o.t.push(hm); o.f.push(eok(r.foreignStraightPurchasePrice)); o.i.push(eok(r.institutionStraightPurchasePrice)); o.p.push(eok(r.individualStraightPurchasePrice)); o.x.push(last); });
       mk[m] = o;
     }));
+    // 코스피200 선물은 지금 값 한 점만 (네이버) — 화면이 받을 때마다 점을 이어 붙인다 (2026-12-03)
+    const [fi, fp] = await Promise.all([j("https://m.stock.naver.com/api/index/FUT/integration"), j("https://polling.finance.naver.com/api/realtime/domestic/index/FUT")]);
+    const ft = fi && fi.dealTrendInfo, fx = ((fp && fp.datas) || [])[0] || {};
+    if (ft && ft.bizdate == now.slice(0, 10).replace(/-/g, "") && now.slice(11) >= "08:45")
+      out.futp = { date: now.slice(0, 10), t: now.slice(11) > "15:45" ? "15:45" : now.slice(11), f: num(ft.foreignValue), i: num(ft.institutionalValue), p: num(ft.personalValue), x: num(fx.closePrice), chg: num(fx.fluctuationsRatio) };
     const ds = Object.values(mk).map(o => o.date).sort();
     if (ds.length) out.iflow = { at: now, date: ds[ds.length - 1], source: "다음 금융(비공식) · 거래소 잠정치 · 1분 간격", markets: mk };
   }
