@@ -909,7 +909,7 @@ html body .age,html body .age.old{background:none!important;color:var(--muted)!i
 html body .sgt,html body .sgt.t1,html body .sgt.t2,html body .sgt.t6{background:none!important;color:var(--up)!important;border:1px solid currentColor;border-radius:3px;font-weight:500;padding:0 4px}
 html body .bb i.p{background:color-mix(in srgb,var(--up) 45%,var(--bg))}html body .bb i.m{background:color-mix(in srgb,var(--down) 45%,var(--bg))}
 html body tr.sgrow>td,html body .view table.slist tr.sgrow{background:none!important}
-html body .h3bar i{filter:grayscale(1) brightness(1.15)}html body .h3bar i:first-child{filter:none;background:var(--fg)!important}html body .h3lg i{filter:grayscale(1) brightness(1.15)}html body .h3lg span:first-child i{filter:none;background:var(--fg)!important}
+
 html body .sdots{color:var(--fg)}html body .ftag,html body .ftag.e,html body .ftag.a{background:none;color:var(--muted);padding:0}
 html body .badge{background:none!important;border:1px solid currentColor;border-radius:3px;font-weight:500}
 html body .etag{background:none!important;border-color:var(--line)!important;color:var(--muted)!important;font-weight:400!important}
@@ -965,6 +965,9 @@ html body .view h1 .h1t{font-size:11px;font-weight:500;color:var(--muted);margin
 html body .h3 td.bc .rbar{width:100%;min-width:60px;margin:0}html body .tbbo .pvb{width:56px;margin-right:6px}
 /* 업종 지도 사분면 색 (2026-12-03 사용자 확정 시안 B) — 리더 청록 · 기다림 주황 · 모멘텀만 연보라 · 회피 연회색 (strategy_tf.py 지면 css와 같음) */
 .chart .dot.ql{fill:#1f8fb8!important;fill-opacity:.85!important;stroke:#1f8fb8!important}.chart .dot.qw{fill:#f08c00!important;fill-opacity:.55!important;stroke:#f08c00!important}.chart .dot.qm{fill:#9b7be0!important;fill-opacity:.6!important;stroke:#9b7be0!important}.chart .dot.qa{fill:#c4c9d2!important;fill-opacity:.35!important;stroke:#aab1bd!important}.chart .lbl.ql{fill:#1d2330!important;font-weight:700!important}.chart .lbl.qw{fill:#b86a00!important}.chart .lbl.qm{fill:#7c5cdb!important}
+/* 2026-12-03 휴대폰 고침: 종목 목록 팝업의 '내 목록' 딱지가 줄 아래로 떨어지던 것 · 소식 주제 카드 제목이 '양자암호·…'로 잘리던 것 */
+html body #pop .etfh td{vertical-align:middle}html body #pop .htag{display:inline-block!important;margin:0!important;font-size:10.5px;padding:1px 6px}
+html body .tch{flex-wrap:wrap!important}html body .tch b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}@media(max-width:820px){html body .tch b{flex-basis:100%}}
 /* 저울 막대 */
 .bb u{position:absolute;top:3.5px;height:1px}.bb u.p{background:var(--up)}.bb u.m{background:var(--down)}.bb u:after{content:"";position:absolute;top:-2px;width:1px;height:5px;background:inherit}.bb u.p:after{right:0}.bb u.m:after{left:0}
 html body .view table.tbt{table-layout:fixed!important;width:100%}.tbbo{text-align:left!important}.tbbo>span{display:inline-block;min-width:58px;text-align:right}.tbbo .bb{margin-right:6px!important}
@@ -1766,7 +1769,7 @@ function bbar(v,mx,zero,o){o=o||{};const z=zero??50,mp=mx||1,mn=o.mxn||mp,pos=x=
 function dayRange(code){const q=liveQuote(code);if(!q||!q.high||!q.low||!q.price||q.change_pct==null)return null;const pv=q.price/(1+q.change_pct/100);return {lo:(q.low/pv-1)*100,hi:(q.high/pv-1)*100,q}}
 function h3sec(t,sub,body,c){return `<section class="h3s ${c||""}"><div class="h3h"><h2>${t}</h2><span>${sub||""}</span></div>${body}</section>`}
 function h3Acct(){const r=D.risk;if(!r||r.error)return h3sec("내 계좌","",`<div class="empty" style="margin:10px 0">리스크 계산 실패</div>`);
-  const P=(D.equity||{}).points||[],last=P[P.length-1],gap=last&&last.bench!=null?last.ret-last.bench:null,COLORS=["#2bb3a3","#8b7cf6","#e58a3a","#d65db1","#5aa9e6","#9bc53d"],by={};
+  const P=(D.equity||{}).points||[],last=P[P.length-1],gap=last&&last.bench!=null?last.ret-last.bench:null,COLORS=["#1f8fb8","#f08c00","#9b7be0","#d65db1","#5aa9e6","#c9a227"],by={};
   (r.positions||[]).forEach(p=>{const k=p.sector||"기타";by[k]=(by[k]||0)+(p.value_won||0)});
   const secs=Object.entries(by).sort((a,b)=>b[1]-a[1]),cash=Math.max(0,r.capital-r.invested_won),pct=v=>v/r.capital*100;
   return h3sec(`<a href="#portfolio">내 계좌</a>`,`시작 ${man(r.start_capital||r.capital)}${r.capital_since?`(${esc(r.capital_since.slice(5).replace("-","/"))})`:""} · ${ageTag(r.at,"계좌 계산")}`,
