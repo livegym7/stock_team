@@ -29,7 +29,7 @@ SOURCE = "다음 금융(비공식) · 거래소 잠정치 · 1분 간격"
 
 
 def _get(path, market):
-    raw = http_get(API + path, timeout=15, headers={"Referer": f"https://finance.daum.net/domestic/investors/{market}"})
+    raw = http_get(API + path, timeout=12, retries=1, headers={"Referer": f"https://finance.daum.net/domestic/investors/{market}"})
     return json.loads(raw).get("data") or []
 
 
@@ -154,15 +154,33 @@ def days(n=30):
     return sorted((p.stem for p in OUT.glob("*.json")), reverse=True)[:n]
 
 
-def board():
-    """화면에 싣는 것: 오늘 흐름(못 받았거나 쉬는 날이면 마지막으로 쌓아 둔 날) + 쌓아 둔 날짜 목록."""
+def board(prev=None):
+    """화면에 싣는 것: 오늘 흐름 + 쌓아 둔 날짜 목록.
+    시장마다 따로 채운다 (2026-12-03): 다음 금융이 한 회차만 응답이 늦어도(깃허브 15:27 회차 108초 시간 초과) 그 회차 화면에서
+    코스피·코스닥이 통째로 빠져 '장중 수급 자료가 없습니다'가 떴음 → 못 받은 시장은 지난 배포 값(prev)이나 쌓아 둔 마지막 날 파일 중
+    더 새것으로 채운다(그 시장의 date가 남아 화면이 '12/02 기준'처럼 적음). 받은 값이 같은 날 지난 값보다 짧아도 지난 값을 쓴다."""
     res = fetch()
     ds = days()
-    if not res.get("markets") and ds:
-        res = json.loads((OUT / (ds[0] + ".json")).read_text(encoding="utf-8"))
+    cands = [((prev or {}).get("markets") or {})]
+    if ds:
+        try:
+            cands.append(json.loads((OUT / (ds[0] + ".json")).read_text(encoding="utf-8")).get("markets") or {})
+        except Exception:
+            pass
+    key = lambda d: (d.get("date") or "", len(d.get("t") or []))
+    for m in MARKETS:
+        best = res["markets"].get(m)
+        for c in cands:
+            d = c.get(m)
+            if d and d.get("t") and (best is None or key(d) > key(best)):
+                best = d
+        if best:
+            res["markets"][m] = best
+    dd = [d.get("date") for d in res["markets"].values() if d.get("date")]
+    if dd:
+        res["date"] = max(dd)
     res["days"] = ds
     return res
-
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "save":

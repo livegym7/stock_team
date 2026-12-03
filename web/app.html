@@ -2166,7 +2166,7 @@ function iflowFut(date,base){const M={},put=(t,f,i,p,x)=>{if(t&&f!=null)M[t]={f,
   IFP.forEach(q=>{if(q.date==date){put(q.t,q.f,q.i,q.p,q.x);if(q.chg!=null)chg=q.chg}});
   const ts=Object.keys(M).sort();if(!ts.length)return null;
   return {date,chg,t:ts,f:ts.map(t=>M[t].f),i:ts.map(t=>M[t].i),p:ts.map(t=>M[t].p),x:ts.map(t=>M[t].x)}}
-function iflowNow(){const a=D.iflow||{},b=D.iflowLive,F=b&&b.markets&&(b.date||"")>=(a.date||"")?{...a,...b,markets:{...b.markets}}:{...a,markets:{...(a.markets||{})}};
+function iflowNow(){const a=D.iflow||{},b=D.iflowLive,K=x=>x&&x.t?[x.date||"",x.t.length]:["",0],M={...(a.markets||{})};if(b&&b.markets)Object.entries(b.markets).forEach(([k,v])=>{const o=K(M[k]),n=K(v);if(n[0]>o[0]||(n[0]==o[0]&&n[1]>=o[1]))M[k]=v});const F={...a,...(b&&b.markets&&(b.date||"")>=(a.date||"")?b:{}),markets:M};   // 시장마다 더 새것·더 긴 것 (2026-12-03 — 1분 값이 한 시장만 오면 다른 시장이 지워지던 것)
   const d=F.date||((D.live||{}).futflow||{}).date||(IFP[0]||{}).date,fut=d&&iflowFut(d,(a.markets||{}).FUT);if(fut){F.markets.FUT=fut;F.date=F.date||d}else delete F.markets.FUT;return F}
 function iflowData(){return IFSEL&&IFD[IFSEL]?IFD[IFSEL]:iflowNow()}
 function iflowCut(m){const c=m.t.findIndex(s=>s>"16:00");return c>1?{...m,t:m.t.slice(0,c),f:m.f.slice(0,c),i:m.i.slice(0,c),p:m.p.slice(0,c),x:m.x.slice(0,c)}:m}   // 그래프는 16시까지만(다음 금융은 20시까지 줘서 저녁 파일을 그리면 정규장이 왼쪽으로 눌렸음, 2026-12-03)
@@ -2190,7 +2190,7 @@ function iflowSvg(m,W){const sm=W<300,H=sm?150:W>380?250:210,L=sm?4:8,R=sm?50:W>
 function iflowCard(F,code,name,W){let m=(F.markets||{})[code];if(m&&m.t)m=iflowCut(m);const sm=W<300,fut=code=="FUT";
   if(!m||!m.t||m.t.length<2)return `<div class="bx ifc"><div class="bh"><span>${name}</span></div><div class="empty" style="margin:10px">${fut&&m&&m.t&&m.t.length?"점을 모으는 중입니다 (20분마다 · 화면이 열려 있으면 1분마다)":"장중 수급 자료가 없습니다"}</div></div>`;
   const n=m.t.length,xe=m.x[n-1],live=F===iflowNow()||!IFSEL,chg=fut?(live?m.chg:null):live?(((D.pulse||{}).markets||[]).find(k=>k.market==code)||{}).change_pct:null;
-  return `<div class="bx ifc"><div class="bh"><span>${name}${sm?"":` <b class="num">${fp(xe)}</b>`}${chg!=null?` <b class="num ${cls(chg)}">${pc(chg,2)}</b>`:""}</span><em>${esc(m.t[n-1])}${sm?"":" 기준"}</em></div>${iflowSvg(m,W)}</div>`}
+  return `<div class="bx ifc"><div class="bh"><span>${name}${sm?"":` <b class="num">${fp(xe)}</b>`}${chg!=null?` <b class="num ${cls(chg)}">${pc(chg,2)}</b>`:""}</span><em>${m.date&&F.date&&m.date<F.date?`${+m.date.slice(5,7)}/${+m.date.slice(8)} `:""}${esc(m.t[n-1])}${sm?"":" 기준"}</em></div>${iflowSvg(m,W)}</div>`}
 function iflowLegend(){return `<div class="ifl">${Object.values(IFC).map(([nm,c])=>`<span><i style="background:${c}"></i>${nm}</span>`).join("")}<span><i style="background:var(--faint)"></i>지수 · 선물 가격</span></div>`}
 function iflowBox(){const N=iflowNow(),F=iflowData();if(!Object.keys(N.markets||{}).length&&!(N.days||[]).length)return "";const sel=F.date||"",W=innerWidth>820?400:360;
   const ds=[...new Set([N.date,...(N.days||[])].filter(Boolean))].sort().reverse().slice(0,10),md=x=>`${+x.slice(5,7)}/${+x.slice(8)}`;
