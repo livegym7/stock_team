@@ -963,6 +963,8 @@ html body .tbL .tbh{margin-top:20px}
 html body .view h1 .h1t{font-size:11px;font-weight:500;color:var(--muted);margin-left:8px;letter-spacing:0;vertical-align:middle}html body .view h1 .h1t *{font-size:inherit}
 /* 2026-12-03 사용자 요청: 저울 막대는 오늘 등락률에만 — 보유 종목 R은 내 매매와 같은 진행 막대(rbar), 매매 보드 기준가 칸은 파랑→빨강 그라데이션 + 지금 위치(rngb) */
 html body .h3 td.bc .rbar{width:100%;min-width:60px;margin:0}html body .tbbo .pvb{width:56px;margin-right:6px}
+/* 업종 지도 사분면 색 (2026-12-03 사용자 확정 시안 B) — 리더 청록 · 기다림 주황 · 모멘텀만 연보라 · 회피 연회색 (strategy_tf.py 지면 css와 같음) */
+.chart .dot.ql{fill:#1f8fb8!important;fill-opacity:.85!important;stroke:#1f8fb8!important}.chart .dot.qw{fill:#f08c00!important;fill-opacity:.55!important;stroke:#f08c00!important}.chart .dot.qm{fill:#9b7be0!important;fill-opacity:.6!important;stroke:#9b7be0!important}.chart .dot.qa{fill:#c4c9d2!important;fill-opacity:.35!important;stroke:#aab1bd!important}.chart .lbl.ql{fill:#1d2330!important;font-weight:700!important}.chart .lbl.qw{fill:#b86a00!important}.chart .lbl.qm{fill:#7c5cdb!important}
 /* 저울 막대 */
 .bb u{position:absolute;top:3.5px;height:1px}.bb u.p{background:var(--up)}.bb u.m{background:var(--down)}.bb u:after{content:"";position:absolute;top:-2px;width:1px;height:5px;background:inherit}.bb u.p:after{right:0}.bb u.m:after{left:0}
 html body .view table.tbt{table-layout:fixed!important;width:100%}.tbbo{text-align:left!important}.tbbo>span{display:inline-block;min-width:58px;text-align:right}.tbbo .bb{margin-right:6px!important}
@@ -2133,19 +2135,19 @@ function trkMap(){const {K,n,i,per,sel}=trkState();if(!n)return "";   // 지금 
   const W=640,H=360,L=48,Rr=20,T=16,B=38,cx=v=>L+(Math.max(-40,Math.min(200,v))+40)/240*(W-L-Rr),cy=v=>T+(100-Math.max(30,v))/70*(H-T-B),XQ=K.xq,YQ=K.yq;
   const MT=K.groups.filter(G=>G.pts[i]&&G.opg!=null&&(G.n_fund||0)>=3).map(G=>({G,name:G.group,opg:G.opg,score:G.pts[i][0],rank:G.pts[i][1],n:G.n||3})).sort((p,q)=>p.rank-q.rank);
   const quad=m=>m.opg>=XQ?(m.score>=YQ?"리더":"기다림"):(m.score>=YQ?"모멘텀만":"회피");
-  let g=`<rect x="${cx(XQ).toFixed(1)}" y="${T}" width="${(W-Rr-cx(XQ)).toFixed(1)}" height="${(cy(YQ)-T).toFixed(1)}" fill="var(--acc)" fill-opacity=".07"/><line x1="${cx(XQ).toFixed(1)}" x2="${cx(XQ).toFixed(1)}" y1="${T}" y2="${H-B}" class="basel"/><line x1="${L}" x2="${W-Rr}" y1="${cy(YQ).toFixed(1)}" y2="${cy(YQ).toFixed(1)}" class="basel"/>`;
+  let g=`<rect x="${cx(XQ).toFixed(1)}" y="${T}" width="${(W-Rr-cx(XQ)).toFixed(1)}" height="${(cy(YQ)-T).toFixed(1)}" fill="#1f8fb8" fill-opacity=".05"/><line x1="${cx(XQ).toFixed(1)}" x2="${cx(XQ).toFixed(1)}" y1="${T}" y2="${H-B}" class="basel"/><line x1="${L}" x2="${W-Rr}" y1="${cy(YQ).toFixed(1)}" y2="${cy(YQ).toFixed(1)}" class="basel"/>`;
   g+=[0,50,100,150,200].map(v=>`<text x="${cx(v).toFixed(1)}" y="${H-B+14}" class="ax" text-anchor="middle">+${v}%${v==200?"↑":""}</text>`).join("").replace("+0%","+0%");
   g+=[40,60,80,100].map(v=>`<text x="${L-6}" y="${(cy(v)+3).toFixed(1)}" class="ax" text-anchor="end">${v}</text>`).join("");
   g+=`<text x="${W-Rr}" y="${H-4}" class="ax" text-anchor="end">펀더멘털: 올해 영업이익 증가율(컨센서스, 업종 합) →</text><text x="${L+4}" y="${T+10}" class="ax">↑ 기술적: 업종 강도 점수(0~100)</text>
    <text x="${W-Rr-6}" y="${T+14}" class="quad" text-anchor="end">① 리더 — 이익 ↑ · 추세 ↑</text><text x="${W-Rr-6}" y="${(cy(YQ)+16).toFixed(1)}" class="quad" text-anchor="end">② 기다림 — 이익 ↑ · 추세 아직</text><text x="${L+6}" y="${T+28}" class="quad">③ 모멘텀만 — 추세 ↑ · 이익 약함</text><text x="${L+6}" y="${H-B-6}" class="quad">④ 회피</text>`;
   const show=new Set(MT.slice(0,14).map(m=>m.name));MT.forEach(m=>{if(quad(m)=="기다림"&&m.rank<=25)show.add(m.name)});
   const placed=[],dim=sel.length?' style="opacity:.3;cursor:pointer"':' style="cursor:pointer"';let dots="",labs="",trail="";
-  MT.forEach(m=>{const X=cx(m.opg),Y=cy(m.score),lead=quad(m)=="리더",k=sel.indexOf(m.name),on=k>=0,c=on?TRK_COL[k%5]:"";
-    dots+=`<circle data-tsel="${esc(m.name)}" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${(4+Math.min(10,m.n/3)).toFixed(1)}" class="${lead?"dot hot":"dot"}"${on?` style="fill:${c};stroke:${c};fill-opacity:.85;cursor:pointer"`:dim}><title>${esc(m.name)} · 강도 ${m.score}(${m.rank}위) · 올해 영업이익 ${m.opg>0?"+":""}${Math.round(m.opg)}%</title></circle>`;
+  MT.forEach(m=>{const X=cx(m.opg),Y=cy(m.score),lead=quad(m)=="리더",qk={"리더":"ql","기다림":"qw","모멘텀만":"qm","회피":"qa"}[quad(m)],k=sel.indexOf(m.name),on=k>=0,c=on?TRK_COL[k%5]:"";
+    dots+=`<circle data-tsel="${esc(m.name)}" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${(4+Math.min(10,m.n/3)).toFixed(1)}" class="dot ${qk}${lead?" hot":""}"${on?` style="fill:${c};stroke:${c};fill-opacity:.85;cursor:pointer"`:dim}><title>${esc(m.name)} · 강도 ${m.score}(${m.rank}위) · 올해 영업이익 ${m.opg>0?"+":""}${Math.round(m.opg)}%</title></circle>`;
     if(show.has(m.name)||on){const left=X>W-Rr-110,txt=`${m.name} ${m.rank}위`,tw=txt.length*6.6;let ly=Y+3;const x0=left?X-8-tw:X+8,x1=left?X-8:X+8+tw;
       for(let t=0;t<8;t++)if(placed.some(([a0,a1,py])=>Math.abs(ly-py)<12&&!(x1<a0||x0>a1)))ly+=12;
       placed.push([x0,x1,ly]);
-      labs+=`<text data-tsel="${esc(m.name)}" x="${(left?X-8:X+8).toFixed(1)}" y="${ly.toFixed(1)}" class="lbl${lead&&!on?" hotl":""}" text-anchor="${left?"end":"start"}" style="cursor:pointer;${on?`fill:${c};font-weight:700`:sel.length?"opacity:.45":""}">${esc(txt)}</text>`}
+      labs+=`<text data-tsel="${esc(m.name)}" x="${(left?X-8:X+8).toFixed(1)}" y="${ly.toFixed(1)}" class="lbl ${qk}${lead&&!on?" hotl":""}" text-anchor="${left?"end":"start"}" style="cursor:pointer;${on?`fill:${c};font-weight:700`:sel.length?"opacity:.45":""}">${esc(txt)}</text>`}
     if(on){const a=Math.max(0,i-per),P=[];for(let j=a;j<=i;j++)if(m.G.pts[j])P.push([X-(i-j)/Math.max(1,per)*Math.min(70,per*3.5),cy(m.G.pts[j][0]),j]);   // 가로(이익)는 고정 → 지난 날일수록 왼쪽으로 펼쳐 그림
       if(P.length>1){trail+=`<path d="${P.map((q,z)=>(z?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join("")}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round" opacity=".8"/>`;
         P.slice(0,-1).forEach((q,z)=>{if(z%Math.max(1,Math.round(per/10))==0)trail+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2" fill="${c}" opacity="${(.3+.6*z/P.length).toFixed(2)}"><title>${esc(m.name)} ${fmtYmd(K.dates[q[2]])} · 강도 ${m.G.pts[q[2]][0]} · ${m.G.pts[q[2]][1]}위</title></circle>`});
@@ -2181,7 +2183,8 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-tsel]"),b=
   else if(e.target.closest("[data-tplay]")){if(TRK_T){clearInterval(TRK_T);TRK_T=null;render()}else{const {n,i}=trkState();ui.tdi=i>=n-1?Math.max(0,n-41):i;TRK_T=setInterval(()=>{const s=trkState();if(s.i>=s.n-1||!document.getElementById("trkbox")){clearInterval(TRK_T);TRK_T=null;ui.tdi=null;render();return}ui.tdi=s.i+1;trkRefresh()},350);render()}}});
 /* ---------- 장중 투자자 수급 흐름 (2026-12-02 사용자 확정, 표시만): 시장 › 수급 맨 위 + '오늘' 거래대금 상위 20 아래.
    누적 순매수(억 원) 선 3개 + 지수(회색, 높낮이만). 재료 = tools/intraday_flow.py(다음 금융 비공식, 배포 때) · 장중엔 /api/quote?iflow=1 로 1분마다 · 지난 날은 iflow/날짜.json ---------- */
-const IFC={f:["외국인","#e0323a"],p:["개인","#a43bd6"],i:["기관","#e8900c"]},IFD={},IFP=[];let IFSEL=null;
+const IFC={f:["외국인","#1f8fb8"],p:["개인","#9b7be0"],i:["기관","#f08c00"]}   // 2026-12-03 사용자 확정: 투자자별 순매수 막대(시장 › 수급)와 같은 색 — 외국인 청록 · 기관 주황 · 개인 연보라 (오름·내림 색과 겹치지 않게)
+,IFD={},IFP=[];let IFSEL=null;
 /* 코스피200 선물(2026-12-03): 하루치 흐름을 주는 곳이 없어 점을 모아 선을 만든다 — 배포 때 값(D.iflow) + 20분 스냅샷(live.json futflow) + 화면이 열려 있는 동안의 1분 점(IFP)을 시각으로 합침 */
 function iflowFut(date,base){const M={},put=(t,f,i,p,x)=>{if(t&&f!=null)M[t]={f,i,p,x:x??(M[t]||{}).x??null}};let chg=null;
   [base,(D.live||{}).futflow].forEach(s=>{if(s&&s.date==date&&s.t){s.t.forEach((t,k)=>put(t,s.f[k],s.i[k],s.p[k],s.x[k]));if(s.chg!=null)chg=s.chg}});

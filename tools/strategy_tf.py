@@ -531,7 +531,7 @@ def market_fragments(P):
                  f'<div class="fig"><div class="ft"><span>표</span>매크로 → 업종 연결 (자동 규칙 문장)</div>{T}<tr><th class="l">변화</th><th>방향</th><th class="l">무엇에 영향</th></tr>{impl}</table></div><div class="src">1주 변화로 만든 규칙 문장입니다 · 해석은 주간 보고서(토)</div></div>',
         "regime": ftd_html(P) + f'<div class="fig"><div class="ft"><span>그림</span>코스피 120거래일 · ▼ 분산일 · 점선 20일선</div>{chart_kospi(P)}<div class="src">분산일 = 종가 −0.2%↓ + 거래량 전날보다 많음(25거래일 {dd}개) · 랠리 시도 {R["day"]}일째(저점 {md(R["low_date"])}) · 팔로스루 {md(R["ftd"]) if R["ftd"] else "아직"} · 출처: 네이버 코스피 일봉(비공식) {md(asof)}</div></div>'
                   f'<div class="fig"><div class="ft"><span>그림</span>시장 폭 — 50일선·20일선 위 종목 비율 · 120거래일</div>{chart_breadth(P)}<div class="leg"><span><i style="background:var(--acc)"></i>50일선 위 {lb["a50"]:.0f}%</span><span><i style="background:var(--ink3)"></i>20일선 위 {lb["a20"]:.0f}%</span></div><div class="src">시총 2천억↑ {lb["n"]}종목 · 출처: 네이버 일봉(비공식) 계산</div></div>',
-        "flows": f'<div class="fig"><div class="ft"><span>그림</span>코스피 투자자별 순매수(억 원) · 아래 = 그날 코스피 등락</div>{chart_flows(P)}<div class="leg"><span><i style="background:var(--acc)"></i>외국인</span><span><i style="background:var(--warn)"></i>기관</span><span><i style="background:var(--ink3)"></i>개인</span><span>5일 합 외국인 {f5/10000:+.2f}조 · 기관 {i5/10000:+.2f}조</span></div><div class="src">출처: 네이버 시황(비공식)</div></div>'
+        "flows": f'<div class="fig"><div class="ft"><span>그림</span>코스피 투자자별 순매수(억 원) · 아래 = 그날 코스피 등락</div>{chart_flows(P)}<div class="leg"><span><i style="background:#1f8fb8"></i>외국인</span><span><i style="background:#f08c00"></i>기관</span><span><i style="background:#9b7be0"></i>개인</span><span>5일 합 외국인 {f5/10000:+.2f}조 · 기관 {i5/10000:+.2f}조</span></div><div class="src">출처: 네이버 시황(비공식)</div></div>'
                  f'<div class="two"><div class="fig"><div class="ft"><span>표</span>5일 순매수 상위 업종(억)</div>{T}<tr><th class="l">업종</th><th>외국인</th><th>기관</th><th>5일</th></tr>{frow(FS[:8])}</table></div></div><div class="fig"><div class="ft"><span>표</span>5일 순매도 상위 업종(억)</div>{T}<tr><th class="l">업종</th><th>외국인</th><th>기관</th><th>5일</th></tr>{frow(FS[-8:][::-1])}</table></div></div></div><div class="src">{E(P.get("flows_src") or "")}</div>',
         "sectors": f'<div class="fig"><div class="ft"><span>그림</span>업종 테크노펀더멘탈 지도 — 이익(가로) × 추세(세로)</div>{chart_matrix(P)}<div class="src">가로 = 올해 영업이익 컨센서스 업종 합 증가율 · 세로 = 주도 섹터 레이더 점수({md(P.get("radar_as_of") or asof)}) · 출처: 네이버 재무·컨센서스(비공식)</div></div>'
                    f'<div class="fig"><div class="ft"><span>표</span>업종 스코어 — 강도 상위 20</div>{T}<tr><th>순위</th><th class="l">업종</th><th>4주</th><th>강도</th><th>20일선 위</th><th>올해 영업이익</th><th>PER(E)</th><th>외국인 5일</th><th>기관 5일</th><th>분류</th></tr>{"".join(srow)}</table></div><div class="src">분류: 이익 +{XQ}%↑ / 강도 {YQ}↑ (리더 · 모멘텀만 · 기다림 · 회피) · 컨센서스 있는 종목 3개 미만 업종은 “-”</div></div>'}
@@ -734,9 +734,9 @@ def chart_flows(P):
         v += step
     for i, d in enumerate(DY):
         x0 = L + i * bw
-        for j, (k, col, nm) in enumerate((("f", "--acc", "외국인"), ("i", "--warn", "기관"), ("p", "--ink3", "개인"))):
+        for j, (k, col, nm) in enumerate((("f", "#1f8fb8", "외국인"), ("i", "#f08c00", "기관"), ("p", "#9b7be0", "개인"))):
             val = d[k] or 0; hh = abs(val) * sc
-            g.append(f'<rect x="{x0 + bw*(.12 + j*.26):.1f}" y="{(y0 - hh if val > 0 else y0):.1f}" width="{bw*.24:.1f}" height="{max(hh, .5):.1f}" fill="var({col})" opacity=".85"><title>{md(d["date"])} {nm} {val:,.0f}억</title></rect>')
+            g.append(f'<rect x="{x0 + bw*(.12 + j*.26):.1f}" y="{(y0 - hh if val > 0 else y0):.1f}" width="{bw*.24:.1f}" height="{max(hh, .5):.1f}" fill="{col}"><title>{md(d["date"])} {nm} {val:,.0f}억</title></rect>')
         c = d.get("chg") or 0
         g.append(f'<text x="{x0 + bw/2:.1f}" y="{H-22}" class="ax" text-anchor="middle">{md(d["date"])}</text><text x="{x0 + bw/2:.1f}" y="{H-8}" class="ax" text-anchor="middle" style="fill:var(--{"up" if c > 0 else "dn"})">{pc(c, 1)}</text>')
     return f'<svg viewBox="0 0 {W} {H}" class="chart" role="img" aria-label="투자자별 순매수">{"".join(g)}</svg>'
@@ -747,7 +747,7 @@ def chart_matrix(P):
     W, H, L, R, T, B = 640, 360, 48, 20, 16, 38
     cx = lambda v: L + (max(-40, min(200, v)) + 40) / 240 * (W - L - R)  # noqa: E731
     cy = lambda v: T + (100 - max(30, v)) / 70 * (H - T - B)  # noqa: E731
-    g = [f'<rect x="{cx(XQ):.1f}" y="{T}" width="{W-R-cx(XQ):.1f}" height="{cy(YQ)-T:.1f}" fill="var(--acc)" fill-opacity=".07"/>',
+    g = [f'<rect x="{cx(XQ):.1f}" y="{T}" width="{W-R-cx(XQ):.1f}" height="{cy(YQ)-T:.1f}" fill="#1f8fb8" fill-opacity=".05"/>',
          f'<line x1="{cx(XQ):.1f}" x2="{cx(XQ):.1f}" y1="{T}" y2="{H-B}" class="basel"/><line x1="{L}" x2="{W-R}" y1="{cy(YQ):.1f}" y2="{cy(YQ):.1f}" class="basel"/>']
     g += [f'<text x="{cx(v):.1f}" y="{H-B+14}" class="ax" text-anchor="middle">{v:+d}%{"↑" if v == 200 else ""}</text>' for v in (0, 50, 100, 150, 200)]
     g += [f'<text x="{L-6}" y="{cy(v)+3:.1f}" class="ax" text-anchor="end">{v}</text>' for v in (40, 60, 80, 100)]
@@ -768,8 +768,8 @@ def chart_matrix(P):
     # 축 글씨·사분면 이름 자리는 미리 비워 둔다(이름이 그 위에 겹치지 않게)
     placed += [(L, L + 150, T + 10), (L, L + 190, T + 28), (L, W - R, H - B + 14), (W - R - 170, W - R, T + 14), (W - R - 190, W - R, cy(YQ) + 16), (L, L + 60, H - B - 6)]
     for m in sorted(MT, key=lambda m: m["rank"]):
-        X, Y = cx(m["opg"]), cy(m["score"]); lead = quad(m) == "리더"
-        g.append(f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="{4 + min(10, m["n"]/3):.1f}" class="{"dot hot" if lead else "dot"}"><title>{E(m["group"])} · 강도 {m["score"]}({m["rank"]}위) · 올해 영업이익 {pc(m["opg"])} · PER(E) {m.get("per")}</title></circle>')
+        X, Y = cx(m["opg"]), cy(m["score"]); lead = quad(m) == "리더"; qk = {"리더": "ql", "기다림": "qw", "모멘텀만": "qm", "회피": "qa"}[quad(m)]
+        g.append(f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="{4 + min(10, m["n"]/3):.1f}" class="dot {qk}{" hot" if lead else ""}"><title>{E(m["group"])} · 강도 {m["score"]}({m["rank"]}위) · 올해 영업이익 {pc(m["opg"])} · PER(E) {m.get("per")}</title></circle>')
         if m["group"] in show:
             left = X > W - R - 110; ly = Y + 3
             txt = f"{m['group']} {m['rank']}위"; tw = len(txt) * 6.6
@@ -782,7 +782,7 @@ def chart_matrix(P):
             else:
                 continue
             placed.append((x0, x1, ly))
-            g.append(f'<text x="{(X-8) if left else (X+8):.1f}" y="{ly:.1f}" class="lbl{" hotl" if lead else ""}" text-anchor="{"end" if left else "start"}">{E(m["group"])} {m["rank"]}위</text>')
+            g.append(f'<text x="{(X-8) if left else (X+8):.1f}" y="{ly:.1f}" class="lbl {qk}{" hotl" if lead else ""}" text-anchor="{"end" if left else "start"}">{E(m["group"])} {m["rank"]}위</text>')
     return f'<svg viewBox="0 0 {W} {H}" class="chart" role="img" aria-label="업종 테크노펀더멘탈 지도">{"".join(g)}</svg>'
 
 
@@ -876,7 +876,7 @@ CSS = """
 .tfr .fig{margin:10px 0 4px}.tfr .fig .ft{font-size:12.5px;font-weight:600;margin-bottom:2px}.tfr .fig .ft span{color:var(--acc);margin-right:6px}
 .tfr .src{font-size:11px;color:var(--ink3);margin-top:2px}
 .tfr .chart{width:100%;height:auto;display:block;max-width:760px}.tfr .chart .grid{stroke:var(--rule);stroke-width:.6}.tfr .chart .basel{stroke:var(--ink3);stroke-width:.8;stroke-dasharray:3 3}
-.tfr .chart .ax{font-size:10.5px;fill:var(--ink3);font-family:var(--f-num)}.tfr .chart .lbl{font-size:11px;fill:var(--ink2)}.tfr .chart .hotl{fill:var(--acc);font-weight:700}
+.tfr .chart .ax{font-size:10.5px;fill:var(--ink3);font-family:var(--f-num)}.tfr .chart .lbl{font-size:11px;fill:var(--ink2)}.tfr .chart .hotl{fill:var(--acc);font-weight:700}.chart .dot.ql{fill:#1f8fb8!important;fill-opacity:.85!important;stroke:#1f8fb8!important}.chart .dot.qw{fill:#f08c00!important;fill-opacity:.55!important;stroke:#f08c00!important}.chart .dot.qm{fill:#9b7be0!important;fill-opacity:.6!important;stroke:#9b7be0!important}.chart .dot.qa{fill:#c4c9d2!important;fill-opacity:.35!important;stroke:#aab1bd!important}.chart .lbl.ql{fill:#1d2330!important;font-weight:700!important}.chart .lbl.qw{fill:#b86a00!important}.chart .lbl.qm{fill:#7c5cdb!important}
 .tfr .chart .quad{font-size:10.5px;fill:var(--ink3)}.tfr .chart .dot{fill:var(--ink3);fill-opacity:.28;stroke:var(--ink3);stroke-width:.8}.tfr .chart .dot.hot{fill:var(--acc);fill-opacity:.55;stroke:var(--acc)}
 .tfr .chart .bo{fill:var(--acc)}.tfr .chart .vl{font-size:10px;fill:var(--ink2);font-family:var(--f-num)}.tfr .chart .vl.up{fill:var(--up)}
 .tfr .leg{font-size:11.5px;color:var(--ink2);display:flex;gap:14px;flex-wrap:wrap}.tfr .leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
@@ -1208,7 +1208,7 @@ def body(P, N):
  <div class="mast"><h2 data-tl="💰 수급"><i>STEP 3</i>수급</h2><span>돈이 들어온 곳, 나간 곳</span></div>
  <section class="sec"><aside class="side">{para(N.get("flow_side"))}</aside><div class="main">
   <div class="fig"><div class="ft"><span>그림 4</span>코스피 투자자별 순매수(억 원) · 아래 = 그날 코스피 등락</div>{chart_flows(P)}
-   <div class="leg"><span><i style="background:var(--acc)"></i>외국인</span><span><i style="background:var(--warn)"></i>기관</span><span><i style="background:var(--ink3)"></i>개인</span></div><div class="src">출처: 네이버 시황(비공식)</div></div>
+   <div class="leg"><span><i style="background:#1f8fb8"></i>외국인</span><span><i style="background:#f08c00"></i>기관</span><span><i style="background:#9b7be0"></i>개인</span></div><div class="src">출처: 네이버 시황(비공식)</div></div>
   <div class="two"><div class="fig"><div class="ft"><span>표 3</span>5일 순매수 상위 업종(억)</div><div class="tw"><table><thead><tr><th class="l">업종</th><th>외국인</th><th>기관</th><th>5일</th></tr></thead><tbody>{frow(FS[:6])}</tbody></table></div></div>
    <div class="fig"><div class="ft"><span>표 4</span>5일 순매도 상위 업종(억)</div><div class="tw"><table><thead><tr><th class="l">업종</th><th>외국인</th><th>기관</th><th>5일</th></tr></thead><tbody>{frow(FS[-5:][::-1])}</tbody></table></div></div></div>
   <div class="src">{E(P.get("flows_src") or "")}</div>
