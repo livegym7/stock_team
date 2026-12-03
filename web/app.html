@@ -2012,6 +2012,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-tsel]"),b=
 const IFC={f:["외국인","#e0323a"],p:["개인","#a43bd6"],i:["기관","#e8900c"]},IFD={};let IFSEL=null;
 function iflowNow(){const a=D.iflow||{},b=D.iflowLive;return b&&b.markets&&(b.date||"")>=(a.date||"")?{...a,...b}:a}
 function iflowData(){return IFSEL&&IFD[IFSEL]?IFD[IFSEL]:iflowNow()}
+function iflowCut(m){const c=m.t.findIndex(s=>s>"16:00");return c>1?{...m,t:m.t.slice(0,c),f:m.f.slice(0,c),i:m.i.slice(0,c),p:m.p.slice(0,c),x:m.x.slice(0,c)}:m}   // 그래프는 16시까지만(다음 금융은 20시까지 줘서 저녁 파일을 그리면 정규장이 왼쪽으로 눌렸음, 2026-12-03)
 function iflowSvg(m,W){const H=W>400?250:210,L=8,R=W>400?104:96,T=10,B=22,n=m.t.length;
   const mm=s=>{const [h,k]=s.split(":");return h*60+ +k},x0=540,x1=Math.max(930,mm(m.t[n-1])),XM=t=>L+(t-x0)/(x1-x0)*(W-L-R),X=s=>XM(mm(s));
   const all=[...m.f,...m.i,...m.p].filter(v=>v!=null),hi=Math.max(0,...all),lo=Math.min(0,...all),pad=(hi-lo)*.06||1,Y=v=>T+(hi+pad-v)/(hi-lo+2*pad)*(H-T-B);
@@ -2029,7 +2030,7 @@ function iflowSvg(m,W){const H=W>400?250:210,L=8,R=W>400?104:96,T=10,B=22,n=m.t.
    ${Object.entries(IFC).map(([k,[,c]])=>`<path d="${path(m[k],Y)}" style="stroke:${c}" class="ln"/>`).join("")}
    ${ends.map(e=>`<circle cx="${xe.toFixed(1)}" cy="${Y(e.v).toFixed(1)}" r="3" style="fill:${IFC[e.k][1]}"/><text x="${W-R+8}" y="${(e.y+4).toFixed(1)}" class="et" style="fill:${IFC[e.k][1]}">${IFC[e.k][0]} ${e.v>0?"+":""}${w(e.v)}</text>`).join("")}
   </svg>`}
-function iflowCard(F,code,name,W){const m=(F.markets||{})[code];if(!m||!m.t||m.t.length<2)return `<div class="bx ifc"><div class="bh"><span>${name}</span></div><div class="empty" style="margin:10px">장중 수급 자료가 없습니다</div></div>`;
+function iflowCard(F,code,name,W){let m=(F.markets||{})[code];if(m&&m.t)m=iflowCut(m);if(!m||!m.t||m.t.length<2)return `<div class="bx ifc"><div class="bh"><span>${name}</span></div><div class="empty" style="margin:10px">장중 수급 자료가 없습니다</div></div>`;
   const n=m.t.length,xe=m.x[n-1],live=F===iflowNow(),mk=live?((D.pulse||{}).markets||[]).find(k=>k.market==code)||{}:{};
   return `<div class="bx ifc"><div class="bh"><span>${name} <b class="num">${fp(xe)}</b>${mk.change_pct!=null?` <b class="num ${cls(mk.change_pct)}">${pc(mk.change_pct,2)}</b>`:""}</span><em>${esc(m.t[n-1])} 기준</em></div>${iflowSvg(m,W)}</div>`}
 function iflowLegend(){return `<div class="ifl">${Object.values(IFC).map(([nm,c])=>`<span><i style="background:${c}"></i>${nm}</span>`).join("")}<span><i style="background:var(--faint)"></i>지수</span></div>`}
