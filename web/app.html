@@ -942,7 +942,7 @@ html body .tch{border-bottom:1px solid var(--line)!important}html body .tch b{fo
 @media(min-width:821px){html body .tcg{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
  html body .tcg>.tcc{margin:0!important;display:flex;flex-direction:column}html body .tcg>.tcc.full{grid-column:1/-1}
  html body .tcc:not(.op) .tcx,html body .tcc:not(.op)>.tcl{display:none!important}
- html body .tcft{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:12px;color:var(--muted);cursor:pointer;user-select:none}
+ html body .tcg>.tcc:not(.full){cursor:pointer}html body .tcg>.tcc:not(.full) a{cursor:pointer}html body .tcft{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:12px;color:var(--muted);cursor:pointer;user-select:none}
  html body .tcft b{color:var(--ink,#1d2330);font-weight:600}html body .tcft:hover b{text-decoration:underline}
  html body .tcc.op>.tcft{margin-top:10px}}
 @media(min-width:1101px){html body .tcg{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -1864,7 +1864,9 @@ function topicBoard(T,fd,TP){
    <div class="tcidx">${idx}</div><div class="tcg">${(T.topics||[]).map(card).join("")}${rep}${oth}</div>${src(T.sources||"출처: 텔레그램 채널 요약(2차 자료) · 판단은 본인")}</div>`}
 document.addEventListener("change",e=>{const t=e.target.closest("[data-tcs]");if(t){ui.tcs=ui.tcs||{};ui.tcs[t.dataset.tcs]=t.value;save();const y=scrollY;render();scrollTo(0,y)}});
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tcgo]");if(t){e.preventDefault();const el=document.getElementById(t.dataset.tcgo);if(el&&!el.classList.contains("full")&&!el.classList.contains("op")){const f=el.querySelector("[data-tcop]");f&&f.click()}el&&el.scrollIntoView({behavior:"smooth",block:"start"})}
-  const o=e.target.closest("[data-tcop]");if(o){const k=o.dataset.tcop,c=o.closest(".tcc"),on=!TC_OPEN.has(k);on?TC_OPEN.add(k):TC_OPEN.delete(k);c.classList.toggle("op",on);
+  // 카드 본문 아무 곳이나 눌러도 펼치기/접기 (2026-12-03 사용자 요청 — 맨 아래 줄까지 내려가기 번거로움): 링크·버튼·종목 이름·글자 고르기는 제외, PC만
+  let o=e.target.closest("[data-tcop]");if(!o&&innerWidth>820&&!e.target.closest('a,button,input,[data-cq],[data-pop],[data-tcgo],.stk')&&!String(getSelection&&getSelection()||"")){const c=e.target.closest(".tcg>.tcc:not(.full)");if(c)o=c.querySelector("[data-tcop]")}
+  if(o){const k=o.dataset.tcop,c=o.closest(".tcc"),on=!TC_OPEN.has(k);on?TC_OPEN.add(k):TC_OPEN.delete(k);c.classList.toggle("op",on);
     const np=c.querySelectorAll(".tcpc>div").length,n=(o.lastElementChild.textContent.match(/\d+/)||[0])[0];o.innerHTML=`<span>${on?"접기 ▴":`찬반 ${np}줄${np>3?` · <b>+${np-3} 더</b>`:""}`}</span><span><b>개별 소식 ${n}건 ${on?"▴":"▾"}</b></span>`}});
 function dayTabs(day,fd){
   const res=day.filter(b=>fam(b.kind)=="research"),oth=day.filter(b=>fam(b.kind)!="research");
