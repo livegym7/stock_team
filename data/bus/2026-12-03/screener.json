@@ -1,0 +1,10847 @@
+{
+ "source": "네이버 일봉 (비공식)",
+ "as_of": "20261203",
+ "crossed": [
+  {
+   "code": "126340",
+   "stock": "비나텍",
+   "group": "전력기기",
+   "rs": 96,
+   "close": 129100.0,
+   "vol_ratio": 1.62,
+   "lines": {
+    "매물대": 123850
+   },
+   "formal": false
+  },
+  {
+   "code": "456010",
+   "stock": "아이씨티케이",
+   "group": "통신장비",
+   "rs": 97,
+   "close": 36000.0,
+   "vol_ratio": 9.22,
+   "lines": {
+    "60일 신고가": 30350.0,
+    "매물대": 28370
+   },
+   "formal": false
+  },
+  {
+   "code": "356680",
+   "stock": "엑스게이트",
+   "group": "양자",
+   "rs": 98,
+   "close": 25850.0,
+   "vol_ratio": 4.98,
+   "lines": {
+    "60일 신고가": 22300.0
+   },
+   "formal": false
+  },
+  {
+   "code": "263860",
+   "stock": "지니언스",
+   "group": "IT/소프트웨어",
+   "rs": 99,
+   "close": 51900.0,
+   "vol_ratio": 2.13,
+   "lines": {
+    "60일 신고가": 51000.0
+   },
+   "formal": false
+  },
+  {
+   "code": "013580",
+   "stock": "계룡건설",
+   "group": "건설",
+   "rs": 92,
+   "close": 29350.0,
+   "vol_ratio": 3.32,
+   "lines": {
+    "기준가": 28400,
+    "60일 신고가": 28400.0
+   },
+   "formal": false
+  },
+  {
+   "code": "121600",
+   "stock": "나노신소재",
+   "group": "2차전지",
+   "rs": 92,
+   "close": 77900.0,
+   "vol_ratio": 1.43,
+   "lines": {
+    "매물대": 76670
+   },
+   "formal": false
+  },
+  {
+   "code": "190510",
+   "stock": "나무가",
+   "group": "핸드셋/IT부품",
+   "rs": 87,
+   "close": 19100.0,
+   "vol_ratio": 1.3,
+   "lines": {
+    "매물대": 18300
+   },
+   "formal": false
+  },
+  {
+   "code": "060720",
+   "stock": "KH바텍",
+   "group": "핸드셋/IT부품",
+   "rs": 94,
+   "close": 17370.0,
+   "vol_ratio": 1.71,
+   "lines": {
+    "매물대": 17170
+   },
+   "formal": false
+  },
+  {
+   "code": "036710",
+   "stock": "심텍홀딩스",
+   "group": "반도체 기판·전자부품",
+   "rs": 97,
+   "close": 8030.0,
+   "vol_ratio": 1.86,
+   "lines": {
+    "60일 신고가": 7650.0
+   },
+   "formal": false
+  },
+  {
+   "code": "356860",
+   "stock": "티엘비",
+   "group": "반도체 기판·전자부품",
+   "rs": 82,
+   "close": 46850.0,
+   "vol_ratio": 1.37,
+   "lines": {
+    "매물대": 43604
+   },
+   "formal": false
+  },
+  {
+   "code": "036540",
+   "stock": "SFA반도체",
+   "group": "반도체 테스트·후공정",
+   "rs": 94,
+   "close": 9070.0,
+   "vol_ratio": 0.48,
+   "lines": {
+    "매물대": 8916
+   },
+   "formal": false
+  }
+ ],
+ "made_at": "2026-12-03T20:23:35+09:00",
+ "final": true,
+ "rules": {
+  "min_mcap_eok": 2000,
+  "min_value_eok": 100,
+  "max_off_high": -50,
+  "min_rs": 70,
+  "min_stage1": 50,
+  "max_giveback": 60,
+  "gate_allow_miss": 1,
+  "gate_allow_miss_pp": 0,
+  "gate_must": [
+   "시총",
+   "거래대금",
+   "RS"
+  ],
+  "min_base_days": 5,
+  "breakout_vol": 1.5,
+  "alert_gap": 0.02,
+  "one_r": 0.08,
+  "ma": [
+   20,
+   60,
+   120
+  ]
+ },
+ "count": 805,
+ "scope": "pool",
+ "pool_size": 16,
+ "signals": [],
+ "re_signals": [],
+ "zone_signals": [
+  {
+   "stock": "비나텍",
+   "code": "126340",
+   "market": "KOSDAQ",
+   "sector": "전력·에너지 > ESS·수소",
+   "group": "전력기기",
+   "ia": "동반 상승",
+   "ia_up_share": 100,
+   "ia_median": 9.2,
+   "close": 129100.0,
+   "prev_close": 120500.0,
+   "date": "20261203",
+   "rs": 96,
+   "value20_eok": 252,
+   "off_high_pct": -36.9,
+   "vol50": 222560,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 145000,
+    "pivot_date": "20260619",
+    "base_start": "20260619",
+    "days": 113,
+    "low": 43200,
+    "depth_pct": 70.2,
+    "stage1_pct": 449,
+    "giveback_pct": 86,
+    "pullbacks": [
+     48.1,
+     50.7,
+     37.4,
+     13.6,
+     27.8,
+     21.4,
+     15.9,
+     7.0,
+     25.7,
+     45.6,
+     21.7,
+     14.7,
+     12.3
+    ],
+    "vol_dryup": 1.39,
+    "is_52w_high": false
+   },
+   "today": [
+    "매물대 돌파"
+   ],
+   "vol_ratio": 1.62,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 136600.0
+   },
+   "trig": {
+    "dcr": 74,
+    "atr20": 11472,
+    "trig": [
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 4,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 10928,
+    "hi250": 204500.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 145000,
+    "alert": 142100,
+    "stop_1r": 133400,
+    "distance_pct": 12.3
+   },
+   "overhead_zone": [
+    107720,
+    135948
+   ],
+   "max_zone_prev": {
+    "top": 123850,
+    "pct": 22
+   },
+   "max_zone": {
+    "top": 91590,
+    "pct": 22
+   },
+   "missing": [
+    "조정이 깊음(상승분 86% 반납)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "아이씨티케이",
+   "code": "456010",
+   "market": "KOSDAQ",
+   "sector": "통신장비",
+   "group": "통신장비",
+   "ia": "동반 상승",
+   "ia_up_share": 86,
+   "ia_median": 7.6,
+   "close": 36000.0,
+   "prev_close": 26950.0,
+   "date": "20261203",
+   "rs": 97,
+   "value20_eok": 331,
+   "off_high_pct": -9.9,
+   "vol50": 954473,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "정배열(일봉)"
+   ],
+   "gate_strict": false,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 39950,
+    "pivot_date": "20260527",
+    "base_start": "20260527",
+    "days": 129,
+    "low": 11000,
+    "depth_pct": 72.5,
+    "stage1_pct": 282,
+    "giveback_pct": 98,
+    "pullbacks": [
+     45.7,
+     44.9,
+     41.0,
+     18.9,
+     15.9,
+     21.7,
+     46.6,
+     14.9,
+     32.9,
+     20.7
+    ],
+    "vol_dryup": 2.16,
+    "is_52w_high": true
+   },
+   "today": [
+    "돌파",
+    "H",
+    "60일 신고가",
+    "매물대 돌파"
+   ],
+   "vol_ratio": 9.22,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 30350.0
+   },
+   "trig": {
+    "dcr": 100,
+    "atr20": 2054,
+    "trig": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 5,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 2406,
+    "hi250": 39950.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "broke": {
+    "pivot": 30350,
+    "setups": [],
+    "base": {
+     "pivot": 30350,
+     "pivot_date": "20261006",
+     "base_start": "20261006",
+     "days": 40,
+     "low": 14260,
+     "depth_pct": 53.0,
+     "stage1_pct": 176,
+     "giveback_pct": 83,
+     "pullbacks": [
+      46.6,
+      14.9,
+      32.9,
+      20.7
+     ],
+     "vol_dryup": 1.56,
+     "is_52w_high": false
+    }
+   },
+   "levels": {
+    "breakout": 39950,
+    "alert": 39151,
+    "stop_1r": 36754,
+    "distance_pct": 11.0
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 28370,
+    "pct": 39
+   },
+   "max_zone": {
+    "top": 28370,
+    "pct": 38
+   },
+   "missing": [
+    "정배열(일봉)",
+    "조정이 깊음(상승분 83% 반납)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "KH바텍",
+   "code": "060720",
+   "market": "KOSDAQ",
+   "sector": "전자부품·IT하드웨어 > 가전·IT기기",
+   "group": "핸드셋/IT부품",
+   "ia": "동반 상승",
+   "ia_up_share": 67,
+   "ia_median": 3.4,
+   "close": 17370.0,
+   "prev_close": 16530.0,
+   "date": "20261203",
+   "rs": 94,
+   "value20_eok": 249,
+   "off_high_pct": -13.0,
+   "vol50": 758871,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 19400,
+    "pivot_date": "20260226",
+    "base_start": "20260226",
+    "days": 189,
+    "low": 8250,
+    "depth_pct": 57.5,
+    "stage1_pct": 120,
+    "giveback_pct": 105,
+    "pullbacks": [
+     30.2,
+     9.7,
+     18.5,
+     9.8,
+     5.3,
+     9.4,
+     22.0,
+     28.1,
+     26.1,
+     17.1,
+     15.0,
+     27.7,
+     19.7,
+     8.5,
+     6.0,
+     18.4,
+     10.5,
+     25.9,
+     15.7,
+     7.8
+    ],
+    "vol_dryup": 4.39,
+    "is_52w_high": false
+   },
+   "today": [
+    "매물대 돌파"
+   ],
+   "vol_ratio": 1.71,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 17700.0
+   },
+   "trig": {
+    "dcr": 92,
+    "atr20": 1125,
+    "trig": [
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 4,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1140,
+    "hi250": 19960.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 19400,
+    "alert": 19012,
+    "stop_1r": 17848,
+    "distance_pct": 11.7
+   },
+   "overhead_zone": [
+    16447,
+    17618
+   ],
+   "max_zone_prev": {
+    "top": 17170,
+    "pct": 21
+   },
+   "max_zone": {
+    "top": 17170,
+    "pct": 20
+   },
+   "missing": [
+    "조정이 깊음(상승분 105% 반납)"
+   ],
+   "tier": "후보",
+   "pool": false
+  }
+ ],
+ "pp_signals": [],
+ "candidates": [
+  {
+   "stock": "지니언스",
+   "code": "263860",
+   "market": "KOSDAQ",
+   "sector": "IT/소프트웨어",
+   "group": "IT/소프트웨어",
+   "ia": "동반 상승",
+   "ia_up_share": 65,
+   "ia_median": 3.6,
+   "close": 51900.0,
+   "prev_close": 47050.0,
+   "date": "20261203",
+   "rs": 99,
+   "value20_eok": 1409,
+   "off_high_pct": -3.4,
+   "vol50": 1949666,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": 372,
+   "base": null,
+   "today": [
+    "H",
+    "60일 신고가"
+   ],
+   "vol_ratio": 2.13,
+   "stage": "1stage 진행 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 51000.0
+   },
+   "trig": {
+    "dcr": 77,
+    "atr20": 5400,
+    "trig": [
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     true
+    ],
+    "trig_n": 5,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 5648,
+    "hi250": 53700.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "max_zone_prev": {
+    "top": 35000,
+    "pct": 20
+   },
+   "max_zone": {
+    "top": 36620,
+    "pct": 29
+   },
+   "missing": [
+    "조정 구간 없음(1stage 진행 중)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "심텍홀딩스",
+   "code": "036710",
+   "market": "KOSDAQ",
+   "sector": "반도체 기판·전자부품",
+   "group": "반도체 기판·전자부품",
+   "ia": "동반 상승",
+   "ia_up_share": 100,
+   "ia_median": 8.7,
+   "close": 8030.0,
+   "prev_close": 7100.0,
+   "date": "20261203",
+   "rs": 97,
+   "value20_eok": 137,
+   "off_high_pct": -2.3,
+   "vol50": 1214531,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": 296,
+   "base": null,
+   "today": [
+    "60일 신고가"
+   ],
+   "vol_ratio": 1.86,
+   "stage": "1stage 진행 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 7650.0
+   },
+   "trig": {
+    "dcr": 79,
+    "atr20": 722,
+    "trig": [
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     true
+    ],
+    "trig_n": 5,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 750,
+    "hi250": 8220.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "max_zone_prev": {
+    "top": 5964,
+    "pct": 36
+   },
+   "max_zone": {
+    "top": 6363,
+    "pct": 48
+   },
+   "missing": [
+    "조정 구간 없음(1stage 진행 중)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "비나텍",
+   "code": "126340",
+   "market": "KOSDAQ",
+   "sector": "전력·에너지 > ESS·수소",
+   "group": "전력기기",
+   "ia": "동반 상승",
+   "ia_up_share": 100,
+   "ia_median": 9.2,
+   "close": 129100.0,
+   "prev_close": 120500.0,
+   "date": "20261203",
+   "rs": 96,
+   "value20_eok": 252,
+   "off_high_pct": -36.9,
+   "vol50": 222560,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 145000,
+    "pivot_date": "20260619",
+    "base_start": "20260619",
+    "days": 113,
+    "low": 43200,
+    "depth_pct": 70.2,
+    "stage1_pct": 449,
+    "giveback_pct": 86,
+    "pullbacks": [
+     48.1,
+     50.7,
+     37.4,
+     13.6,
+     27.8,
+     21.4,
+     15.9,
+     7.0,
+     25.7,
+     45.6,
+     21.7,
+     14.7,
+     12.3
+    ],
+    "vol_dryup": 1.39,
+    "is_52w_high": false
+   },
+   "today": [
+    "매물대 돌파"
+   ],
+   "vol_ratio": 1.62,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 136600.0
+   },
+   "trig": {
+    "dcr": 74,
+    "atr20": 11472,
+    "trig": [
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 4,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 10928,
+    "hi250": 204500.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 145000,
+    "alert": 142100,
+    "stop_1r": 133400,
+    "distance_pct": 12.3
+   },
+   "overhead_zone": [
+    107720,
+    135948
+   ],
+   "max_zone_prev": {
+    "top": 123850,
+    "pct": 22
+   },
+   "max_zone": {
+    "top": 91590,
+    "pct": 22
+   },
+   "missing": [
+    "조정이 깊음(상승분 86% 반납)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "펌텍코리아",
+   "code": "251970",
+   "market": "KOSDAQ",
+   "sector": "소비재 > 화장품",
+   "group": "포장재",
+   "ia": "나 홀로",
+   "ia_up_share": 20,
+   "ia_median": 1.1,
+   "close": 78700.0,
+   "prev_close": 79400.0,
+   "date": "20261203",
+   "rs": 95,
+   "value20_eok": 69,
+   "off_high_pct": -6.8,
+   "vol50": 101048,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 84400,
+    "pivot_date": "20261201",
+    "base_start": "20261120",
+    "days": 9,
+    "low": 73000,
+    "depth_pct": 13.5,
+    "stage1_pct": 169,
+    "giveback_pct": 22,
+    "pullbacks": [
+     10.3,
+     9.6
+    ],
+    "vol_dryup": 0.66,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.6,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 84400,
+    "60일 신고가": 84400.0
+   },
+   "trig": {
+    "dcr": 60,
+    "atr20": 5990,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 5740,
+    "hi250": 84400.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 84400,
+    "alert": 82712,
+    "stop_1r": 77648,
+    "distance_pct": 7.2
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 47300,
+    "pct": 20
+   },
+   "max_zone": {
+    "top": 47300,
+    "pct": 20
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": true
+  },
+  {
+   "stock": "DB",
+   "code": "012030",
+   "market": "KOSPI",
+   "sector": "지주사",
+   "group": "지주사",
+   "ia": "동반 상승",
+   "ia_up_share": 75,
+   "ia_median": 4.8,
+   "close": 2610.0,
+   "prev_close": 2595.0,
+   "date": "20261203",
+   "rs": 94,
+   "value20_eok": 30,
+   "off_high_pct": -4.4,
+   "vol50": 1523179,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A",
+    "E"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 2730,
+    "pivot_date": "20261202",
+    "base_start": "20261028",
+    "days": 26,
+    "low": 2020,
+    "depth_pct": 26.0,
+    "stage1_pct": 117,
+    "giveback_pct": 48,
+    "pullbacks": [
+     17.2,
+     16.4,
+     10.6,
+     11.6,
+     10.4
+    ],
+    "vol_dryup": 1.04,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 1.71,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 2730,
+    "60일 신고가": 2730.0
+   },
+   "trig": {
+    "dcr": 57,
+    "atr20": 174,
+    "trig": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 170,
+    "hi250": 2730.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 2730,
+    "alert": 2675,
+    "stop_1r": 2512,
+    "distance_pct": 4.6
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 2288,
+    "pct": 43
+   },
+   "max_zone": {
+    "top": 2288,
+    "pct": 43
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "KH바텍",
+   "code": "060720",
+   "market": "KOSDAQ",
+   "sector": "전자부품·IT하드웨어 > 가전·IT기기",
+   "group": "핸드셋/IT부품",
+   "ia": "동반 상승",
+   "ia_up_share": 67,
+   "ia_median": 3.4,
+   "close": 17370.0,
+   "prev_close": 16530.0,
+   "date": "20261203",
+   "rs": 94,
+   "value20_eok": 249,
+   "off_high_pct": -13.0,
+   "vol50": 758871,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 19400,
+    "pivot_date": "20260226",
+    "base_start": "20260226",
+    "days": 189,
+    "low": 8250,
+    "depth_pct": 57.5,
+    "stage1_pct": 120,
+    "giveback_pct": 105,
+    "pullbacks": [
+     30.2,
+     9.7,
+     18.5,
+     9.8,
+     5.3,
+     9.4,
+     22.0,
+     28.1,
+     26.1,
+     17.1,
+     15.0,
+     27.7,
+     19.7,
+     8.5,
+     6.0,
+     18.4,
+     10.5,
+     25.9,
+     15.7,
+     7.8
+    ],
+    "vol_dryup": 4.39,
+    "is_52w_high": false
+   },
+   "today": [
+    "매물대 돌파"
+   ],
+   "vol_ratio": 1.71,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 17700.0
+   },
+   "trig": {
+    "dcr": 92,
+    "atr20": 1125,
+    "trig": [
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 4,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1140,
+    "hi250": 19960.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 19400,
+    "alert": 19012,
+    "stop_1r": 17848,
+    "distance_pct": 11.7
+   },
+   "overhead_zone": [
+    16447,
+    17618
+   ],
+   "max_zone_prev": {
+    "top": 17170,
+    "pct": 21
+   },
+   "max_zone": {
+    "top": 17170,
+    "pct": 20
+   },
+   "missing": [
+    "조정이 깊음(상승분 105% 반납)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "계룡건설",
+   "code": "013580",
+   "market": "KOSPI",
+   "sector": "소재·산업재 > 건설",
+   "group": "건설",
+   "ia": "동반 상승",
+   "ia_up_share": 61,
+   "ia_median": 2.7,
+   "close": 29350.0,
+   "prev_close": 27650.0,
+   "date": "20261203",
+   "rs": 92,
+   "value20_eok": 26,
+   "off_high_pct": -11.9,
+   "vol50": 87758,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 30800,
+    "pivot_date": "20260702",
+    "base_start": "20260702",
+    "days": 104,
+    "low": 16300,
+    "depth_pct": 47.1,
+    "stage1_pct": 88,
+    "giveback_pct": 100,
+    "pullbacks": [
+     43.1,
+     19.7,
+     9.3,
+     10.9,
+     10.1,
+     12.4,
+     10.1,
+     19.2,
+     10.7,
+     14.8
+    ],
+    "vol_dryup": 1.32,
+    "is_52w_high": false
+   },
+   "today": [
+    "돌파",
+    "H",
+    "60일 신고가"
+   ],
+   "vol_ratio": 3.32,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 28400,
+    "60일 신고가": 28400.0
+   },
+   "trig": {
+    "dcr": 75,
+    "atr20": 1622,
+    "trig": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 5,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1675,
+    "hi250": 33300.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "broke": {
+    "pivot": 28400,
+    "setups": [
+     "A"
+    ],
+    "base": {
+     "pivot": 28400,
+     "pivot_date": "20261202",
+     "base_start": "20261116",
+     "days": 12,
+     "low": 23550,
+     "depth_pct": 17.1,
+     "stage1_pct": 74,
+     "giveback_pct": 40,
+     "pullbacks": [
+      14.8
+     ],
+     "vol_dryup": 1.09,
+     "is_52w_high": false
+    }
+   },
+   "levels": {
+    "breakout": 30800,
+    "alert": 30184,
+    "stop_1r": 28336,
+    "distance_pct": 4.9
+   },
+   "overhead_zone": [
+    28200,
+    29475
+   ],
+   "max_zone_prev": {
+    "top": 26500,
+    "pct": 28
+   },
+   "max_zone": {
+    "top": 26500,
+    "pct": 28
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": true
+  },
+  {
+   "stock": "한국공항",
+   "code": "005430",
+   "market": "KOSPI",
+   "sector": "운송/물류",
+   "group": "운송/물류",
+   "ia": "나 홀로",
+   "ia_up_share": 15,
+   "ia_median": 1.0,
+   "close": 107600.0,
+   "prev_close": 109200.0,
+   "date": "20261203",
+   "rs": 92,
+   "value20_eok": 17,
+   "off_high_pct": -4.7,
+   "vol50": 10079,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A",
+    "E"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 112900,
+    "pivot_date": "20261119",
+    "base_start": "20261119",
+    "days": 10,
+    "low": 96300,
+    "depth_pct": 14.7,
+    "stage1_pct": 108,
+    "giveback_pct": 28,
+    "pullbacks": [
+     14.7,
+     5.5
+    ],
+    "vol_dryup": 1.33,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 1.1,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 112900,
+    "60일 신고가": 112900.0
+   },
+   "trig": {
+    "dcr": 51,
+    "atr20": 6940,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 6880,
+    "hi250": 112900.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 112900,
+    "alert": 110642,
+    "stop_1r": 103868,
+    "distance_pct": 4.9
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 89420,
+    "pct": 42
+   },
+   "max_zone": {
+    "top": 89420,
+    "pct": 42
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "케이아이엔엑스",
+   "code": "093320",
+   "market": "KOSDAQ",
+   "sector": "IT/소프트웨어",
+   "group": "IT/소프트웨어",
+   "ia": "동반 상승",
+   "ia_up_share": 70,
+   "ia_median": 4.6,
+   "close": 173500.0,
+   "prev_close": 172600.0,
+   "date": "20261203",
+   "rs": 91,
+   "value20_eok": 20,
+   "off_high_pct": -3.8,
+   "vol50": 16754,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A",
+    "C",
+    "E",
+    "F"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 180300,
+    "pivot_date": "20261029",
+    "base_start": "20261029",
+    "days": 25,
+    "low": 170300,
+    "depth_pct": 5.5,
+    "stage1_pct": 125,
+    "giveback_pct": 10,
+    "pullbacks": [
+     3.4,
+     4.8,
+     3.3,
+     2.2
+    ],
+    "vol_dryup": 0.49,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.28,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 180300,
+    "60일 신고가": 180300.0
+   },
+   "trig": {
+    "dcr": 19,
+    "atr20": 2445,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     true,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 2405,
+    "hi250": 180300.0,
+    "vcp": true,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 180300,
+    "alert": 176694,
+    "stop_1r": 165876,
+    "distance_pct": 3.9,
+    "low_cheat_trigger": 175400
+   },
+   "overhead_zone": [
+    173902,
+    178168
+   ],
+   "max_zone_prev": {
+    "top": 180300,
+    "pct": 21
+   },
+   "max_zone": {
+    "top": 180300,
+    "pct": 21
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "CJ ENM",
+   "code": "035760",
+   "market": "KOSDAQ",
+   "sector": "소비재 > 엔터·콘텐츠",
+   "group": "미디어/엔터",
+   "ia": "나 홀로",
+   "ia_up_share": 0,
+   "ia_median": 0.4,
+   "close": 53600.0,
+   "prev_close": 55700.0,
+   "date": "20261203",
+   "rs": 91,
+   "value20_eok": 87,
+   "off_high_pct": -33.0,
+   "vol50": 114020,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 55800,
+    "pivot_date": "20261126",
+    "base_start": "20261126",
+    "days": 5,
+    "low": 49500,
+    "depth_pct": 11.3,
+    "stage1_pct": 99,
+    "giveback_pct": 23,
+    "pullbacks": [
+     11.3,
+     9.9
+    ],
+    "vol_dryup": 1.51,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.88,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 55800.0
+   },
+   "trig": {
+    "dcr": 52,
+    "atr20": 4182,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 4172,
+    "hi250": 80000.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 55800,
+    "alert": 54684,
+    "stop_1r": 51336,
+    "distance_pct": 4.1
+   },
+   "overhead_zone": [
+    52752,
+    55348
+   ],
+   "max_zone_prev": {
+    "top": 43670,
+    "pct": 57
+   },
+   "max_zone": {
+    "top": 43670,
+    "pct": 57
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "에스원",
+   "code": "012750",
+   "market": "KOSPI",
+   "sector": "기타자본재",
+   "group": "기타자본재",
+   "ia": "동반 상승",
+   "ia_up_share": 50,
+   "ia_median": 1.6,
+   "close": 104900.0,
+   "prev_close": 103000.0,
+   "date": "20261203",
+   "rs": 89,
+   "value20_eok": 81,
+   "off_high_pct": -2.5,
+   "vol50": 95258,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A",
+    "E"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 107600,
+    "pivot_date": "20261119",
+    "base_start": "20261119",
+    "days": 10,
+    "low": 99100,
+    "depth_pct": 7.9,
+    "stage1_pct": 61,
+    "giveback_pct": 21,
+    "pullbacks": [
+     7.9
+    ],
+    "vol_dryup": 0.82,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.6,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 107600,
+    "60일 신고가": 107600.0
+   },
+   "trig": {
+    "dcr": 58,
+    "atr20": 3245,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 3235,
+    "hi250": 107600.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 107600,
+    "alert": 105448,
+    "stop_1r": 98992,
+    "distance_pct": 2.6
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 74960,
+    "pct": 20
+   },
+   "max_zone": {
+    "top": 74960,
+    "pct": 20
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "한진",
+   "code": "002320",
+   "market": "KOSPI",
+   "sector": "운송/물류",
+   "group": "운송/물류",
+   "ia": "나 홀로",
+   "ia_up_share": 15,
+   "ia_median": 1.0,
+   "close": 21500.0,
+   "prev_close": 21750.0,
+   "date": "20261203",
+   "rs": 89,
+   "value20_eok": 99,
+   "off_high_pct": -9.1,
+   "vol50": 267269,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 22400,
+    "pivot_date": "20261127",
+    "base_start": "20261110",
+    "days": 17,
+    "low": 17160,
+    "depth_pct": 23.4,
+    "stage1_pct": 64,
+    "giveback_pct": 60,
+    "pullbacks": [
+     23.0,
+     8.3
+    ],
+    "vol_dryup": 1.14,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.47,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 22400.0
+   },
+   "trig": {
+    "dcr": 31,
+    "atr20": 1801,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1778,
+    "hi250": 23650.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 22400,
+    "alert": 21952,
+    "stop_1r": 20608,
+    "distance_pct": 4.2
+   },
+   "overhead_zone": [
+    18924,
+    21909
+   ],
+   "max_zone_prev": {
+    "top": 20665,
+    "pct": 20
+   },
+   "max_zone": {
+    "top": 20665,
+    "pct": 20
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "롯데손해보험",
+   "code": "000400",
+   "market": "KOSPI",
+   "sector": "보험",
+   "group": "보험",
+   "ia": "나 홀로",
+   "ia_up_share": 30,
+   "ia_median": 0.7,
+   "close": 2665.0,
+   "prev_close": 2695.0,
+   "date": "20261203",
+   "rs": 89,
+   "value20_eok": 21,
+   "off_high_pct": -18.8,
+   "vol50": 1251385,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A",
+    "C"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 2835,
+    "pivot_date": "20261014",
+    "base_start": "20261014",
+    "days": 36,
+    "low": 2275,
+    "depth_pct": 19.8,
+    "stage1_pct": 80,
+    "giveback_pct": 44,
+    "pullbacks": [
+     17.5,
+     10.3,
+     8.7,
+     3.3
+    ],
+    "vol_dryup": 0.74,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.75,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 2835,
+    "60일 신고가": 2835.0
+   },
+   "trig": {
+    "dcr": 15,
+    "atr20": 94,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 93,
+    "hi250": 3280.0,
+    "vcp": true,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 2835,
+    "alert": 2778,
+    "stop_1r": 2608,
+    "distance_pct": 6.4
+   },
+   "overhead_zone": [
+    2385,
+    2684
+   ],
+   "max_zone_prev": {
+    "top": 2785,
+    "pct": 34
+   },
+   "max_zone": {
+    "top": 2785,
+    "pct": 34
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "가비아",
+   "code": "079940",
+   "market": "KOSDAQ",
+   "sector": "IT/소프트웨어",
+   "group": "IT/소프트웨어",
+   "ia": "동반 상승",
+   "ia_up_share": 70,
+   "ia_median": 4.6,
+   "close": 49000.0,
+   "prev_close": 48750.0,
+   "date": "20261203",
+   "rs": 88,
+   "value20_eok": 7,
+   "off_high_pct": -6.7,
+   "vol50": 20478,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 52500,
+    "pivot_date": "20261202",
+    "base_start": "20261104",
+    "days": 21,
+    "low": 47850,
+    "depth_pct": 8.9,
+    "stage1_pct": 111,
+    "giveback_pct": 17,
+    "pullbacks": [
+     6.7,
+     3.8,
+     2.3,
+     7.6
+    ],
+    "vol_dryup": 0.76,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.21,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 52500,
+    "60일 신고가": 52500.0
+   },
+   "trig": {
+    "dcr": 14,
+    "atr20": 788,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     true,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 795,
+    "hi250": 52500.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 52500,
+    "alert": 51450,
+    "stop_1r": 48300,
+    "distance_pct": 7.1
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 44220,
+    "pct": 25
+   },
+   "max_zone": {
+    "top": 44220,
+    "pct": 25
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "슈프리마",
+   "code": "236200",
+   "market": "KOSDAQ",
+   "sector": "전자부품/장비",
+   "group": "전자부품/장비",
+   "ia": "동반 상승",
+   "ia_up_share": 80,
+   "ia_median": 5.2,
+   "close": 58100.0,
+   "prev_close": 56300.0,
+   "date": "20261203",
+   "rs": 88,
+   "value20_eok": 17,
+   "off_high_pct": -10.6,
+   "vol50": 37042,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "C"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 63700,
+    "pivot_date": "20261006",
+    "base_start": "20261006",
+    "days": 41,
+    "low": 43000,
+    "depth_pct": 32.5,
+    "stage1_pct": 111,
+    "giveback_pct": 62,
+    "pullbacks": [
+     15.2,
+     10.7,
+     10.8,
+     25.1,
+     10.9,
+     5.9
+    ],
+    "vol_dryup": 0.83,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.52,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 63700,
+    "60일 신고가": 63700.0
+   },
+   "trig": {
+    "dcr": 95,
+    "atr20": 2582,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     true,
+     false,
+     true
+    ],
+    "trig_n": 4,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 2582,
+    "hi250": 65000.0,
+    "vcp": true,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 63700,
+    "alert": 62426,
+    "stop_1r": 58604,
+    "distance_pct": 9.6
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 49160,
+    "pct": 39
+   },
+   "max_zone": {
+    "top": 49160,
+    "pct": 39
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "코스맥스비티아이",
+   "code": "044820",
+   "market": "KOSPI",
+   "sector": "헬스케어",
+   "group": "헬스케어",
+   "ia": "동반 상승",
+   "ia_up_share": 55,
+   "ia_median": 2.1,
+   "close": 25600.0,
+   "prev_close": 25700.0,
+   "date": "20261203",
+   "rs": 88,
+   "value20_eok": 4,
+   "off_high_pct": -12.2,
+   "vol50": 19802,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A",
+    "B"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 26300,
+    "pivot_date": "20261126",
+    "base_start": "20261126",
+    "days": 5,
+    "low": 24450,
+    "depth_pct": 7.0,
+    "stage1_pct": 123,
+    "giveback_pct": 13,
+    "pullbacks": [
+     7.0
+    ],
+    "vol_dryup": 0.92,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.62,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 26300,
+    "60일 신고가": 26450.0
+   },
+   "trig": {
+    "dcr": 58,
+    "atr20": 1185,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1162,
+    "hi250": 29150.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 26300,
+    "alert": 25774,
+    "stop_1r": 24196,
+    "distance_pct": 2.7
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 24095,
+    "pct": 26
+   },
+   "max_zone": {
+    "top": 24095,
+    "pct": 26
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "미원화학",
+   "code": "134380",
+   "market": "KOSPI",
+   "sector": "화학",
+   "group": "화학",
+   "ia": "동반 상승",
+   "ia_up_share": 53,
+   "ia_median": 2.2,
+   "close": 12050.0,
+   "prev_close": 11950.0,
+   "date": "20261203",
+   "rs": 84,
+   "value20_eok": 1,
+   "off_high_pct": -21.8,
+   "vol50": 5481,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 12470,
+    "pivot_date": "20261203",
+    "base_start": "20260814",
+    "days": 74,
+    "low": 9950,
+    "depth_pct": 20.2,
+    "stage1_pct": 54,
+    "giveback_pct": 58,
+    "pullbacks": [
+     10.1,
+     7.1,
+     9.2,
+     5.2,
+     7.9,
+     4.1,
+     3.0,
+     2.5,
+     4.3,
+     3.8,
+     2.9,
+     2.5
+    ],
+    "vol_dryup": 1.56,
+    "is_52w_high": false
+   },
+   "today": [
+    "돌파",
+    "G",
+    "60일 신고가"
+   ],
+   "vol_ratio": 1.73,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 12020,
+    "60일 신고가": 12020.0
+   },
+   "trig": {
+    "dcr": 19,
+    "atr20": 186,
+    "trig": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 212,
+    "hi250": 15400.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "broke": {
+    "pivot": 12020,
+    "setups": [
+     "A",
+     "B"
+    ],
+    "base": {
+     "pivot": 12020,
+     "pivot_date": "20261118",
+     "base_start": "20261118",
+     "days": 10,
+     "low": 11600,
+     "depth_pct": 3.5,
+     "stage1_pct": 42,
+     "giveback_pct": 12,
+     "pullbacks": [
+      2.9,
+      2.5
+     ],
+     "vol_dryup": 1.43,
+     "is_52w_high": false
+    }
+   },
+   "levels": {
+    "breakout": 12470,
+    "alert": 12221,
+    "stop_1r": 11472,
+    "distance_pct": 3.5
+   },
+   "overhead_zone": [
+    12861,
+    13030
+   ],
+   "max_zone_prev": {
+    "top": 11067,
+    "pct": 46
+   },
+   "max_zone": {
+    "top": 10448,
+    "pct": 27
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "글로벌텍스프리",
+   "code": "204620",
+   "market": "KOSDAQ",
+   "sector": "기타금융",
+   "group": "기타금융",
+   "ia": "나 홀로",
+   "ia_up_share": 20,
+   "ia_median": 0.6,
+   "close": 6590.0,
+   "prev_close": 6480.0,
+   "date": "20261203",
+   "rs": 84,
+   "value20_eok": 84,
+   "off_high_pct": -2.4,
+   "vol50": 995771,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A",
+    "E"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 6750,
+    "pivot_date": "20261127",
+    "base_start": "20261126",
+    "days": 5,
+    "low": 5960,
+    "depth_pct": 11.7,
+    "stage1_pct": 71,
+    "giveback_pct": 28,
+    "pullbacks": [
+     6.8
+    ],
+    "vol_dryup": 1.96,
+    "is_52w_high": true
+   },
+   "today": [
+    "G"
+   ],
+   "vol_ratio": 1.75,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 6750.0
+   },
+   "trig": {
+    "dcr": 69,
+    "atr20": 406,
+    "trig": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 408,
+    "hi250": 6750.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 6750,
+    "alert": 6615,
+    "stop_1r": 6210,
+    "distance_pct": 2.4
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 5352,
+    "pct": 37
+   },
+   "max_zone": {
+    "top": 5352,
+    "pct": 36
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "셀트리온",
+   "code": "068270",
+   "market": "KOSPI",
+   "sector": "바이오·헬스케어 > 바이오시밀러·CDMO",
+   "group": "바이오",
+   "ia": "동반 상승",
+   "ia_up_share": 52,
+   "ia_median": 2.4,
+   "close": 218000.0,
+   "prev_close": 222000.0,
+   "date": "20261203",
+   "rs": 83,
+   "value20_eok": 1214,
+   "off_high_pct": -8.9,
+   "vol50": 544302,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 239244,
+    "pivot_date": "20260224",
+    "base_start": "20260224",
+    "days": 191,
+    "low": 158500,
+    "depth_pct": 33.7,
+    "stage1_pct": 73,
+    "giveback_pct": 80,
+    "pullbacks": [
+     22.0,
+     11.5,
+     5.6,
+     7.9,
+     5.6,
+     4.7,
+     8.2,
+     13.8,
+     17.7,
+     10.5,
+     10.6,
+     10.5,
+     6.2,
+     17.6,
+     4.0,
+     7.0,
+     7.9,
+     6.7,
+     9.1
+    ],
+    "vol_dryup": 1.01,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 1.08,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 226000.0
+   },
+   "trig": {
+    "dcr": 21,
+    "atr20": 8650,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 8550,
+    "hi250": 239244.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 239244,
+    "alert": 234459,
+    "stop_1r": 220104,
+    "distance_pct": 9.7
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 190798,
+    "pct": 43
+   },
+   "max_zone": {
+    "top": 190798,
+    "pct": 43
+   },
+   "missing": [
+    "조정이 깊음(상승분 80% 반납)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "IPARK현대산업개발",
+   "code": "294870",
+   "market": "KOSPI",
+   "sector": "소재·산업재 > 건설",
+   "group": "건설",
+   "ia": "동반 상승",
+   "ia_up_share": 64,
+   "ia_median": 3.0,
+   "close": 24650.0,
+   "prev_close": 24600.0,
+   "date": "20261203",
+   "rs": 82,
+   "value20_eok": 36,
+   "off_high_pct": -5.0,
+   "vol50": 147529,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 25950,
+    "pivot_date": "20261105",
+    "base_start": "20261105",
+    "days": 20,
+    "low": 22550,
+    "depth_pct": 13.1,
+    "stage1_pct": 54,
+    "giveback_pct": 38,
+    "pullbacks": [
+     12.5,
+     6.8,
+     11.9
+    ],
+    "vol_dryup": 1.1,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.73,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 25950,
+    "60일 신고가": 25950.0
+   },
+   "trig": {
+    "dcr": 83,
+    "atr20": 1105,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1079,
+    "hi250": 25950.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 25950,
+    "alert": 25431,
+    "stop_1r": 23874,
+    "distance_pct": 5.3
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 24140,
+    "pct": 40
+   },
+   "max_zone": {
+    "top": 24140,
+    "pct": 40
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": true
+  },
+  {
+   "stock": "와이지엔터테인먼트",
+   "code": "122870",
+   "market": "KOSDAQ",
+   "sector": "소비재 > 엔터·콘텐츠",
+   "group": "K-엔터",
+   "ia": "나 홀로",
+   "ia_up_share": 0,
+   "ia_median": -1.4,
+   "close": 50300.0,
+   "prev_close": 50500.0,
+   "date": "20261203",
+   "rs": 80,
+   "value20_eok": 92,
+   "off_high_pct": -36.3,
+   "vol50": 134497,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 54600,
+    "pivot_date": "20261118",
+    "base_start": "20261118",
+    "days": 11,
+    "low": 44450,
+    "depth_pct": 18.6,
+    "stage1_pct": 59,
+    "giveback_pct": 50,
+    "pullbacks": [
+     18.6,
+     9.4
+    ],
+    "vol_dryup": 1.14,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.63,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 54600,
+    "60일 신고가": 54600.0
+   },
+   "trig": {
+    "dcr": 68,
+    "atr20": 3678,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 3650,
+    "hi250": 79000.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 54600,
+    "alert": 53508,
+    "stop_1r": 50232,
+    "distance_pct": 8.5
+   },
+   "overhead_zone": [
+    62238,
+    65590
+   ],
+   "max_zone_prev": {
+    "top": 47710,
+    "pct": 45
+   },
+   "max_zone": {
+    "top": 47710,
+    "pct": 46
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "SIMPAC",
+   "code": "009160",
+   "market": "KOSPI",
+   "sector": "철강/비철금속",
+   "group": "철강/비철금속",
+   "ia": "동반 상승",
+   "ia_up_share": 68,
+   "ia_median": 4.0,
+   "close": 5490.0,
+   "prev_close": 5420.0,
+   "date": "20261203",
+   "rs": 77,
+   "value20_eok": 5,
+   "off_high_pct": -20.4,
+   "vol50": 87286,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 5650,
+    "pivot_date": "20261125",
+    "base_start": "20261125",
+    "days": 6,
+    "low": 5220,
+    "depth_pct": 7.6,
+    "stage1_pct": 52,
+    "giveback_pct": 22,
+    "pullbacks": [
+     7.6
+    ],
+    "vol_dryup": 1.11,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.36,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 5650,
+    "60일 신고가": 5970.0
+   },
+   "trig": {
+    "dcr": 82,
+    "atr20": 284,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 269,
+    "hi250": 6900.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 5650,
+    "alert": 5537,
+    "stop_1r": 5198,
+    "distance_pct": 2.9
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 5312,
+    "pct": 45
+   },
+   "max_zone": {
+    "top": 5312,
+    "pct": 45
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "아이씨티케이",
+   "code": "456010",
+   "market": "KOSDAQ",
+   "sector": "통신장비",
+   "group": "통신장비",
+   "ia": "동반 상승",
+   "ia_up_share": 86,
+   "ia_median": 7.6,
+   "close": 36000.0,
+   "prev_close": 26950.0,
+   "date": "20261203",
+   "rs": 97,
+   "value20_eok": 331,
+   "off_high_pct": -9.9,
+   "vol50": 954473,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "정배열(일봉)"
+   ],
+   "gate_strict": false,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 39950,
+    "pivot_date": "20260527",
+    "base_start": "20260527",
+    "days": 129,
+    "low": 11000,
+    "depth_pct": 72.5,
+    "stage1_pct": 282,
+    "giveback_pct": 98,
+    "pullbacks": [
+     45.7,
+     44.9,
+     41.0,
+     18.9,
+     15.9,
+     21.7,
+     46.6,
+     14.9,
+     32.9,
+     20.7
+    ],
+    "vol_dryup": 2.16,
+    "is_52w_high": true
+   },
+   "today": [
+    "돌파",
+    "H",
+    "60일 신고가",
+    "매물대 돌파"
+   ],
+   "vol_ratio": 9.22,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 30350.0
+   },
+   "trig": {
+    "dcr": 100,
+    "atr20": 2054,
+    "trig": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 5,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 2406,
+    "hi250": 39950.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "broke": {
+    "pivot": 30350,
+    "setups": [],
+    "base": {
+     "pivot": 30350,
+     "pivot_date": "20261006",
+     "base_start": "20261006",
+     "days": 40,
+     "low": 14260,
+     "depth_pct": 53.0,
+     "stage1_pct": 176,
+     "giveback_pct": 83,
+     "pullbacks": [
+      46.6,
+      14.9,
+      32.9,
+      20.7
+     ],
+     "vol_dryup": 1.56,
+     "is_52w_high": false
+    }
+   },
+   "levels": {
+    "breakout": 39950,
+    "alert": 39151,
+    "stop_1r": 36754,
+    "distance_pct": 11.0
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 28370,
+    "pct": 39
+   },
+   "max_zone": {
+    "top": 28370,
+    "pct": 38
+   },
+   "missing": [
+    "정배열(일봉)",
+    "조정이 깊음(상승분 83% 반납)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "주성엔지니어링",
+   "code": "036930",
+   "market": "KOSDAQ",
+   "sector": "반도체 장비",
+   "group": "반도체 장비",
+   "ia": "동반 상승",
+   "ia_up_share": 97,
+   "ia_median": 5.2,
+   "close": 170800.0,
+   "prev_close": 161200.0,
+   "date": "20261203",
+   "rs": 97,
+   "value20_eok": 2514,
+   "off_high_pct": -39.9,
+   "vol50": 1566441,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": false,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 5,
+   "gate_miss": [
+    "정배열(일봉)",
+    "정배열(주봉)"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 184900,
+    "pivot_date": "20261113",
+    "base_start": "20261113",
+    "days": 14,
+    "low": 128000,
+    "depth_pct": 30.8,
+    "stage1_pct": 602,
+    "giveback_pct": 36,
+    "pullbacks": [
+     30.8,
+     7.5
+    ],
+    "vol_dryup": 0.99,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.81,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 184900,
+    "60일 신고가": 284000.0
+   },
+   "trig": {
+    "dcr": 82,
+    "atr20": 17515,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 16805,
+    "hi250": 284000.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 184900,
+    "alert": 181202,
+    "stop_1r": 170108,
+    "distance_pct": 8.3
+   },
+   "overhead_zone": [
+    161616,
+    226029
+   ],
+   "max_zone_prev": {
+    "top": 187700,
+    "pct": 22
+   },
+   "max_zone": {
+    "top": 189800,
+    "pct": 21
+   },
+   "missing": [
+    "정배열(일봉)",
+    "정배열(주봉)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "옵티코어",
+   "code": "380540",
+   "market": "KOSDAQ",
+   "sector": "통신장비",
+   "group": "통신장비",
+   "ia": "동반 상승",
+   "ia_up_share": 100,
+   "ia_median": 8.6,
+   "close": 8450.0,
+   "prev_close": 8450.0,
+   "date": "20260521",
+   "rs": 96,
+   "value20_eok": 0,
+   "off_high_pct": -23.9,
+   "vol50": 846731,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 5,
+   "gate_miss": [
+    "정배열(일봉)",
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 8450,
+    "pivot_date": "20260514",
+    "base_start": "20260514",
+    "days": 5,
+    "low": 8450,
+    "depth_pct": 0.0,
+    "stage1_pct": 239,
+    "giveback_pct": 0,
+    "pullbacks": [],
+    "vol_dryup": 0.0,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": null,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 8450,
+    "60일 신고가": 10500.0
+   },
+   "trig": {
+    "dcr": 100,
+    "atr20": 0,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 0,
+    "hi250": 11100.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 8450,
+    "alert": 8281,
+    "stop_1r": 7774,
+    "distance_pct": 0.0
+   },
+   "overhead_zone": [
+    8088,
+    8948
+   ],
+   "max_zone_prev": {
+    "top": 4215,
+    "pct": 22
+   },
+   "max_zone": {
+    "top": 4215,
+    "pct": 21
+   },
+   "missing": [
+    "정배열(일봉)",
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "LIG아큐버",
+   "code": "073490",
+   "market": "KOSDAQ",
+   "sector": "통신장비",
+   "group": "통신장비",
+   "ia": "동반 상승",
+   "ia_up_share": 86,
+   "ia_median": 8.6,
+   "close": 47850.0,
+   "prev_close": 44600.0,
+   "date": "20261203",
+   "rs": 94,
+   "value20_eok": 70,
+   "off_high_pct": -23.4,
+   "vol50": 99383,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 62500,
+    "pivot_date": "20260421",
+    "base_start": "20260421",
+    "days": 152,
+    "low": 22500,
+    "depth_pct": 64.0,
+    "stage1_pct": 258,
+    "giveback_pct": 89,
+    "pullbacks": [
+     23.2,
+     31.8,
+     36.9,
+     34.1,
+     20.1,
+     16.2,
+     25.7,
+     9.4,
+     10.5,
+     16.5,
+     10.3,
+     7.0,
+     26.1,
+     17.1,
+     17.2,
+     12.7
+    ],
+    "vol_dryup": 2.57,
+    "is_52w_high": true
+   },
+   "today": [
+    "H",
+    "매물대 돌파"
+   ],
+   "vol_ratio": 3.09,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 48600.0
+   },
+   "trig": {
+    "dcr": 51,
+    "atr20": 3908,
+    "trig": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 4045,
+    "hi250": 62500.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 62500,
+    "alert": 61250,
+    "stop_1r": 57500,
+    "distance_pct": 30.6
+   },
+   "overhead_zone": [
+    52325,
+    54360
+   ],
+   "max_zone_prev": {
+    "top": 46500,
+    "pct": 18
+   },
+   "max_zone": {
+    "top": 46500,
+    "pct": 18
+   },
+   "missing": [
+    "거래대금",
+    "조정이 깊음(상승분 89% 반납)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "심텍",
+   "code": "222800",
+   "market": "KOSDAQ",
+   "sector": "반도체 > 반도체 패키지 기판",
+   "group": "반도체 기판·전자부품",
+   "ia": "동반 상승",
+   "ia_up_share": 100,
+   "ia_median": 9.9,
+   "close": 124400.0,
+   "prev_close": 114400.0,
+   "date": "20261203",
+   "rs": 89,
+   "value20_eok": 1204,
+   "off_high_pct": -31.9,
+   "vol50": 966987,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": false,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 5,
+   "gate_miss": [
+    "정배열(일봉)",
+    "정배열(주봉)"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 132000,
+    "pivot_date": "20261113",
+    "base_start": "20261113",
+    "days": 14,
+    "low": 96900,
+    "depth_pct": 26.6,
+    "stage1_pct": 211,
+    "giveback_pct": 39,
+    "pullbacks": [
+     26.6,
+     16.6
+    ],
+    "vol_dryup": 1.07,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.98,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 132000,
+    "60일 신고가": 182600.0
+   },
+   "trig": {
+    "dcr": 83,
+    "atr20": 12522,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 11838,
+    "hi250": 182600.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 132000,
+    "alert": 129360,
+    "stop_1r": 121440,
+    "distance_pct": 6.1
+   },
+   "overhead_zone": [
+    102042,
+    133565
+   ],
+   "max_zone_prev": {
+    "top": 126560,
+    "pct": 49
+   },
+   "max_zone": {
+    "top": 126560,
+    "pct": 50
+   },
+   "missing": [
+    "정배열(일봉)",
+    "정배열(주봉)"
+   ],
+   "tier": "후보",
+   "pool": true
+  },
+  {
+   "stock": "에이플러스에셋",
+   "code": "244920",
+   "market": "KOSPI",
+   "sector": "벤처캐피탈",
+   "group": "벤처캐피탈",
+   "ia": "확인 불가",
+   "ia_up_share": null,
+   "ia_median": null,
+   "close": 14200.0,
+   "prev_close": 14250.0,
+   "date": "20261203",
+   "rs": 88,
+   "value20_eok": 5,
+   "off_high_pct": -5.3,
+   "vol50": 28942,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 5,
+   "gate_miss": [
+    "정배열(일봉)",
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 14800,
+    "pivot_date": "20261203",
+    "base_start": "20260904",
+    "days": 60,
+    "low": 10440,
+    "depth_pct": 29.5,
+    "stage1_pct": 164,
+    "giveback_pct": 47,
+    "pullbacks": [
+     7.2,
+     15.3,
+     11.7,
+     19.4,
+     16.7,
+     19.5,
+     9.7
+    ],
+    "vol_dryup": 1.61,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 1.45,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 14490,
+    "60일 신고가": 14490.0
+   },
+   "trig": {
+    "dcr": 47,
+    "atr20": 797,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 827,
+    "hi250": 14990.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 14800,
+    "alert": 14504,
+    "stop_1r": 13616,
+    "distance_pct": 4.2
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 11222,
+    "pct": 24
+   },
+   "max_zone": {
+    "top": 11222,
+    "pct": 24
+   },
+   "missing": [
+    "정배열(일봉)",
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "선익시스템",
+   "code": "171090",
+   "market": "KOSDAQ",
+   "sector": "디스플레이",
+   "group": "디스플레이",
+   "ia": "동반 상승",
+   "ia_up_share": 100,
+   "ia_median": 3.8,
+   "close": 81100.0,
+   "prev_close": 79200.0,
+   "date": "20261203",
+   "rs": 87,
+   "value20_eok": 54,
+   "off_high_pct": -43.7,
+   "vol50": 78863,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 5,
+   "gate_miss": [
+    "정배열(일봉)",
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 84200,
+    "pivot_date": "20261130",
+    "base_start": "20261116",
+    "days": 13,
+    "low": 60100,
+    "depth_pct": 28.6,
+    "stage1_pct": 96,
+    "giveback_pct": 58,
+    "pullbacks": [
+     28.2,
+     8.2
+    ],
+    "vol_dryup": 0.88,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.58,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 84200,
+    "60일 신고가": 87800.0
+   },
+   "trig": {
+    "dcr": 46,
+    "atr20": 6970,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 6900,
+    "hi250": 144000.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 84200,
+    "alert": 82516,
+    "stop_1r": 77464,
+    "distance_pct": 3.8
+   },
+   "overhead_zone": [
+    81531,
+    84030
+   ],
+   "max_zone_prev": {
+    "top": 95275,
+    "pct": 47
+   },
+   "max_zone": {
+    "top": 95275,
+    "pct": 45
+   },
+   "missing": [
+    "정배열(일봉)",
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "한국정보인증",
+   "code": "053300",
+   "market": "KOSDAQ",
+   "sector": "IT/소프트웨어",
+   "group": "IT/소프트웨어",
+   "ia": "동반 상승",
+   "ia_up_share": 65,
+   "ia_median": 3.6,
+   "close": 6600.0,
+   "prev_close": 5860.0,
+   "date": "20261203",
+   "rs": 86,
+   "value20_eok": 27,
+   "off_high_pct": -14.8,
+   "vol50": 298909,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 7750,
+    "pivot_date": "20260416",
+    "base_start": "20260416",
+    "days": 155,
+    "low": 3780,
+    "depth_pct": 51.2,
+    "stage1_pct": 86,
+    "giveback_pct": 111,
+    "pullbacks": [
+     17.9,
+     21.7,
+     16.1,
+     11.6,
+     29.9,
+     8.7,
+     14.6,
+     8.9,
+     8.6,
+     4.3,
+     18.3,
+     12.9,
+     8.3,
+     7.6,
+     13.3,
+     12.0,
+     13.4
+    ],
+    "vol_dryup": 2.33,
+    "is_52w_high": true
+   },
+   "today": [
+    "H"
+   ],
+   "vol_ratio": 6.03,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 6640.0
+   },
+   "trig": {
+    "dcr": 94,
+    "atr20": 356,
+    "trig": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 5,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 384,
+    "hi250": 7750.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 7750,
+    "alert": 7595,
+    "stop_1r": 7130,
+    "distance_pct": 17.4
+   },
+   "overhead_zone": [
+    6460,
+    6956
+   ],
+   "max_zone_prev": {
+    "top": 6956,
+    "pct": 31
+   },
+   "max_zone": {
+    "top": 6956,
+    "pct": 33
+   },
+   "missing": [
+    "거래대금",
+    "조정이 깊음(상승분 111% 반납)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "한라캐스트",
+   "code": "125490",
+   "market": "KOSDAQ",
+   "sector": "자동차",
+   "group": "자동차",
+   "ia": "동반 상승",
+   "ia_up_share": 48,
+   "ia_median": 1.9,
+   "close": 13830.0,
+   "prev_close": 13460.0,
+   "date": "20261203",
+   "rs": 85,
+   "value20_eok": 177,
+   "off_high_pct": -45.4,
+   "vol50": 1363651,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "정배열(일봉)"
+   ],
+   "gate_strict": false,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 14340,
+    "pivot_date": "20261202",
+    "base_start": "20261006",
+    "days": 41,
+    "low": 7720,
+    "depth_pct": 46.2,
+    "stage1_pct": 137,
+    "giveback_pct": 80,
+    "pullbacks": [
+     34.0,
+     13.7,
+     35.7,
+     14.4,
+     6.8
+    ],
+    "vol_dryup": 1.63,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 1.12,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 14340.0
+   },
+   "trig": {
+    "dcr": 44,
+    "atr20": 1039,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1022,
+    "hi250": 25350.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 14340,
+    "alert": 14053,
+    "stop_1r": 13193,
+    "distance_pct": 3.7
+   },
+   "overhead_zone": [
+    16670,
+    20045
+   ],
+   "max_zone_prev": {
+    "top": 14155,
+    "pct": 44
+   },
+   "max_zone": {
+    "top": 14155,
+    "pct": 45
+   },
+   "missing": [
+    "정배열(일봉)",
+    "조정이 깊음(상승분 80% 반납)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "동아지질",
+   "code": "028100",
+   "market": "KOSPI",
+   "sector": "건설",
+   "group": "건설",
+   "ia": "동반 상승",
+   "ia_up_share": 64,
+   "ia_median": 3.0,
+   "close": 19270.0,
+   "prev_close": 19130.0,
+   "date": "20261203",
+   "rs": 84,
+   "value20_eok": 3,
+   "off_high_pct": -14.4,
+   "vol50": 20979,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 5,
+   "gate_miss": [
+    "정배열(일봉)",
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 19800,
+    "pivot_date": "20261116",
+    "base_start": "20261116",
+    "days": 13,
+    "low": 18000,
+    "depth_pct": 9.1,
+    "stage1_pct": 50,
+    "giveback_pct": 27,
+    "pullbacks": [
+     9.1
+    ],
+    "vol_dryup": 0.59,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.25,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 19800,
+    "60일 신고가": 22500.0
+   },
+   "trig": {
+    "dcr": 79,
+    "atr20": 879,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 838,
+    "hi250": 22500.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 19800,
+    "alert": 19404,
+    "stop_1r": 18216,
+    "distance_pct": 2.8
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 19710,
+    "pct": 60
+   },
+   "max_zone": {
+    "top": 19710,
+    "pct": 43
+   },
+   "missing": [
+    "정배열(일봉)",
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "GS건설",
+   "code": "006360",
+   "market": "KOSPI",
+   "sector": "소재·산업재 > 건설",
+   "group": "건설",
+   "ia": "동반 상승",
+   "ia_up_share": 61,
+   "ia_median": 2.7,
+   "close": 31850.0,
+   "prev_close": 28800.0,
+   "date": "20261203",
+   "rs": 81,
+   "value20_eok": 375,
+   "off_high_pct": -29.0,
+   "vol50": 1116890,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": false,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 5,
+   "gate_miss": [
+    "정배열(일봉)",
+    "정배열(주봉)"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 32750,
+    "pivot_date": "20261111",
+    "base_start": "20261111",
+    "days": 16,
+    "low": 23800,
+    "depth_pct": 27.3,
+    "stage1_pct": 83,
+    "giveback_pct": 60,
+    "pullbacks": [
+     27.3
+    ],
+    "vol_dryup": 1.24,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 1.83,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 39350.0
+   },
+   "trig": {
+    "dcr": 86,
+    "atr20": 2190,
+    "trig": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 5,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 2268,
+    "hi250": 44850.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 32750,
+    "alert": 32095,
+    "stop_1r": 30130,
+    "distance_pct": 2.8
+   },
+   "overhead_zone": [
+    28206,
+    32201
+   ],
+   "max_zone_prev": {
+    "top": 34282,
+    "pct": 43
+   },
+   "max_zone": {
+    "top": 34282,
+    "pct": 43
+   },
+   "missing": [
+    "정배열(일봉)",
+    "정배열(주봉)"
+   ],
+   "tier": "후보",
+   "pool": true
+  },
+  {
+   "stock": "아모레퍼시픽홀딩스",
+   "code": "002790",
+   "market": "KOSPI",
+   "sector": "화장품",
+   "group": "화장품",
+   "ia": "나 홀로",
+   "ia_up_share": 10,
+   "ia_median": -0.7,
+   "close": 29350.0,
+   "prev_close": 29350.0,
+   "date": "20261203",
+   "rs": 81,
+   "value20_eok": 28,
+   "off_high_pct": -18.4,
+   "vol50": 101549,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": false
+   },
+   "gate_score": 5,
+   "gate_miss": [
+    "거래대금",
+    "1stage 상승"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 29800,
+    "pivot_date": "20261126",
+    "base_start": "20261126",
+    "days": 5,
+    "low": 28100,
+    "depth_pct": 5.7,
+    "stage1_pct": 49,
+    "giveback_pct": 17,
+    "pullbacks": [
+     5.7
+    ],
+    "vol_dryup": 1.05,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.86,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 29800,
+    "60일 신고가": 29800.0
+   },
+   "trig": {
+    "dcr": 83,
+    "atr20": 1145,
+    "trig": [
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1118,
+    "hi250": 35950.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 29800,
+    "alert": 29204,
+    "stop_1r": 27416,
+    "distance_pct": 1.5
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 27950,
+    "pct": 49
+   },
+   "max_zone": {
+    "top": 27950,
+    "pct": 49
+   },
+   "missing": [
+    "거래대금",
+    "1stage 상승"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "네오팜",
+   "code": "092730",
+   "market": "KOSDAQ",
+   "sector": "화장품",
+   "group": "화장품",
+   "ia": "나 홀로",
+   "ia_up_share": 10,
+   "ia_median": -0.5,
+   "close": 23450.0,
+   "prev_close": 23800.0,
+   "date": "20261203",
+   "rs": 81,
+   "value20_eok": 11,
+   "off_high_pct": -9.8,
+   "vol50": 53009,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 5,
+   "gate_miss": [
+    "정배열(일봉)",
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 25100,
+    "pivot_date": "20261105",
+    "base_start": "20261105",
+    "days": 20,
+    "low": 20600,
+    "depth_pct": 17.9,
+    "stage1_pct": 61,
+    "giveback_pct": 47,
+    "pullbacks": [
+     17.9
+    ],
+    "vol_dryup": 0.7,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.68,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 25100,
+    "60일 신고가": 25100.0
+   },
+   "trig": {
+    "dcr": 40,
+    "atr20": 1200,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1180,
+    "hi250": 26000.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 25100,
+    "alert": 24598,
+    "stop_1r": 23092,
+    "distance_pct": 7.0
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 23918,
+    "pct": 29
+   },
+   "max_zone": {
+    "top": 23918,
+    "pct": 30
+   },
+   "missing": [
+    "정배열(일봉)",
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "KISCO홀딩스",
+   "code": "001940",
+   "market": "KOSPI",
+   "sector": "철강/비철금속",
+   "group": "철강/비철금속",
+   "ia": "동반 상승",
+   "ia_up_share": 68,
+   "ia_median": 4.0,
+   "close": 27700.0,
+   "prev_close": 28100.0,
+   "date": "20261203",
+   "rs": 79,
+   "value20_eok": 1,
+   "off_high_pct": -6.6,
+   "vol50": 7691,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": false
+   },
+   "gate_score": 5,
+   "gate_miss": [
+    "거래대금",
+    "1stage 상승"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 29200,
+    "pivot_date": "20261127",
+    "base_start": "20261119",
+    "days": 10,
+    "low": 26500,
+    "depth_pct": 9.2,
+    "stage1_pct": 45,
+    "giveback_pct": 30,
+    "pullbacks": [
+     8.0,
+     6.3
+    ],
+    "vol_dryup": 0.66,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.36,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 29200,
+    "60일 신고가": 29650.0
+   },
+   "trig": {
+    "dcr": 36,
+    "atr20": 1175,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1162,
+    "hi250": 29650.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 29200,
+    "alert": 28616,
+    "stop_1r": 26864,
+    "distance_pct": 5.4
+   },
+   "overhead_zone": [
+    24900,
+    27988
+   ],
+   "max_zone_prev": {
+    "top": 28700,
+    "pct": 56
+   },
+   "max_zone": {
+    "top": 28700,
+    "pct": 56
+   },
+   "missing": [
+    "거래대금",
+    "1stage 상승"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "하림지주",
+   "code": "003380",
+   "market": "KOSDAQ",
+   "sector": "음식료",
+   "group": "음식료",
+   "ia": "나 홀로",
+   "ia_up_share": 7,
+   "ia_median": 0.1,
+   "close": 11490.0,
+   "prev_close": 11190.0,
+   "date": "20261203",
+   "rs": 79,
+   "value20_eok": 57,
+   "off_high_pct": -41.4,
+   "vol50": 481356,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 5,
+   "gate_miss": [
+    "정배열(일봉)",
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 12480,
+    "pivot_date": "20261111",
+    "base_start": "20261111",
+    "days": 16,
+    "low": 9300,
+    "depth_pct": 25.5,
+    "stage1_pct": 74,
+    "giveback_pct": 60,
+    "pullbacks": [
+     16.1,
+     18.0
+    ],
+    "vol_dryup": 1.02,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.91,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 12480,
+    "60일 신고가": 12480.0
+   },
+   "trig": {
+    "dcr": 51,
+    "atr20": 624,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 632,
+    "hi250": 19610.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 12480,
+    "alert": 12230,
+    "stop_1r": 11482,
+    "distance_pct": 8.6
+   },
+   "overhead_zone": [
+    13230,
+    13810
+   ],
+   "max_zone_prev": {
+    "top": 17230,
+    "pct": 32
+   },
+   "max_zone": {
+    "top": 11410,
+    "pct": 16
+   },
+   "missing": [
+    "정배열(일봉)",
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "제테마",
+   "code": "216080",
+   "market": "KOSDAQ",
+   "sector": "헬스케어",
+   "group": "헬스케어",
+   "ia": "동반 상승",
+   "ia_up_share": 55,
+   "ia_median": 2.1,
+   "close": 6400.0,
+   "prev_close": 6360.0,
+   "date": "20261203",
+   "rs": 78,
+   "value20_eok": 5,
+   "off_high_pct": -43.3,
+   "vol50": 113314,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 5,
+   "gate_miss": [
+    "정배열(일봉)",
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 6630,
+    "pivot_date": "20261201",
+    "base_start": "20261111",
+    "days": 16,
+    "low": 5090,
+    "depth_pct": 23.2,
+    "stage1_pct": 74,
+    "giveback_pct": 54,
+    "pullbacks": [
+     19.2,
+     15.4,
+     12.5
+    ],
+    "vol_dryup": 0.77,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 1.12,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 6630,
+    "60일 신고가": 7590.0
+   },
+   "trig": {
+    "dcr": 42,
+    "atr20": 396,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 400,
+    "hi250": 11280.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 6630,
+    "alert": 6497,
+    "stop_1r": 6100,
+    "distance_pct": 3.6
+   },
+   "overhead_zone": [
+    7166,
+    7353
+   ],
+   "max_zone_prev": {
+    "top": 7540,
+    "pct": 20
+   },
+   "max_zone": {
+    "top": 7540,
+    "pct": 21
+   },
+   "missing": [
+    "정배열(일봉)",
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "리파인",
+   "code": "377450",
+   "market": "KOSDAQ",
+   "sector": "기타자본재",
+   "group": "기타자본재",
+   "ia": "동반 상승",
+   "ia_up_share": 50,
+   "ia_median": 2.1,
+   "close": 15010.0,
+   "prev_close": 14870.0,
+   "date": "20261203",
+   "rs": 78,
+   "value20_eok": 1,
+   "off_high_pct": -13.2,
+   "vol50": 8962,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 5,
+   "gate_miss": [
+    "정배열(일봉)",
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 15400,
+    "pivot_date": "20261203",
+    "base_start": "20261126",
+    "days": 5,
+    "low": 13940,
+    "depth_pct": 9.5,
+    "stage1_pct": 83,
+    "giveback_pct": 21,
+    "pullbacks": [
+     8.8
+    ],
+    "vol_dryup": 0.69,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.32,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 15280,
+    "60일 신고가": 17300.0
+   },
+   "trig": {
+    "dcr": 34,
+    "atr20": 660,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 654,
+    "hi250": 17300.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 15400,
+    "alert": 15092,
+    "stop_1r": 14168,
+    "distance_pct": 2.6
+   },
+   "overhead_zone": [
+    15968,
+    17078
+   ],
+   "max_zone_prev": {
+    "top": 17300,
+    "pct": 51
+   },
+   "max_zone": {
+    "top": 17300,
+    "pct": 51
+   },
+   "missing": [
+    "정배열(일봉)",
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "아이마켓코리아",
+   "code": "122900",
+   "market": "KOSPI",
+   "sector": "기타자본재",
+   "group": "기타자본재",
+   "ia": "동반 상승",
+   "ia_up_share": 50,
+   "ia_median": 2.1,
+   "close": 8490.0,
+   "prev_close": 8500.0,
+   "date": "20261203",
+   "rs": 75,
+   "value20_eok": 10,
+   "off_high_pct": -17.8,
+   "vol50": 80745,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": false
+   },
+   "gate_score": 5,
+   "gate_miss": [
+    "거래대금",
+    "1stage 상승"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A",
+    "F"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 8760,
+    "pivot_date": "20261127",
+    "base_start": "20261126",
+    "days": 5,
+    "low": 8370,
+    "depth_pct": 4.5,
+    "stage1_pct": 27,
+    "giveback_pct": 21,
+    "pullbacks": [
+     4.1
+    ],
+    "vol_dryup": 1.03,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.82,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 8910,
+    "60일 신고가": 8910.0
+   },
+   "trig": {
+    "dcr": 64,
+    "atr20": 255,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 250,
+    "hi250": 10330.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 8760,
+    "alert": 8585,
+    "stop_1r": 8059,
+    "distance_pct": 3.2,
+    "low_cheat_trigger": 8760
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 7496,
+    "pct": 28
+   },
+   "max_zone": {
+    "top": 7496,
+    "pct": 28
+   },
+   "missing": [
+    "거래대금",
+    "1stage 상승"
+   ],
+   "tier": "후보",
+   "pool": false
+  }
+ ],
+ "watch": [
+  {
+   "stock": "비나텍",
+   "code": "126340",
+   "market": "KOSDAQ",
+   "sector": "전력·에너지 > ESS·수소",
+   "group": "전력기기",
+   "ia": "동반 상승",
+   "ia_up_share": 100,
+   "ia_median": 9.2,
+   "close": 129100.0,
+   "prev_close": 120500.0,
+   "date": "20261203",
+   "rs": 96,
+   "value20_eok": 252,
+   "off_high_pct": -36.9,
+   "vol50": 222560,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 145000,
+    "pivot_date": "20260619",
+    "base_start": "20260619",
+    "days": 113,
+    "low": 43200,
+    "depth_pct": 70.2,
+    "stage1_pct": 449,
+    "giveback_pct": 86,
+    "pullbacks": [
+     48.1,
+     50.7,
+     37.4,
+     13.6,
+     27.8,
+     21.4,
+     15.9,
+     7.0,
+     25.7,
+     45.6,
+     21.7,
+     14.7,
+     12.3
+    ],
+    "vol_dryup": 1.39,
+    "is_52w_high": false
+   },
+   "today": [
+    "매물대 돌파"
+   ],
+   "vol_ratio": 1.62,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 136600.0
+   },
+   "trig": {
+    "dcr": 74,
+    "atr20": 11472,
+    "trig": [
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 4,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 10928,
+    "hi250": 204500.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 145000,
+    "alert": 142100,
+    "stop_1r": 133400,
+    "distance_pct": 12.3
+   },
+   "overhead_zone": [
+    107720,
+    135948
+   ],
+   "max_zone_prev": {
+    "top": 123850,
+    "pct": 22
+   },
+   "max_zone": {
+    "top": 91590,
+    "pct": 22
+   },
+   "missing": [
+    "조정이 깊음(상승분 86% 반납)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "가온전선",
+   "code": "000500",
+   "market": "KOSPI",
+   "sector": "전력기기",
+   "group": "전력기기",
+   "ia": "동반 상승",
+   "ia_up_share": 100,
+   "ia_median": 9.2,
+   "close": 279000.0,
+   "prev_close": 264500.0,
+   "date": "20261203",
+   "rs": 98,
+   "value20_eok": 311,
+   "off_high_pct": -22.4,
+   "vol50": 157702,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "정배열(일봉)"
+   ],
+   "gate_strict": false,
+   "gate_pass": true,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 359500,
+    "pivot_date": "20261007",
+    "base_start": "20261007",
+    "days": 40,
+    "low": 169800,
+    "depth_pct": 52.8,
+    "stage1_pct": 1130,
+    "giveback_pct": 57,
+    "pullbacks": [
+     38.8,
+     15.0,
+     31.3,
+     14.6,
+     15.9,
+     8.1
+    ],
+    "vol_dryup": 0.98,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 1.22,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 359500,
+    "60일 신고가": 359500.0
+   },
+   "trig": {
+    "dcr": 73,
+    "atr20": 21205,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 19905,
+    "hi250": 359500.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 359500,
+    "alert": 352310,
+    "stop_1r": 330740,
+    "distance_pct": 28.9
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 233148,
+    "pct": 25
+   },
+   "max_zone": {
+    "top": 234571,
+    "pct": 27
+   },
+   "missing": [
+    "정배열(일봉)"
+   ],
+   "tier": "대기",
+   "pool": false
+  },
+  {
+   "stock": "아이씨티케이",
+   "code": "456010",
+   "market": "KOSDAQ",
+   "sector": "통신장비",
+   "group": "통신장비",
+   "ia": "동반 상승",
+   "ia_up_share": 86,
+   "ia_median": 7.6,
+   "close": 36000.0,
+   "prev_close": 26950.0,
+   "date": "20261203",
+   "rs": 97,
+   "value20_eok": 331,
+   "off_high_pct": -9.9,
+   "vol50": 954473,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "정배열(일봉)"
+   ],
+   "gate_strict": false,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 39950,
+    "pivot_date": "20260527",
+    "base_start": "20260527",
+    "days": 129,
+    "low": 11000,
+    "depth_pct": 72.5,
+    "stage1_pct": 282,
+    "giveback_pct": 98,
+    "pullbacks": [
+     45.7,
+     44.9,
+     41.0,
+     18.9,
+     15.9,
+     21.7,
+     46.6,
+     14.9,
+     32.9,
+     20.7
+    ],
+    "vol_dryup": 2.16,
+    "is_52w_high": true
+   },
+   "today": [
+    "돌파",
+    "H",
+    "60일 신고가",
+    "매물대 돌파"
+   ],
+   "vol_ratio": 9.22,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 30350.0
+   },
+   "trig": {
+    "dcr": 100,
+    "atr20": 2054,
+    "trig": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 5,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 2406,
+    "hi250": 39950.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "broke": {
+    "pivot": 30350,
+    "setups": [],
+    "base": {
+     "pivot": 30350,
+     "pivot_date": "20261006",
+     "base_start": "20261006",
+     "days": 40,
+     "low": 14260,
+     "depth_pct": 53.0,
+     "stage1_pct": 176,
+     "giveback_pct": 83,
+     "pullbacks": [
+      46.6,
+      14.9,
+      32.9,
+      20.7
+     ],
+     "vol_dryup": 1.56,
+     "is_52w_high": false
+    }
+   },
+   "levels": {
+    "breakout": 39950,
+    "alert": 39151,
+    "stop_1r": 36754,
+    "distance_pct": 11.0
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 28370,
+    "pct": 39
+   },
+   "max_zone": {
+    "top": 28370,
+    "pct": 38
+   },
+   "missing": [
+    "정배열(일봉)",
+    "조정이 깊음(상승분 83% 반납)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "엑스게이트",
+   "code": "356680",
+   "market": "KOSDAQ",
+   "sector": "양자",
+   "group": "양자",
+   "ia": "확인 불가",
+   "ia_up_share": null,
+   "ia_median": null,
+   "close": 25850.0,
+   "prev_close": 20000.0,
+   "date": "20261203",
+   "rs": 98,
+   "value20_eok": 620,
+   "off_high_pct": -15.4,
+   "vol50": 3096384,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "정배열(일봉)"
+   ],
+   "gate_strict": false,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 30550,
+    "pivot_date": "20260527",
+    "base_start": "20260527",
+    "days": 129,
+    "low": 8190,
+    "depth_pct": 73.2,
+    "stage1_pct": 401,
+    "giveback_pct": 91,
+    "pullbacks": [
+     52.5,
+     17.5,
+     59.9,
+     33.8,
+     16.1,
+     15.7,
+     20.0,
+     14.6,
+     13.5,
+     37.2,
+     38.1,
+     9.3,
+     18.9
+    ],
+    "vol_dryup": 1.82,
+    "is_52w_high": true
+   },
+   "today": [
+    "돌파(업종 무반응)",
+    "H",
+    "60일 신고가"
+   ],
+   "vol_ratio": 4.98,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 22300.0
+   },
+   "trig": {
+    "dcr": 100,
+    "atr20": 1498,
+    "trig": [
+     true,
+     false,
+     true,
+     true,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 4,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1702,
+    "hi250": 30550.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "broke": {
+    "pivot": 22300,
+    "setups": [],
+    "base": {
+     "pivot": 22300,
+     "pivot_date": "20261006",
+     "base_start": "20261006",
+     "days": 40,
+     "low": 10990,
+     "depth_pct": 50.7,
+     "stage1_pct": 266,
+     "giveback_pct": 70,
+     "pullbacks": [
+      37.2,
+      38.1,
+      9.3,
+      18.9,
+      8.8
+     ],
+     "vol_dryup": 1.46,
+     "is_52w_high": false
+    }
+   },
+   "levels": {
+    "breakout": 30550,
+    "alert": 29939,
+    "stop_1r": 28106,
+    "distance_pct": 18.2
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 18325,
+    "pct": 34
+   },
+   "max_zone": {
+    "top": 18325,
+    "pct": 33
+   },
+   "missing": [
+    "정배열(일봉)",
+    "조정이 깊음(상승분 70% 반납)",
+    "업종 무반응(양자 0%만 +2%↑)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "지니언스",
+   "code": "263860",
+   "market": "KOSDAQ",
+   "sector": "IT/소프트웨어",
+   "group": "IT/소프트웨어",
+   "ia": "동반 상승",
+   "ia_up_share": 65,
+   "ia_median": 3.6,
+   "close": 51900.0,
+   "prev_close": 47050.0,
+   "date": "20261203",
+   "rs": 99,
+   "value20_eok": 1409,
+   "off_high_pct": -3.4,
+   "vol50": 1949666,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": 372,
+   "base": null,
+   "today": [
+    "H",
+    "60일 신고가"
+   ],
+   "vol_ratio": 2.13,
+   "stage": "1stage 진행 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 51000.0
+   },
+   "trig": {
+    "dcr": 77,
+    "atr20": 5400,
+    "trig": [
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     true
+    ],
+    "trig_n": 5,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 5648,
+    "hi250": 53700.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "max_zone_prev": {
+    "top": 35000,
+    "pct": 20
+   },
+   "max_zone": {
+    "top": 36620,
+    "pct": 29
+   },
+   "missing": [
+    "조정 구간 없음(1stage 진행 중)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "삼성E&A",
+   "code": "028050",
+   "market": "KOSPI",
+   "sector": "소재·산업재 > 건설",
+   "group": "건설",
+   "ia": "동반 상승",
+   "ia_up_share": 61,
+   "ia_median": 2.7,
+   "close": 65600.0,
+   "prev_close": 61600.0,
+   "date": "20261203",
+   "rs": 95,
+   "value20_eok": 1479,
+   "off_high_pct": -6.7,
+   "vol50": 2655163,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 70300,
+    "pivot_date": "20261117",
+    "base_start": "20261117",
+    "days": 12,
+    "low": 53000,
+    "depth_pct": 24.6,
+    "stage1_pct": 204,
+    "giveback_pct": 37,
+    "pullbacks": [
+     24.6
+    ],
+    "vol_dryup": 0.79,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 1.25,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 70300,
+    "60일 신고가": 70300.0
+   },
+   "trig": {
+    "dcr": 60,
+    "atr20": 4040,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 4155,
+    "hi250": 70300.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 70300,
+    "alert": 68894,
+    "stop_1r": 64676,
+    "distance_pct": 7.2
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 54440,
+    "pct": 43
+   },
+   "max_zone": {
+    "top": 54440,
+    "pct": 43
+   },
+   "missing": [],
+   "tier": "대기",
+   "pool": true
+  },
+  {
+   "stock": "금호건설",
+   "code": "002990",
+   "market": "KOSPI",
+   "sector": "건설",
+   "group": "건설",
+   "ia": "동반 상승",
+   "ia_up_share": 61,
+   "ia_median": 2.7,
+   "close": 10460.0,
+   "prev_close": 9990.0,
+   "date": "20261203",
+   "rs": 95,
+   "value20_eok": 251,
+   "off_high_pct": -46.0,
+   "vol50": 2274375,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "정배열(일봉)"
+   ],
+   "gate_strict": false,
+   "gate_pass": true,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 12600,
+    "pivot_date": "20261116",
+    "base_start": "20261116",
+    "days": 13,
+    "low": 8550,
+    "depth_pct": 32.1,
+    "stage1_pct": 294,
+    "giveback_pct": 43,
+    "pullbacks": [
+     32.1
+    ],
+    "vol_dryup": 0.71,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.53,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 12600,
+    "60일 신고가": 17060.0
+   },
+   "trig": {
+    "dcr": 70,
+    "atr20": 1018,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1006,
+    "hi250": 19380.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 12600,
+    "alert": 12348,
+    "stop_1r": 11592,
+    "distance_pct": 20.5
+   },
+   "overhead_zone": [
+    10266,
+    10662
+   ],
+   "max_zone_prev": {
+    "top": 16210,
+    "pct": 36
+   },
+   "max_zone": {
+    "top": 16210,
+    "pct": 36
+   },
+   "missing": [
+    "정배열(일봉)"
+   ],
+   "tier": "대기",
+   "pool": false
+  },
+  {
+   "stock": "나노신소재",
+   "code": "121600",
+   "market": "KOSDAQ",
+   "sector": "2차전지 > 음극재·전해질·분리막",
+   "group": "2차전지",
+   "ia": "동반 상승",
+   "ia_up_share": 87,
+   "ia_median": 4.5,
+   "close": 77900.0,
+   "prev_close": 73900.0,
+   "date": "20261203",
+   "rs": 92,
+   "value20_eok": 149,
+   "off_high_pct": -18.3,
+   "vol50": 159849,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 80400,
+    "pivot_date": "20261203",
+    "base_start": "20261112",
+    "days": 15,
+    "low": 54700,
+    "depth_pct": 32.0,
+    "stage1_pct": 142,
+    "giveback_pct": 54,
+    "pullbacks": [
+     29.9
+    ],
+    "vol_dryup": 1.3,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 1.43,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 80200,
+    "60일 신고가": 80200.0
+   },
+   "trig": {
+    "dcr": 32,
+    "atr20": 6915,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 6895,
+    "hi250": 95300.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 80400,
+    "alert": 78792,
+    "stop_1r": 73968,
+    "distance_pct": 3.2
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 76670,
+    "pct": 40
+   },
+   "max_zone": {
+    "top": 76670,
+    "pct": 40
+   },
+   "missing": [],
+   "tier": "대기",
+   "pool": false
+  },
+  {
+   "stock": "이수스페셜티케미컬",
+   "code": "457190",
+   "market": "KOSPI",
+   "sector": "2차전지",
+   "group": "2차전지",
+   "ia": "동반 상승",
+   "ia_up_share": 87,
+   "ia_median": 4.6,
+   "close": 81900.0,
+   "prev_close": 80200.0,
+   "date": "20261203",
+   "rs": 85,
+   "value20_eok": 233,
+   "off_high_pct": -37.9,
+   "vol50": 337249,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 92900,
+    "pivot_date": "20261014",
+    "base_start": "20261014",
+    "days": 36,
+    "low": 57000,
+    "depth_pct": 38.6,
+    "stage1_pct": 109,
+    "giveback_pct": 74,
+    "pullbacks": [
+     26.0,
+     26.9,
+     20.4,
+     12.8
+    ],
+    "vol_dryup": 1.05,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 1.0,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 92900.0
+   },
+   "trig": {
+    "dcr": 23,
+    "atr20": 7205,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 7125,
+    "hi250": 131800.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 92900,
+    "alert": 91042,
+    "stop_1r": 85468,
+    "distance_pct": 13.4
+   },
+   "overhead_zone": [
+    94655,
+    109950
+   ],
+   "max_zone_prev": {
+    "top": 105580,
+    "pct": 37
+   },
+   "max_zone": {
+    "top": 105580,
+    "pct": 50
+   },
+   "missing": [
+    "조정이 깊음(상승분 74% 반납)"
+   ],
+   "tier": null,
+   "pool": false,
+   "rebreak": {
+    "pivot": 84700,
+    "date": "20261127"
+   }
+  },
+  {
+   "stock": "나무가",
+   "code": "190510",
+   "market": "KOSDAQ",
+   "sector": "핸드셋/IT부품",
+   "group": "핸드셋/IT부품",
+   "ia": "동반 상승",
+   "ia_up_share": 67,
+   "ia_median": 3.4,
+   "close": 19100.0,
+   "prev_close": 17940.0,
+   "date": "20261203",
+   "rs": 87,
+   "value20_eok": 158,
+   "off_high_pct": -33.2,
+   "vol50": 523654,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 20100,
+    "pivot_date": "20261130",
+    "base_start": "20261126",
+    "days": 5,
+    "low": 17430,
+    "depth_pct": 13.3,
+    "stage1_pct": 82,
+    "giveback_pct": 30,
+    "pullbacks": [
+     10.7
+    ],
+    "vol_dryup": 1.79,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 1.3,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 20450.0
+   },
+   "trig": {
+    "dcr": 71,
+    "atr20": 1628,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1614,
+    "hi250": 28600.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 20100,
+    "alert": 19698,
+    "stop_1r": 18492,
+    "distance_pct": 5.2
+   },
+   "overhead_zone": [
+    15876,
+    19386
+   ],
+   "max_zone_prev": {
+    "top": 18300,
+    "pct": 56
+   },
+   "max_zone": {
+    "top": 19750,
+    "pct": 78
+   },
+   "missing": [],
+   "tier": "대기",
+   "pool": false
+  },
+  {
+   "stock": "KH바텍",
+   "code": "060720",
+   "market": "KOSDAQ",
+   "sector": "전자부품·IT하드웨어 > 가전·IT기기",
+   "group": "핸드셋/IT부품",
+   "ia": "동반 상승",
+   "ia_up_share": 67,
+   "ia_median": 3.4,
+   "close": 17370.0,
+   "prev_close": 16530.0,
+   "date": "20261203",
+   "rs": 94,
+   "value20_eok": 249,
+   "off_high_pct": -13.0,
+   "vol50": 758871,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 19400,
+    "pivot_date": "20260226",
+    "base_start": "20260226",
+    "days": 189,
+    "low": 8250,
+    "depth_pct": 57.5,
+    "stage1_pct": 120,
+    "giveback_pct": 105,
+    "pullbacks": [
+     30.2,
+     9.7,
+     18.5,
+     9.8,
+     5.3,
+     9.4,
+     22.0,
+     28.1,
+     26.1,
+     17.1,
+     15.0,
+     27.7,
+     19.7,
+     8.5,
+     6.0,
+     18.4,
+     10.5,
+     25.9,
+     15.7,
+     7.8
+    ],
+    "vol_dryup": 4.39,
+    "is_52w_high": false
+   },
+   "today": [
+    "매물대 돌파"
+   ],
+   "vol_ratio": 1.71,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 17700.0
+   },
+   "trig": {
+    "dcr": 92,
+    "atr20": 1125,
+    "trig": [
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 4,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1140,
+    "hi250": 19960.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 19400,
+    "alert": 19012,
+    "stop_1r": 17848,
+    "distance_pct": 11.7
+   },
+   "overhead_zone": [
+    16447,
+    17618
+   ],
+   "max_zone_prev": {
+    "top": 17170,
+    "pct": 21
+   },
+   "max_zone": {
+    "top": 17170,
+    "pct": 20
+   },
+   "missing": [
+    "조정이 깊음(상승분 105% 반납)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "심텍홀딩스",
+   "code": "036710",
+   "market": "KOSDAQ",
+   "sector": "반도체 기판·전자부품",
+   "group": "반도체 기판·전자부품",
+   "ia": "동반 상승",
+   "ia_up_share": 100,
+   "ia_median": 8.7,
+   "close": 8030.0,
+   "prev_close": 7100.0,
+   "date": "20261203",
+   "rs": 97,
+   "value20_eok": 137,
+   "off_high_pct": -2.3,
+   "vol50": 1214531,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": 296,
+   "base": null,
+   "today": [
+    "60일 신고가"
+   ],
+   "vol_ratio": 1.86,
+   "stage": "1stage 진행 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 7650.0
+   },
+   "trig": {
+    "dcr": 79,
+    "atr20": 722,
+    "trig": [
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     true
+    ],
+    "trig_n": 5,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 750,
+    "hi250": 8220.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "max_zone_prev": {
+    "top": 5964,
+    "pct": 36
+   },
+   "max_zone": {
+    "top": 6363,
+    "pct": 48
+   },
+   "missing": [
+    "조정 구간 없음(1stage 진행 중)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "와이씨",
+   "code": "232140",
+   "market": "KOSDAQ",
+   "sector": "반도체 > 반도체 테스트(소켓·프로브카드·검사)",
+   "group": "반도체 테스트·후공정",
+   "ia": "동반 상승",
+   "ia_up_share": 89,
+   "ia_median": 5.0,
+   "close": 15390.0,
+   "prev_close": 14130.0,
+   "date": "20261203",
+   "rs": 83,
+   "value20_eok": 249,
+   "off_high_pct": -36.3,
+   "vol50": 2073775,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "정배열(일봉)"
+   ],
+   "gate_strict": false,
+   "gate_pass": true,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 16710,
+    "pivot_date": "20261124",
+    "base_start": "20261124",
+    "days": 7,
+    "low": 13480,
+    "depth_pct": 19.3,
+    "stage1_pct": 145,
+    "giveback_pct": 33,
+    "pullbacks": [
+     19.3,
+     11.0
+    ],
+    "vol_dryup": 0.81,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.75,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 16710,
+    "60일 신고가": 18690.0
+   },
+   "trig": {
+    "dcr": 75,
+    "atr20": 1462,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1443,
+    "hi250": 24150.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 16710,
+    "alert": 16376,
+    "stop_1r": 15373,
+    "distance_pct": 8.6
+   },
+   "overhead_zone": [
+    13752,
+    15485
+   ],
+   "max_zone_prev": {
+    "top": 15485,
+    "pct": 38
+   },
+   "max_zone": {
+    "top": 15485,
+    "pct": 39
+   },
+   "missing": [
+    "정배열(일봉)"
+   ],
+   "tier": "대기",
+   "pool": false
+  },
+  {
+   "stock": "원익홀딩스",
+   "code": "030530",
+   "market": "KOSDAQ",
+   "sector": "반도체 > 반도체 전공정 장비",
+   "group": "반도체 장비",
+   "ia": "동반 상승",
+   "ia_up_share": 97,
+   "ia_median": 5.6,
+   "close": 31400.0,
+   "prev_close": 30200.0,
+   "date": "20261203",
+   "rs": 93,
+   "value20_eok": 1471,
+   "off_high_pct": -37.9,
+   "vol50": 3235627,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 36850,
+    "pivot_date": "20261124",
+    "base_start": "20261124",
+    "days": 7,
+    "low": 26650,
+    "depth_pct": 27.7,
+    "stage1_pct": 179,
+    "giveback_pct": 43,
+    "pullbacks": [
+     27.7,
+     14.2
+    ],
+    "vol_dryup": 1.62,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.9,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 36850,
+    "60일 신고가": 36850.0
+   },
+   "trig": {
+    "dcr": 84,
+    "atr20": 3645,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 3550,
+    "hi250": 50600.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 36850,
+    "alert": 36113,
+    "stop_1r": 33902,
+    "distance_pct": 17.4
+   },
+   "overhead_zone": [
+    27231,
+    36579
+   ],
+   "max_zone_prev": {
+    "top": 33882,
+    "pct": 38
+   },
+   "max_zone": {
+    "top": 33882,
+    "pct": 39
+   },
+   "missing": [],
+   "tier": "대기",
+   "pool": false,
+   "rebreak": {
+    "pivot": 34500,
+    "date": "20261118"
+   }
+  },
+  {
+   "stock": "SFA반도체",
+   "code": "036540",
+   "market": "KOSDAQ",
+   "sector": "반도체 테스트·후공정",
+   "group": "반도체 테스트·후공정",
+   "ia": "동반 상승",
+   "ia_up_share": 89,
+   "ia_median": 5.8,
+   "close": 9070.0,
+   "prev_close": 8820.0,
+   "date": "20261203",
+   "rs": 94,
+   "value20_eok": 400,
+   "off_high_pct": -26.7,
+   "vol50": 5225827,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "정배열(일봉)"
+   ],
+   "gate_strict": false,
+   "gate_pass": true,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 9900,
+    "pivot_date": "20261113",
+    "base_start": "20261113",
+    "days": 14,
+    "low": 7700,
+    "depth_pct": 22.2,
+    "stage1_pct": 165,
+    "giveback_pct": 36,
+    "pullbacks": [
+     22.2,
+     16.7,
+     10.0
+    ],
+    "vol_dryup": 0.82,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.48,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 9900,
+    "60일 신고가": 12370.0
+   },
+   "trig": {
+    "dcr": 50,
+    "atr20": 1034,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 984,
+    "hi250": 12370.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 9900,
+    "alert": 9702,
+    "stop_1r": 9108,
+    "distance_pct": 9.2
+   },
+   "overhead_zone": [
+    6973,
+    9348
+   ],
+   "max_zone_prev": {
+    "top": 8916,
+    "pct": 23
+   },
+   "max_zone": {
+    "top": 8916,
+    "pct": 23
+   },
+   "missing": [
+    "정배열(일봉)"
+   ],
+   "tier": "대기",
+   "pool": false
+  },
+  {
+   "stock": "엑시콘",
+   "code": "092870",
+   "market": "KOSDAQ",
+   "sector": "반도체 > 반도체 테스트(소켓·프로브카드·검사)",
+   "group": "반도체 테스트·후공정",
+   "ia": "동반 상승",
+   "ia_up_share": 89,
+   "ia_median": 5.8,
+   "close": 62600.0,
+   "prev_close": 60600.0,
+   "date": "20261203",
+   "rs": 98,
+   "value20_eok": 272,
+   "off_high_pct": -7.9,
+   "vol50": 521236,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 67300,
+    "pivot_date": "20261203",
+    "base_start": "20261113",
+    "days": 14,
+    "low": 47050,
+    "depth_pct": 30.1,
+    "stage1_pct": 566,
+    "giveback_pct": 35,
+    "pullbacks": [
+     29.8,
+     17.8
+    ],
+    "vol_dryup": 0.76,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.7,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 67000,
+    "60일 신고가": 68000.0
+   },
+   "trig": {
+    "dcr": 29,
+    "atr20": 6921,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 6749,
+    "hi250": 68000.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 67300,
+    "alert": 65954,
+    "stop_1r": 61916,
+    "distance_pct": 7.5
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 33266,
+    "pct": 33
+   },
+   "max_zone": {
+    "top": 33266,
+    "pct": 32
+   },
+   "missing": [],
+   "tier": "대기",
+   "pool": true
+  },
+  {
+   "stock": "프로티나",
+   "code": "468530",
+   "market": "KOSDAQ",
+   "sector": "바이오·헬스케어 > 신약개발",
+   "group": "바이오",
+   "ia": "동반 상승",
+   "ia_up_share": 51,
+   "ia_median": 2.2,
+   "close": 66000.0,
+   "prev_close": 63700.0,
+   "date": "20261203",
+   "rs": 96,
+   "value20_eok": 169,
+   "off_high_pct": -45.0,
+   "vol50": 236477,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [
+    "A",
+    "D"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 75000,
+    "pivot_date": "20261127",
+    "base_start": "20261126",
+    "days": 5,
+    "low": 62600,
+    "depth_pct": 16.5,
+    "stage1_pct": 384,
+    "giveback_pct": 21,
+    "pullbacks": [
+     16.5
+    ],
+    "vol_dryup": 1.2,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.94,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 75000.0
+   },
+   "trig": {
+    "dcr": 28,
+    "atr20": 7630,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 7340,
+    "hi250": 120100.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 75000,
+    "alert": 73500,
+    "stop_1r": 69000,
+    "distance_pct": 13.6
+   },
+   "overhead_zone": [
+    75645,
+    86105
+   ],
+   "max_zone_prev": {
+    "top": 61100,
+    "pct": 34
+   },
+   "max_zone": {
+    "top": 61100,
+    "pct": 33
+   },
+   "missing": [],
+   "tier": "대기",
+   "pool": false
+  },
+  {
+   "stock": "동국제약",
+   "code": "086450",
+   "market": "KOSDAQ",
+   "sector": "바이오·헬스케어 > 제약",
+   "group": "바이오",
+   "ia": "동반 상승",
+   "ia_up_share": 52,
+   "ia_median": 2.4,
+   "close": 27650.0,
+   "prev_close": 27350.0,
+   "date": "20261203",
+   "rs": 90,
+   "value20_eok": 135,
+   "off_high_pct": -11.5,
+   "vol50": 566254,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [
+    "C"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 31250,
+    "pivot_date": "20260406",
+    "base_start": "20260406",
+    "days": 163,
+    "low": 16460,
+    "depth_pct": 47.3,
+    "stage1_pct": 110,
+    "giveback_pct": 90,
+    "pullbacks": [
+     22.7,
+     12.5,
+     17.8,
+     14.3,
+     27.3,
+     17.6,
+     13.7,
+     20.2,
+     21.2,
+     18.0,
+     10.0,
+     7.2,
+     12.2,
+     8.4,
+     11.6,
+     22.1,
+     9.3,
+     9.2
+    ],
+    "vol_dryup": 0.9,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.94,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 31250,
+    "60일 신고가": 27750.0
+   },
+   "trig": {
+    "dcr": 62,
+    "atr20": 1832,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     true,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1815,
+    "hi250": 31250.0,
+    "vcp": true,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 31250,
+    "alert": 30625,
+    "stop_1r": 28750,
+    "distance_pct": 13.0
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 20897,
+    "pct": 30
+   },
+   "max_zone": {
+    "top": 20897,
+    "pct": 30
+   },
+   "missing": [],
+   "tier": "대기",
+   "pool": false
+  },
+  {
+   "stock": "롯데렌탈",
+   "code": "089860",
+   "market": "KOSPI",
+   "sector": "운송/물류",
+   "group": "운송/물류",
+   "ia": "나 홀로",
+   "ia_up_share": 15,
+   "ia_median": 1.0,
+   "close": 57800.0,
+   "prev_close": 57900.0,
+   "date": "20261203",
+   "rs": 92,
+   "value20_eok": 156,
+   "off_high_pct": -1.9,
+   "vol50": 173295,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "정배열(일봉)"
+   ],
+   "gate_strict": false,
+   "gate_pass": true,
+   "setups": [
+    "A",
+    "E",
+    "F"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 58900,
+    "pivot_date": "20261130",
+    "base_start": "20261126",
+    "days": 5,
+    "low": 57500,
+    "depth_pct": 2.4,
+    "stage1_pct": 121,
+    "giveback_pct": 4,
+    "pullbacks": [
+     2.4
+    ],
+    "vol_dryup": 0.74,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.36,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 58900.0
+   },
+   "trig": {
+    "dcr": 20,
+    "atr20": 535,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 485,
+    "hi250": 58900.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 58900,
+    "alert": 57722,
+    "stop_1r": 54188,
+    "distance_pct": 1.9,
+    "low_cheat_trigger": 58900
+   },
+   "overhead_zone": [
+    58094,
+    58900
+   ],
+   "max_zone_prev": {
+    "top": 58900,
+    "pct": 25
+   },
+   "max_zone": {
+    "top": 58900,
+    "pct": 26
+   },
+   "missing": [
+    "정배열(일봉)"
+   ],
+   "tier": "대기",
+   "pool": false
+  },
+  {
+   "stock": "대한항공",
+   "code": "003490",
+   "market": "KOSPI",
+   "sector": "소재·산업재 > 운송·물류",
+   "group": "운송/물류",
+   "ia": "나 홀로",
+   "ia_up_share": 15,
+   "ia_median": 0.9,
+   "close": 31100.0,
+   "prev_close": 30750.0,
+   "date": "20261203",
+   "rs": 83,
+   "value20_eok": 798,
+   "off_high_pct": -5.6,
+   "vol50": 2665043,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 32950,
+    "pivot_date": "20261119",
+    "base_start": "20261119",
+    "days": 10,
+    "low": 29100,
+    "depth_pct": 11.7,
+    "stage1_pct": 57,
+    "giveback_pct": 32,
+    "pullbacks": [
+     11.7,
+     4.8
+    ],
+    "vol_dryup": 0.72,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.53,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 32950,
+    "60일 신고가": 32950.0
+   },
+   "trig": {
+    "dcr": 65,
+    "atr20": 1502,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1438,
+    "hi250": 32950.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 32950,
+    "alert": 32291,
+    "stop_1r": 30314,
+    "distance_pct": 5.9
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 25285,
+    "pct": 21
+   },
+   "max_zone": {
+    "top": 25285,
+    "pct": 21
+   },
+   "missing": [],
+   "tier": "대기",
+   "pool": false
+  },
+  {
+   "stock": "진에어",
+   "code": "272450",
+   "market": "KOSPI",
+   "sector": "소재·산업재 > 운송·물류",
+   "group": "운송/물류",
+   "ia": "나 홀로",
+   "ia_up_share": 15,
+   "ia_median": 1.0,
+   "close": 7960.0,
+   "prev_close": 8100.0,
+   "date": "20261203",
+   "rs": 89,
+   "value20_eok": 124,
+   "off_high_pct": -7.4,
+   "vol50": 724096,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 8600,
+    "pivot_date": "20261119",
+    "base_start": "20261119",
+    "days": 10,
+    "low": 7060,
+    "depth_pct": 17.9,
+    "stage1_pct": 83,
+    "giveback_pct": 40,
+    "pullbacks": [
+     17.9,
+     7.8
+    ],
+    "vol_dryup": 0.74,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.51,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 8600,
+    "60일 신고가": 8600.0
+   },
+   "trig": {
+    "dcr": 58,
+    "atr20": 678,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 668,
+    "hi250": 8600.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 8600,
+    "alert": 8428,
+    "stop_1r": 7912,
+    "distance_pct": 8.0
+   },
+   "overhead_zone": [
+    7725,
+    8016
+   ],
+   "max_zone_prev": {
+    "top": 8211,
+    "pct": 40
+   },
+   "max_zone": {
+    "top": 8211,
+    "pct": 41
+   },
+   "missing": [],
+   "tier": "대기",
+   "pool": false
+  },
+  {
+   "stock": "제주항공",
+   "code": "089590",
+   "market": "KOSPI",
+   "sector": "소재·산업재 > 운송·물류",
+   "group": "운송/물류",
+   "ia": "나 홀로",
+   "ia_up_share": 15,
+   "ia_median": 1.0,
+   "close": 7980.0,
+   "prev_close": 8070.0,
+   "date": "20261203",
+   "rs": 95,
+   "value20_eok": 137,
+   "off_high_pct": -14.8,
+   "vol50": 1165735,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [
+    "A",
+    "D"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 9370,
+    "pivot_date": "20261119",
+    "base_start": "20261119",
+    "days": 10,
+    "low": 7570,
+    "depth_pct": 19.2,
+    "stage1_pct": 135,
+    "giveback_pct": 33,
+    "pullbacks": [
+     19.2
+    ],
+    "vol_dryup": 1.07,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.42,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 9370,
+    "60일 신고가": 9370.0
+   },
+   "trig": {
+    "dcr": 78,
+    "atr20": 739,
+    "trig": [
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 710,
+    "hi250": 9370.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 9370,
+    "alert": 9183,
+    "stop_1r": 8620,
+    "distance_pct": 17.4
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 5600,
+    "pct": 28
+   },
+   "max_zone": {
+    "top": 5600,
+    "pct": 27
+   },
+   "missing": [],
+   "tier": "대기",
+   "pool": false
+  },
+  {
+   "stock": "에스엠",
+   "code": "041510",
+   "market": "KOSDAQ",
+   "sector": "소비재 > 엔터·콘텐츠",
+   "group": "K-엔터",
+   "ia": "나 홀로",
+   "ia_up_share": 0,
+   "ia_median": -1.0,
+   "close": 97000.0,
+   "prev_close": 98400.0,
+   "date": "20261203",
+   "rs": 85,
+   "value20_eok": 259,
+   "off_high_pct": -30.9,
+   "vol50": 174977,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 105300,
+    "pivot_date": "20261201",
+    "base_start": "20261126",
+    "days": 5,
+    "low": 94200,
+    "depth_pct": 10.5,
+    "stage1_pct": 65,
+    "giveback_pct": 27,
+    "pullbacks": [
+     10.5
+    ],
+    "vol_dryup": 1.57,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.75,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 105300.0
+   },
+   "trig": {
+    "dcr": 82,
+    "atr20": 7662,
+    "trig": [
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 7442,
+    "hi250": 140400.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 105300,
+    "alert": 103194,
+    "stop_1r": 96876,
+    "distance_pct": 8.6
+   },
+   "overhead_zone": [
+    96412,
+    100238
+   ],
+   "max_zone_prev": {
+    "top": 88060,
+    "pct": 50
+   },
+   "max_zone": {
+    "top": 88060,
+    "pct": 50
+   },
+   "missing": [],
+   "tier": "대기",
+   "pool": false
+  },
+  {
+   "stock": "스튜디오드래곤",
+   "code": "253450",
+   "market": "KOSDAQ",
+   "sector": "소비재 > 엔터·콘텐츠",
+   "group": "미디어/엔터",
+   "ia": "나 홀로",
+   "ia_up_share": 0,
+   "ia_median": 0.4,
+   "close": 31600.0,
+   "prev_close": 33150.0,
+   "date": "20261203",
+   "rs": 87,
+   "value20_eok": 122,
+   "off_high_pct": -37.4,
+   "vol50": 190379,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 36050,
+    "pivot_date": "20261126",
+    "base_start": "20261126",
+    "days": 5,
+    "low": 30800,
+    "depth_pct": 14.6,
+    "stage1_pct": 90,
+    "giveback_pct": 31,
+    "pullbacks": [
+     14.6
+    ],
+    "vol_dryup": 3.32,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 1.22,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 36050.0
+   },
+   "trig": {
+    "dcr": 40,
+    "atr20": 2602,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 2582,
+    "hi250": 50500.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 36050,
+    "alert": 35329,
+    "stop_1r": 33166,
+    "distance_pct": 14.1
+   },
+   "overhead_zone": [
+    31600,
+    34750
+   ],
+   "max_zone_prev": {
+    "top": 34500,
+    "pct": 24
+   },
+   "max_zone": {
+    "top": 34500,
+    "pct": 25
+   },
+   "missing": [],
+   "tier": "대기",
+   "pool": false
+  },
+  {
+   "stock": "코스맥스",
+   "code": "192820",
+   "market": "KOSPI",
+   "sector": "소비재 > 화장품",
+   "group": "화장품",
+   "ia": "나 홀로",
+   "ia_up_share": 10,
+   "ia_median": -0.5,
+   "close": 333500.0,
+   "prev_close": 338000.0,
+   "date": "20261203",
+   "rs": 93,
+   "value20_eok": 366,
+   "off_high_pct": -4.2,
+   "vol50": 105780,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [
+    "A",
+    "E"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 348000,
+    "pivot_date": "20261126",
+    "base_start": "20261126",
+    "days": 5,
+    "low": 306000,
+    "depth_pct": 12.1,
+    "stage1_pct": 147,
+    "giveback_pct": 20,
+    "pullbacks": [
+     12.1
+    ],
+    "vol_dryup": 1.15,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.78,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 348000.0
+   },
+   "trig": {
+    "dcr": 74,
+    "atr20": 24100,
+    "trig": [
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 23475,
+    "hi250": 348000.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 348000,
+    "alert": 341040,
+    "stop_1r": 320160,
+    "distance_pct": 4.3
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 203100,
+    "pct": 39
+   },
+   "max_zone": {
+    "top": 203100,
+    "pct": 39
+   },
+   "missing": [],
+   "tier": "대기",
+   "pool": true
+  },
+  {
+   "stock": "아모레퍼시픽",
+   "code": "090430",
+   "market": "KOSPI",
+   "sector": "소비재 > 화장품",
+   "group": "화장품",
+   "ia": "나 홀로",
+   "ia_up_share": 10,
+   "ia_median": -0.5,
+   "close": 141400.0,
+   "prev_close": 143300.0,
+   "date": "20261203",
+   "rs": 77,
+   "value20_eok": 285,
+   "off_high_pct": -16.3,
+   "vol50": 187447,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 152800,
+    "pivot_date": "20261126",
+    "base_start": "20261126",
+    "days": 5,
+    "low": 135000,
+    "depth_pct": 11.6,
+    "stage1_pct": 63,
+    "giveback_pct": 30,
+    "pullbacks": [
+     11.6
+    ],
+    "vol_dryup": 1.33,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.99,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 152800,
+    "60일 신고가": 152800.0
+   },
+   "trig": {
+    "dcr": 26,
+    "atr20": 6745,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 6575,
+    "hi250": 169000.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 152800,
+    "alert": 149744,
+    "stop_1r": 140576,
+    "distance_pct": 8.1
+   },
+   "overhead_zone": [
+    118375,
+    142750
+   ],
+   "max_zone_prev": {
+    "top": 139000,
+    "pct": 42
+   },
+   "max_zone": {
+    "top": 146500,
+    "pct": 58
+   },
+   "missing": [],
+   "tier": "대기",
+   "pool": true
+  },
+  {
+   "stock": "코스메카코리아",
+   "code": "241710",
+   "market": "KOSDAQ",
+   "sector": "소비재 > 화장품",
+   "group": "화장품",
+   "ia": "나 홀로",
+   "ia_up_share": 10,
+   "ia_median": -0.5,
+   "close": 120800.0,
+   "prev_close": 123400.0,
+   "date": "20261203",
+   "rs": 87,
+   "value20_eok": 143,
+   "off_high_pct": -22.3,
+   "vol50": 112240,
+   "checks": {
+    "정배열(일봉)": false,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "정배열(일봉)"
+   ],
+   "gate_strict": false,
+   "gate_pass": true,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 135500,
+    "pivot_date": "20261126",
+    "base_start": "20261126",
+    "days": 5,
+    "low": 116100,
+    "depth_pct": 14.3,
+    "stage1_pct": 115,
+    "giveback_pct": 27,
+    "pullbacks": [
+     14.3
+    ],
+    "vol_dryup": 1.14,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 1.01,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 137900.0
+   },
+   "trig": {
+    "dcr": 78,
+    "atr20": 9565,
+    "trig": [
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 9495,
+    "hi250": 155500.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 135500,
+    "alert": 132790,
+    "stop_1r": 124660,
+    "distance_pct": 12.2
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 90680,
+    "pct": 38
+   },
+   "max_zone": {
+    "top": 90680,
+    "pct": 38
+   },
+   "missing": [
+    "정배열(일봉)"
+   ],
+   "tier": "대기",
+   "pool": false
+  }
+ ],
+ "running": [
+  {
+   "stock": "지니언스",
+   "code": "263860",
+   "market": "KOSDAQ",
+   "sector": "IT/소프트웨어",
+   "group": "IT/소프트웨어",
+   "ia": "동반 상승",
+   "ia_up_share": 65,
+   "ia_median": 3.6,
+   "close": 51900.0,
+   "prev_close": 47050.0,
+   "date": "20261203",
+   "rs": 99,
+   "value20_eok": 1409,
+   "off_high_pct": -3.4,
+   "vol50": 1949666,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": 372,
+   "base": null,
+   "today": [
+    "H",
+    "60일 신고가"
+   ],
+   "vol_ratio": 2.13,
+   "stage": "1stage 진행 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 51000.0
+   },
+   "trig": {
+    "dcr": 77,
+    "atr20": 5400,
+    "trig": [
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     true
+    ],
+    "trig_n": 5,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 5648,
+    "hi250": 53700.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "max_zone_prev": {
+    "top": 35000,
+    "pct": 20
+   },
+   "max_zone": {
+    "top": 36620,
+    "pct": 29
+   },
+   "missing": [
+    "조정 구간 없음(1stage 진행 중)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "안랩",
+   "code": "053800",
+   "market": "KOSDAQ",
+   "sector": "IT/소프트웨어",
+   "group": "IT/소프트웨어",
+   "ia": "동반 상승",
+   "ia_up_share": 70,
+   "ia_median": 4.6,
+   "close": 173000.0,
+   "prev_close": 170200.0,
+   "date": "20261203",
+   "rs": 99,
+   "value20_eok": 1102,
+   "off_high_pct": -12.0,
+   "vol50": 535751,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": 241,
+   "base": null,
+   "today": [],
+   "vol_ratio": 1.21,
+   "stage": "1stage 진행 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 196600.0
+   },
+   "trig": {
+    "dcr": 66,
+    "atr20": 15845,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 16145,
+    "hi250": 196600.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "max_zone_prev": {
+    "top": 123700,
+    "pct": 28
+   },
+   "max_zone": {
+    "top": 123700,
+    "pct": 27
+   },
+   "missing": [
+    "조정 구간 없음(1stage 진행 중)"
+   ],
+   "tier": null,
+   "pool": false
+  },
+  {
+   "stock": "디케이티",
+   "code": "290550",
+   "market": "KOSDAQ",
+   "sector": "핸드셋/IT부품",
+   "group": "핸드셋/IT부품",
+   "ia": "동반 상승",
+   "ia_up_share": 67,
+   "ia_median": 3.4,
+   "close": 35800.0,
+   "prev_close": 34250.0,
+   "date": "20261203",
+   "rs": 99,
+   "value20_eok": 231,
+   "off_high_pct": -6.4,
+   "vol50": 505945,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": 438,
+   "base": null,
+   "today": [],
+   "vol_ratio": 0.84,
+   "stage": "1stage 진행 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 38250.0
+   },
+   "trig": {
+    "dcr": 69,
+    "atr20": 3331,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 3238,
+    "hi250": 38250.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "max_zone_prev": {
+    "top": 12924,
+    "pct": 20
+   },
+   "max_zone": {
+    "top": 12924,
+    "pct": 19
+   },
+   "missing": [
+    "조정 구간 없음(1stage 진행 중)"
+   ],
+   "tier": null,
+   "pool": false
+  },
+  {
+   "stock": "한진칼",
+   "code": "180640",
+   "market": "KOSPI",
+   "sector": "운송/물류",
+   "group": "운송/물류",
+   "ia": "나 홀로",
+   "ia_up_share": 15,
+   "ia_median": 1.0,
+   "close": 265000.0,
+   "prev_close": 275000.0,
+   "date": "20261203",
+   "rs": 98,
+   "value20_eok": 1253,
+   "off_high_pct": -8.9,
+   "vol50": 358097,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": 170,
+   "base": null,
+   "today": [],
+   "vol_ratio": 0.92,
+   "stage": "1stage 진행 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 291000.0
+   },
+   "trig": {
+    "dcr": 44,
+    "atr20": 25625,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 25835,
+    "hi250": 291000.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "max_zone_prev": {
+    "top": 119910,
+    "pct": 34
+   },
+   "max_zone": {
+    "top": 119910,
+    "pct": 33
+   },
+   "missing": [
+    "조정 구간 없음(1stage 진행 중)"
+   ],
+   "tier": null,
+   "pool": false
+  },
+  {
+   "stock": "심텍홀딩스",
+   "code": "036710",
+   "market": "KOSDAQ",
+   "sector": "반도체 기판·전자부품",
+   "group": "반도체 기판·전자부품",
+   "ia": "동반 상승",
+   "ia_up_share": 100,
+   "ia_median": 8.7,
+   "close": 8030.0,
+   "prev_close": 7100.0,
+   "date": "20261203",
+   "rs": 97,
+   "value20_eok": 137,
+   "off_high_pct": -2.3,
+   "vol50": 1214531,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 7,
+   "gate_miss": [],
+   "gate_strict": true,
+   "gate_pass": true,
+   "setups": [],
+   "run_pct": 296,
+   "base": null,
+   "today": [
+    "60일 신고가"
+   ],
+   "vol_ratio": 1.86,
+   "stage": "1stage 진행 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 7650.0
+   },
+   "trig": {
+    "dcr": 79,
+    "atr20": 722,
+    "trig": [
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     true
+    ],
+    "trig_n": 5,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 750,
+    "hi250": 8220.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "max_zone_prev": {
+    "top": 5964,
+    "pct": 36
+   },
+   "max_zone": {
+    "top": 6363,
+    "pct": 48
+   },
+   "missing": [
+    "조정 구간 없음(1stage 진행 중)"
+   ],
+   "tier": "후보",
+   "pool": false
+  }
+ ],
+ "near_miss": [
+  {
+   "stock": "에스텍",
+   "code": "069510",
+   "market": "KOSDAQ",
+   "sector": "전자부품/장비",
+   "group": "전자부품/장비",
+   "ia": "동반 상승",
+   "ia_up_share": 90,
+   "ia_median": 5.2,
+   "close": 26150.0,
+   "prev_close": 26200.0,
+   "date": "20261203",
+   "rs": 97,
+   "value20_eok": 53,
+   "off_high_pct": -1.7,
+   "vol50": 95200,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [],
+   "run_pct": 133,
+   "base": null,
+   "today": [],
+   "vol_ratio": 0.84,
+   "stage": "1stage 진행 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 26600.0
+   },
+   "trig": {
+    "dcr": 68,
+    "atr20": 1004,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1030,
+    "hi250": 26600.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "max_zone_prev": {
+    "top": 25062,
+    "pct": 58
+   },
+   "max_zone": {
+    "top": 25062,
+    "pct": 58
+   },
+   "missing": [
+    "거래대금",
+    "조정 구간 없음(1stage 진행 중)"
+   ],
+   "tier": null,
+   "pool": false
+  },
+  {
+   "stock": "지어소프트",
+   "code": "051160",
+   "market": "KOSDAQ",
+   "sector": "기타유통",
+   "group": "기타유통",
+   "ia": "확인 불가",
+   "ia_up_share": null,
+   "ia_median": null,
+   "close": 16410.0,
+   "prev_close": 18170.0,
+   "date": "20261203",
+   "rs": 97,
+   "value20_eok": 16,
+   "off_high_pct": -11.9,
+   "vol50": 122340,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [],
+   "run_pct": 162,
+   "base": null,
+   "today": [],
+   "vol_ratio": 1.94,
+   "stage": "1stage 진행 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 18490.0
+   },
+   "trig": {
+    "dcr": 6,
+    "atr20": 1076,
+    "trig": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1152,
+    "hi250": 18620.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "max_zone_prev": {
+    "top": 12380,
+    "pct": 26
+   },
+   "max_zone": {
+    "top": 12445,
+    "pct": 26
+   },
+   "missing": [
+    "거래대금",
+    "조정 구간 없음(1stage 진행 중)"
+   ],
+   "tier": null,
+   "pool": false
+  },
+  {
+   "stock": "지씨지놈",
+   "code": "340450",
+   "market": "KOSDAQ",
+   "sector": "바이오·헬스케어 > 의료기기·미용",
+   "group": "바이오",
+   "ia": "동반 상승",
+   "ia_up_share": 52,
+   "ia_median": 2.4,
+   "close": 11000.0,
+   "prev_close": 10840.0,
+   "date": "20261203",
+   "rs": 96,
+   "value20_eok": 58,
+   "off_high_pct": -8.0,
+   "vol50": 745365,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [],
+   "run_pct": 168,
+   "base": null,
+   "today": [],
+   "vol_ratio": 1.08,
+   "stage": "1stage 진행 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 11960.0
+   },
+   "trig": {
+    "dcr": 49,
+    "atr20": 900,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 897,
+    "hi250": 11960.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "max_zone_prev": {
+    "top": 9602,
+    "pct": 41
+   },
+   "max_zone": {
+    "top": 9602,
+    "pct": 40
+   },
+   "missing": [
+    "거래대금",
+    "조정 구간 없음(1stage 진행 중)"
+   ],
+   "tier": null,
+   "pool": false
+  },
+  {
+   "stock": "바이오비쥬",
+   "code": "489460",
+   "market": "KOSDAQ",
+   "sector": "화장품",
+   "group": "화장품",
+   "ia": "나 홀로",
+   "ia_up_share": 10,
+   "ia_median": -0.5,
+   "close": 17700.0,
+   "prev_close": 17970.0,
+   "date": "20261203",
+   "rs": 96,
+   "value20_eok": 23,
+   "off_high_pct": -3.0,
+   "vol50": 113902,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [],
+   "run_pct": 238,
+   "base": null,
+   "today": [],
+   "vol_ratio": 1.69,
+   "stage": "1stage 진행 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 18250.0
+   },
+   "trig": {
+    "dcr": 65,
+    "atr20": 856,
+    "trig": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 903,
+    "hi250": 18250.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "max_zone_prev": {
+    "top": 13042,
+    "pct": 35
+   },
+   "max_zone": {
+    "top": 13042,
+    "pct": 34
+   },
+   "missing": [
+    "거래대금",
+    "조정 구간 없음(1stage 진행 중)"
+   ],
+   "tier": null,
+   "pool": false
+  },
+  {
+   "stock": "케이씨",
+   "code": "029460",
+   "market": "KOSPI",
+   "sector": "반도체 장비",
+   "group": "반도체 장비",
+   "ia": "동반 상승",
+   "ia_up_share": 97,
+   "ia_median": 5.2,
+   "close": 55900.0,
+   "prev_close": 52000.0,
+   "date": "20261203",
+   "rs": 95,
+   "value20_eok": 29,
+   "off_high_pct": -1.2,
+   "vol50": 51934,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [],
+   "run_pct": 137,
+   "base": null,
+   "today": [],
+   "vol_ratio": 1.46,
+   "stage": "1stage 진행 중",
+   "prev_lines": {
+    "기준가": 53900,
+    "60일 신고가": 53900.0
+   },
+   "trig": {
+    "dcr": 70,
+    "atr20": 3955,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     true,
+     true
+    ],
+    "trig_n": 4,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 3975,
+    "hi250": 56600.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "max_zone_prev": {
+    "top": 35720,
+    "pct": 44
+   },
+   "max_zone": {
+    "top": 36800,
+    "pct": 45
+   },
+   "missing": [
+    "거래대금",
+    "조정 구간 없음(1stage 진행 중)"
+   ],
+   "tier": null,
+   "pool": false
+  },
+  {
+   "stock": "펌텍코리아",
+   "code": "251970",
+   "market": "KOSDAQ",
+   "sector": "소비재 > 화장품",
+   "group": "포장재",
+   "ia": "나 홀로",
+   "ia_up_share": 20,
+   "ia_median": 1.1,
+   "close": 78700.0,
+   "prev_close": 79400.0,
+   "date": "20261203",
+   "rs": 95,
+   "value20_eok": 69,
+   "off_high_pct": -6.8,
+   "vol50": 101048,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 84400,
+    "pivot_date": "20261201",
+    "base_start": "20261120",
+    "days": 9,
+    "low": 73000,
+    "depth_pct": 13.5,
+    "stage1_pct": 169,
+    "giveback_pct": 22,
+    "pullbacks": [
+     10.3,
+     9.6
+    ],
+    "vol_dryup": 0.66,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.6,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 84400,
+    "60일 신고가": 84400.0
+   },
+   "trig": {
+    "dcr": 60,
+    "atr20": 5990,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 5740,
+    "hi250": 84400.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 84400,
+    "alert": 82712,
+    "stop_1r": 77648,
+    "distance_pct": 7.2
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 47300,
+    "pct": 20
+   },
+   "max_zone": {
+    "top": 47300,
+    "pct": 20
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": true
+  },
+  {
+   "stock": "LIG아큐버",
+   "code": "073490",
+   "market": "KOSDAQ",
+   "sector": "통신장비",
+   "group": "통신장비",
+   "ia": "동반 상승",
+   "ia_up_share": 86,
+   "ia_median": 8.6,
+   "close": 47850.0,
+   "prev_close": 44600.0,
+   "date": "20261203",
+   "rs": 94,
+   "value20_eok": 70,
+   "off_high_pct": -23.4,
+   "vol50": 99383,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 62500,
+    "pivot_date": "20260421",
+    "base_start": "20260421",
+    "days": 152,
+    "low": 22500,
+    "depth_pct": 64.0,
+    "stage1_pct": 258,
+    "giveback_pct": 89,
+    "pullbacks": [
+     23.2,
+     31.8,
+     36.9,
+     34.1,
+     20.1,
+     16.2,
+     25.7,
+     9.4,
+     10.5,
+     16.5,
+     10.3,
+     7.0,
+     26.1,
+     17.1,
+     17.2,
+     12.7
+    ],
+    "vol_dryup": 2.57,
+    "is_52w_high": true
+   },
+   "today": [
+    "H",
+    "매물대 돌파"
+   ],
+   "vol_ratio": 3.09,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 48600.0
+   },
+   "trig": {
+    "dcr": 51,
+    "atr20": 3908,
+    "trig": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 4045,
+    "hi250": 62500.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 62500,
+    "alert": 61250,
+    "stop_1r": 57500,
+    "distance_pct": 30.6
+   },
+   "overhead_zone": [
+    52325,
+    54360
+   ],
+   "max_zone_prev": {
+    "top": 46500,
+    "pct": 18
+   },
+   "max_zone": {
+    "top": 46500,
+    "pct": 18
+   },
+   "missing": [
+    "거래대금",
+    "조정이 깊음(상승분 89% 반납)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "DB",
+   "code": "012030",
+   "market": "KOSPI",
+   "sector": "지주사",
+   "group": "지주사",
+   "ia": "동반 상승",
+   "ia_up_share": 75,
+   "ia_median": 4.8,
+   "close": 2610.0,
+   "prev_close": 2595.0,
+   "date": "20261203",
+   "rs": 94,
+   "value20_eok": 30,
+   "off_high_pct": -4.4,
+   "vol50": 1523179,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A",
+    "E"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 2730,
+    "pivot_date": "20261202",
+    "base_start": "20261028",
+    "days": 26,
+    "low": 2020,
+    "depth_pct": 26.0,
+    "stage1_pct": 117,
+    "giveback_pct": 48,
+    "pullbacks": [
+     17.2,
+     16.4,
+     10.6,
+     11.6,
+     10.4
+    ],
+    "vol_dryup": 1.04,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 1.71,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 2730,
+    "60일 신고가": 2730.0
+   },
+   "trig": {
+    "dcr": 57,
+    "atr20": 174,
+    "trig": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 170,
+    "hi250": 2730.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 2730,
+    "alert": 2675,
+    "stop_1r": 2512,
+    "distance_pct": 4.6
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 2288,
+    "pct": 43
+   },
+   "max_zone": {
+    "top": 2288,
+    "pct": 43
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "유니퀘스트",
+   "code": "077500",
+   "market": "KOSPI",
+   "sector": "반도체 설계·유통",
+   "group": "반도체 설계·유통",
+   "ia": "동반 상승",
+   "ia_up_share": 79,
+   "ia_median": 4.0,
+   "close": 11690.0,
+   "prev_close": 11100.0,
+   "date": "20261203",
+   "rs": 94,
+   "value20_eok": 57,
+   "off_high_pct": -18.0,
+   "vol50": 569859,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 14250,
+    "pivot_date": "20261116",
+    "base_start": "20261116",
+    "days": 13,
+    "low": 9240,
+    "depth_pct": 35.2,
+    "stage1_pct": 250,
+    "giveback_pct": 49,
+    "pullbacks": [
+     35.2,
+     7.8
+    ],
+    "vol_dryup": 0.52,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.32,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 14250,
+    "60일 신고가": 14250.0
+   },
+   "trig": {
+    "dcr": 78,
+    "atr20": 1217,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1170,
+    "hi250": 14250.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 14250,
+    "alert": 13965,
+    "stop_1r": 13110,
+    "distance_pct": 21.9
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 8145,
+    "pct": 29
+   },
+   "max_zone": {
+    "top": 8145,
+    "pct": 29
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": null,
+   "pool": false
+  },
+  {
+   "stock": "계룡건설",
+   "code": "013580",
+   "market": "KOSPI",
+   "sector": "소재·산업재 > 건설",
+   "group": "건설",
+   "ia": "동반 상승",
+   "ia_up_share": 61,
+   "ia_median": 2.7,
+   "close": 29350.0,
+   "prev_close": 27650.0,
+   "date": "20261203",
+   "rs": 92,
+   "value20_eok": 26,
+   "off_high_pct": -11.9,
+   "vol50": 87758,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 30800,
+    "pivot_date": "20260702",
+    "base_start": "20260702",
+    "days": 104,
+    "low": 16300,
+    "depth_pct": 47.1,
+    "stage1_pct": 88,
+    "giveback_pct": 100,
+    "pullbacks": [
+     43.1,
+     19.7,
+     9.3,
+     10.9,
+     10.1,
+     12.4,
+     10.1,
+     19.2,
+     10.7,
+     14.8
+    ],
+    "vol_dryup": 1.32,
+    "is_52w_high": false
+   },
+   "today": [
+    "돌파",
+    "H",
+    "60일 신고가"
+   ],
+   "vol_ratio": 3.32,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 28400,
+    "60일 신고가": 28400.0
+   },
+   "trig": {
+    "dcr": 75,
+    "atr20": 1622,
+    "trig": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 5,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1675,
+    "hi250": 33300.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "broke": {
+    "pivot": 28400,
+    "setups": [
+     "A"
+    ],
+    "base": {
+     "pivot": 28400,
+     "pivot_date": "20261202",
+     "base_start": "20261116",
+     "days": 12,
+     "low": 23550,
+     "depth_pct": 17.1,
+     "stage1_pct": 74,
+     "giveback_pct": 40,
+     "pullbacks": [
+      14.8
+     ],
+     "vol_dryup": 1.09,
+     "is_52w_high": false
+    }
+   },
+   "levels": {
+    "breakout": 30800,
+    "alert": 30184,
+    "stop_1r": 28336,
+    "distance_pct": 4.9
+   },
+   "overhead_zone": [
+    28200,
+    29475
+   ],
+   "max_zone_prev": {
+    "top": 26500,
+    "pct": 28
+   },
+   "max_zone": {
+    "top": 26500,
+    "pct": 28
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": true
+  },
+  {
+   "stock": "한국공항",
+   "code": "005430",
+   "market": "KOSPI",
+   "sector": "운송/물류",
+   "group": "운송/물류",
+   "ia": "나 홀로",
+   "ia_up_share": 15,
+   "ia_median": 1.0,
+   "close": 107600.0,
+   "prev_close": 109200.0,
+   "date": "20261203",
+   "rs": 92,
+   "value20_eok": 17,
+   "off_high_pct": -4.7,
+   "vol50": 10079,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A",
+    "E"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 112900,
+    "pivot_date": "20261119",
+    "base_start": "20261119",
+    "days": 10,
+    "low": 96300,
+    "depth_pct": 14.7,
+    "stage1_pct": 108,
+    "giveback_pct": 28,
+    "pullbacks": [
+     14.7,
+     5.5
+    ],
+    "vol_dryup": 1.33,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 1.1,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 112900,
+    "60일 신고가": 112900.0
+   },
+   "trig": {
+    "dcr": 51,
+    "atr20": 6940,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 6880,
+    "hi250": 112900.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 112900,
+    "alert": 110642,
+    "stop_1r": 103868,
+    "distance_pct": 4.9
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 89420,
+    "pct": 42
+   },
+   "max_zone": {
+    "top": 89420,
+    "pct": 42
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "케이아이엔엑스",
+   "code": "093320",
+   "market": "KOSDAQ",
+   "sector": "IT/소프트웨어",
+   "group": "IT/소프트웨어",
+   "ia": "동반 상승",
+   "ia_up_share": 70,
+   "ia_median": 4.6,
+   "close": 173500.0,
+   "prev_close": 172600.0,
+   "date": "20261203",
+   "rs": 91,
+   "value20_eok": 20,
+   "off_high_pct": -3.8,
+   "vol50": 16754,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A",
+    "C",
+    "E",
+    "F"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 180300,
+    "pivot_date": "20261029",
+    "base_start": "20261029",
+    "days": 25,
+    "low": 170300,
+    "depth_pct": 5.5,
+    "stage1_pct": 125,
+    "giveback_pct": 10,
+    "pullbacks": [
+     3.4,
+     4.8,
+     3.3,
+     2.2
+    ],
+    "vol_dryup": 0.49,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.28,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 180300,
+    "60일 신고가": 180300.0
+   },
+   "trig": {
+    "dcr": 19,
+    "atr20": 2445,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     true,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 2405,
+    "hi250": 180300.0,
+    "vcp": true,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 180300,
+    "alert": 176694,
+    "stop_1r": 165876,
+    "distance_pct": 3.9,
+    "low_cheat_trigger": 175400
+   },
+   "overhead_zone": [
+    173902,
+    178168
+   ],
+   "max_zone_prev": {
+    "top": 180300,
+    "pct": 21
+   },
+   "max_zone": {
+    "top": 180300,
+    "pct": 21
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "CJ ENM",
+   "code": "035760",
+   "market": "KOSDAQ",
+   "sector": "소비재 > 엔터·콘텐츠",
+   "group": "미디어/엔터",
+   "ia": "나 홀로",
+   "ia_up_share": 0,
+   "ia_median": 0.4,
+   "close": 53600.0,
+   "prev_close": 55700.0,
+   "date": "20261203",
+   "rs": 91,
+   "value20_eok": 87,
+   "off_high_pct": -33.0,
+   "vol50": 114020,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 55800,
+    "pivot_date": "20261126",
+    "base_start": "20261126",
+    "days": 5,
+    "low": 49500,
+    "depth_pct": 11.3,
+    "stage1_pct": 99,
+    "giveback_pct": 23,
+    "pullbacks": [
+     11.3,
+     9.9
+    ],
+    "vol_dryup": 1.51,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.88,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 55800.0
+   },
+   "trig": {
+    "dcr": 52,
+    "atr20": 4182,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 4172,
+    "hi250": 80000.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 55800,
+    "alert": 54684,
+    "stop_1r": 51336,
+    "distance_pct": 4.1
+   },
+   "overhead_zone": [
+    52752,
+    55348
+   ],
+   "max_zone_prev": {
+    "top": 43670,
+    "pct": 57
+   },
+   "max_zone": {
+    "top": 43670,
+    "pct": 57
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "에스원",
+   "code": "012750",
+   "market": "KOSPI",
+   "sector": "기타자본재",
+   "group": "기타자본재",
+   "ia": "동반 상승",
+   "ia_up_share": 50,
+   "ia_median": 1.6,
+   "close": 104900.0,
+   "prev_close": 103000.0,
+   "date": "20261203",
+   "rs": 89,
+   "value20_eok": 81,
+   "off_high_pct": -2.5,
+   "vol50": 95258,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A",
+    "E"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 107600,
+    "pivot_date": "20261119",
+    "base_start": "20261119",
+    "days": 10,
+    "low": 99100,
+    "depth_pct": 7.9,
+    "stage1_pct": 61,
+    "giveback_pct": 21,
+    "pullbacks": [
+     7.9
+    ],
+    "vol_dryup": 0.82,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.6,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 107600,
+    "60일 신고가": 107600.0
+   },
+   "trig": {
+    "dcr": 58,
+    "atr20": 3245,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 3235,
+    "hi250": 107600.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 107600,
+    "alert": 105448,
+    "stop_1r": 98992,
+    "distance_pct": 2.6
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 74960,
+    "pct": 20
+   },
+   "max_zone": {
+    "top": 74960,
+    "pct": 20
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "한진",
+   "code": "002320",
+   "market": "KOSPI",
+   "sector": "운송/물류",
+   "group": "운송/물류",
+   "ia": "나 홀로",
+   "ia_up_share": 15,
+   "ia_median": 1.0,
+   "close": 21500.0,
+   "prev_close": 21750.0,
+   "date": "20261203",
+   "rs": 89,
+   "value20_eok": 99,
+   "off_high_pct": -9.1,
+   "vol50": 267269,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 22400,
+    "pivot_date": "20261127",
+    "base_start": "20261110",
+    "days": 17,
+    "low": 17160,
+    "depth_pct": 23.4,
+    "stage1_pct": 64,
+    "giveback_pct": 60,
+    "pullbacks": [
+     23.0,
+     8.3
+    ],
+    "vol_dryup": 1.14,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.47,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 22400.0
+   },
+   "trig": {
+    "dcr": 31,
+    "atr20": 1801,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1778,
+    "hi250": 23650.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 22400,
+    "alert": 21952,
+    "stop_1r": 20608,
+    "distance_pct": 4.2
+   },
+   "overhead_zone": [
+    18924,
+    21909
+   ],
+   "max_zone_prev": {
+    "top": 20665,
+    "pct": 20
+   },
+   "max_zone": {
+    "top": 20665,
+    "pct": 20
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "롯데손해보험",
+   "code": "000400",
+   "market": "KOSPI",
+   "sector": "보험",
+   "group": "보험",
+   "ia": "나 홀로",
+   "ia_up_share": 30,
+   "ia_median": 0.7,
+   "close": 2665.0,
+   "prev_close": 2695.0,
+   "date": "20261203",
+   "rs": 89,
+   "value20_eok": 21,
+   "off_high_pct": -18.8,
+   "vol50": 1251385,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A",
+    "C"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 2835,
+    "pivot_date": "20261014",
+    "base_start": "20261014",
+    "days": 36,
+    "low": 2275,
+    "depth_pct": 19.8,
+    "stage1_pct": 80,
+    "giveback_pct": 44,
+    "pullbacks": [
+     17.5,
+     10.3,
+     8.7,
+     3.3
+    ],
+    "vol_dryup": 0.74,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.75,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 2835,
+    "60일 신고가": 2835.0
+   },
+   "trig": {
+    "dcr": 15,
+    "atr20": 94,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 93,
+    "hi250": 3280.0,
+    "vcp": true,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 2835,
+    "alert": 2778,
+    "stop_1r": 2608,
+    "distance_pct": 6.4
+   },
+   "overhead_zone": [
+    2385,
+    2684
+   ],
+   "max_zone_prev": {
+    "top": 2785,
+    "pct": 34
+   },
+   "max_zone": {
+    "top": 2785,
+    "pct": 34
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "가비아",
+   "code": "079940",
+   "market": "KOSDAQ",
+   "sector": "IT/소프트웨어",
+   "group": "IT/소프트웨어",
+   "ia": "동반 상승",
+   "ia_up_share": 70,
+   "ia_median": 4.6,
+   "close": 49000.0,
+   "prev_close": 48750.0,
+   "date": "20261203",
+   "rs": 88,
+   "value20_eok": 7,
+   "off_high_pct": -6.7,
+   "vol50": 20478,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 52500,
+    "pivot_date": "20261202",
+    "base_start": "20261104",
+    "days": 21,
+    "low": 47850,
+    "depth_pct": 8.9,
+    "stage1_pct": 111,
+    "giveback_pct": 17,
+    "pullbacks": [
+     6.7,
+     3.8,
+     2.3,
+     7.6
+    ],
+    "vol_dryup": 0.76,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.21,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 52500,
+    "60일 신고가": 52500.0
+   },
+   "trig": {
+    "dcr": 14,
+    "atr20": 788,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     true,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 795,
+    "hi250": 52500.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 52500,
+    "alert": 51450,
+    "stop_1r": 48300,
+    "distance_pct": 7.1
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 44220,
+    "pct": 25
+   },
+   "max_zone": {
+    "top": 44220,
+    "pct": 25
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "슈프리마",
+   "code": "236200",
+   "market": "KOSDAQ",
+   "sector": "전자부품/장비",
+   "group": "전자부품/장비",
+   "ia": "동반 상승",
+   "ia_up_share": 80,
+   "ia_median": 5.2,
+   "close": 58100.0,
+   "prev_close": 56300.0,
+   "date": "20261203",
+   "rs": 88,
+   "value20_eok": 17,
+   "off_high_pct": -10.6,
+   "vol50": 37042,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "C"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 63700,
+    "pivot_date": "20261006",
+    "base_start": "20261006",
+    "days": 41,
+    "low": 43000,
+    "depth_pct": 32.5,
+    "stage1_pct": 111,
+    "giveback_pct": 62,
+    "pullbacks": [
+     15.2,
+     10.7,
+     10.8,
+     25.1,
+     10.9,
+     5.9
+    ],
+    "vol_dryup": 0.83,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.52,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 63700,
+    "60일 신고가": 63700.0
+   },
+   "trig": {
+    "dcr": 95,
+    "atr20": 2582,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     true,
+     false,
+     true
+    ],
+    "trig_n": 4,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 2582,
+    "hi250": 65000.0,
+    "vcp": true,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 63700,
+    "alert": 62426,
+    "stop_1r": 58604,
+    "distance_pct": 9.6
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 49160,
+    "pct": 39
+   },
+   "max_zone": {
+    "top": 49160,
+    "pct": 39
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "코스맥스비티아이",
+   "code": "044820",
+   "market": "KOSPI",
+   "sector": "헬스케어",
+   "group": "헬스케어",
+   "ia": "동반 상승",
+   "ia_up_share": 55,
+   "ia_median": 2.1,
+   "close": 25600.0,
+   "prev_close": 25700.0,
+   "date": "20261203",
+   "rs": 88,
+   "value20_eok": 4,
+   "off_high_pct": -12.2,
+   "vol50": 19802,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A",
+    "B"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 26300,
+    "pivot_date": "20261126",
+    "base_start": "20261126",
+    "days": 5,
+    "low": 24450,
+    "depth_pct": 7.0,
+    "stage1_pct": 123,
+    "giveback_pct": 13,
+    "pullbacks": [
+     7.0
+    ],
+    "vol_dryup": 0.92,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.62,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 26300,
+    "60일 신고가": 26450.0
+   },
+   "trig": {
+    "dcr": 58,
+    "atr20": 1185,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1162,
+    "hi250": 29150.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 26300,
+    "alert": 25774,
+    "stop_1r": 24196,
+    "distance_pct": 2.7
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 24095,
+    "pct": 26
+   },
+   "max_zone": {
+    "top": 24095,
+    "pct": 26
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "디지털대성",
+   "code": "068930",
+   "market": "KOSDAQ",
+   "sector": "교육",
+   "group": "교육",
+   "ia": "확인 불가",
+   "ia_up_share": null,
+   "ia_median": null,
+   "close": 10630.0,
+   "prev_close": 10590.0,
+   "date": "20261203",
+   "rs": 88,
+   "value20_eok": 7,
+   "off_high_pct": -3.2,
+   "vol50": 77904,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [],
+   "run_pct": 56,
+   "base": null,
+   "today": [],
+   "vol_ratio": 0.8,
+   "stage": "1stage 진행 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 10980.0
+   },
+   "trig": {
+    "dcr": 78,
+    "atr20": 409,
+    "trig": [
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 382,
+    "hi250": 10980.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "max_zone_prev": {
+    "top": 9729,
+    "pct": 22
+   },
+   "max_zone": {
+    "top": 9729,
+    "pct": 22
+   },
+   "missing": [
+    "거래대금",
+    "조정 구간 없음(1stage 진행 중)"
+   ],
+   "tier": null,
+   "pool": false
+  },
+  {
+   "stock": "매커스",
+   "code": "093520",
+   "market": "KOSDAQ",
+   "sector": "반도체 설계·유통",
+   "group": "반도체 설계·유통",
+   "ia": "동반 상승",
+   "ia_up_share": 86,
+   "ia_median": 4.3,
+   "close": 30150.0,
+   "prev_close": 29950.0,
+   "date": "20261203",
+   "rs": 87,
+   "value20_eok": 13,
+   "off_high_pct": -10.9,
+   "vol50": 32940,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "C"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 33850,
+    "pivot_date": "20260226",
+    "base_start": "20260226",
+    "days": 189,
+    "low": 16000,
+    "depth_pct": 52.7,
+    "stage1_pct": 239,
+    "giveback_pct": 75,
+    "pullbacks": [
+     30.3,
+     18.1,
+     15.6,
+     7.9,
+     16.1,
+     19.6,
+     28.6,
+     23.3,
+     12.4,
+     15.6,
+     17.3,
+     18.2,
+     6.1,
+     10.5,
+     7.5,
+     18.7,
+     25.3,
+     9.5,
+     7.0,
+     3.1
+    ],
+    "vol_dryup": 0.93,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.78,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 30900.0
+   },
+   "trig": {
+    "dcr": 0,
+    "atr20": 1798,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1665,
+    "hi250": 33850.0,
+    "vcp": true,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 33850,
+    "alert": 33173,
+    "stop_1r": 31142,
+    "distance_pct": 12.3
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 26710,
+    "pct": 43
+   },
+   "max_zone": {
+    "top": 26710,
+    "pct": 43
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": null,
+   "pool": false
+  },
+  {
+   "stock": "한국정보인증",
+   "code": "053300",
+   "market": "KOSDAQ",
+   "sector": "IT/소프트웨어",
+   "group": "IT/소프트웨어",
+   "ia": "동반 상승",
+   "ia_up_share": 65,
+   "ia_median": 3.6,
+   "close": 6600.0,
+   "prev_close": 5860.0,
+   "date": "20261203",
+   "rs": 86,
+   "value20_eok": 27,
+   "off_high_pct": -14.8,
+   "vol50": 298909,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 7750,
+    "pivot_date": "20260416",
+    "base_start": "20260416",
+    "days": 155,
+    "low": 3780,
+    "depth_pct": 51.2,
+    "stage1_pct": 86,
+    "giveback_pct": 111,
+    "pullbacks": [
+     17.9,
+     21.7,
+     16.1,
+     11.6,
+     29.9,
+     8.7,
+     14.6,
+     8.9,
+     8.6,
+     4.3,
+     18.3,
+     12.9,
+     8.3,
+     7.6,
+     13.3,
+     12.0,
+     13.4
+    ],
+    "vol_dryup": 2.33,
+    "is_52w_high": true
+   },
+   "today": [
+    "H"
+   ],
+   "vol_ratio": 6.03,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 6640.0
+   },
+   "trig": {
+    "dcr": 94,
+    "atr20": 356,
+    "trig": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 5,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 384,
+    "hi250": 7750.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 7750,
+    "alert": 7595,
+    "stop_1r": 7130,
+    "distance_pct": 17.4
+   },
+   "overhead_zone": [
+    6460,
+    6956
+   ],
+   "max_zone_prev": {
+    "top": 6956,
+    "pct": 31
+   },
+   "max_zone": {
+    "top": 6956,
+    "pct": 33
+   },
+   "missing": [
+    "거래대금",
+    "조정이 깊음(상승분 111% 반납)"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "미원화학",
+   "code": "134380",
+   "market": "KOSPI",
+   "sector": "화학",
+   "group": "화학",
+   "ia": "동반 상승",
+   "ia_up_share": 53,
+   "ia_median": 2.2,
+   "close": 12050.0,
+   "prev_close": 11950.0,
+   "date": "20261203",
+   "rs": 84,
+   "value20_eok": 1,
+   "off_high_pct": -21.8,
+   "vol50": 5481,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 12470,
+    "pivot_date": "20261203",
+    "base_start": "20260814",
+    "days": 74,
+    "low": 9950,
+    "depth_pct": 20.2,
+    "stage1_pct": 54,
+    "giveback_pct": 58,
+    "pullbacks": [
+     10.1,
+     7.1,
+     9.2,
+     5.2,
+     7.9,
+     4.1,
+     3.0,
+     2.5,
+     4.3,
+     3.8,
+     2.9,
+     2.5
+    ],
+    "vol_dryup": 1.56,
+    "is_52w_high": false
+   },
+   "today": [
+    "돌파",
+    "G",
+    "60일 신고가"
+   ],
+   "vol_ratio": 1.73,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 12020,
+    "60일 신고가": 12020.0
+   },
+   "trig": {
+    "dcr": 19,
+    "atr20": 186,
+    "trig": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 212,
+    "hi250": 15400.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "broke": {
+    "pivot": 12020,
+    "setups": [
+     "A",
+     "B"
+    ],
+    "base": {
+     "pivot": 12020,
+     "pivot_date": "20261118",
+     "base_start": "20261118",
+     "days": 10,
+     "low": 11600,
+     "depth_pct": 3.5,
+     "stage1_pct": 42,
+     "giveback_pct": 12,
+     "pullbacks": [
+      2.9,
+      2.5
+     ],
+     "vol_dryup": 1.43,
+     "is_52w_high": false
+    }
+   },
+   "levels": {
+    "breakout": 12470,
+    "alert": 12221,
+    "stop_1r": 11472,
+    "distance_pct": 3.5
+   },
+   "overhead_zone": [
+    12861,
+    13030
+   ],
+   "max_zone_prev": {
+    "top": 11067,
+    "pct": 46
+   },
+   "max_zone": {
+    "top": 10448,
+    "pct": 27
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "글로벌텍스프리",
+   "code": "204620",
+   "market": "KOSDAQ",
+   "sector": "기타금융",
+   "group": "기타금융",
+   "ia": "나 홀로",
+   "ia_up_share": 20,
+   "ia_median": 0.6,
+   "close": 6590.0,
+   "prev_close": 6480.0,
+   "date": "20261203",
+   "rs": 84,
+   "value20_eok": 84,
+   "off_high_pct": -2.4,
+   "vol50": 995771,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A",
+    "E"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 6750,
+    "pivot_date": "20261127",
+    "base_start": "20261126",
+    "days": 5,
+    "low": 5960,
+    "depth_pct": 11.7,
+    "stage1_pct": 71,
+    "giveback_pct": 28,
+    "pullbacks": [
+     6.8
+    ],
+    "vol_dryup": 1.96,
+    "is_52w_high": true
+   },
+   "today": [
+    "G"
+   ],
+   "vol_ratio": 1.75,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 6750.0
+   },
+   "trig": {
+    "dcr": 69,
+    "atr20": 406,
+    "trig": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 408,
+    "hi250": 6750.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 6750,
+    "alert": 6615,
+    "stop_1r": 6210,
+    "distance_pct": 2.4
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 5352,
+    "pct": 37
+   },
+   "max_zone": {
+    "top": 5352,
+    "pct": 36
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "IPARK현대산업개발",
+   "code": "294870",
+   "market": "KOSPI",
+   "sector": "소재·산업재 > 건설",
+   "group": "건설",
+   "ia": "동반 상승",
+   "ia_up_share": 64,
+   "ia_median": 3.0,
+   "close": 24650.0,
+   "prev_close": 24600.0,
+   "date": "20261203",
+   "rs": 82,
+   "value20_eok": 36,
+   "off_high_pct": -5.0,
+   "vol50": 147529,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 25950,
+    "pivot_date": "20261105",
+    "base_start": "20261105",
+    "days": 20,
+    "low": 22550,
+    "depth_pct": 13.1,
+    "stage1_pct": 54,
+    "giveback_pct": 38,
+    "pullbacks": [
+     12.5,
+     6.8,
+     11.9
+    ],
+    "vol_dryup": 1.1,
+    "is_52w_high": true
+   },
+   "today": [],
+   "vol_ratio": 0.73,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 25950,
+    "60일 신고가": 25950.0
+   },
+   "trig": {
+    "dcr": 83,
+    "atr20": 1105,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 1079,
+    "hi250": 25950.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 25950,
+    "alert": 25431,
+    "stop_1r": 23874,
+    "distance_pct": 5.3
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 24140,
+    "pct": 40
+   },
+   "max_zone": {
+    "top": 24140,
+    "pct": 40
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": true
+  },
+  {
+   "stock": "삼화전기",
+   "code": "009470",
+   "market": "KOSPI",
+   "sector": "반도체 기판·전자부품",
+   "group": "반도체 기판·전자부품",
+   "ia": "동반 상승",
+   "ia_up_share": 100,
+   "ia_median": 9.9,
+   "close": 30750.0,
+   "prev_close": 29250.0,
+   "date": "20261203",
+   "rs": 81,
+   "value20_eok": 25,
+   "off_high_pct": -48.3,
+   "vol50": 124387,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [],
+   "run_pct": null,
+   "base": {
+    "pivot": 34000,
+    "pivot_date": "20261104",
+    "base_start": "20261104",
+    "days": 21,
+    "low": 22700,
+    "depth_pct": 33.2,
+    "stage1_pct": 91,
+    "giveback_pct": 70,
+    "pullbacks": [
+     25.0,
+     27.9,
+     9.0
+    ],
+    "vol_dryup": 0.76,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.32,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": null,
+    "60일 신고가": 34000.0
+   },
+   "trig": {
+    "dcr": 86,
+    "atr20": 2440,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 2370,
+    "hi250": 59500.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 34000,
+    "alert": 33320,
+    "stop_1r": 31280,
+    "distance_pct": 10.6
+   },
+   "overhead_zone": [
+    38650,
+    50118
+   ],
+   "max_zone_prev": {
+    "top": 48600,
+    "pct": 35
+   },
+   "max_zone": {
+    "top": 48600,
+    "pct": 35
+   },
+   "missing": [
+    "거래대금",
+    "조정이 깊음(상승분 70% 반납)"
+   ],
+   "tier": null,
+   "pool": false
+  },
+  {
+   "stock": "와이지엔터테인먼트",
+   "code": "122870",
+   "market": "KOSDAQ",
+   "sector": "소비재 > 엔터·콘텐츠",
+   "group": "K-엔터",
+   "ia": "나 홀로",
+   "ia_up_share": 0,
+   "ia_median": -1.4,
+   "close": 50300.0,
+   "prev_close": 50500.0,
+   "date": "20261203",
+   "rs": 80,
+   "value20_eok": 92,
+   "off_high_pct": -36.3,
+   "vol50": 134497,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 54600,
+    "pivot_date": "20261118",
+    "base_start": "20261118",
+    "days": 11,
+    "low": 44450,
+    "depth_pct": 18.6,
+    "stage1_pct": 59,
+    "giveback_pct": 50,
+    "pullbacks": [
+     18.6,
+     9.4
+    ],
+    "vol_dryup": 1.14,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.63,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 54600,
+    "60일 신고가": 54600.0
+   },
+   "trig": {
+    "dcr": 68,
+    "atr20": 3678,
+    "trig": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 1,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 3650,
+    "hi250": 79000.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 54600,
+    "alert": 53508,
+    "stop_1r": 50232,
+    "distance_pct": 8.5
+   },
+   "overhead_zone": [
+    62238,
+    65590
+   ],
+   "max_zone_prev": {
+    "top": 47710,
+    "pct": 45
+   },
+   "max_zone": {
+    "top": 47710,
+    "pct": 46
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "SIMPAC",
+   "code": "009160",
+   "market": "KOSPI",
+   "sector": "철강/비철금속",
+   "group": "철강/비철금속",
+   "ia": "동반 상승",
+   "ia_up_share": 68,
+   "ia_median": 4.0,
+   "close": 5490.0,
+   "prev_close": 5420.0,
+   "date": "20261203",
+   "rs": 77,
+   "value20_eok": 5,
+   "off_high_pct": -20.4,
+   "vol50": 87286,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": true,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": false,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "거래대금"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 5650,
+    "pivot_date": "20261125",
+    "base_start": "20261125",
+    "days": 6,
+    "low": 5220,
+    "depth_pct": 7.6,
+    "stage1_pct": 52,
+    "giveback_pct": 22,
+    "pullbacks": [
+     7.6
+    ],
+    "vol_dryup": 1.11,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.36,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 5650,
+    "60일 신고가": 5970.0
+   },
+   "trig": {
+    "dcr": 82,
+    "atr20": 284,
+    "trig": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 3,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 269,
+    "hi250": 6900.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 5650,
+    "alert": 5537,
+    "stop_1r": 5198,
+    "distance_pct": 2.9
+   },
+   "overhead_zone": null,
+   "max_zone_prev": {
+    "top": 5312,
+    "pct": 45
+   },
+   "max_zone": {
+    "top": 5312,
+    "pct": 45
+   },
+   "missing": [
+    "거래대금"
+   ],
+   "tier": "후보",
+   "pool": false
+  },
+  {
+   "stock": "한미약품",
+   "code": "128940",
+   "market": "KOSPI",
+   "sector": "바이오·헬스케어 > 제약",
+   "group": "바이오",
+   "ia": "동반 상승",
+   "ia_up_share": 52,
+   "ia_median": 2.4,
+   "close": 490000.0,
+   "prev_close": 494500.0,
+   "date": "20261203",
+   "rs": 68,
+   "value20_eok": 576,
+   "off_high_pct": -24.3,
+   "vol50": 119131,
+   "checks": {
+    "정배열(일봉)": true,
+    "정배열(주봉)": true,
+    "RS": false,
+    "고점 위치": true,
+    "시총": true,
+    "거래대금": true,
+    "1stage 상승": true
+   },
+   "gate_score": 6,
+   "gate_miss": [
+    "RS"
+   ],
+   "gate_strict": false,
+   "gate_pass": false,
+   "setups": [
+    "A"
+   ],
+   "run_pct": null,
+   "base": {
+    "pivot": 523000,
+    "pivot_date": "20261111",
+    "base_start": "20261111",
+    "days": 16,
+    "low": 411000,
+    "depth_pct": 21.4,
+    "stage1_pct": 73,
+    "giveback_pct": 51,
+    "pullbacks": [
+     21.4,
+     7.8
+    ],
+    "vol_dryup": 0.87,
+    "is_52w_high": false
+   },
+   "today": [],
+   "vol_ratio": 0.71,
+   "stage": "2stage 조정 중",
+   "prev_lines": {
+    "기준가": 523000,
+    "60일 신고가": 551000.0
+   },
+   "trig": {
+    "dcr": 31,
+    "atr20": 32150,
+    "trig": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "trig_n": 2,
+    "trig_known": 7
+   },
+   "tg_next": {
+    "atr20": 30875,
+    "hi250": 647000.0,
+    "vcp": false,
+    "mkt": true
+   },
+   "levels": {
+    "breakout": 523000,
+    "alert": 512540,
+    "stop_1r": 481160,
+    "distance_pct": 6.7
+   },
+   "overhead_zone": [
+    422750,
+    534875
+   ],
+   "max_zone_prev": {
+    "top": 509000,
+    "pct": 29
+   },
+   "max_zone": {
+    "top": 509000,
+    "pct": 29
+   },
+   "missing": [
+    "RS"
+   ],
+   "tier": null,
+   "pool": false
+  }
+ ]
+}
