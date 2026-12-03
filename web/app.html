@@ -2788,7 +2788,8 @@ function sigList(){const W=D.watch||{},out=[],seen=new Set();
     if(!e){e={code,name:names[code]||code,px:n.px,bo:false,zb:false,vr:n.vr,ia:n.ia,f:fund(code),when:n.live?"장중":fmtYmd(p.d)+" 확정"};out.push(e)}e.nh=true});
   return out}
 /* 어제 넘음 (2026-11-28 사용자 요청, 깡토 5강 "오늘 못 샀으면 내일 사도 된다. 대신 일주일 뒤는 안 된다"): 확정 정식 신호를 다음 거래일 장중에도 한 묶음으로 남긴다 */
-function ydList(){const W=D.watch||{};if(!liveOn())return [];
+function ydDay(){const W=D.watch||{};return liveOn()?W.as_of:((W.prev||{}).as_of||"")}   // '어제 넘음' 묶음의 날짜: 장중 = 마지막 확정 목록 날, 장 밖 = 그 앞 목록 날
+function ydList(){let W=D.watch||{};if(!liveOn()){W=W.prev||{};if(!W.crossed)return []}   // 2026-12-03 사용자 요청: 마감 뒤(새 확정 목록이 나온 저녁)에도 '어제 넘음'을 계속 보여 복기에 씀 — 장 밖에는 바로 앞 확정 목록의 넘음
   /* 2026-12-01: 확정 목록의 crossed(그날 종가로 선을 넘은 보드 종목 — 거래량과 상관없이, 그날 목록에서 빠진 종목도 포함)를 쓴다. 루닛이 11/30에 넘고도 다음 날 안 보이던 것 */
   if(W.crossed)return W.crossed.map(x=>({code:x.code,name:x.stock,group:x.group,rs:x.rs,close:x.close,d:W.as_of,k:Object.keys(x.lines||{}),L:x.lines||{},formal:!!x.formal})).sort((a,b)=>b.formal-a.formal);
   const M={},add=(code,name,k)=>{(M[code]=M[code]||{code,name,d:W.as_of,k:[],L:{}}).k.push(k)};   // 옛 목록(crossed 없음)용
@@ -2832,7 +2833,7 @@ function tbRows(){const pool={};((D.watch_pool||{}).themes||[]).forEach(th=>(th.
    .sort((a,b)=>a.st-b.st||((a.next?a.next.d:999)-(b.next?b.next.d:999)))}
 function tbStrip(R){const S=R.filter(r=>r.sg);   // 신호 줄 (2026-11-24 사용자 확정 B안): 이름과 오늘 등락만, 조건은 아래 표에서
   const nm=r=>{const n=nowPx(r.code);return `<a href="#s${r.code}" class="nm" data-pop="${esc(r.name)}"><b>${esc(r.name)}</b> <span class="${cls(n.chg)}">${pc(n.chg,1)}</span></a>`},Y=R.filter(r=>r.yd).sort((a,b)=>b.yd.formal-a.yd.formal);
-  const yd=Y.length?`<div class="tbl2"><span class="tbl2h">🟠 ${fmtYmd((D.watch||{}).as_of||"")} 넘음 ${Y.length}</span>${Y.slice(0,6).map(nm).join("")}${Y.length>6?`<small class="muted">+${Y.length-6}</small>`:""}</div>`:"";   // 다음 거래일 장중: 어제 넘은 종목은 아랫줄에 따로 (2026-12-01 사용자 확정 — 한 줄에 이으면 모두 '오늘 넘음'으로 읽힘)
+  const yd=Y.length?`<div class="tbl2"><span class="tbl2h">🟠 ${fmtYmd(ydDay()||"")} 넘음 ${Y.length}</span>${Y.slice(0,6).map(nm).join("")}${Y.length>6?`<small class="muted">+${Y.length-6}</small>`:""}</div>`:"";   // 다음 거래일 장중: 어제 넘은 종목은 아랫줄에 따로 (2026-12-01 사용자 확정 — 한 줄에 이으면 모두 '오늘 넘음'으로 읽힘)
   const top=S.length?`🔔 <b>${sigDayName()} ${S.length}</b> ${S.map(nm).join("")}`:`<span class="muted">🔔 오늘 선을 넘은 종목이 없습니다</span>`;
   return `<div class="tbnm${S.length||yd?"":" none"}${yd?" two":""}"><div class="tbl1">${top}</div>${yd}</div>`}   // 이름에 마우스를 올리면(휴대폰은 한 번 누르면) 종목 팝업, 한 번 더 누르면 종목 페이지 (2026-11-26)
 function tradeBoard(){const all=tbRows(),ths=((D.watch_pool||{}).themes||[]),f=ui.tbf||"all",R=all.filter(r=>f=="all"||(f=="out"?!r.pl:r.pl&&r.pl.th==f));let sel=ui.tbsel;
@@ -2847,7 +2848,7 @@ function tradeBoard(){const all=tbRows(),ths=((D.watch_pool||{}).themes||[]),f=u
   if(!R.some(r=>r.code==sel)){sel=([...A,...Y,...B,...C][0]||{}).code||null;ui.tbsel=sel}
   return `<div style="margin:2px 0 8px"><div class="chips">${[["all","전체"],...ths.map(t=>[t.id,t.id+" "+(t.name||"").replace(/^🌳\s*/,"")]),["out","풀 밖 발굴"]].map(([v,n])=>`<button class="chip ${f==v?"on":""}" data-tbf="${esc(v)}">${esc(n)}</button>`).join("")}</div></div>
    ${tbStrip(R)}
-   <div class="tb2${ui.tbside===false?" off":""}">${tbTog()}<div class="tbL">${sec("🔴 "+sigDayName(),A,"기준가·매물대·60일 신고가 중 넘은 선")}${sec(`🟠 ${fmtYmd((D.watch||{}).as_of||"")} 넘음`,Y,"어제 선을 넘은 종목 · '정식' = 기준가 돌파 + 거래량 + 업종 동행 · 오늘까지 봄")}${sec("🟡 가까움",B,"가장 가까운 선까지 3% 이내")}
+   <div class="tb2${ui.tbside===false?" off":""}">${tbTog()}<div class="tbL">${sec("🔴 "+sigDayName(),A,"기준가·매물대·60일 신고가 중 넘은 선")}${sec(`🟠 ${fmtYmd(ydDay()||"")} 넘음`,Y,"어제 선을 넘은 종목 · '정식' = 기준가 돌파 + 거래량 + 업종 동행 · 오늘까지 봄")}${sec("🟡 가까움",B,"가장 가까운 선까지 3% 이내")}
    ${!A.length&&!Y.length&&!B.length?'<div class="empty">오늘 넘었거나 가까운 종목이 없습니다</div>':""}
    ${C.length?`<details class="fold" data-fold="tbWait" ${ui.tbWait?"open":""}><summary class="foldh">⚪ 기다림 <small class="muted">${C.length}종목 · 가장 가까운 선까지 3% 넘게 남음 · 가까운 순 · 쉬는 구간 없이 오르는 종목 포함</small></summary><div class="tw"><table class="slist tbt">${head}${C.map(row).join("")}</table></div></details>`:""}</div>
    <aside class="tbR" id="tbdet">${sel?tbDetail(sel,R):""}</aside></div>
