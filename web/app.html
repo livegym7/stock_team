@@ -958,6 +958,9 @@ html body .tbL .tbh{margin-top:20px}
 /* 시장 › 매크로 › 한국 (2026-12-03 시안 B): 코스피·코스닥 카드 두 장 + 오른쪽 절반에 '한국이 강한가' */
 .mkkr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.mkkr .mkrel{grid-column:3/5;min-width:0;padding:8px 2px 0}.mkrh{margin:0 0 6px;font-size:13px}.mkrh b{font-weight:600}.mkrh small{font-size:11px}
 @media(max-width:1000px){.mkkr{grid-template-columns:repeat(2,minmax(0,1fr))}.mkkr .mkrel{grid-column:1/-1}}@media(max-width:820px){.mkkr{grid-template-columns:1fr}}
+
+/* 메뉴 머리 기준 시각 (2026-12-03) */
+html body .view h1 .h1t{font-size:11px;font-weight:500;color:var(--muted);margin-left:8px;letter-spacing:0;vertical-align:middle}html body .view h1 .h1t *{font-size:inherit}
 /* 저울 막대 */
 .bb u{position:absolute;top:3.5px;height:1px}.bb u.p{background:var(--up)}.bb u.m{background:var(--down)}.bb u:after{content:"";position:absolute;top:-2px;width:1px;height:5px;background:inherit}.bb u.p:after{right:0}.bb u.m:after{left:0}
 html body .view table.tbt{table-layout:fixed!important;width:100%}.tbbo{text-align:left!important}.tbbo>span{display:inline-block;min-width:58px;text-align:right}.tbbo .bb{margin-right:6px!important}
@@ -2477,8 +2480,8 @@ function viewStrategy2(){
   let t=ui.st||"report"; if(t=="pool"){ui.st="report";ui.kt="setup";ui.sc=null;save();setTimeout(()=>{location.hash="stock"},0)}   // 옛 주소(전략 › 관찰 풀)는 새 자리로
   if(!tabs.some(([v])=>v==t))t="report";
   const body=t=="addon"?addonTab():t=="report"?tfReport():stripH1(viewResearch());
-  return `<h1>전략</h1><div class="sub">행동은 관찰/준비/회피로만 적습니다 (매수·매도 권유 아님)</div>
-  <div class="chips tabs">${tabs.map(([v,n])=>`<button class="chip ${t==v?"on":""}" data-st="${v}">${n}</button>`).join("")}</div>${body}`;
+  return `<h1>전략</h1>
+  <div class="chips tabs">${tabs.map(([v,n])=>`<button class="chip ${t==v?"on":""}" data-st="${v}">${n}</button>`).join("")}</div>${body}${src("행동은 관찰/준비/회피로만 적습니다 (매수·매도 권유 아님) · 판단은 본인")}`;
 }
 
 /* ---------- ④ 내 매매: 계좌 · 보유 · 복기 · 계산기 · 규칙 ---------- */
@@ -2667,7 +2670,7 @@ function viewMore(){
 }
 
 /* ---------- 라우터 ---------- */
-function viewNews(){return `<h1>소식</h1><div class="sub">채널 글은 2차 자료 · 판단은 본인</div>${newsTab()}`}
+function viewNews(){return `<h1>소식</h1>${newsTab()}`}
 const VIEWS={home:viewHome2,flow:viewFlow,news:viewNews,strategy:viewStrategy2,stock:viewStock,trade:viewTrade,more:viewMore};
 
 /* ---------- 기업 검색 (2026-11-12 사용자 요청) ---------- */
@@ -3223,6 +3226,12 @@ function deco(root){if(!root)return;const M={'🔴':'<i class="ed" style="backgr
  ns.forEach(n=>{if(!n.parentElement||n.parentElement.closest('script,style,svg,textarea,input,'+DECO_SKIP))return;let t=n.nodeValue;if(!/[\u{1F000}-\u{1FAFF}☀-➿⭐⭕⚪⚫]/u.test(t))return;
   let h=t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(drop,'');for(const k in M)h=h.split(k).join(M[k]);const s=document.createElement('span');s.innerHTML=h;n.replaceWith(...s.childNodes)});
 }
+/* 메뉴 머리 (2026-12-03 사용자 요청 — 메뉴마다 일관되게): 메뉴 이름 아래 회색 설명 줄은 지우고, 이름 옆에 작은 회색 글씨로 그 메뉴 자료의 기준 시각.
+   가격을 보는 메뉴(오늘·시장·종목·내 매매) = 마지막 가격 시각(1분 시세/20분 스냅샷, 없으면 배포 시각) · 소식 = 채널 글 수집 시각 · 나머지 = 화면 데이터 시각 */
+function menuAt(r){const px=(D.live&&D.live.at)||D.built_at;return r=="news"?((D.parts&&D.parts.channels)||D.built_at):["home","flow","stock","trade"].includes(r)?px:D.built_at}
+function menuHead(r,html){const i=html.indexOf("<h1>");if(i<0||i>120)return html;const j=html.indexOf("</h1>",i);if(j<0)return html;
+  const t=ageTag(menuAt(r),"이 메뉴 자료 기준 시각");let rest=html.slice(j+5);rest=rest.replace(/^\s*<div class="sub"[^>]*>[\s\S]*?<\/div>/,"");
+  return html.slice(0,j)+(t?` <small class="h1t">${t} 기준</small>`:"")+"</h1>"+rest}
 function render(){
   if(!D){$("#main").innerHTML=`<div class="empty">데이터가 없습니다. tools/web_build.py로 만들어 주세요</div>`;return}
   nav(); $("#tape").innerHTML=navIndex();
@@ -3234,6 +3243,7 @@ function render(){
     window.__lastErr=r+": "+(err&&err.message||err);
     html=`<div class="src" style="border:1px dashed var(--warn);border-radius:8px;padding:6px 10px;margin-bottom:10px">⚠ 저장된 화면 설정 때문에 오류가 나서 이 메뉴 설정을 초기화했습니다 · 원인: <span class="mono">${esc(window.__lastErr)} ← ${esc(String(err&&err.stack||"").split("\n")[1]||"")}</span></div>`+html;
   }
+  html=menuHead(r,html);
   $("#main").innerHTML=`<div class="view">${html}</div>`;
   if(r=="strategy"&&(ui.st||"report")=="report"){   // 전략 보고서 목차 (2026-11-13): 누르면 그 칸으로
     const TFR=document.querySelector(".view .tfr"),hs=[...document.querySelectorAll(TFR?".view .tfr .mast > h2":".view section.rpt > h2")].filter(h=>h.textContent.trim());   // 새 형식이 있으면 그 목차만
