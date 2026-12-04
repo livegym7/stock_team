@@ -1808,8 +1808,8 @@ function h3Index(){const P=D.pulse,m=D.market||{},sp=m.spark||{},mk=(P&&P.market
   const row=(n,price,chg,chart,ttl)=>`<tr class="click" data-go="flow" title="${esc(ttl||"")}"><td class="l"><b>${n}</b></td><td class="num">${price}</td><td class="num ${cls(chg)}"><b>${chg!=null?pc(chg,2):"-"}</b></td><td class="spc">${chart||""}</td></tr>`;
   let h=mk.map(x=>row(esc(x.name),fp(x.price),x.change_pct,spark(sparkLive(sp[KSYM[x.market]],x),120,24))).join("");
   if(F&&F.t&&F.t.length){const xs=F.x.filter(v=>v!=null),last=xs[xs.length-1];if(last!=null)h+=row("코스피200 선물",fp(last),F.chg,xs.length>2?spark({c:xs,split:1,base:F.chg!=null?last/(1+F.chg/100):xs[0]},120,24):"",`${F.t[F.t.length-1]} · 네이버(비공식) · 작은 차트 = 오늘 받은 점`)}
-  if(N.nq&&N.nq.price)h+=row("나스닥 100 선물",w(N.nq.price),N.nq.change_pct,"",`${String(N.nq.at||"").slice(5)} · 네이버 ${N.nq.delay??10}분 지연`);
-  if(N.ewy&&N.ewy.price)h+=row("EWY",fp(N.ewy.price),N.ewy.change_pct,"",`미국 상장 한국 ETF · ${N.ewy.session||""} ${String(N.ewy.at||"").slice(5)} · 야후(비공식)`);
+  if(N.nq&&N.nq.price)h+=row("나스닥 100 선물",w(N.nq.price),N.nq.change_pct,spark(sp["NQ=F"],120,24),`${String(N.nq.at||"").slice(5)} · 네이버 ${N.nq.delay??10}분 지연 · 작은 차트 = 직전 거래일(회색) + 최근 거래일 5분봉(야후, 배포 때 값)`);
+  if(N.ewy&&N.ewy.price)h+=row("EWY",fp(N.ewy.price),N.ewy.change_pct,spark(sp["EWY"],120,24),`미국 상장 한국 ETF · ${N.ewy.session||""} ${String(N.ewy.at||"").slice(5)} · 야후(비공식) · 작은 차트 = 직전 미국 장(회색) + 최근 미국 장 5분봉(야후, 배포 때 값)`);
   if(!h)return "";
   return h3sec("지수",`${P?ageTag(P.at,"지수"):""} · 작은 차트 = 어제(회색) + 오늘`,`<table><tr><th class="l">지수</th><th>현재</th><th>등락</th><th class="spc">어제 → 오늘</th></tr>${h}</table>`)}
 /* 오른·내린 종목 (2026-12-04 사용자 확정 — 투자자 수급 카드에서 따로 뺌): 코스피·코스닥 한 줄씩 + 카드 폭 끝까지 이어지는 비율 막대 */
