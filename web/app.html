@@ -985,6 +985,32 @@ html body .view table.tbt{table-layout:fixed!important;width:100%}.tbbo{text-ali
 .bb i{position:absolute;top:1px;bottom:1px;border-radius:1px}.bb i.p{left:var(--z,50%);background:var(--up)}.bb i.m{right:calc(100% - var(--z,50%));background:var(--down)}
 /* 시장 상태 8칸: 상자 대신 위 굵은 줄 + 아래 가는 줄 */
 html body details.trkfold .trk{border:0;border-top:1px solid var(--fg);border-bottom:1px solid var(--line);border-radius:0;background:none}
+/* 작은 창 #mini (2026-12-04 사용자 확정 — 회사에서 볼 때 엑셀 같은 표 모양, Esc·두 번 누르면 색 없는 화면) */
+body.mini{background:#fff!important;margin:0;padding:0}
+body.mini > *:not(#xl){display:none!important}
+#xl{font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif;font-size:11px;color:#222;padding-bottom:24px;cursor:default}
+#xl .tb{background:#f3f3f3;border-bottom:1px solid #d4d4d4;padding:4px 8px;display:flex;gap:12px;color:#444}
+#xl .tb b{font-weight:400;padding:1px 4px}#xl .tb b.on{border-bottom:2px solid #555}
+#xl .fx{display:flex;border-bottom:1px solid #d4d4d4;height:22px;align-items:center}
+#xl .fx .nb{width:64px;border-right:1px solid #d4d4d4;padding:0 6px;color:#333}
+#xl .fx .f{padding:0 8px;color:#777;font-style:italic;border-right:1px solid #d4d4d4}
+#xl .fx .v{padding:0 8px;color:#333}
+#xl table{border-collapse:collapse;table-layout:fixed;width:100%}
+#xl td{border:1px solid #e1e1e1;height:19px;padding:0 4px;white-space:nowrap;overflow:hidden;text-align:right;font-variant-numeric:tabular-nums}
+#xl td.l{text-align:left}
+#xl td[data-xlgo]{cursor:pointer}#xl td[data-xlgo]:hover{background:#f6f9f7}
+#xl tr.ch td{background:#f3f3f3;color:#555;text-align:center;border-color:#d4d4d4;font-size:10.5px}
+#xl td.rn{background:#f3f3f3;color:#555;text-align:center;border-color:#d4d4d4;font-size:10.5px}
+#xl tr.hd td:not(.rn){background:#f2f2f2;font-weight:600;text-align:center}
+#xl tr.ttl td:not(.rn){font-weight:600}
+#xl td.sel{outline:2px solid #3b6e4f;outline-offset:-2px}
+#xl .r{color:#c0392b}#xl .bl{color:#2b5cb8}
+#xl.mono .r,#xl.mono .bl{color:#222}
+#xl .sh{position:fixed;left:0;right:0;bottom:0;background:#f3f3f3;border-top:1px solid #d4d4d4;display:flex;height:22px;align-items:stretch}
+#xl .sh span{padding:3px 12px;border-right:1px solid #d4d4d4;color:#555}#xl .sh span.on{background:#fff;color:#222;border-bottom:2px solid #3b6e4f}
+#xl .sh em{margin-left:auto;padding:3px 8px;color:#777;font-style:normal}
+.tbtg{display:none}
+@media(min-width:1101px){.tbtg{display:flex;gap:6px;grid-column:1/-1;justify-self:end;margin:0 0 -6px}.tbtg .tbtog{margin:0}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bl-icon" viewBox="0 0 1024 1024"><defs><linearGradient id="blbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52525b"/><stop offset="1" stop-color="#18181b"/></linearGradient><linearGradient id="blgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="1024" height="1024" rx="232" fill="url(#blbg)"/><rect width="1024" height="1024" rx="232" fill="url(#blgl)"/><path d="M352 262 V762 M352 262 H528 A122 122 0 0 1 528 506 H352 M352 506 H574 A128 128 0 0 1 574 762 H352" fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round" stroke-width="104"/><circle cx="742" cy="290" r="44" fill="#6d7dff"/></symbol></svg>
@@ -1040,6 +1066,42 @@ function route(){let h=location.hash.slice(1);
   if(ALIAS[h]){const [pg,tab,sub]=ALIAS[h];if(tab){if(pg=="flow")ui.ft=tab;if(pg=="strategy")ui.st=tab;if(pg=="stock"){ui.kt=tab;ui.sc=null}}if(sub)ui.nt=sub;if(tab||sub)save();h=pg}
   return MENU.some(m=>m[0]==h)?h:"home"}
 const stripH1=h=>h.replace(/<h1[^>]*>[\s\S]*?<\/h1>/,"").replace(/^(\s*<div class="sub"[^>]*>[\s\S]*?<\/div>)/,"");
+
+
+/* ---------- 작은 창 #mini (2026-12-04 사용자 확정) ----------
+   회사에서 큰 화면 대신: 보유 종목 손익 + 매매 보드의 넘은 종목(오늘·어제)만. 겉모습은 엑셀 같은 표, 말도 업무 말로
+   (항목·단가·증감·차액·지표 = 종목·현재가·오늘·손익·R / K1·K2 = 코스피·코스닥 / 신규 = 넘음 / 기준·매물·고점 = 넘은 선, ● = 정식).
+   Esc나 두 번 누르면 색 없는 화면으로 바뀌고 다시 누르면 돌아옴(이 기기에 기억 ui.xlMono). 종목 이름을 누르면 큰 화면 창에서 종목 페이지. 1분 시세는 큰 화면과 같이 pollQuotes. */
+const TITLE0=document.title,isMini=()=>location.hash=="#mini";
+function renderMini(){document.body.classList.add("mini");let m=$("#xl");if(!m){m=document.createElement("div");m.id="xl";document.body.appendChild(m)}
+  m.className=ui.xlMono?"mono":"";m.innerHTML=D?viewMini():"";document.title="주간 실적 정리.xlsx"}
+function viewMini(){const MK=Object.fromEntries(((D.live||{}).markets||(D.pulse||{}).markets||[]).map(x=>[x.market,x])),ps=(D.risk&&D.risk.positions)||[];
+  const c=v=>v>0?"r":v<0?"bl":"",P=v=>v==null||isNaN(v)?"":v.toFixed(1)+"%",N=v=>v==null?"":v<0?"("+w(-v)+")":w(v),md=s=>s?`${+s.slice(4,6)}/${+s.slice(6,8)}`:"";
+  const rows=tbRows(),S=rows.filter(r=>r.sg),Y=rows.filter(r=>r.yd).sort((a,b)=>b.yd.formal-a.yd.formal),u=RU();
+  const ln=r=>{const t=[];if(r.sg){if(r.sg.bo)t.push("기준");if(r.sg.zb)t.push("매물");if(!r.sg.bo&&!r.sg.zb)t.push("고점")}else(r.yd.k||[]).forEach(k=>t.push(k=="기준가"?"기준":k=="매물대"?"매물":"고점"));
+    const f=r.sg?!!(r.sg.bo&&r.sg.vr>=u.vol&&r.sg.ia):r.yd.formal;return (f?"●":"")+t.join("/")};
+  let n=0;const R=(v,cl)=>`<tr${cl?` class="${cl}"`:""}><td class="rn">${++n}</td>${v.map(x=>`<td class="${x[1]||""}"${x[2]?` ${x[2]}`:""}>${x[0]??""}</td>`).join("")}</tr>`,E=()=>R([[""],[""],[""],[""],[""]]);
+  const nm=(name,code)=>[esc(name),"l",`data-xlgo="${code}" title="큰 화면에서 종목 페이지"`];
+  const tot=ps.reduce((a,x)=>a+(x.pnl_won||0),0),cost=ps.reduce((a,x)=>a+(x.avg_price||0)*(x.qty||0),0),at=String((D.live||{}).at||D.built_at||"").slice(5,16);
+  const out=[];
+  out.push(`<tr class="ttl"><td class="rn">${++n}</td><td class="l">일일 현황</td><td></td><td></td><td class="l" colspan="2">${esc(at)}</td></tr>`);
+  const k1=(MK.KOSPI||{}).change_pct,k2=(MK.KOSDAQ||{}).change_pct;out.push(R([["K1","l"],[""],[P(k1),c(k1)],["K2","l"],[P(k2),c(k2)]]));
+  out.push(E());out.push(R([["항목"],["단가"],["증감"],["차액"],["지표"]],"hd"));const r0=n+1;
+  ps.forEach(x=>{const tc=todayChg(x.code);out.push(R([nm(x.name,x.code),[w(x.price)],[P(tc),c(tc)],[N(x.pnl_won),c(x.pnl_won)],[x.r_multiple==null?"":x.r_multiple.toFixed(2),c(x.r_multiple)]]))});
+  const r1=n;out.push(R([["합계","l"],[""],[""],[N(tot),c(tot)+" sel"],[P(cost?tot/cost*100:null),c(tot)]],"ttl"));const sumRow=n;
+  const blk=(title,L)=>{out.push(E());out.push(R([[title],["구분"],["단가"],["증감"],[""]],"hd"));
+    if(!L.length)out.push(R([["",""],["","l"],[""],[""],[""]]));
+    L.forEach(r=>{const q=nowPx(r.code);out.push(R([nm(r.name,r.code),[ln(r),"l"],[w(q.p)],[P(q.chg),c(q.chg)],[""]]))})};
+  blk(sigDayName()=="오늘 넘음"?"오늘 신규":md((D.watch||{}).as_of)+" 신규",S);blk(md(ydDay())+" 신규",Y);
+  for(let i=0;i<6;i++)out.push(E());
+  return `<div class="tb"><b>파일</b><b class="on">홈</b><b>삽입</b><b>수식</b><b>데이터</b><b>보기</b></div>
+   <div class="fx"><span class="nb">D${sumRow}</span><span class="f">fx</span><span class="v">=SUM(D${r0}:D${r1})</span></div>
+   <table><colgroup><col style="width:26px"><col style="width:31%"><col style="width:19%"><col><col><col></colgroup><tr class="ch"><td></td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td></tr>${out.join("")}</table>
+   <div class="sh"><span class="on">12월</span><span>11월</span><span>요약</span><em>준비</em></div>`}
+function xlMono(){ui.xlMono=!ui.xlMono;save();const m=$("#xl");m&&m.classList.toggle("mono",!!ui.xlMono)}
+document.addEventListener("keydown",e=>{if(isMini()&&e.key=="Escape"){e.preventDefault();xlMono()}});
+document.addEventListener("dblclick",e=>{if(isMini()){e.preventDefault();getSelection&&getSelection().removeAllRanges();xlMono()}});
+document.addEventListener("click",e=>{if(!isMini()||e.detail>1)return;const t=e.target.closest("[data-xlgo]");if(t)window.open(location.pathname+"#s"+t.dataset.xlgo,"bl")});
 
 /* ---------- 오늘 ---------- */
 function spark(d,W=54,H=30){
@@ -2440,6 +2502,7 @@ function tfReport(){   // 테크노펀더멘탈 · 탑다운 주간 보고서(20
 /* 2026-11-20 사용자 확정: 탭 줄 간격 하나로 · 종목 칸 두 줄 */
 html body .view .chips.tabs{margin-bottom:12px!important;align-items:center}.tabgap{flex:1}.morenote{margin:-4px 0 12px}
 html body .view table.slist td.l small.muted{font-size:11px}
+
 </style>${foldPages(tfTidy(T.html))}`}
 /* ---------- 부록 · 지수 되돌림 현황판 (2026-11-18 시안): 깡토 '지수이지' 재구성, 검증실 backtest_ibs.py · 본 매매 규칙과 별개(표시만) ----------
    조건 = 코스피 20일선 아래(🔴) + ETF IBS < 0.2 (그날 범위 하위 20%에서 끝남) + 흔들림(ATR 14일, 종가 대비) 지난 250일 중 상위 30% → 15:00~15:20 매수, 다음 날 종가 매도 */
@@ -2869,7 +2932,7 @@ function tradeBoard(){const all=tbRows(),ths=((D.watch_pool||{}).themes||[]),f=u
    ${src(`감시 목록 ${fmtYmd((D.watch||{}).as_of||"")} 확정(20시 마감 가격 기준 · 선은 다음 확정 목록이 나올 때까지 그대로) · `+"기준가·매물대·60일 신고가 = 그 선 대비 지금 가격(넘었으면 +빨강, 남았으면 −파랑, 색 딱지 = 오늘 넘음, 마우스를 올리면 선의 가격) · 거래량 = 예상 거래량 ÷ 50일 평균(1.5배↑ 빨강) · 업종 = 주도 섹터 순위(1~5위 🔥)와 동행 여부 · 펀더 = ● 통과 ○ 미달 ◌ 확인 불가 · 표시만, 판단은 본인 · 출처: 네이버 일봉·현재가(비공식)")}`}
 /* 매매 보드 오른쪽 상세 (2026-12-03 사용자 확정 — 새 옷): 줄을 누르면 종목 페이지로 넘어가지 않고 옆에 차트·지금 자리·조건 점검·최근 소식. 넓은 화면(1100px↑)에서만, 좁으면 예전처럼 종목 페이지로 간다 */
 function tbWide(){return innerWidth>1100&&ui.tbside!==false}   // ui.tbside=false = 오른쪽 상세 칸 끔 (2026-12-03 사용자 요청 — 회사에서는 끄고 집에서는 켜서 씀, 이 기기에 기억)
-function tbTog(){const on=ui.tbside!==false;return `<button class="tbtog" data-tbside title="오른쪽 차트·상세 칸을 ${on?"끕니다":"켭니다"} (이 기기에 기억)">${on?"오른쪽 차트 끄기 ▸":"◂ 오른쪽 차트 켜기"}</button>`}
+function tbTog(){const on=ui.tbside!==false;return `<div class="tbtg"><button class="tbtog" data-mini title="보유 종목 · 넘은 종목만 작은 창으로 (엑셀 같은 표 모양)">작은 창 ↗</button><button class="tbtog" data-tbside title="오른쪽 차트·상세 칸을 ${on?"끕니다":"켭니다"} (이 기기에 기억)">${on?"오른쪽 차트 끄기 ▸":"◂ 오른쪽 차트 켜기"}</button></div>`}
 function tbDetail(code,R){const c=stockByCode(code),x=nowPx(code);let r=(R||tbRows()).find(i=>i.code==code);
   if(!r){const u=(D.uni||{})[code]||[],n5=p55(code),pv=pivotOf(code),L=[];if(pv&&x.p)L.push({n:"기준가",v:pv,d:(pv/x.p-1)*100});if(n5&&n5.base&&x.p)L.push({n:"60일 신고가",v:n5.base,d:(n5.base/x.p-1)*100});   // 매매 보드에 없는 종목(거래대금·신고가·주목 탭): 있는 자료만으로
     r={code,name:(c&&c.name)||code,group:(D.grp||{})[code]||(c&&(c.group||c.sector))||u[1]||"",lines:L,vr:n5&&!n5.live?n5.vr:null,ia:null,rs:u[2]??((c||{}).trend||{}).rs??null}}
@@ -3224,8 +3287,8 @@ function pollQuotes(force){
   if(!/^https?:/.test(location.protocol)||document.hidden)return;
   const k=kstNow(),hm=k.getUTCHours()*100+k.getUTCMinutes(),wd=k.getUTCDay();
   if(!force&&(wd==0||wd==6||hm<800||hm>2005))return;   // 08:00~20:05 (2026-12-04 사용자 지적): 넥스트레이드 프리마켓(08:00~08:50)·애프터마켓(15:30~20:00)에도 보유 종목 시세가 움직여서 — 전에는 15:45에 멈췄음
-  const ifl=hm>=855&&hm<=1545&&(route()=="home"||(route()=="flow"&&ui.ft=="flows"));   // 장중 수급 흐름을 보고 있으면 1분 값도 함께 (2026-12-02)
-  const top=(route()=="stock"&&ui.kt=="vtop")||route()=="home";   // 거래대금 탭이나 '오늘'(거래대금 상위 20)을 보고 있으면 순위도 함께 (2026-11-13 · 12-01)
+  const ifl=!isMini()&&hm>=855&&hm<=1545&&(route()=="home"||(route()=="flow"&&ui.ft=="flows"));   // 장중 수급 흐름을 보고 있으면 1분 값도 함께 (2026-12-02)
+  const top=!isMini()&&((route()=="stock"&&ui.kt=="vtop")||route()=="home");   // 거래대금 탭이나 '오늘'(거래대금 상위 20)을 보고 있으면 순위도 함께 (2026-11-13 · 12-01)
   fetch("api/quote?flows=1&world=1"+(top?"&top=1":"")+(ifl?"&iflow=1":"")+"&codes="+quoteCodes().join(","),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.iflow&&j.iflow.markets)D.iflowLive=j.iflow;if(j&&j.futp&&j.futp.t&&!IFP.some(q=>q.date==j.futp.date&&q.t==j.futp.t))IFP.push(j.futp);if(j&&j.top&&j.top.length)D.vtopLive={made_at:j.at,items:j.top};if(j&&j.world)applyWorld(j.world);if(j&&j.markets&&j.markets.length){applyQuote(j);if(!busy())liveRender()}}).catch(()=>{});
 }
 /* 1분 시세가 들어올 때 다시 그리기 (2026-11-16): 소식(정리·채널 원문)은 가격이 없어 띠만 바꾸고 화면은 그대로,
@@ -3259,6 +3322,7 @@ function menuHead(r,html){const i=html.indexOf("<h1>");if(i<0||i>120)return html
   const t=ageTag(menuAt(r),"이 메뉴 자료 기준 시각");let rest=html.slice(j+5);rest=rest.replace(/^\s*<div class="sub"[^>]*>[\s\S]*?<\/div>/,"");
   return html.slice(0,j)+(t?` <small class="h1t">${t} 기준</small>`:"")+"</h1>"+rest}
 function render(){
+  if(isMini()){renderMini();return}else if(document.body.classList.contains("mini")){document.body.classList.remove("mini");const x=$("#xl");x&&x.remove();document.title=TITLE0}
   if(!D){$("#main").innerHTML=`<div class="empty">데이터가 없습니다. tools/web_build.py로 만들어 주세요</div>`;return}
   nav(); $("#tape").innerHTML=navIndex();
   const r=route();let html;
@@ -3303,6 +3367,7 @@ document.addEventListener("click",e=>{
   const mtb=e.target.closest("[data-mt]"); if(mtb){ui.mt=mtb.dataset.mt;save();render();return}
   const mb=e.target.closest("[data-more]"); if(mb){ui.mn=ui.mn||{};ui.mn[mb.dataset.more]=+mb.dataset.next;save();const y=scrollY;render();window.scrollTo(0,y);return}
   const rdb=e.target.closest("[data-rdir]"); if(rdb){ui.rdir=rdb.dataset.rdir;save();render();return}
+  if(e.target.closest("[data-mini]")){window.open(location.pathname+"#mini","blmini","width=440,height=640");return}
   if(e.target.closest("[data-tbside]")){ui.tbside=ui.tbside===false;save();render();return}
   const gs=e.target.closest("[data-go-s]"); if(gs){if(gs.closest(".tbL")&&tbWide()&&$("#tbdet")){tbSelect(gs.dataset.goS);return}location.hash="s"+gs.dataset.goS;return}
   const scf=e.target.closest("[data-scf]"); if(scf){ui.cf=scf.dataset.scf;ui.sMore=false;save();render();return}
