@@ -746,3 +746,4 @@
 - 2026-12-04 선물 10분 간격: `.github/workflows/futflow.yml`(alert-state state.json의 futflow에 `intraday_flow.fut_series` 한 점, concurrency 'alerts'로 장중 알림과 겹치지 않게) + `worker.js due()`에 :10·:30·:50 깨우기. 로컬 확인: 지금 state로 한 점 더해짐(10:21 → 10:32). 깃허브 실제 실행은 Worker가 새로 올라간 뒤 첫 :x0 회차에서 확인 필요.
 - 2026-12-04 `h3Beams`·`h3Flow` 지우고 `h3Breadth`(오른·내린 종목) + `h3Supply`(iflowCard 세 칸) · `iflowCard`에 지금 순매수 세 줄 · 작은 차트 높이 150→200 · 선물 안내 '10분마다'. 로컬 확인: 오늘·시장 › 수급·휴대폰(넘침 없음) 찍어 봄, 모든 메뉴 JS 오류 없음. (작업 중 h3Vtop을 실수로 지웠다가 되살림 — 최종 diff에서 바뀐 함수는 의도한 것뿐임을 확인)
 - 2026-12-04 `h3Index` 나스닥 선물·EWY 작은 차트 = `D.market.spark['NQ=F'·'EWY']`(배포 때 야후 2일 5분봉, 직전 거래일 회색). 로컬 확인: 지수 칸 찍어 봄.
+- 2026-12-04 `nqSpark`·`nqPush`(pollNight가 받는 나스닥 선물 가격을 모아 배포 때 5분봉 끝 뒤로 이음), `h3Index`의 EWY 줄 삭제. 로컬 확인: 가짜 1분 값 30개를 넣어 차트가 끝에서 이어지는 것 찍어 봄.

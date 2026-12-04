@@ -1808,8 +1808,7 @@ function h3Index(){const P=D.pulse,m=D.market||{},sp=m.spark||{},mk=(P&&P.market
   const row=(n,price,chg,chart,ttl)=>`<tr class="click" data-go="flow" title="${esc(ttl||"")}"><td class="l"><b>${n}</b></td><td class="num">${price}</td><td class="num ${cls(chg)}"><b>${chg!=null?pc(chg,2):"-"}</b></td><td class="spc">${chart||""}</td></tr>`;
   let h=mk.map(x=>row(esc(x.name),fp(x.price),x.change_pct,spark(sparkLive(sp[KSYM[x.market]],x),120,24))).join("");
   if(F&&F.t&&F.t.length){const xs=F.x.filter(v=>v!=null),last=xs[xs.length-1];if(last!=null)h+=row("코스피200 선물",fp(last),F.chg,xs.length>2?spark({c:xs,split:1,base:F.chg!=null?last/(1+F.chg/100):xs[0]},120,24):"",`${F.t[F.t.length-1]} · 네이버(비공식) · 작은 차트 = 오늘 받은 점`)}
-  if(N.nq&&N.nq.price)h+=row("나스닥 100 선물",w(N.nq.price),N.nq.change_pct,spark(sp["NQ=F"],120,24),`${String(N.nq.at||"").slice(5)} · 네이버 ${N.nq.delay??10}분 지연 · 작은 차트 = 직전 거래일(회색) + 최근 거래일 5분봉(야후, 배포 때 값)`);
-  if(N.ewy&&N.ewy.price)h+=row("EWY",fp(N.ewy.price),N.ewy.change_pct,spark(sp["EWY"],120,24),`미국 상장 한국 ETF · ${N.ewy.session||""} ${String(N.ewy.at||"").slice(5)} · 야후(비공식) · 작은 차트 = 직전 미국 장(회색) + 최근 미국 장 5분봉(야후, 배포 때 값)`);
+  if(N.nq&&N.nq.price)h+=row("나스닥 100 선물",w(N.nq.price),N.nq.change_pct,spark(nqSpark(sp["NQ=F"]),120,24),`${String(N.nq.at||"").slice(5)} · 네이버 ${N.nq.delay??10}분 지연 · 작은 차트 = 직전 거래일(회색) + 최근 거래일 5분봉(야후, 배포 때 값) 뒤로 1분마다 받은 가격을 이어 그림`);
   if(!h)return "";
   return h3sec("지수",`${P?ageTag(P.at,"지수"):""} · 작은 차트 = 어제(회색) + 오늘`,`<table><tr><th class="l">지수</th><th>현재</th><th>등락</th><th class="spc">어제 → 오늘</th></tr>${h}</table>`)}
 /* 오른·내린 종목 (2026-12-04 사용자 확정 — 투자자 수급 카드에서 따로 뺌): 코스피·코스닥 한 줄씩 + 카드 폭 끝까지 이어지는 비율 막대 */
@@ -2749,11 +2748,15 @@ function nightItems(){const N=D.night||{},f=v=>v.toLocaleString("en-US",{minimum
 function nightLine(){const N=D.night||{},a=N.nq,b=N.ewy;if(!(a&&a.price)&&!(b&&b.price))return "";
   const one=(x,n,t)=>x&&x.price?`<span>${n} <b class="num">${x.price.toLocaleString("en-US",{maximumFractionDigits:2})}</b> <b class="num ${cls(x.change_pct)}">${pc(x.change_pct,2)}</b> <small class="muted">${esc(t)}</small></span>`:"";
   return `<div class="mvl ngl"><span class="muted">지금</span>${one(a,"나스닥 선물",String(a&&a.at||"").slice(11)+" · 10분 지연")}${one(b,"EWY",b?(b.session=="정규장"?"정규장 ":"시간외 ")+String(b.at||"").slice(11):"")}</div>`}
+/* 나스닥 100 선물 작은 차트를 실시간으로 (2026-12-04 사용자 요청): 배포 때 받은 5분봉 끝 뒤로, 화면이 열려 있는 동안 1분마다 받는 가격(네이버 10분 지연)을 이어 그린다 */
+const NQP=[];function nqPush(q){if(q&&q.price&&q.at&&!NQP.some(x=>x.at==q.at))NQP.push({at:String(q.at),p:q.price})}
+function nqSpark(d){nqPush((D.night||{}).nq);if(!d||!d.c)return d;const last=String(d.last_kst||"").replace("/","-"),add=NQP.filter(x=>x.at.slice(5,16)>last).sort((a,b)=>a.at<b.at?-1:1).map(x=>x.p);return add.length?{...d,c:[...d.c,...add]}:d}
 function pollNight(){
   if(!/^https?:/.test(location.protocol)||document.hidden)return;
   const hot=route()=="stock"&&ui.kt=="hot"&&!ui.sc;
   fetch("api/quote?night=1"+(hot?"&hot=1":""),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
     if(j.night&&(j.night.nq||j.night.ewy))D.night={...(D.night||{}),...j.night};
+    nqPush(j.night&&j.night.nq);
     if(j.hot&&j.hot.items&&j.hot.items.length)D.hotLive=j.hot;
     if(busy())return;if(hot&&j.hot||route()=="flow"&&(ui.ft||"macro")=="macro")liveRender();else $("#tape").innerHTML=navIndex()}).catch(()=>{})}
 function navIndex(){const M=((D.live||{}).markets||[]).length?(D.live.markets):((D.pulse||{}).markets||[]),g=k=>M.find(x=>x.market==k)||{},P=((D.pulse||{}).markets||[]).find(x=>x.market=="KOSPI")||{};
