@@ -133,8 +133,15 @@ def line(p, n):
 
 
 def prep():
-    D = json.loads(LAST.read_text(encoding="utf-8"))
     now = datetime.now(KST)
+    # 재료가 낡았으면 먼저 채널만 새로고침 (2026-12-04): 12/4 10시 회차가 07시 무렵 웹 데이터로 새 글을 세어 "새 글 0건"이라 정리를 건너뜀
+    #   → 웹 데이터의 채널 시각이 20분 넘게 지났으면 여기서 web_build.py --only channels 를 한 번 돌리고 다시 읽는다 (토큰 0, 약 40초)
+    D = json.loads(LAST.read_text(encoding="utf-8")) if LAST.exists() else {}
+    ch_at = ((D.get("parts") or {}).get("channels") or D.get("built_at") or "")[:16]
+    if not D or ch_at < (now - timedelta(minutes=20)).strftime("%Y-%m-%d %H:%M"):
+        import subprocess
+        subprocess.run([sys.executable, str(ROOT / "tools" / "web_build.py"), "--only", "channels"], cwd=ROOT, timeout=300, capture_output=True)
+        D = json.loads(LAST.read_text(encoding="utf-8"))
     day, hm = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
     posts = sorted(D.get("channels") or [], key=lambda p: p["time"])
 
