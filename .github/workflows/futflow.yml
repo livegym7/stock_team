@@ -1,0 +1,47 @@
+# 코스피200 선물 투자자 수급 점 모으기 (2026-12-04 사용자 요청) — 장중 알림(20분마다, alerts.yml)이 쉬는 사이(:10·:30·:50)에
+# 네이버(비공식)의 '지금 누적 순매수' 한 점만 받아 alert-state 브랜치의 state.json futflow에 더한다 → 선물 선이 10분 간격이 됨.
+# Cloudflare Worker(cloudflare/alert-cron)가 깨운다. 가볍게(파이썬 표준 라이브러리만, 약 30초) · Claude 토큰 0 · 주문 기능 없음.
+name: 선물 수급 점 모으기
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alerts          # 장중 알림과 같은 줄에 세워 state.json을 동시에 덮어쓰지 않게
+  cancel-in-progress: false
+
+jobs:
+  fut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+          fetch-depth: 1
+      - name: 선물 한 점 더하기
+        run: |
+          mkdir -p "$RUNNER_TEMP/st" && cd "$RUNNER_TEMP/st"
+          git init -q && git fetch -q --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" alert-state || true
+          git checkout -q FETCH_HEAD 2>/dev/null || echo '{}' > state.json
+          cd "$GITHUB_WORKSPACE"
+          python3 - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, "tools")
+          import intraday_flow
+          p = os.path.join(os.environ["RUNNER_TEMP"], "st", "state.json")
+          st = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+          s = intraday_flow.fut_series(st)
+          json.dump(st, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+          print(json.dumps({"points": len((s or {}).get("t") or []), "last": ((s or {}).get("t") or [None])[-1]}))
+          PY
+      - name: 알림 기록 저장 (alert-state 브랜치)
+        run: |
+          cd "$RUNNER_TEMP/st"
+          git checkout -q --orphan new 2>/dev/null || true
+          git add state.json highs_prev.json 2>/dev/null || git add state.json
+          git -c user.name="alert bot" -c user.email="actions@users.noreply.github.com" commit -qm "futflow $(TZ=Asia/Seoul date '+%F %H:%M')"
+          git push -fq "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" HEAD:alert-state

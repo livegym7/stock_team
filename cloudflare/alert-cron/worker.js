@@ -2,6 +2,7 @@
 // 깃허브의 '정해진 시각 실행'이 1~2시간씩 늦거나 건너뛰어서(웹 배포 21:10 회차가 새벽에 돈 날도 있음),
 // Cloudflare가 10분마다 시각을 보고 제시각에 깃허브 작업을 "지금 돌려라"는 신호만 보낸다. 일은 그대로 깃허브에서 돈다.
 //   · 장중 알림(alerts.yml): 평일 09:00~15:40, 20분마다
+//   · 선물 수급 점(futflow.yml): 평일 09:10~15:30, 알림 사이 :10·:30·:50
 //   · 웹 배포(web-deploy.yml): 평일 07:20·10:20·12:20·15:20·16:40·18:20·21:10 · 토 10:30·12:40·20:40 · 일 12:40·20:40 (web-deploy.yml의 시각표와 같게 유지)
 // 주문 기능 없음 · Claude 토큰 0 · 열쇠(GH_TOKEN)는 Cloudflare 비밀 값으로만 읽는다(코드·저장소에 쓰지 않음).
 const REPO = "livegym7/stock_team";
@@ -13,6 +14,7 @@ function due(ms) {
   const hm = `${String(k.getUTCHours()).padStart(2, "0")}:${String(m).padStart(2, "0")}`, out = [];
   const weekday = dow >= 1 && dow <= 5;
   if (weekday && mins >= 540 && mins <= 940 && m % 20 === 0) out.push("alerts.yml");
+  if (weekday && mins >= 540 && mins <= 940 && m % 20 === 10) out.push("futflow.yml");   // 선물 수급 점만 (2026-12-04): 알림 사이 :10·:30·:50 → 선물 선 10분 간격
   if ((weekday ? DEPLOY.wd : dow === 6 ? DEPLOY.sat : DEPLOY.sun).includes(hm)) out.push("web-deploy.yml");
   return out;
 }
