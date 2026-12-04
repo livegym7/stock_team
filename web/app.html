@@ -973,6 +973,11 @@ html body .tbR{scrollbar-width:none}html body .tbR::-webkit-scrollbar{display:no
 html body .htag{display:inline-block!important;margin:0!important;line-height:1.4}html body .view td:has(>.htag){vertical-align:middle}
 /* 오른·내린 종목 수 막대 (2026-12-04 다시 넣음 — 새 틀로 바꾸며 빠졌던 것) */
 html body .h3 .adb{display:flex;height:5px;border-radius:3px;overflow:hidden;margin-top:6px;max-width:120px}html body .h3 .adb i{display:block}
+/* 오른·내린 종목 카드 + 투자자 수급 칸의 지금 순매수 세 줄 (2026-12-04) */
+html body .brk{display:flex;flex-direction:column;gap:14px;padding:6px 0 4px;border:0!important}html body .brh{display:flex;align-items:baseline;gap:14px;font-size:12px;color:var(--muted);white-space:nowrap}html body .brh>b{color:var(--fg);font-size:13px;font-weight:600;min-width:48px}html body .brh span b{font-weight:600}html body .brh em{margin-left:auto;font-style:normal}
+html body .brb{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:6px}html body .brb span{display:block;height:10px}
+html body .ifv{display:grid;grid-template-columns:1fr auto;gap:7px 6px;font-size:12px;margin:12px 0 10px;align-items:center}html body .ifv>span{color:var(--muted)}html body .ifv i{display:inline-block;width:8px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}html body .ifv b{font-weight:600;text-align:right}
+html body .h3 .ifh{gap:22px!important}html body .h3 .ifh .ifc .bh{padding-top:10px!important;border-top:1px solid var(--line)!important}
 /* 저울 막대 */
 .bb u{position:absolute;top:3.5px;height:1px}.bb u.p{background:var(--up)}.bb u.m{background:var(--down)}.bb u:after{content:"";position:absolute;top:-2px;width:1px;height:5px;background:inherit}.bb u.p:after{right:0}.bb u.m:after{left:0}
 html body .view table.tbt{table-layout:fixed!important;width:100%}.tbbo{text-align:left!important}.tbbo>span{display:inline-block;min-width:58px;text-align:right}.tbbo .bb{margin-right:6px!important}
@@ -1807,21 +1812,20 @@ function h3Index(){const P=D.pulse,m=D.market||{},sp=m.spark||{},mk=(P&&P.market
   if(N.ewy&&N.ewy.price)h+=row("EWY",fp(N.ewy.price),N.ewy.change_pct,"",`미국 상장 한국 ETF · ${N.ewy.session||""} ${String(N.ewy.at||"").slice(5)} · 야후(비공식)`);
   if(!h)return "";
   return h3sec("지수",`${P?ageTag(P.at,"지수"):""} · 작은 차트 = 어제(회색) + 오늘`,`<table><tr><th class="l">지수</th><th>현재</th><th>등락</th><th class="spc">어제 → 오늘</th></tr>${h}</table>`)}
-function h3Beams(){const P=D.pulse,mk=((P&&P.markets)||[]).filter(x=>x.foreign_eok!=null),F=(iflowNow().markets||{}).FUT,G=[];
-  const IM=iflowNow().markets||{},rg=(m,k)=>{const s=IM[m]&&IM[m][k];if(!s)return null;const v=s.filter((x,i)=>x!=null&&(IM[m].t[i]||"")<="15:40");return v.length>1?[Math.min(...v),Math.max(...v)]:null};
-  mk.forEach(x=>G.push({n:x.name,m:x.market,ad:x,sub:`오름 ${x.up??"-"}${x.upper?` (상한 ${x.upper})`:""} · 내림 ${x.down??"-"}`,v:[["외국인",x.foreign_eok,"f"],["기관",x.institution_eok,"i"],["개인",x.individual_eok,"p"]]}));
-  if(F&&F.t&&F.t.length){const k=F.t.length-1;if(F.f[k]!=null)G.push({n:"선물",m:"FUT",sub:`코스피200 · ${F.t[k]}`,v:[["외국인",F.f[k],"f"],["기관",F.i[k],"i"],["개인",F.p[k],"p"]]})}
-  if(!G.length)return "";
-  return h3sec("투자자 수급",`${P?(P.markets?.[0]?.status=="CLOSE"?"마감 ":"장중 ")+ageTag(P.at,"수급"):""} · 거래소 잠정치 · 억 원`,`<table><tr><th class="l">시장</th><th class="l">투자자</th><th class="bw">파는 쪽 ◂ 0 ▸ 사는 쪽</th><th>순매수</th></tr>${G.map(g=>{g.v.forEach(a=>a[3]=rg(g.m,a[2]));const mx=Math.max(1,...g.v.flatMap(a=>[Math.abs(a[1]||0),...(a[3]?a[3].map(Math.abs):[])]))*1.08;
-    return g.v.map(([a,v,kk,R],k)=>`<tr class="${k?"":"g1"}">${k?"":`<td class="l mkc" rowspan="3"><b>${esc(g.n)}</b><small>${esc(g.sub)}</small>${(()=>{const x=g.ad,t=x?(x.up||0)+(x.down||0)+(x.flat||0):0;return t?`<div class="adb" title="오른 ${x.up} · 보합 ${x.flat||0} · 내린 ${x.down}"><i style="width:${(x.up/t*100).toFixed(1)}%;background:var(--up)"></i><i style="width:${((x.flat||0)/t*100).toFixed(1)}%;background:var(--line)"></i><i style="flex:1;background:var(--down)"></i></div>`:""})()}</td>`}<td class="l muted" style="padding-left:10px!important">${a}</td><td class="bw">${bbar(v||0,mx,50,R?{lo:R[0],hi:R[1],t:`오늘 가장 적었을 때 ${w(R[0])}억 · 많았을 때 ${w(R[1])}억 · 지금 ${w(v)}억`}:{})}</td><td class="num ${cls(v)}"><b>${v>0?"+":""}${w(v)}억</b></td></tr>`).join("")}).join("")}</table>`)}
-function h3Flow(){const F=iflowNow();if(!F.markets||!Object.keys(F.markets).length)return "";const W=innerWidth>1100?230:360;
-  return h3sec("장중 수급 흐름",`${esc((F.date||"").slice(5).replace("-","/"))} · 누적 순매수(억 원) · <a href="#flow" data-ifgo="1">지난 날 ›</a>`,`${iflowLegend()}<div class="ifh">${iflowCard(F,"KOSPI","코스피",W)}${iflowCard(F,"KOSDAQ","코스닥",W)}${iflowCard(F,"FUT",W<300?"선물":"코스피200 선물",W)}</div>`)}
+/* 오른·내린 종목 (2026-12-04 사용자 확정 — 투자자 수급 카드에서 따로 뺌): 코스피·코스닥 한 줄씩 + 카드 폭 끝까지 이어지는 비율 막대 */
+function h3Breadth(){const P=D.pulse,mk=((P&&P.markets)||[]).filter(x=>x.up!=null&&x.down!=null);if(!mk.length)return "";
+  return h3sec("오른 · 내린 종목",`${P?ageTag(P.at,"오른·내린 종목"):""} · 거래소`,`<div class="brk">${mk.map(x=>{const t=(x.up||0)+(x.down||0)+(x.flat||0)||1;
+   return `<div class="brr"><div class="brh"><b>${esc(x.name)}</b><span>오름 <b class="up">${x.up}</b>${x.upper?` <small>상한 ${x.upper}</small>`:""}</span><span>보합 ${x.flat||0}</span><span>내림 <b class="down">${x.down}</b>${x.lower?` <small>하한 ${x.lower}</small>`:""}</span><em>${Math.round(x.up/t*100)}% 오름</em></div>
+    <div class="brb"><span style="width:${(x.up/t*100).toFixed(1)}%;background:var(--up)"></span><span style="width:${((x.flat||0)/t*100).toFixed(1)}%;background:#d5d9e0"></span><span style="flex:1;background:var(--down)"></span></div></div>`}).join("")}</div>`)}
+/* 투자자 수급 (2026-12-04 사용자 확정 — '투자자 수급' 저울 표와 '장중 수급 흐름' 두 카드가 같은 정보라 하나로): 시장마다 한 칸 = 등락 → 외국인·기관·개인 지금 누적 순매수 → 흐름 차트 (iflowCard, 시장 › 수급도 같은 모양) */
+function h3Supply(){const F=iflowNow();if(!F.markets||!Object.keys(F.markets).length)return "";const W=innerWidth>1100?230:360;
+  return h3sec("투자자 수급",`${esc((F.date||"").slice(5).replace("-","/"))} · 누적 순매수(억 원) · 거래소 잠정치 · <a href="#flow" data-ifgo="1">지난 날 ›</a>`,`${iflowLegend()}<div class="ifh">${iflowCard(F,"KOSPI","코스피",W)}${iflowCard(F,"KOSDAQ","코스닥",W)}${iflowCard(F,"FUT","선물",W)}</div>`)}
 function h3Vtop(n=20){const B=D.vtop||{},V=[D.vtopLive,(D.live||{}).vtop,B].filter(x=>x&&(x.items||[]).length).sort((a,b)=>String(b.made_at||"").localeCompare(String(a.made_at||"")))[0]||B,L=(V.items||[]).slice(0,n);if(!L.length)return "";   // 가장 새 값: 1분 시세의 순위(화면이 열려 있는 장중) > 20분 스냅샷 > 배포 때 값
   const rsOf=Object.fromEntries((B.items||[]).map(x=>[x.code,x.rs])),rs=o=>o.rs??rsOf[o.code]??(((D.uni||{})[o.code]||[])[2])??(((stockByCode(o.code)||{}).trend||{}).rs)??null;
   const R=L.map(o=>{const q=liveQuote(o.code),dr=dayRange(o.code);return {...o,chg:q&&q.change_pct!=null?q.change_pct:o.chg,dr}}),mx=10;   // 눈금 ±10% 고정 — 상한가 종목 때문에 작은 움직임이 묻히지 않게 (넘는 값은 끝에 닿고 숫자로 봄)
   return h3sec("거래대금 상위 "+L.length,`${ageTag(V.made_at,"거래대금")} · ETF·우선주 제외 · 네이버`,`<table><tr><th class="l" style="width:22px"></th><th class="l">종목</th><th class="bw">오늘 등락</th><th></th><th>거래대금</th><th>RS</th></tr>${R.map((o,i)=>`<tr class="click" data-go-s="${o.code}"><td class="l num muted">${i+1}</td><td class="l"><b class="stk" data-pop="${esc(o.name)}">${esc(o.name)}</b></td><td class="bw">${bbar(o.chg||0,mx,50,o.dr?{lo:o.dr.lo,hi:o.dr.hi,t:`오늘 저가 ${pc(o.dr.lo,2)} · 고가 ${pc(o.dr.hi,2)} · 지금 ${pc(o.chg,2)}`}:{})}</td><td class="num ${cls(o.chg)}"><b>${pc(o.chg,2)}</b></td><td class="num">${o.value_eok?w(o.value_eok)+"억":"-"}</td><td class="num muted">${rs(o)??"-"}</td></tr>`).join("")}</table><a class="h3more" href="#stock" data-kt="vtop">거래대금 상위 100 전체 보기 ›</a>`)}
 function viewHome2(){   // 2026-12-03 사용자 확정(새 틀): 머리줄 → 시장 상태 8칸 → 세 단 [내 계좌·보유·급등 테마·할 일 | 지수·투자자 수급·수급 흐름 | 거래대금 상위 20]. 신호 줄(오늘 넘음)·체크포인트·소식·핵심 후보는 각 메뉴에서 본다
-  return `${regimeHead()}${trackerBar()}<div class="h3"><div>${h3Acct()}${h3Hold()}${h3Themes()}${h3Todo()}</div><div>${h3Index()}${h3Beams()}${h3Flow()}</div><div>${h3Vtop()}</div></div>
+  return `${regimeHead()}${trackerBar()}<div class="h3"><div>${h3Acct()}${h3Hold()}${h3Themes()}${h3Todo()}</div><div>${h3Index()}${h3Breadth()}${h3Supply()}</div><div>${h3Vtop()}</div></div>
   ${src((D.risk?.source||"")+" · "+(D.risk?.at||"")+" · 수익률 = (실현+평가 손익) ÷ 원금, 매매 일지 기준 · 선물 수급 = 네이버(비공식)")}`;
 }
 
@@ -2208,7 +2212,7 @@ function iflowNow(){const a=D.iflow||{},b=D.iflowLive,K=x=>x&&x.t?[x.date||"",x.
   const d=F.date||((D.live||{}).futflow||{}).date||(IFP[0]||{}).date,fut=d&&iflowFut(d,(a.markets||{}).FUT);if(fut){F.markets.FUT=fut;F.date=F.date||d}else delete F.markets.FUT;return F}
 function iflowData(){return IFSEL&&IFD[IFSEL]?IFD[IFSEL]:iflowNow()}
 function iflowCut(m){const c=m.t.findIndex(s=>s>"16:00");return c>1?{...m,t:m.t.slice(0,c),f:m.f.slice(0,c),i:m.i.slice(0,c),p:m.p.slice(0,c),x:m.x.slice(0,c)}:m}   // 그래프는 16시까지만(다음 금융은 20시까지 줘서 저녁 파일을 그리면 정규장이 왼쪽으로 눌렸음, 2026-12-03)
-function iflowSvg(m,W){const sm=W<300,H=sm?150:W>380?250:210,L=sm?4:8,R=sm?50:W>380?104:96,T=sm?8:10,B=sm?18:22,n=m.t.length;   // sm = '오늘' 화면의 세 장 나란히(작게): 끝 글자는 값만, 시각 눈금은 2시간마다
+function iflowSvg(m,W){const sm=W<300,H=sm?200:W>380?250:210,L=sm?4:8,R=sm?50:W>380?104:96,T=sm?8:10,B=sm?18:22,n=m.t.length;   // sm = '오늘' 화면의 세 장 나란히(작게): 끝 글자는 값만, 시각 눈금은 2시간마다
   const mm=s=>{const [h,k]=s.split(":");return h*60+ +k},x0=540,x1=Math.max(Math.min(930,Math.max(630,mm(m.t[n-1])+30)),mm(m.t[n-1])),XM=t=>L+(t-x0)/(x1-x0)*(W-L-R),X=s=>XM(mm(s));
   const all=[...m.f,...m.i,...m.p].filter(v=>v!=null),hi=Math.max(0,...all),lo=Math.min(0,...all),pad=(hi-lo)*.06||1,Y=v=>T+(hi+pad-v)/(hi-lo+2*pad)*(H-T-B);
   const xs=m.x.filter(v=>v!=null),xh=Math.max(...xs),xl=Math.min(...xs),YX=v=>T+6+(xh-v)/((xh-xl)||1)*(H-T-B-12);
@@ -2226,16 +2230,16 @@ function iflowSvg(m,W){const sm=W<300,H=sm?150:W>380?250:210,L=sm?4:8,R=sm?50:W>
    ${ends.map(e=>`<circle cx="${xe.toFixed(1)}" cy="${Y(e.v).toFixed(1)}" r="${sm?2.5:3}" style="fill:${IFC[e.k][1]}"/><text x="${W-R+(sm?5:8)}" y="${(e.y+4).toFixed(1)}" class="et" style="fill:${IFC[e.k][1]}">${sm?"":IFC[e.k][0]+" "}${e.v>0?"+":""}${w(e.v)}</text>`).join("")}
   </svg>`}
 function iflowCard(F,code,name,W){let m=(F.markets||{})[code];if(m&&m.t)m=iflowCut(m);const sm=W<300,fut=code=="FUT";
-  if(!m||!m.t||m.t.length<2)return `<div class="bx ifc"><div class="bh"><span>${name}</span></div><div class="empty" style="margin:10px">${fut&&m&&m.t&&m.t.length?"점을 모으는 중입니다 (20분마다 · 화면이 열려 있으면 1분마다)":"장중 수급 자료가 없습니다"}</div></div>`;
+  if(!m||!m.t||m.t.length<2)return `<div class="bx ifc"><div class="bh"><span>${name}</span></div><div class="empty" style="margin:10px">${fut&&m&&m.t&&m.t.length?"점을 모으는 중입니다 (10분마다 · 화면이 열려 있으면 1분마다)":"장중 수급 자료가 없습니다"}</div></div>`;
   const n=m.t.length,xe=m.x[n-1],live=F===iflowNow()||!IFSEL,chg=fut?(live?m.chg:null):live?(((D.pulse||{}).markets||[]).find(k=>k.market==code)||{}).change_pct:null;
-  return `<div class="bx ifc"><div class="bh"><span>${name}${sm?"":` <b class="num">${fp(xe)}</b>`}${chg!=null?` <b class="num ${cls(chg)}">${pc(chg,2)}</b>`:""}</span><em>${m.date&&F.date&&m.date<F.date?`${+m.date.slice(5,7)}/${+m.date.slice(8)} `:""}${esc(m.t[n-1])}${sm?"":" 기준"}</em></div>${iflowSvg(m,W)}</div>`}
+  return `<div class="bx ifc"><div class="bh"><span>${name}${sm?"":` <b class="num">${fp(xe)}</b>`}${chg!=null?` <b class="num ${cls(chg)}">${pc(chg,2)}</b>`:""}</span><em>${m.date&&F.date&&m.date<F.date?`${+m.date.slice(5,7)}/${+m.date.slice(8)} `:""}${esc(m.t[n-1])}${sm?"":" 기준"}</em></div><div class="ifv">${[["f","외국인"],["i","기관"],["p","개인"]].map(([k,nm])=>{let v=null;for(let j=n-1;j>=0;j--)if(m[k][j]!=null){v=m[k][j];break}return `<span><i style="background:${IFC[k][1]}"></i>${nm}</span><b class="num ${cls(v)}">${v==null?"-":(v>0?"+":"")+w(v)+"억"}</b>`}).join("")}</div>${iflowSvg(m,W)}</div>`}
 function iflowLegend(){return `<div class="ifl">${Object.values(IFC).map(([nm,c])=>`<span><i style="background:${c}"></i>${nm}</span>`).join("")}<span><i style="background:var(--faint)"></i>지수 · 선물 가격</span></div>`}
 function iflowBox(){const N=iflowNow(),F=iflowData();if(!Object.keys(N.markets||{}).length&&!(N.days||[]).length)return "";const sel=F.date||"",W=innerWidth>820?400:360;
   const ds=[...new Set([N.date,...(N.days||[])].filter(Boolean))].sort().reverse().slice(0,10),md=x=>`${+x.slice(5,7)}/${+x.slice(8)}`;
   return `<div class="panel" style="margin-bottom:12px"><h2>장중 투자자 수급 흐름 <small class="muted">누적 순매수 · 억 원</small></h2>
    <div class="chips" style="margin:6px 0 4px">${ds.map(x=>`<button class="chip ${x==sel?"on":""}" data-ifd="${esc(x)}">${md(x)}</button>`).join("")}</div>${iflowLegend()}
    <div class="ifg">${iflowCard(F,"KOSPI","코스피",W)}${iflowCard(F,"KOSDAQ","코스닥",W)}${iflowCard(F,"FUT","코스피200 선물",W)}</div>
-   ${src(`선 = 그 시각까지 쌓인 순매수 금액 · 회색 = 지수·선물 가격(높낮이만, 눈금 없음) · 코스피·코스닥은 1분 간격(다음 금융, 비공식) · 선물은 받을 때마다 한 점씩 이어 그림(네이버, 비공식 — 20분마다 · 화면이 열려 있으면 1분마다, 12/3부터) · 지난 날은 날짜를 눌러 봄(${md(ds[ds.length-1]||sel||"2026-12-02")}부터 쌓음)`)}</div>`}
+   ${src(`선 = 그 시각까지 쌓인 순매수 금액 · 회색 = 지수·선물 가격(높낮이만, 눈금 없음) · 코스피·코스닥은 1분 간격(다음 금융, 비공식) · 선물은 받을 때마다 한 점씩 이어 그림(네이버, 비공식 — 10분마다 · 화면이 열려 있으면 1분마다, 12/3부터) · 지난 날은 날짜를 눌러 봄(${md(ds[ds.length-1]||sel||"2026-12-02")}부터 쌓음)`)}</div>`}
 function viewFlow(){   // 2026-11-14 2차: 시장 = 매일 보는 탑다운(매크로 → 국면·시장 폭 → 수급 → 업종 지도) + 소식
   let t=ui.ft||"macro";
   if(["digest","reports","channels","news"].includes(t)){if(t!="news")ui.nt=t;ui.ft="macro";save();setTimeout(()=>{location.hash="news"},0);t="macro"}

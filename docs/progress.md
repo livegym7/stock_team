@@ -744,3 +744,4 @@
 - 2026-12-03 `hotStrips` 줄 이름 글자 삭제(딱지만, title로 설명). 로컬 확인: 주목 탭 두 줄.
 - 2026-12-04 '오늘' 화면 고침: `sparkLive`(마지막 날이 오늘이 아니면 그 날을 어제로 + 지금 가격), `applyLive`가 D.live를 덮지 않고 합침(선물 futflow 유지 — '점을 모으는 중' 원인), `iflowSvg` 가로축 적응(9시~지금+30분, 30분 눈금), `h3Beams` 오른·보합·내린 비율 막대. 로컬 확인: 12/04 10:00 실제 자료로 세 칸 찍어 봄, JS 오류 없음.
 - 2026-12-04 선물 10분 간격: `.github/workflows/futflow.yml`(alert-state state.json의 futflow에 `intraday_flow.fut_series` 한 점, concurrency 'alerts'로 장중 알림과 겹치지 않게) + `worker.js due()`에 :10·:30·:50 깨우기. 로컬 확인: 지금 state로 한 점 더해짐(10:21 → 10:32). 깃허브 실제 실행은 Worker가 새로 올라간 뒤 첫 :x0 회차에서 확인 필요.
+- 2026-12-04 `h3Beams`·`h3Flow` 지우고 `h3Breadth`(오른·내린 종목) + `h3Supply`(iflowCard 세 칸) · `iflowCard`에 지금 순매수 세 줄 · 작은 차트 높이 150→200 · 선물 안내 '10분마다'. 로컬 확인: 오늘·시장 › 수급·휴대폰(넘침 없음) 찍어 봄, 모든 메뉴 JS 오류 없음. (작업 중 h3Vtop을 실수로 지웠다가 되살림 — 최종 diff에서 바뀐 함수는 의도한 것뿐임을 확인)
