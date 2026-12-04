@@ -3383,7 +3383,8 @@ function quoteCodes(){const s=new Set(((D.risk||{}).positions||[]).map(p=>p.code
   ((D.tf_core||{}).items||[]).forEach(x=>(x.peers||[]).forEach(c=>s.add(c)));
   ((D.ibs_board||{}).etfs||[]).forEach(e=>s.add(e.code));   // 부록 · 지수 되돌림 ETF 4종 (2026-11-18)   // 장중 업종 동행 판정용 같은 업종 종목 (2026-11-18)
   return [...s].filter(Boolean).slice(0,400)}
-function busy(){const a=document.activeElement;return (a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))||popFor}
+function busy(){if(isMini())return !!XS.ed;   // 작은 창은 입력 상자(#xled)에 늘 초점이 있어 '입력 중'으로 잘못 보고 1분 시세를 다시 그리지 않았음(2026-12-04 사용자 지적: 15분 전 값) — 작은 창은 실제로 글을 쓰는 중일 때만
+  const a=document.activeElement;return (a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))||popFor}
 function applyQuote(j){
   const pos=((D.risk||{}).positions||[]).map(p=>{const q=j.quotes[p.code];if(!q||!q.price)return {code:p.code};const risk=p.avg_price-(p.initial_stop??p.stop);
     return {code:p.code,price:q.price,price_at:q.at,pnl_won:Math.round((q.price-p.avg_price)*p.qty),r_multiple:risk>0?Math.round((q.price-p.avg_price)/risk*100)/100:p.r_multiple,to_stop_pct:Math.round((p.stop/q.price-1)*1000)/10,value_won:Math.round(q.price*p.qty),
@@ -3402,8 +3403,8 @@ function applyWorld(W){const M=D.macro_board||{};(M.peers||[]).forEach(x=>{const
   const c=r.map(v=>v[4]),ret=n=>c.length>n?Math.round((c[c.length-1]/c[c.length-1-n]-1)*1000)/10:null,ma20=c.slice(-20).reduce((a,b)=>a+b,0)/20;
   Object.assign(x,{close:q.price,d1:q.change_pct,w1:ret(5),m1:ret(21),above20:q.price>ma20,off_high:Math.round((q.price/Math.max(...r.slice(-200).map(v=>v[2]))-1)*1000)/10,
     live_at:q.at.slice(11,16),live_delay:q.delay,live_open:q.status=="OPEN"})})}
-function pollQuotes(force){
-  if(!/^https?:/.test(location.protocol)||document.hidden)return;
+let QLAST=0;function pollQuotes(force){
+  if(!/^https?:/.test(location.protocol)||document.hidden)return;QLAST=Date.now();
   const k=kstNow(),hm=k.getUTCHours()*100+k.getUTCMinutes(),wd=k.getUTCDay();
   if(!force&&(wd==0||wd==6||hm<800||hm>2005))return;   // 08:00~20:05 (2026-12-04 사용자 지적): 넥스트레이드 프리마켓(08:00~08:50)·애프터마켓(15:30~20:00)에도 보유 종목 시세가 움직여서 — 전에는 15:45에 멈췄음
   const ifl=!isMini()&&hm>=855&&hm<=1545&&(route()=="home"||(route()=="flow"&&ui.ft=="flows"));   // 장중 수급 흐름을 보고 있으면 1분 값도 함께 (2026-12-02)
@@ -3583,6 +3584,7 @@ function pollHighs(first){if(!first&&(document.hidden||busy()))return;try{fetch(
 pollHighs(true);setInterval(()=>{const k=kstNow(),hm=k.getUTCHours()*100+k.getUTCMinutes(),wd=k.getUTCDay();if(wd>0&&wd<6&&hm>=900&&hm<=1600)pollHighs()},300000);   // 신고가 장중 파일 5분마다 다시 받기 (2026-11-16, 파일은 깃허브가 20분마다 만듦)
 try{fetch("live.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){applyLive(j);render()}}).catch(()=>{}).finally(()=>{pollQuotes(true);setInterval(pollQuotes,60000);pollNight();setInterval(pollNight,60000)})}catch(e){}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){pollQuotes();pollNight()}});
+window.addEventListener("focus",()=>{if(Date.now()-QLAST>50000){pollQuotes();pollNight()}});   // 다른 창 뒤에 있다가 앞으로 오면 1분을 기다리지 않고 바로 (2026-12-04)
 /* ---------- 새 버전 배포되면 자동 새로고침 (2026-11-16 사용자 요청) ----------
    배포 때 site/version.json이 바뀜 → 3분마다(그리고 화면으로 돌아올 때) 확인.
    다른 창에 가 있었으면 돌아오는 즉시, 보고 있는 중이면 1분 동안 손대지 않을 때(입력·팝업 중 아님) 새로고침.
