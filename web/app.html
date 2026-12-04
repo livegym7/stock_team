@@ -971,6 +971,8 @@ html body .tch{flex-wrap:wrap!important}html body .tch b{white-space:normal!impo
 /* 2026-12-03 사용자 요청: 오른쪽 상세 칸 스크롤 막대 숨김(스크롤은 됨) · '내 목록' 딱지가 칸 아래로 떨어져 표 줄이 높아지던 것(주목 탭) */
 html body .tbR{scrollbar-width:none}html body .tbR::-webkit-scrollbar{display:none}
 html body .htag{display:inline-block!important;margin:0!important;line-height:1.4}html body .view td:has(>.htag){vertical-align:middle}
+/* 오른·내린 종목 수 막대 (2026-12-04 다시 넣음 — 새 틀로 바꾸며 빠졌던 것) */
+html body .h3 .adb{display:flex;height:5px;border-radius:3px;overflow:hidden;margin-top:6px;max-width:120px}html body .h3 .adb i{display:block}
 /* 저울 막대 */
 .bb u{position:absolute;top:3.5px;height:1px}.bb u.p{background:var(--up)}.bb u.m{background:var(--down)}.bb u:after{content:"";position:absolute;top:-2px;width:1px;height:5px;background:inherit}.bb u.p:after{right:0}.bb u.m:after{left:0}
 html body .view table.tbt{table-layout:fixed!important;width:100%}.tbbo{text-align:left!important}.tbbo>span{display:inline-block;min-width:58px;text-align:right}.tbbo .bb{margin-right:6px!important}
@@ -1792,9 +1794,14 @@ function h3Todo(){const T=todoItems(),all=calEvents().filter(e=>e.days>=0&&e.day
   return h3sec("할 일 · 오늘·내일 일정",`규칙 계산 · 판단은 본인 · 일정 ${top.length} / ${all.length}건`,`<table class="fix"><tr class="nohd"><th class="l" style="width:58px"></th><th class="l"></th><th style="width:96px"></th></tr>
    ${T.length?T.map(x=>`<tr class="click todo3 ${x.lv}"><td class="l" colspan="3"><a ${x.go=="addon"?'href="#strategy" data-st="addon"':x.code?`href="#s${x.code}"`:'href="#more"'}><b>${esc(x.t)}</b>${x.s?` <small class="muted">· ${esc(x.s)}</small>`:""}</a></td></tr>`).join(""):`<tr><td class="l muted" colspan="3">오늘 확인할 것 없음</td></tr>`}
    ${top.map(e=>`<tr title="${esc(e.detail||"")}"><td class="l num muted">${e.days?"내일 ":""}${esc(e.time||"종일")}</td><td class="l">${e.mine=="held"?"⭐":e.mine=="watch"?"☆":""}${esc(e.name)}</td><td>${evTag(e)}</td></tr>`).join("")}</table><a class="h3more" href="#more">달력에서 전체 보기 ›</a>`)}
+/* 지수 작은 차트 (2026-12-04 고침): 배포 때 받은 5분봉이 어제까지뿐이면(아침 배포) 어제를 '오늘'로 그려 화면 시세와 안 맞았음
+   → 마지막 날이 오늘이 아니면 그 날 전체를 어제(회색)로 두고, 지금 가격(1분 시세)을 오늘 점으로 이어 붙인다 */
+function sparkLive(d,x){if(!d||!d.c)return d;const k=kstNow().toISOString().slice(0,10),px=x&&x.price;
+  if(d.day&&d.day<k&&px){const y=d.c.slice(d.split>1?d.split:0);return {c:[...y,px],split:y.length,base:y[y.length-1]}}
+  return d}
 function h3Index(){const P=D.pulse,m=D.market||{},sp=m.spark||{},mk=(P&&P.markets)||(m.kr||[]).map(r=>({market:r.code,name:r.index,price:r.price,change_pct:r.change_pct})),N=D.night||{},F=(iflowNow().markets||{}).FUT;
   const row=(n,price,chg,chart,ttl)=>`<tr class="click" data-go="flow" title="${esc(ttl||"")}"><td class="l"><b>${n}</b></td><td class="num">${price}</td><td class="num ${cls(chg)}"><b>${chg!=null?pc(chg,2):"-"}</b></td><td class="spc">${chart||""}</td></tr>`;
-  let h=mk.map(x=>row(esc(x.name),fp(x.price),x.change_pct,spark(sp[KSYM[x.market]],120,24))).join("");
+  let h=mk.map(x=>row(esc(x.name),fp(x.price),x.change_pct,spark(sparkLive(sp[KSYM[x.market]],x),120,24))).join("");
   if(F&&F.t&&F.t.length){const xs=F.x.filter(v=>v!=null),last=xs[xs.length-1];if(last!=null)h+=row("코스피200 선물",fp(last),F.chg,xs.length>2?spark({c:xs,split:1,base:F.chg!=null?last/(1+F.chg/100):xs[0]},120,24):"",`${F.t[F.t.length-1]} · 네이버(비공식) · 작은 차트 = 오늘 받은 점`)}
   if(N.nq&&N.nq.price)h+=row("나스닥 100 선물",w(N.nq.price),N.nq.change_pct,"",`${String(N.nq.at||"").slice(5)} · 네이버 ${N.nq.delay??10}분 지연`);
   if(N.ewy&&N.ewy.price)h+=row("EWY",fp(N.ewy.price),N.ewy.change_pct,"",`미국 상장 한국 ETF · ${N.ewy.session||""} ${String(N.ewy.at||"").slice(5)} · 야후(비공식)`);
@@ -1802,11 +1809,11 @@ function h3Index(){const P=D.pulse,m=D.market||{},sp=m.spark||{},mk=(P&&P.market
   return h3sec("지수",`${P?ageTag(P.at,"지수"):""} · 작은 차트 = 어제(회색) + 오늘`,`<table><tr><th class="l">지수</th><th>현재</th><th>등락</th><th class="spc">어제 → 오늘</th></tr>${h}</table>`)}
 function h3Beams(){const P=D.pulse,mk=((P&&P.markets)||[]).filter(x=>x.foreign_eok!=null),F=(iflowNow().markets||{}).FUT,G=[];
   const IM=iflowNow().markets||{},rg=(m,k)=>{const s=IM[m]&&IM[m][k];if(!s)return null;const v=s.filter((x,i)=>x!=null&&(IM[m].t[i]||"")<="15:40");return v.length>1?[Math.min(...v),Math.max(...v)]:null};
-  mk.forEach(x=>G.push({n:x.name,m:x.market,sub:`오름 ${x.up??"-"}${x.upper?` (상한 ${x.upper})`:""} · 내림 ${x.down??"-"}`,v:[["외국인",x.foreign_eok,"f"],["기관",x.institution_eok,"i"],["개인",x.individual_eok,"p"]]}));
+  mk.forEach(x=>G.push({n:x.name,m:x.market,ad:x,sub:`오름 ${x.up??"-"}${x.upper?` (상한 ${x.upper})`:""} · 내림 ${x.down??"-"}`,v:[["외국인",x.foreign_eok,"f"],["기관",x.institution_eok,"i"],["개인",x.individual_eok,"p"]]}));
   if(F&&F.t&&F.t.length){const k=F.t.length-1;if(F.f[k]!=null)G.push({n:"선물",m:"FUT",sub:`코스피200 · ${F.t[k]}`,v:[["외국인",F.f[k],"f"],["기관",F.i[k],"i"],["개인",F.p[k],"p"]]})}
   if(!G.length)return "";
   return h3sec("투자자 수급",`${P?(P.markets?.[0]?.status=="CLOSE"?"마감 ":"장중 ")+ageTag(P.at,"수급"):""} · 거래소 잠정치 · 억 원`,`<table><tr><th class="l">시장</th><th class="l">투자자</th><th class="bw">파는 쪽 ◂ 0 ▸ 사는 쪽</th><th>순매수</th></tr>${G.map(g=>{g.v.forEach(a=>a[3]=rg(g.m,a[2]));const mx=Math.max(1,...g.v.flatMap(a=>[Math.abs(a[1]||0),...(a[3]?a[3].map(Math.abs):[])]))*1.08;
-    return g.v.map(([a,v,kk,R],k)=>`<tr class="${k?"":"g1"}">${k?"":`<td class="l mkc" rowspan="3"><b>${esc(g.n)}</b><small>${esc(g.sub)}</small></td>`}<td class="l muted" style="padding-left:10px!important">${a}</td><td class="bw">${bbar(v||0,mx,50,R?{lo:R[0],hi:R[1],t:`오늘 가장 적었을 때 ${w(R[0])}억 · 많았을 때 ${w(R[1])}억 · 지금 ${w(v)}억`}:{})}</td><td class="num ${cls(v)}"><b>${v>0?"+":""}${w(v)}억</b></td></tr>`).join("")}).join("")}</table>`)}
+    return g.v.map(([a,v,kk,R],k)=>`<tr class="${k?"":"g1"}">${k?"":`<td class="l mkc" rowspan="3"><b>${esc(g.n)}</b><small>${esc(g.sub)}</small>${(()=>{const x=g.ad,t=x?(x.up||0)+(x.down||0)+(x.flat||0):0;return t?`<div class="adb" title="오른 ${x.up} · 보합 ${x.flat||0} · 내린 ${x.down}"><i style="width:${(x.up/t*100).toFixed(1)}%;background:var(--up)"></i><i style="width:${((x.flat||0)/t*100).toFixed(1)}%;background:var(--line)"></i><i style="flex:1;background:var(--down)"></i></div>`:""})()}</td>`}<td class="l muted" style="padding-left:10px!important">${a}</td><td class="bw">${bbar(v||0,mx,50,R?{lo:R[0],hi:R[1],t:`오늘 가장 적었을 때 ${w(R[0])}억 · 많았을 때 ${w(R[1])}억 · 지금 ${w(v)}억`}:{})}</td><td class="num ${cls(v)}"><b>${v>0?"+":""}${w(v)}억</b></td></tr>`).join("")}).join("")}</table>`)}
 function h3Flow(){const F=iflowNow();if(!F.markets||!Object.keys(F.markets).length)return "";const W=innerWidth>1100?230:360;
   return h3sec("장중 수급 흐름",`${esc((F.date||"").slice(5).replace("-","/"))} · 누적 순매수(억 원) · <a href="#flow" data-ifgo="1">지난 날 ›</a>`,`${iflowLegend()}<div class="ifh">${iflowCard(F,"KOSPI","코스피",W)}${iflowCard(F,"KOSDAQ","코스닥",W)}${iflowCard(F,"FUT",W<300?"선물":"코스피200 선물",W)}</div>`)}
 function h3Vtop(n=20){const B=D.vtop||{},V=[D.vtopLive,(D.live||{}).vtop,B].filter(x=>x&&(x.items||[]).length).sort((a,b)=>String(b.made_at||"").localeCompare(String(a.made_at||"")))[0]||B,L=(V.items||[]).slice(0,n);if(!L.length)return "";   // 가장 새 값: 1분 시세의 순위(화면이 열려 있는 장중) > 20분 스냅샷 > 배포 때 값
@@ -2202,18 +2209,18 @@ function iflowNow(){const a=D.iflow||{},b=D.iflowLive,K=x=>x&&x.t?[x.date||"",x.
 function iflowData(){return IFSEL&&IFD[IFSEL]?IFD[IFSEL]:iflowNow()}
 function iflowCut(m){const c=m.t.findIndex(s=>s>"16:00");return c>1?{...m,t:m.t.slice(0,c),f:m.f.slice(0,c),i:m.i.slice(0,c),p:m.p.slice(0,c),x:m.x.slice(0,c)}:m}   // 그래프는 16시까지만(다음 금융은 20시까지 줘서 저녁 파일을 그리면 정규장이 왼쪽으로 눌렸음, 2026-12-03)
 function iflowSvg(m,W){const sm=W<300,H=sm?150:W>380?250:210,L=sm?4:8,R=sm?50:W>380?104:96,T=sm?8:10,B=sm?18:22,n=m.t.length;   // sm = '오늘' 화면의 세 장 나란히(작게): 끝 글자는 값만, 시각 눈금은 2시간마다
-  const mm=s=>{const [h,k]=s.split(":");return h*60+ +k},x0=540,x1=Math.max(930,mm(m.t[n-1])),XM=t=>L+(t-x0)/(x1-x0)*(W-L-R),X=s=>XM(mm(s));
+  const mm=s=>{const [h,k]=s.split(":");return h*60+ +k},x0=540,x1=Math.max(Math.min(930,Math.max(630,mm(m.t[n-1])+30)),mm(m.t[n-1])),XM=t=>L+(t-x0)/(x1-x0)*(W-L-R),X=s=>XM(mm(s));
   const all=[...m.f,...m.i,...m.p].filter(v=>v!=null),hi=Math.max(0,...all),lo=Math.min(0,...all),pad=(hi-lo)*.06||1,Y=v=>T+(hi+pad-v)/(hi-lo+2*pad)*(H-T-B);
   const xs=m.x.filter(v=>v!=null),xh=Math.max(...xs),xl=Math.min(...xs),YX=v=>T+6+(xh-v)/((xh-xl)||1)*(H-T-B-12);
   const path=(A,y)=>{let d="",on=0;A.forEach((v,k)=>{if(v==null)return;d+=(on?"L":"M")+X(m.t[k]).toFixed(1)+" "+y(v).toFixed(1);on=1});return d};
   const step=[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000].find(s=>(hi-lo)/s<=(sm?3:5))||100000,gl=[];for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)gl.push(v);
-  const hrs=[];for(let t=600;t<=x1;t+=sm?120:60)hrs.push(t);
+  const hrs=[],stp=x1-x0<=210?30:sm?120:60;for(let t=x1-x0<=210?570:600;t<=x1;t+=stp)hrs.push(t);   // 가로축 (2026-12-04): 장 초반엔 9시~지금+30분만 그려 선이 왼쪽 끝에 몰리지 않게, 15시 30분까지 차차 넓어짐
   const gap=sm?12:15,ends=Object.keys(IFC).map(k=>({k,v:m[k][n-1]??0})).map(e=>({...e,y:Y(e.v)})).sort((a,b)=>a.y-b.y);
   for(let r=0;r<4;r++)for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<gap){const mid=(ends[k].y+ends[k-1].y)/2;ends[k-1].y=mid-gap/2;ends[k].y=mid+gap/2}
   const xe=X(m.t[n-1]);
   return `<svg class="ifs${sm?" sm":""}" viewBox="0 0 ${W} ${H}" role="img" aria-label="장중 투자자 누적 순매수">
    ${gl.map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="${v==0?"z":"g"}"/><text x="${L+2}" y="${(Y(v)-3).toFixed(1)}" class="gt">${v==0?"0":w(v)}</text>`).join("")}
-   ${hrs.map(t=>`<line x1="${XM(t).toFixed(1)}" x2="${XM(t).toFixed(1)}" y1="${T}" y2="${H-B}" class="g"/><text x="${XM(t).toFixed(1)}" y="${H-(sm?5:7)}" class="xt">${t/60|0}시</text>`).join("")}
+   ${hrs.map(t=>`<line x1="${XM(t).toFixed(1)}" x2="${XM(t).toFixed(1)}" y1="${T}" y2="${H-B}" class="g"/><text x="${XM(t).toFixed(1)}" y="${H-(sm?5:7)}" class="xt">${t%60?`${t/60|0}:30`:`${t/60|0}시`}</text>`).join("")}
    ${xs.length>1?`<path d="${path(m.x,YX)}" class="ix"/>`:""}
    ${Object.entries(IFC).map(([k,[,c]])=>`<path d="${path(m[k],Y)}" style="stroke:${c}" class="ln"/>`).join("")}
    ${ends.map(e=>`<circle cx="${xe.toFixed(1)}" cy="${Y(e.v).toFixed(1)}" r="${sm?2.5:3}" style="fill:${IFC[e.k][1]}"/><text x="${W-R+(sm?5:8)}" y="${(e.y+4).toFixed(1)}" class="et" style="fill:${IFC[e.k][1]}">${sm?"":IFC[e.k][0]+" "}${e.v>0?"+":""}${w(e.v)}</text>`).join("")}
@@ -2751,7 +2758,7 @@ function navIndex(){const M=((D.live||{}).markets||[]).length?(D.live.markets):(
   const h=one("KOSPI","코스피")+one("KOSDAQ","코스닥")+nightItems()+(f!=null?`<span class="nvi nvf"><span>외국인</span><b class="num ${cls(f)}">${f>0?"+":""}${w(f)}억</b></span>`:"");
   return h?`<span class="navix" title="1분마다 갱신 · 네이버(비공식)${at?" · "+at:""}">${h}</span>`:""}
 function applyLive(j){
-  if(!j||!j.at||!D)return;D.live=j;
+  if(!j||!j.at||!D)return;D.live={...(D.live||{}),...j};   // 합쳐 넣음 (2026-12-04): 1분 시세가 20분 스냅샷(live.json)의 선물 수급 점·급등 테마 등을 지워 '오늘'의 선물 칸이 "점을 모으는 중"에 멈춰 있었음
   if(D.pulse&&j.markets&&(!D.pulse.at||j.at>=String(D.pulse.at).slice(0,16))){D.pulse.markets=(D.pulse.markets||[]).map(m=>{const x=j.markets.find(y=>y.market==m.market);return x?{...m,...x}:m});D.pulse.at=j.at}
   ((D.market||{}).kr||[]).forEach(r=>{const x=(j.markets||[]).find(y=>y.market==r.code);if(x){r.price=x.price;r.change_pct=x.change_pct}});
   if(D.risk&&j.risk&&(!D.risk.at||j.at>=String(D.risk.at).slice(0,16))){Object.assign(D.risk,j.risk,{at:j.at});(D.risk.positions||[]).forEach(p=>{const x=(j.positions||[]).find(y=>y.code==p.code);if(x)Object.assign(p,x)})}
