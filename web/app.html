@@ -985,35 +985,38 @@ html body .view table.tbt{table-layout:fixed!important;width:100%}.tbbo{text-ali
 .bb i{position:absolute;top:1px;bottom:1px;border-radius:1px}.bb i.p{left:var(--z,50%);background:var(--up)}.bb i.m{right:calc(100% - var(--z,50%));background:var(--down)}
 /* 시장 상태 8칸: 상자 대신 위 굵은 줄 + 아래 가는 줄 */
 html body details.trkfold .trk{border:0;border-top:1px solid var(--fg);border-bottom:1px solid var(--line);border-radius:0;background:none}
-/* 작은 창 #mini (2026-12-04 사용자 확정 — 회사에서 볼 때 엑셀 같은 표 모양. 칸 크기 고정·창을 키우면 빈 칸이 더 보임 · 빈 칸에 글 입력 · Esc = 종목 시트 ↔ 메모 시트) */
+/* 작은 창 #mini (2026-12-04 사용자 확정 — 엑셀 같은 시트. 칸 크기 고정 · 엑셀식 선택/입력(한 번 누르면 선택, 치면 덮어쓰기, 두 번 누르기·F2 = 고쳐 쓰기, 끌어서 여러 칸) · Esc = 입력 취소 / 선택 중이면 종목 시트 ↔ 메모 시트) */
 body.mini{background:#fff!important;margin:0;padding:0}
 body.mini > *:not(#xl){display:none!important}
-#xl{font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif;font-size:10px;color:#222;cursor:default}
-#xl .top{position:sticky;top:0;left:0;z-index:3;background:#fff}
+#xl{font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif;font-size:10px;color:#222;cursor:default;user-select:none;-webkit-user-select:none}
+#xl .top{position:sticky;top:0;left:0;z-index:5;background:#fff}
 #xl .tb{background:#f3f3f3;border-bottom:1px solid #d4d4d4;padding:3px 8px;display:flex;gap:12px;color:#444;font-size:11px}
 #xl .tb b{font-weight:400;padding:1px 4px}#xl .tb b.on{border-bottom:2px solid #555}
 #xl .fx{display:flex;border-bottom:1px solid #d4d4d4;height:21px;align-items:center;font-size:11px}
-#xl .fx .nb{width:64px;border-right:1px solid #d4d4d4;padding:0 6px;color:#333;flex:none}
+#xl .fx .nb{width:64px;border-right:1px solid #d4d4d4;padding:0 6px;color:#333;flex:none;white-space:nowrap;overflow:hidden}
 #xl .fx .f{padding:0 8px;color:#777;font-style:italic;border-right:1px solid #d4d4d4;flex:none}
-#xl .fx .v{padding:0 8px;color:#333;white-space:nowrap;overflow:hidden}
-#xl table{border-collapse:collapse;table-layout:fixed;margin-bottom:22px}
-#xl td{border:1px solid #e1e1e1;height:19px;padding:0 4px;white-space:nowrap;overflow:hidden;text-align:right;font-variant-numeric:tabular-nums;outline:none}
-#xl td.l,#xl td[contenteditable]{text-align:left}
-#xl td[contenteditable]{cursor:cell}
-#xl td[contenteditable]:not(:focus){overflow:visible}   /* 엑셀처럼 긴 글은 옆 빈 칸으로 넘쳐 보임 */
-#xl tr:hover,#xl tr:hover>td{background:transparent}#xl tr:hover>td.rn,#xl tr:hover>td.h,#xl tr.ch:hover>td{background:#f3f3f3}
-#xl td[contenteditable]:focus{box-shadow:inset 0 0 0 2px #217346}
-#xl td[data-xlgo]{cursor:pointer}#xl td[data-xlgo]:hover{background:#f6f9f7}
-#xl tr.ch td{background:#f3f3f3;color:#555;text-align:center;border-color:#d4d4d4;position:sticky;top:46px;z-index:2}
-#xl td.rn{background:#f3f3f3;color:#555;text-align:center;border-color:#d4d4d4;position:sticky;left:0;z-index:1}
-#xl tr.ch td.rn{z-index:3}
-#xl td.h{background:#f2f2f2;font-weight:600;text-align:center}
-#xl td.b{font-weight:600}#xl td.ov{overflow:visible}
-#xl td.sel{box-shadow:inset 0 0 0 2px #217346}
+#xl .fx input{flex:1;border:0;outline:0;font:inherit;color:#333;padding:0 8px;background:transparent;min-width:0;user-select:text}
+#xl #xlv{width:max-content;min-width:100%}
+#xl .top{width:100vw;box-sizing:border-box}
+#xl table{border-collapse:collapse;table-layout:fixed;margin-bottom:22px;font-size:11px}
+#xl td{border:1px solid #e1e1e1;height:19px;padding:0 4px;white-space:nowrap;overflow:hidden;text-align:right;font-variant-numeric:tabular-nums;cursor:cell}
+#xl td.l,#xl td.n{text-align:left}
+#xl td.ov{overflow:visible}
+#xl tr:hover,#xl tr:hover>td{background:transparent}
+#xl tr.ch td{background:#f3f3f3;color:#555;text-align:center;border-color:#d4d4d4;position:sticky;top:46px;z-index:3;cursor:s-resize}
+#xl td.rn{background:#f3f3f3!important;color:#555;text-align:center;border-color:#d4d4d4;position:sticky;left:0;z-index:2;cursor:e-resize}
+#xl tr.ch td.rn{z-index:4;cursor:se-resize}
+#xl td.h{background:#f2f2f2!important;font-weight:600;text-align:center}
+#xl td.b{font-weight:600}
+#xl td.xs{background:#e3efe7!important}
+#xl td.xa{box-shadow:inset 0 0 0 2px #217346}
+#xl tr.ch td.xh,#xl td.rn.xh{background:#d3e3d9!important;color:#1d5f3a;font-weight:600}
 #xl .r{color:#c0392b}#xl .bl{color:#2b5cb8}
-#xl .sh{position:fixed;left:0;right:0;bottom:0;z-index:4;background:#f3f3f3;border-top:1px solid #d4d4d4;display:flex;height:22px;align-items:stretch;font-size:11px}
+#xl #xled{position:absolute;z-index:1;box-sizing:border-box;border:2px solid #217346;outline:0;margin:0;padding:0 3px;font:inherit;font-size:11px;color:#222;background:#fff;opacity:0;pointer-events:none;user-select:text}
+#xl #xled.on{opacity:1;pointer-events:auto}
+#xl .sh{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#f3f3f3;border-top:1px solid #d4d4d4;display:flex;height:22px;align-items:stretch;font-size:11px}
 #xl .sh span{padding:3px 12px;border-right:1px solid #d4d4d4;color:#555;cursor:pointer}#xl .sh span.on{background:#fff;color:#222;border-bottom:2px solid #217346}
-#xl .sh em{margin-left:auto;padding:3px 8px;color:#777;font-style:normal}
+#xl .sh em{margin-left:auto;padding:3px 10px;color:#555;font-style:normal;white-space:nowrap}
 .tbtg{display:none}
 @media(min-width:1101px){.tbtg{display:flex;gap:6px;grid-column:1/-1;justify-self:end;margin:0 0 -6px}.tbtg .tbtog{margin:0}}
 </style>
@@ -1075,16 +1078,22 @@ const stripH1=h=>h.replace(/<h1[^>]*>[\s\S]*?<\/h1>/,"").replace(/^(\s*<div clas
 
 /* ---------- 작은 창 #mini (2026-12-04 사용자 확정) ----------
    회사에서 큰 화면 대신 보는 엑셀 같은 시트. 종목 시트(12월) = 왼쪽부터 보유 종목(A~E) · 오늘 넘음(G~J) · 어제 넘음(L~O), 말은 업무 말로
-   (항목·단가·증감·차액·지표 = 종목·현재가·오늘·손익·R / K1·K2 = 코스피·코스닥 / 신규 = 넘음 / 구분 = 넘은 선 기준·매물·고점, ● = 정식).
-   칸 크기는 고정 — 창을 키우면 오른쪽·아래로 빈 칸이 더 보인다. 빈 칸은 엑셀처럼 글을 쓸 수 있고(이 브라우저에만 저장 `tr-xl`),
-   Esc를 누를 때마다 종목 시트 ↔ 메모 시트(11월, 전부 빈 칸)를 오간다(ui.xlSheet). 종목 이름을 누르면 큰 화면 창에서 종목 페이지. 1분 시세는 큰 화면과 같은 pollQuotes. */
+   (항목·단가·증감·차액·지표 = 종목·현재가·오늘·손익·R / K1·K2 = 코스피·코스닥 / 신규 = 넘음 / 구분 = 넘은 선 기준·매물·고점, ● = 정식). 메모 시트(11월) = 전부 빈 칸.
+   칸 크기는 고정 — 창을 키우면 빈 칸이 더 보인다. 써 둔 글은 이 브라우저에만 저장(`tr-xl`).
+   엑셀식 조작 (2026-12-04 사용자 요청): 한 번 누르면 칸 선택 · 끌기/Shift = 여러 칸 · 줄 번호·칸 머리 = 줄/칸 전체 · 선택한 채 치면 덮어쓰기 · 두 번 누르기·F2·수식 줄 = 고쳐 쓰기 ·
+   화살표·Enter·Tab(Shift = 반대) = 칸 이동 · Delete/Backspace = 지우기 · Ctrl+C/X/V = 여러 칸 복사·잘라내기·붙여넣기(엑셀과 오감) · Ctrl+Z/Y = 되돌리기 · Ctrl+A = 전체 ·
+   아래 상태 줄 = 고른 칸의 평균·개수·합계 · Esc = 입력 중이면 취소, 선택 중이면 시트 바꾸기. 종목 칸은 읽기만(고를 수·복사할 수 있음) — 두 번 누르기나 Ctrl+누르기로 큰 화면 종목 페이지.
+   입력은 고른 칸 위에 띄운 입력 상자 하나(#xled)로 받는다 — 늘 이 상자에 초점을 두어 한글 입력기가 바로 붙는다. */
 const TITLE0=document.title,isMini=()=>location.hash=="#mini",XLW=[106,72,46,66,40,14,94,72,58,46,14,112,72,58,46],XLD=64,XLH=21;
-let xlPend=false;
+let xlPend=false,XG=null;
+const XS={r:0,c:0,ar:0,ac:0,ed:null,drag:false,init:{}},XU=[],XR=[];
 const xlCol=i=>{let s="";i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
-function renderMini(){document.body.classList.add("mini");let m=$("#xl");if(!m){m=document.createElement("div");m.id="xl";document.body.appendChild(m)}
-  const a=document.activeElement;if(a&&a.isContentEditable&&m.contains(a)){xlPend=true;return}   // 쓰는 중에는 1분 시세로 다시 그리지 않음 (칸을 벗어나면 그림)
-  xlPend=false;document.title="주간 실적 정리.xlsx";if(!D){m.innerHTML="";return}
-  const sx=scrollX,sy=scrollY;m.innerHTML=viewMini();window.scrollTo(sx,sy)}
+const xlSh=()=>ui.xlSheet?1:0,xlNotes=()=>(store.get("tr-xl",{})["s"+xlSh()])||{};
+function renderMini(){document.body.classList.add("mini");let m=$("#xl");
+  if(!m){m=document.createElement("div");m.id="xl";m.innerHTML='<div id="xlv"></div><input id="xled" autocomplete="off" spellcheck="false">';document.body.appendChild(m)}
+  if(XS.ed){xlPend=true;return}   // 쓰는 중에는 1분 시세로 다시 그리지 않음 (입력이 끝나면 그림)
+  xlPend=false;document.title="주간 실적 정리.xlsx";if(!D){$("#xlv").innerHTML="";return}
+  const sx=scrollX,sy=scrollY;$("#xlv").innerHTML=viewMini();window.scrollTo(sx,sy);xlPaint();xlKeep()}
 /* 종목 시트의 자료 칸: {"줄:칸": [글, class, 종목코드]} */
 function xlData(){const C={},put=(r,c,v,cl,go)=>{if(v!=null&&v!=="")C[r+":"+c]=[v,cl||"",go||""]};
   const MK=Object.fromEntries(((D.live||{}).markets||(D.pulse||{}).markets||[]).map(x=>[x.market,x])),ps=(D.risk&&D.risk.positions)||[];
@@ -1098,33 +1107,120 @@ function xlData(){const C={},put=(r,c,v,cl,go)=>{if(v!=null&&v!=="")C[r+":"+c]=[
   [sigDayName()=="오늘 넘음"?"오늘 신규":md((D.watch||{}).as_of)+" 신규",md(ydDay())+" 신규"].forEach((t,j)=>[t,"구분","단가","증감"].forEach((x,i)=>put(1,6+j*5+i,x,"h")));
   ps.forEach((x,i)=>{const r=2+i,tc=todayChg(x.code);put(r,0,esc(x.name),"l",x.code);put(r,1,w(x.price));put(r,2,P(tc),c(tc));put(r,3,N(x.pnl_won),c(x.pnl_won));put(r,4,x.r_multiple==null?"":x.r_multiple.toFixed(2),c(x.r_multiple))});
   const tot=ps.reduce((a,x)=>a+(x.pnl_won||0),0),cost=ps.reduce((a,x)=>a+(x.avg_price||0)*(x.qty||0),0),sr=2+ps.length;
-  put(sr,0,"합계","l b");put(sr,3,N(tot)||"0",c(tot)+" b sel");put(sr,4,P(cost?tot/cost*100:null),c(tot)+" b");
+  put(sr,0,"합계","l b");put(sr,3,N(tot)||"0",c(tot)+" b");put(sr,4,P(cost?tot/cost*100:null),c(tot)+" b");
   [S,Y].forEach((L,j)=>L.forEach((r,i)=>{const q=nowPx(r.code),R=2+i,c0=6+j*5;put(R,c0,esc(r.name),"l",r.code);put(R,c0+1,ln(r),"l");put(R,c0+2,w(q.p));put(R,c0+3,P(q.chg),c(q.chg))}));
   return {C,rows:Math.max(sr,1+S.length,1+Y.length)+1,sum:`D${sr+1}`,fx:ps.length?`=SUM(D3:D${sr})`:""}}
-function viewMini(){const sh=ui.xlSheet?1:0,notes=(store.get("tr-xl",{})["s"+sh])||{},X=sh?{C:{},rows:0,sum:"A1",fx:""}:xlData();
-  let nc=XLW.length,wsum=30+XLW.reduce((a,b)=>a+b,0);while(wsum<innerWidth){nc++;wsum+=XLD}   // 창 폭만큼 빈 칸을 더
-  const nr=Math.max(X.rows+3,Math.ceil((innerHeight-46-22)/XLH)+1),W=i=>i<XLW.length?XLW[i]:XLD;
-  let h=`<colgroup><col style="width:30px">${Array.from({length:nc},(_,i)=>`<col style="width:${W(i)}px">`).join("")}</colgroup><tr class="ch"><td class="rn"></td>${Array.from({length:nc},(_,i)=>`<td>${xlCol(i)}</td>`).join("")}</tr>`;
-  for(let r=0;r<nr;r++){h+=`<tr><td class="rn">${r+1}</td>`;for(let c=0;c<nc;c++){const k=r+":"+c,d=X.C[k];
-    h+=d?`<td class="${d[1]}"${d[2]?` data-xlgo="${d[2]}"`:""}>${d[0]}</td>`:`<td contenteditable="plaintext-only" spellcheck="false" data-xk="${k}">${esc(notes[k]||"")}</td>`}h+="</tr>"}
+function viewMini(){const sh=xlSh(),notes=xlNotes(),X=sh?{C:{},rows:0,sum:null}:xlData();
+  let nc=XLW.length,wsum=30+XLW.reduce((a,b)=>a+b,0);while(wsum<innerWidth){nc++;wsum+=XLD}nc+=3;   // 창 폭만큼 빈 칸을 더 + 옆으로 밀면 이어지는 여유 3칸
+  const nr=Math.max(X.rows+3,Math.ceil((innerHeight-46-22)/XLH)+1)+10,W=i=>i<XLW.length?XLW[i]:XLD;
+  XG={nr,nc,C:X.C};if(!XS.init[sh]){XS.init[sh]=1;const m=X.sum&&X.sum.match(/^([A-Z]+)(\d+)$/);XS.r=XS.ar=m?+m[2]-1:0;XS.c=XS.ac=m?m[1].charCodeAt(0)-65:0}
+  XS.r=Math.min(XS.r,nr-1);XS.ar=Math.min(XS.ar,nr-1);XS.c=Math.min(XS.c,nc-1);XS.ac=Math.min(XS.ac,nc-1);
+  let h=`<colgroup><col style="width:30px">${Array.from({length:nc},(_,i)=>`<col style="width:${W(i)}px">`).join("")}</colgroup><tr class="ch"><td class="rn" data-xall="1"></td>${Array.from({length:nc},(_,i)=>`<td data-xcol="${i}">${xlCol(i)}</td>`).join("")}</tr>`;
+  const full=(r,c)=>!!(X.C[r+":"+c]||notes[r+":"+c]);
+  for(let r=0;r<nr;r++){h+=`<tr><td class="rn" data-xrow="${r}">${r+1}</td>`;for(let c=0;c<nc;c++){const k=r+":"+c,d=X.C[k];
+    h+=d?`<td class="${d[1]}" data-r="${r}" data-c="${c}" data-d="1"${d[2]?` data-xlgo="${d[2]}"`:""}>${d[0]}</td>`
+       :`<td class="n${notes[k]&&!full(r,c+1)?" ov":""}" data-r="${r}" data-c="${c}">${esc(notes[k]||"")}</td>`}h+="</tr>"}   // 긴 글은 오른쪽 칸이 비었을 때만 넘쳐 보임 (엑셀처럼)
   const tw=30+Array.from({length:nc},(_,i)=>W(i)).reduce((a,b)=>a+b,0);
   return `<div class="top"><div class="tb"><b>파일</b><b class="on">홈</b><b>삽입</b><b>수식</b><b>데이터</b><b>보기</b></div>
-   <div class="fx"><span class="nb" id="xlnb">${X.sum}</span><span class="f">fx</span><span class="v" id="xlfx">${esc(X.fx)}</span></div></div>
+   <div class="fx"><span class="nb" id="xlnb"></span><span class="f">fx</span><input id="xlfx" autocomplete="off" spellcheck="false"></div></div>
    <table style="width:${tw}px">${h}</table>
-   <div class="sh"><span class="${sh?"":"on"}" data-xls="0">12월</span><span class="${sh?"on":""}" data-xls="1">11월</span><span>요약</span><em>준비</em></div>`}
-function xlSave(td){const all=store.get("tr-xl",{}),k="s"+(ui.xlSheet?1:0),o=all[k]||{},v=td.textContent;if(v)o[td.dataset.xk]=v;else delete o[td.dataset.xk];all[k]=o;store.set("tr-xl",all)}
-function xlSheet(n){const a=document.activeElement;if(a&&a.isContentEditable)a.blur();ui.xlSheet=n==null?(ui.xlSheet?0:1):n;save();renderMini();window.scrollTo(0,0)}
-function xlFocus(td){const [r,c]=td.dataset.xk.split(":").map(Number);$("#xlnb").textContent=xlCol(c)+(r+1);$("#xlfx").textContent=td.textContent}
-document.addEventListener("keydown",e=>{if(!isMini())return;
-  if(e.key=="Escape"){e.preventDefault();xlSheet();return}
-  const t=e.target;if(!(t&&t.dataset&&t.dataset.xk))return;
-  if(e.key=="Enter"){e.preventDefault();const [r,c]=t.dataset.xk.split(":").map(Number);const n=document.querySelector(`#xl td[data-xk="${r+1}:${c}"]`);n?n.focus():t.blur()}});
-document.addEventListener("input",e=>{const t=e.target;if(isMini()&&t.dataset&&t.dataset.xk){xlSave(t);$("#xlfx").textContent=t.textContent}});
-document.addEventListener("focusin",e=>{const t=e.target;if(isMini()&&t.dataset&&t.dataset.xk)xlFocus(t)});
-document.addEventListener("focusout",()=>{if(isMini()&&xlPend)setTimeout(()=>{const a=document.activeElement;if(isMini()&&!(a&&a.isContentEditable))renderMini()},0)});
-document.addEventListener("click",e=>{if(!isMini())return;const s=e.target.closest("[data-xls]");if(s){xlSheet(+s.dataset.xls);return}
-  if(e.detail>1)return;const t=e.target.closest("[data-xlgo]");if(t)window.open(location.pathname+"#s"+t.dataset.xlgo,"bl")});
+   <div class="sh"><span class="${sh?"":"on"}" data-xls="0">12월</span><span class="${sh?"on":""}" data-xls="1">11월</span><span>요약</span><em id="xlst">준비</em></div>`}
+/* 칸 읽기·쓰기 */
+const xlTd=(r,c)=>document.querySelector(`#xl td[data-r="${r}"][data-c="${c}"]`);
+const xlRO=(r,c)=>!!(XG&&XG.C[r+":"+c]);
+function xlText(r,c){const d=XG&&XG.C[r+":"+c];if(d){const t=document.createElement("span");t.innerHTML=d[0];return t.textContent}return xlNotes()[r+":"+c]||""}
+function xlRect(){return{r0:Math.min(XS.r,XS.ar),r1:Math.max(XS.r,XS.ar),c0:Math.min(XS.c,XS.ac),c1:Math.max(XS.c,XS.ac)}}
+function xlSet(ch,label){   // ch = [[r,c,값]] — 종목 칸은 건너뜀, 되돌리기 기록
+  const all=store.get("tr-xl",{}),k="s"+xlSh(),o=all[k]||{},rec=[];
+  ch.forEach(([r,c,v])=>{if(xlRO(r,c))return;const key=r+":"+c,b=o[key]||"";v=v||"";if(b===v)return;rec.push([key,b,v]);if(v)o[key]=v;else delete o[key]});
+  if(!rec.length)return;all[k]=o;store.set("tr-xl",all);XU.push({s:xlSh(),ch:rec});if(XU.length>200)XU.shift();XR.length=0;xlRedraw()}
+function xlUndo(redo){const st=redo?XR:XU,op=st.pop();if(!op)return;const all=store.get("tr-xl",{}),k="s"+op.s,o=all[k]||{};
+  op.ch.forEach(([key,b,a])=>{const v=redo?a:b;if(v)o[key]=v;else delete o[key]});all[k]=o;store.set("tr-xl",all);(redo?XU:XR).push(op);
+  if(op.s!=xlSh()){ui.xlSheet=op.s;save()}const [r,c]=op.ch[0][0].split(":").map(Number);XS.r=XS.ar=r;XS.c=XS.ac=c;xlRedraw()}
+function xlRedraw(){$("#xlv").innerHTML=viewMini();xlPaint();xlKeep()}
+/* 선택 칠하기 · 이름 칸 · 수식 줄 · 상태 줄 */
+function xlPaint(){if(!XG)return;const R=xlRect(),multi=R.r0!=R.r1||R.c0!=R.c1;
+  document.querySelectorAll("#xl .xs,#xl .xa,#xl .xh").forEach(e=>e.classList.remove("xs","xa","xh"));
+  for(let r=R.r0;r<=R.r1;r++)for(let c=R.c0;c<=R.c1;c++){const t=xlTd(r,c);if(t)t.classList.add(r==XS.r&&c==XS.c?"xa":multi?"xs":"xa")}
+  const a=xlTd(XS.r,XS.c);if(a)a.classList.add("xa");
+  for(let r=R.r0;r<=R.r1;r++){const t=document.querySelector(`#xl td[data-xrow="${r}"]`);t&&t.classList.add("xh")}
+  for(let c=R.c0;c<=R.c1;c++){const t=document.querySelector(`#xl td[data-xcol="${c}"]`);t&&t.classList.add("xh")}
+  const nb=$("#xlnb");if(nb)nb.textContent=XS.drag&&multi?`${R.r1-R.r0+1}R x ${R.c1-R.c0+1}C`:xlCol(XS.c)+(XS.r+1);
+  const fx=$("#xlfx");if(fx&&!(XS.ed&&XS.ed.el==fx))fx.value=XS.ed?$("#xled").value:xlText(XS.r,XS.c);
+  const st=$("#xlst");if(st){let n=0,cnt=0,sum=0;if(multi)for(let r=R.r0;r<=R.r1;r++)for(let c=R.c0;c<=R.c1;c++){const t=xlText(r,c).trim();if(!t)continue;cnt++;
+      const neg=/^\(.*\)$/.test(t)||/^-/.test(t),v=parseFloat(t.replace(/[(),%\s원+\-]/g,""));if(!isNaN(v)&&/^[\d.,()%+\-\s원]+$/.test(t)){n++;sum+=neg?-v:v}}
+    st.textContent=multi&&cnt>1?(n?`평균: ${(+(sum/n).toFixed(2)).toLocaleString()}    개수: ${cnt}    합계: ${(+sum.toFixed(2)).toLocaleString()}`:`개수: ${cnt}`):"준비"}}
+/* 입력 상자를 고른 칸 위에 두고 초점을 지킴 (한글 입력기가 늘 붙어 있도록) */
+function xlKeep(){const e=$("#xled"),t=xlTd(XS.r,XS.c);if(!e)return;if(t){const b=t.getBoundingClientRect();e.style.left=(b.left+scrollX)+"px";e.style.top=(b.top+scrollY)+"px";e.style.height=b.height+"px";e.style.minWidth=b.width+"px";if(!XS.ed)e.style.width=b.width+"px"}
+  if(!XS.ed&&document.activeElement!==e)e.focus({preventScroll:true})}
+function xlEdit(mode,el){if(xlRO(XS.r,XS.c))return false;const e=el||$("#xled"),v=xlText(XS.r,XS.c);XS.ed={mode,el:e,orig:v};XS.r=XS.ar=XS.r;XS.c=XS.ac=XS.c;
+  if(e.id=="xled"){e.classList.add("on");if(mode=="edit"){e.value=v;e.focus({preventScroll:true});e.setSelectionRange(v.length,v.length)}xlGrow()}xlPaint();return true}
+function xlGrow(){const e=$("#xled");e.style.width="0";e.style.width=Math.max(parseFloat(e.style.minWidth)||0,e.scrollWidth+6)+"px"}
+function xlEnd(commit){const E=XS.ed;if(!E)return;const v=E.el.value;XS.ed=null;const e=$("#xled");e.classList.remove("on");e.value="";
+  if(commit)xlSet([[XS.r,XS.c,v]]);if(xlPend)renderMini();else xlRedraw()}
+function xlMove(dr,dc,ext){if(!XG)return;const cl=(v,n)=>Math.max(0,Math.min(n-1,v));   // Shift = 고른 칸은 그대로 두고 반대쪽 모서리를 옮김 (엑셀처럼)
+  if(ext){XS.ar=cl(XS.ar+dr,XG.nr);XS.ac=cl(XS.ac+dc,XG.nc)}else{XS.r=cl(XS.r+dr,XG.nr);XS.c=cl(XS.c+dc,XG.nc);XS.ar=XS.r;XS.ac=XS.c}
+  xlPaint();const t=ext?xlTd(XS.ar,XS.ac):xlTd(XS.r,XS.c);t&&t.scrollIntoView({block:"nearest",inline:"nearest"});xlKeep()}
+function xlSheet(n){if(XS.ed)xlEnd(true);const P=XS.pos=XS.pos||{};P[xlSh()]=[XS.r,XS.c,XS.ar,XS.ac];ui.xlSheet=n==null?(xlSh()?0:1):n;save();if(P[xlSh()])[XS.r,XS.c,XS.ar,XS.ac]=P[xlSh()];   // 시트마다 고른 칸 기억
+  renderMini();window.scrollTo(0,0);xlKeep()}
+/* 키보드 */
+document.addEventListener("keydown",e=>{if(!isMini())return;const k=e.key,ctl=e.ctrlKey||e.metaKey,E=XS.ed;
+  if(E){if(e.isComposing||e.keyCode==229)return;
+    if(k=="Escape"){e.preventDefault();E.el.value=E.orig;xlEnd(false);return}
+    if(k=="Enter"){e.preventDefault();xlEnd(true);xlMove(e.shiftKey?-1:1,0);return}
+    if(k=="Tab"){e.preventDefault();xlEnd(true);xlMove(0,e.shiftKey?-1:1);return}
+    if(E.mode=="enter"&&/^Arrow/.test(k)){e.preventDefault();xlEnd(true);xlMove(k=="ArrowUp"?-1:k=="ArrowDown"?1:0,k=="ArrowLeft"?-1:k=="ArrowRight"?1:0);return}
+    return}
+  if(e.target&&e.target.id=="xlfx")return;
+  if(k=="Escape"){e.preventDefault();xlSheet();return}
+  if(/^Arrow/.test(k)){e.preventDefault();xlMove(k=="ArrowUp"?-1:k=="ArrowDown"?1:0,k=="ArrowLeft"?-1:k=="ArrowRight"?1:0,e.shiftKey);return}
+  if(k=="Enter"){e.preventDefault();xlMove(e.shiftKey?-1:1,0);return}
+  if(k=="Tab"){e.preventDefault();xlMove(0,e.shiftKey?-1:1);return}
+  if(k=="F2"){e.preventDefault();xlEdit("edit");return}
+  if(k=="Delete"||k=="Backspace"){e.preventDefault();const R=xlRect(),ch=[];for(let r=R.r0;r<=R.r1;r++)for(let c=R.c0;c<=R.c1;c++)ch.push([r,c,""]);xlSet(ch);
+    if(k=="Backspace"&&R.r0==R.r1&&R.c0==R.c1)xlEdit("enter");return}
+  if(ctl&&(k=="z"||k=="Z")){e.preventDefault();xlUndo(e.shiftKey);return}
+  if(ctl&&(k=="y"||k=="Y")){e.preventDefault();xlUndo(true);return}
+  if(ctl&&(k=="a"||k=="A")){e.preventDefault();XS.r=0;XS.c=0;XS.ar=XG.nr-1;XS.ac=XG.nc-1;xlPaint();return}});
+/* 글자를 치면 덮어쓰기 입력 시작 (한글은 조합이 시작될 때) */
+function xlStart(){if(XS.ed)return;const e=$("#xled");if(xlRO(XS.r,XS.c)){if(!e.matches(":focus"))return;setTimeout(()=>{if(!XS.ed)e.value=""},0);return}XS.ed={mode:"enter",el:e,orig:xlText(XS.r,XS.c)};e.classList.add("on");xlPaint()}
+document.addEventListener("compositionstart",e=>{if(isMini()&&e.target.id=="xled")xlStart()});
+document.addEventListener("input",e=>{if(!isMini())return;const t=e.target;
+  if(t.id=="xled"){if(!XS.ed)xlStart();if(XS.ed){xlGrow();const fx=$("#xlfx");fx&&(fx.value=t.value)}else t.value=""}
+  if(t.id=="xlfx"&&XS.ed&&XS.ed.el==t){const td=xlTd(XS.r,XS.c);td&&(td.textContent=t.value)}});
+/* 수식 줄에서 고쳐 쓰기 */
+document.addEventListener("focusin",e=>{if(!isMini()||e.target.id!="xlfx")return;if(XS.ed&&XS.ed.el!=e.target)xlEnd(true);if(!XS.ed&&!xlEdit("edit",e.target))e.target.blur()});
+document.addEventListener("focusout",e=>{if(isMini()&&e.target.id=="xlfx"&&XS.ed&&XS.ed.el==e.target)setTimeout(()=>{if(XS.ed&&XS.ed.el==e.target&&document.activeElement!==e.target)xlEnd(true)},0)});
+/* 마우스: 누르기 = 선택, 끌기 = 여러 칸, 줄 번호·칸 머리 = 줄/칸 전체, 두 번 누르기 = 고쳐 쓰기 */
+function xlCell(t){return t&&t.closest?t.closest("#xl td[data-r]"):null}
+document.addEventListener("mousedown",e=>{if(!isMini()||e.button!==0)return;const t=e.target;if(t.id=="xled"||t.id=="xlfx")return;if(!t.closest||!t.closest("#xl table"))return;
+  e.preventDefault();if(XS.ed)xlEnd(true);const td=xlCell(t);
+  if(td){const r=+td.dataset.r,c=+td.dataset.c;if((e.ctrlKey||e.metaKey)&&td.dataset.xlgo){window.open(location.pathname+"#s"+td.dataset.xlgo,"bl");return}
+    if(e.shiftKey){XS.ar=r;XS.ac=c}else{XS.r=XS.ar=r;XS.c=XS.ac=c}XS.drag="cell"}
+  else if(t.closest("[data-xrow]")){const r=+t.closest("[data-xrow]").dataset.xrow;if(e.shiftKey)XS.ar=r;else XS.r=XS.ar=r;XS.c=0;XS.ac=XG.nc-1;XS.drag="row"}
+  else if(t.closest("[data-xcol]")){const c=+t.closest("[data-xcol]").dataset.xcol;if(e.shiftKey)XS.ac=c;else XS.c=XS.ac=c;XS.r=0;XS.ar=XG.nr-1;XS.drag="col"}
+  else if(t.closest("[data-xall]")){XS.r=0;XS.c=0;XS.ar=XG.nr-1;XS.ac=XG.nc-1}
+  xlPaint();xlKeep()});
+document.addEventListener("mouseover",e=>{if(!isMini()||!XS.drag)return;const t=e.target;
+  if(XS.drag=="cell"){const td=xlCell(t);if(td){XS.ar=+td.dataset.r;XS.ac=+td.dataset.c;xlPaint()}}
+  else if(XS.drag=="row"){const x=t.closest&&t.closest("[data-xrow],td[data-r]");if(x){XS.ar=+(x.dataset.xrow??x.dataset.r);xlPaint()}}
+  else if(XS.drag=="col"){const x=t.closest&&t.closest("[data-xcol],td[data-c]");if(x){XS.ac=+(x.dataset.xcol??x.dataset.c);xlPaint()}}});
+document.addEventListener("mouseup",()=>{if(isMini()&&XS.drag){XS.drag=false;xlPaint();xlKeep()}});
+document.addEventListener("dblclick",e=>{if(!isMini())return;const td=xlCell(e.target);if(!td)return;e.preventDefault();
+  if(td.dataset.xlgo){window.open(location.pathname+"#s"+td.dataset.xlgo,"bl");return}xlEdit("edit")});
+document.addEventListener("click",e=>{if(!isMini())return;const s=e.target.closest&&e.target.closest("[data-xls]");if(s)xlSheet(+s.dataset.xls)});
+/* 복사·잘라내기·붙여넣기: 여러 칸을 탭·줄바꿈 글로 (엑셀과 그대로 오감) */
+function xlTSV(){const R=xlRect(),L=[];for(let r=R.r0;r<=R.r1;r++){const a=[];for(let c=R.c0;c<=R.c1;c++)a.push(xlText(r,c));L.push(a.join("\t"))}return L.join("\r\n")}
+document.addEventListener("copy",e=>{if(!isMini()||XS.ed||(e.target&&e.target.id=="xlfx"))return;e.preventDefault();e.clipboardData.setData("text/plain",xlTSV())});
+document.addEventListener("cut",e=>{if(!isMini()||XS.ed||(e.target&&e.target.id=="xlfx"))return;e.preventDefault();e.clipboardData.setData("text/plain",xlTSV());
+  const R=xlRect(),ch=[];for(let r=R.r0;r<=R.r1;r++)for(let c=R.c0;c<=R.c1;c++)ch.push([r,c,""]);xlSet(ch)});
+document.addEventListener("paste",e=>{if(!isMini()||XS.ed||(e.target&&e.target.id=="xlfx"))return;e.preventDefault();
+  const tx=(e.clipboardData.getData("text/plain")||"").replace(/\r?\n$/,"");if(!tx)return;const rows=tx.split(/\r?\n/).map(l=>l.split("\t")),R=xlRect(),ch=[];
+  rows.forEach((a,i)=>a.forEach((v,j)=>{const r=R.r0+i,c=R.c0+j;if(r<XG.nr&&c<XG.nc)ch.push([r,c,v])}));xlSet(ch);
+  XS.r=R.r0;XS.c=R.c0;XS.ar=Math.min(XG.nr-1,R.r0+rows.length-1);XS.ac=Math.min(XG.nc-1,R.c0+Math.max(...rows.map(a=>a.length))-1);xlPaint()});
+window.addEventListener("focus",()=>{if(isMini())xlKeep()});
 let xlRT=0;window.addEventListener("resize",()=>{if(!isMini())return;clearTimeout(xlRT);xlRT=setTimeout(()=>{if(isMini())renderMini()},150)});
+window.addEventListener("scroll",()=>{if(isMini()&&!XS.ed)xlKeep()},{passive:true});
 
 /* ---------- 오늘 ---------- */
 function spark(d,W=54,H=30){
