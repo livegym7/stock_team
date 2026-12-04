@@ -1,7 +1,7 @@
 # 자동 작업 목록 (웹 '더보기 > 자동 작업 현황'에 표시). Claude가 관리.
 # runner: claude = Claude 예약 작업(토큰 사용) / actions = 깃허브 자동 실행(토큰 0) / build = 웹 데이터 만들 때 함께(토큰 0)
 # model: 예약이 묶인 전용 대화의 모델 (2026-11-10 역할별 배분 — 글쓰기·판단은 Sonnet, 주 1회 종합은 Opus, 스크립트 실행은 Haiku)
-#   Sonnet 데스크 session_0122SASEgvzcy9RLXRVs53fs / Opus 전략 데스크 session_0122SASDV279Yx9jPF6BddAT / Haiku 전용 session_0122SASCA8mmXsLqgWRMNFm9 / Sonnet 리서치 데스크 session_0122SASBt8bkHzv3iiiMfwKu(깊이 모드)
+#   (2026-12-04 대화가 길어져 새 방으로 옮김) Sonnet 데스크 session_0122SASCGqbY36T3isnEwFD2 / Opus 전략 데스크 session_0122SASDBpVo4s1kNfhrYhsG / Sonnet 리서치 데스크 session_0122SASB9Pr5wPKZyMgicGKE(깊이 모드) / Haiku 전용 session_0122SASCA8mmXsLqgWRMNFm9(지금 켜진 예약 없음 — 절약 모드 때 리포트 카드 예약을 다시 켜는 대기 방)
 # check: 실행됐는지 확인하는 방법 (report:파일이름 / bus / naver_pick / alerts / calendar / naver / channels / weekly / live / web / strategy)
 
 [[tasks]]

@@ -23,13 +23,13 @@
 
 1. 모드 값 바꾸기: `python3 tools/depth.py set lean` → 커밋·푸시. 이것만으로 스킬의 '깊이 모드' 절은 모두 건너뛴다(채널 검증·업종 분석가·전문 읽기 포함).
 2. 예약 끄기 (`config/depth.toml` `[triggers] deep_only`):
-   - `trig_01BsPcnmvF54eikQU4tvYAGN` 리포트 카드 깊이 모드 (Sonnet 리서치 데스크 18:40)
-   - `trig_01W6iN2ep5xi6AEJycG1kDo2` 자료실 깊이 읽기 8건 + 업종 노트 (20:15)
-   - `trig_01PfwRLxDoWPMHr6Gy368SdR` 종목 메모 (Opus 20:10)
-   - `trig_01Bf7D4YPuvLFnZqQH84Bdzh` 전략 중간 점검 (Opus 수 21:40)
+   - `trig_01SyTzZhjexQDZtgVmNdWqdY` 리포트 카드 깊이 모드 (Sonnet 리서치 데스크 18:40)
+   - `trig_01ULkuLHg9SUR2JhZbjmUkj5` 자료실 깊이 읽기 8건 + 업종 노트 (20:15)
+   - `trig_013NCFDLkSCtA5xBaYaWQK5E` 종목 메모 (Opus 20:10)
+   - `trig_01EjMSNH8wAxH29g4uzuNWcR` 전략 중간 점검 (Opus 수 21:40)
 3. 예약 다시 켜기 (`lean_only`):
    - `trig_01F4qx3sY6TzX49zg7Ymc8rt` 리포트 카드 (Haiku 18:40)
-   - `trig_01AM1isJndYUigkeEM8tEevv` 자료실 3건 깊이 읽기 (Sonnet 19:13)
+   - `trig_019WGuzpWfSxAzx2WRMV687t` 자료실 3건 깊이 읽기 (Sonnet 19:13)
    - 주의: 이 19:13 예약의 지시문에는 옛 Artifact 게시 단계와 텔레그램 요약이 남아 있다. 스킬 문서가 우선이라 동작에는 영향이 없지만, 켠 뒤 첫 실행을 확인한다.
 4. `config/automation.toml`의 리포트 카드·자료실 두 줄을 절약형 문구로 되돌리고, 종목 메모·전략 중간 점검 두 칸을 지운다.
 5. CLAUDE.md 맨 아래 '분석 깊이 모드' 줄의 "지금: deep"을 "지금: lean"으로 고친다.
@@ -55,7 +55,7 @@
 | 종목 메모 | `tools/stock_memo.py`, `data/stock_memos/코드.json`, `.claude/skills/stock-memo/` |
 | 업종 분석가 글 | `data/strategy/analysts/날짜_업종.md` |
 | 수요일 중간 점검 | `reports/날짜/strategy_mid.md` (웹 '소식 › 정리'에 전략 글로) |
-| 전용 대화 | 리서치 데스크 (Sonnet) `session_0122SASBt8bkHzv3iiiMfwKu` — 리포트 카드·깊이 읽기 |
+| 전용 대화 | 리서치 데스크 (Sonnet) `session_0122SASB9Pr5wPKZyMgicGKE` — 리포트 카드·깊이 읽기 |
 
 ## 지키는 선 (모드와 상관없이)
 
