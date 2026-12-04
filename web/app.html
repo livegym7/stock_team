@@ -1078,7 +1078,7 @@ const stripH1=h=>h.replace(/<h1[^>]*>[\s\S]*?<\/h1>/,"").replace(/^(\s*<div clas
 
 /* ---------- 작은 창 #mini (2026-12-04 사용자 확정) ----------
    회사에서 큰 화면 대신 보는 엑셀 같은 시트. 종목 시트(12월) = 왼쪽부터 보유 종목(A~E) · 오늘 넘음(G~J) · 어제 넘음(L~O), 말은 업무 말로
-   (항목·단가·증감·차액·지표 = 종목·현재가·오늘·손익·R / K1·K2 = 코스피·코스닥 / 신규 = 넘음 / 구분 = 넘은 선 기준·매물·고점, ● = 정식). 메모 시트(11월) = 전부 빈 칸.
+   (항목·단가·증감·차액·지표 = 종목·현재가·오늘·손익·손익률 / K1·K2 = 코스피·코스닥 / 신규 = 넘음 / 구분 = 넘은 선 기준·매물·고점, ● = 정식). 메모 시트(11월) = 전부 빈 칸.
    칸 크기는 고정 — 창을 키우면 빈 칸이 더 보인다. 써 둔 글은 이 브라우저에만 저장(`tr-xl`).
    엑셀식 조작 (2026-12-04 사용자 요청): 한 번 누르면 칸 선택 · 끌기/Shift = 여러 칸 · 줄 번호·칸 머리 = 줄/칸 전체 · 선택한 채 치면 덮어쓰기 · 두 번 누르기·F2·수식 줄 = 고쳐 쓰기 ·
    화살표·Enter·Tab(Shift = 반대) = 칸 이동 · Delete/Backspace = 지우기 · Ctrl+C/X/V = 여러 칸 복사·잘라내기·붙여넣기(엑셀과 오감) · Ctrl+Z/Y = 되돌리기 · Ctrl+A = 전체 ·
@@ -1105,7 +1105,7 @@ function xlData(){const C={},put=(r,c,v,cl,go)=>{if(v!=null&&v!=="")C[r+":"+c]=[
   put(0,0,"일일 현황","l b");put(0,1,String((D.live||{}).at||D.built_at||"").slice(5,16),"l ov");put(0,3,"K1","l");put(0,4,P(k1),c(k1));put(0,6,"K2","l");put(0,7,P(k2),c(k2));
   ["항목","단가","증감","차액","지표"].forEach((t,i)=>put(1,i,t,"h"));
   [sigDayName()=="오늘 넘음"?"오늘 신규":md((D.watch||{}).as_of)+" 신규",md(ydDay())+" 신규"].forEach((t,j)=>[t,"구분","단가","증감"].forEach((x,i)=>put(1,6+j*5+i,x,"h")));
-  ps.forEach((x,i)=>{const r=2+i,tc=todayChg(x.code);put(r,0,esc(x.name),"l",x.code);put(r,1,w(x.price));put(r,2,P(tc),c(tc));put(r,3,N(x.pnl_won),c(x.pnl_won));put(r,4,x.r_multiple==null?"":x.r_multiple.toFixed(2),c(x.r_multiple))});
+  ps.forEach((x,i)=>{const r=2+i,tc=todayChg(x.code);put(r,0,esc(x.name),"l",x.code);put(r,1,w(x.price));put(r,2,P(tc),c(tc));put(r,3,N(x.pnl_won),c(x.pnl_won));const pp=x.avg_price&&x.price?(x.price/x.avg_price-1)*100:null;put(r,4,P(pp),c(pp))});
   const tot=ps.reduce((a,x)=>a+(x.pnl_won||0),0),cost=ps.reduce((a,x)=>a+(x.avg_price||0)*(x.qty||0),0),sr=2+ps.length;
   put(sr,0,"합계","l b");put(sr,3,N(tot)||"0",c(tot)+" b");put(sr,4,P(cost?tot/cost*100:null),c(tot)+" b");
   [S,Y].forEach((L,j)=>L.forEach((r,i)=>{const q=nowPx(r.code),R=2+i,c0=6+j*5;put(R,c0,esc(r.name),"l",r.code);put(R,c0+1,ln(r),"l");put(R,c0+2,w(q.p));put(R,c0+3,P(q.chg),c(q.chg))}));
