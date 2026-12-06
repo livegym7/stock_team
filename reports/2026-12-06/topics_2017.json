@@ -1,0 +1,579 @@
+{
+ "at": "2026-12-06 20:17",
+ "opinion": {
+  "title": "주말 내내 이어진 AI·암호체계 불안 속에 메모리 기판 가격 인상 소식이 보유 종목에 직결됩니다",
+  "lines": [
+   "핵심: 채널 요약 기준, 삼성전자가 DDR5 패키지 기판 가격을 15% 안팎 올리기로 기판 업체와 합의했다고 전해졌습니다.",
+   "내 종목: 심텍은 기판 가격 인상 수혜 가능성이 있고, SK하이닉스는 HBM·낸드 소식이 엇갈립니다.",
+   "반대 근거: 엔비디아 증권 집단소송이 확산되고 TrendForce의 AI 서버 증가율 하향도 월요일 시초가 부담입니다."
+  ],
+  "delta": "12시 이후 기판 가격 인상, 엔비디아 집단소송, PQC 교체 사이클 논의가 새로 들어왔습니다. 시장 숫자는 금요일(12-04) 종가 기준입니다."
+ },
+ "topics": [
+  {
+   "name": "AI 수요 둔화 vs 확대 논쟁",
+   "stance": "엇갈림",
+   "scope": "메인 스트림 · AI 인프라",
+   "mine": true,
+   "one": "서버 출하 증가율은 낮아지지만 데이터센터 용량과 자금 조달은 여전히 늘고 있습니다.",
+   "pro": [
+    "TrendForce는 2027년 AI 서버 출하 증가율을 36%에서 약 30%로, 2028년은 10%대로 낮췄습니다 (TNBfolio, 규제 영향).",
+    "미국 CCC 이하 정크본드 수익률이 약 18%까지 올라 위험자산 자금 조달 부담이 커졌습니다 (TNBfolio).",
+    "엔비디아 상대 증권사기 집단소송이 최소 4건이고 더 늘어날 전망입니다 (TNBfolio, 샌프란시스코 연방법원)."
+   ],
+   "con": [
+    "미국 데이터센터 용량은 이미 착공분만으로 2028년 115GW까지 늘 전망입니다 (bornlupin).",
+    "코어위브 43억 달러 GPU 담보 대출에 100억 달러 이상 주문이 몰렸고 투자적격 등급을 받았습니다 (nje2e, bornlupin).",
+    "AWS는 데이터센터 구축 기간을 30개월에서 12개월로 줄였고 머스크는 콜로서스 2가 한 달 안에 두 배가 된다고 말했습니다 (bornlupin).",
+    "SemiAnalysis는 TSMC가 3분기 파운드리 매출 증가분의 81%를 가져갔다고 봅니다 (bornlupin)."
+   ],
+   "so": "메모리·기판 보유 종목은 증가율 둔화 우려와 절대 수요 확대 신호를 함께 보고, 월요일 갭은 손절가 거리만 점검합니다.",
+   "new": true,
+   "items": [
+    {
+     "t": "18:33",
+     "tone": "pos",
+     "text": "머스크, 콜로서스 2 한 달 내 용량 두 배 언급",
+     "src": "bornlupin",
+     "new": true,
+     "url": "https://t.me/bornlupin/21451",
+     "via": "채널"
+    },
+    {
+     "t": "18:24",
+     "tone": "pos",
+     "text": "골드만삭스, TSMC 매수 재확인·대만 반도체 7선 제시",
+     "src": "bornlupin",
+     "new": true,
+     "url": "https://ctee.com.tw/news/20261206700424-430201",
+     "via": "기사"
+    },
+    {
+     "t": "18:12",
+     "tone": "pos",
+     "text": "AWS, 데이터센터 구축 기간 30개월 → 12개월 단축",
+     "src": "bornlupin",
+     "new": true,
+     "url": "https://datacenterdynamics.com/en/news/aws-reduces-data-center-development-timeline-to-12-months?utm",
+     "via": "기사"
+    },
+    {
+     "t": "17:50",
+     "tone": "neg",
+     "text": "엔비디아 증권사기 집단소송 확산, 최소 4건 계류",
+     "src": "TNBfolio",
+     "new": true,
+     "url": "https://t.me/TNBfolio/72257",
+     "via": "채널"
+    },
+    {
+     "t": "11:52",
+     "tone": "neg",
+     "text": "미국 CCC 이하 정크본드 수익률 약 18%로 급등",
+     "src": "TNBfolio",
+     "new": false,
+     "url": "https://t.me/TNBfolio/72256",
+     "via": "채널"
+    },
+    {
+     "t": "11:47",
+     "tone": "neg",
+     "text": "TrendForce, 2027년 AI 서버 출하 증가율 36% → 30% 하향",
+     "src": "TNBfolio",
+     "new": false,
+     "url": "https://t.me/TNBfolio/72255",
+     "via": "채널"
+    },
+    {
+     "t": "11:26",
+     "tone": "pos",
+     "text": "코어위브 GPU 담보 대출 43억 달러, 주문 100억 달러 이상",
+     "src": "nje2e",
+     "new": false,
+     "url": "https://kr.investing.com/news/company-news/article-2200581",
+     "via": "기사"
+    },
+    {
+     "t": "10:59",
+     "tone": "pos",
+     "text": "코어위브 CFO, 투자적격 대출로 AI 인프라 확장 지속 강조",
+     "src": "bornlupin",
+     "new": false,
+     "url": "https://t.me/bornlupin/21444",
+     "via": "채널"
+    },
+    {
+     "t": "10:47",
+     "tone": "pos",
+     "text": "미국 데이터센터 용량 2026년 65GW → 2028년 115GW 전망",
+     "src": "bornlupin",
+     "new": false,
+     "url": "https://t.me/bornlupin/21443",
+     "via": "채널"
+    },
+    {
+     "t": "10:07",
+     "tone": "pos",
+     "text": "SemiAnalysis, TSMC 3분기 파운드리 매출 증가분 81% 차지",
+     "src": "bornlupin",
+     "new": false,
+     "url": "https://t.me/bornlupin/21440",
+     "via": "채널"
+    }
+   ],
+   "report_link": "관련 리포트 — 메리츠 양승수의 대만 EMC·Kinsus 11월 매출 사상 최대 코멘트입니다."
+  },
+  {
+   "name": "메모리 기판·HBM",
+   "stance": "엇갈림",
+   "scope": "메인 스트림 · AI 인프라",
+   "mine": true,
+   "one": "기판 가격 인상은 호재지만 차량용 칩 메모리 병목과 HBM 수율 논란이 엇갈립니다.",
+   "pro": [
+    "삼성전자가 DDR5 패키지 기판 가격을 15% 안팎 올리기로 기판 업체와 합의했습니다 (nje2e 17:47, 업계 보도).",
+    "대신증권 박강호는 티엘비 4분기 영업이익 245억 원, 2027년 사상 최고 실적을 전망합니다 (개인 의견, 목표가 63,000원 상향)."
+   ],
+   "con": [
+    "테슬라가 메모리 대역폭 한계로 차량용 칩 AI4.5를 폐기했다고 보도됐습니다 (로이터 인용, nje2e).",
+    "한 업체 대표는 중국발 HBM 수율 기사를 사실무근이라며 반박했습니다 (nje2e, 개인 의견)."
+   ],
+   "so": "보유 중인 심텍은 기판 가격 인상이 직접 관련됩니다. SK하이닉스는 낸드·HBM 뉴스가 엇갈려 관찰합니다.",
+   "new": true,
+   "items": [
+    {
+     "t": "17:47",
+     "tone": "pos",
+     "text": "삼성전자, 서버·PC용 DDR5 기판 가격 15% 안팎 인상 합의",
+     "src": "nje2e",
+     "new": true,
+     "url": "https://n.news.naver.com/mnews/article/030/0003493731",
+     "via": "기사"
+    },
+    {
+     "t": "17:21",
+     "tone": "neu",
+     "text": "HBM3 수율 중국발 기사에 업체 대표 사실무근 반박",
+     "src": "nje2e",
+     "new": true,
+     "url": "https://t.me/nje2e/46251",
+     "via": "채널"
+    },
+    {
+     "t": "16:23",
+     "tone": "neg",
+     "text": "테슬라, 메모리 병목에 차량용 칩 AI4.5 폐기",
+     "src": "nje2e",
+     "new": true,
+     "url": "https://t.me/nje2e/46250",
+     "via": "채널"
+    },
+    {
+     "t": "16:05",
+     "tone": "pos",
+     "text": "에스피지, 미국 빅테크 3곳에 휴머노이드 액추에이터 샘플 공급",
+     "src": "corevalue",
+     "new": true,
+     "url": "https://share.google/Emjf7OTXZreRUAmDS",
+     "via": "기사"
+    }
+   ],
+   "report_link": "관련 리포트 — 대신증권 티엘비 목표가 60,000 → 63,000원 상향입니다."
+  },
+  {
+   "name": "양자내성암호(PQC) 논란·비트코인",
+   "stance": "부정",
+   "scope": "관심 주제",
+   "mine": false,
+   "one": "공포는 공동성명으로 진정 국면이지만 정부·빅테크의 PQC 전환 요구는 교체 수요 논의로 번졌습니다.",
+   "pro": [
+    "미국은 연방기관에 키 설정 2030년, 전자서명 2031년까지 PQC 전환을 요구했습니다 (bornlupin).",
+    "8개 빅테크가 PQC 도입 가속 지지 공동성명을 냈고 마이크로소프트도 전환 필요성을 강조했습니다 (bornlupin).",
+    "AI 구축에서 AI 방어로 관심이 옮겨 Y2K급 하드웨어 교체 사이클이 올 수 있다는 해석이 있습니다 (bornlupin, 개인 의견).",
+    "기요사키가 AI 해킹 우려로 암호화폐를 전량 매도했다고 전해졌습니다 (bornlupin, 개인 행동)."
+   ],
+   "con": [
+    "오픈AI·앤트로픽은 NIST PQC 표준에 영향이 없고 즉각 위협도 아니라고 밝혔습니다 (nje2e, corevalue).",
+    "one_going 운영자는 AI가 아니라 양자컴퓨터가 위협이고 이르면 2030년이라고 정리합니다 (개인 의견).",
+    "비트코인 주봉 RSI 과매도로 반등이 언제든 나올 수 있다는 시각도 있습니다 (one_going, 개인 의견)."
+   ],
+   "so": "보유 종목 직접 영향은 없고, 메모리·보안 업종의 교체 수요 논의는 관찰 재료로만 봅니다.",
+   "new": true,
+   "items": [
+    {
+     "t": "20:00",
+     "tone": "pos",
+     "text": "AI 시대의 Y2K, 메모리 반도체에 새 성장 기회 논의",
+     "src": "bornlupin",
+     "new": true,
+     "url": "https://x.com/DrNHJ/status/2129530785833357753?a=GMAteSgKKjky9KUWGiQ&s=20",
+     "via": "기사"
+    },
+    {
+     "t": "18:07",
+     "tone": "neu",
+     "text": "AI 구축에서 AI 방어로, Y2K급 하드웨어 교체 사이클 전망",
+     "src": "bornlupin",
+     "new": true,
+     "url": "https://x.com/DrNHJ/status/2129498486236393889?a=yw2wb5XF77xdP4bKonk&s=20",
+     "via": "기사"
+    },
+    {
+     "t": "16:02",
+     "tone": "neu",
+     "text": "PQC 논란 ⑥: 카더라가 부른 패닉, 공동성명으로 진화",
+     "src": "corevalue",
+     "new": true,
+     "url": "https://t.me/corevalue/47941",
+     "via": "채널"
+    },
+    {
+     "t": "13:08",
+     "tone": "neu",
+     "text": "오픈AI·앤트로픽, 암호화 취약점 인정하되 즉각 위협 없다",
+     "src": "corevalue",
+     "new": true,
+     "url": "https://aitimes.com/news/articleView.html?idxno=218146",
+     "via": "기사"
+    },
+    {
+     "t": "12:50",
+     "tone": "neu",
+     "text": "마이크로소프트 임원, 양자내성암호 전환 필요성 강조",
+     "src": "bornlupin",
+     "new": true,
+     "url": "https://x.com/judsonalthoff/status/2129406124482843085?a=Wns2I-0hka2KN0YunFQ&s=20",
+     "via": "기사"
+    },
+    {
+     "t": "12:12",
+     "tone": "neu",
+     "text": "비트코인 주봉 RSI 과매도 진입, 반등 가능성도 열려 있다는 시각",
+     "src": "one_going",
+     "new": false,
+     "url": "https://t.me/one_going/4652",
+     "via": "채널"
+    },
+    {
+     "t": "11:41",
+     "tone": "neg",
+     "text": "기요사키, AI 해킹 우려에 암호화폐 100% 매도",
+     "src": "bornlupin",
+     "new": false,
+     "url": "https://t.me/bornlupin/21445",
+     "via": "채널"
+    },
+    {
+     "t": "09:48",
+     "tone": "neu",
+     "text": "오픈AI·앤트로픽, 암호체계 취약점 공동성명 — 즉각 위협 아님",
+     "src": "nje2e",
+     "new": false,
+     "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+     "via": "기사"
+    },
+    {
+     "t": "23:37",
+     "tone": "pos",
+     "text": "바이낸스, 양자내성 대비 1,000만 달러 프로그램 출범",
+     "src": "TNBfolio",
+     "new": false,
+     "url": "https://t.me/TNBfolio/72254",
+     "via": "채널"
+    },
+    {
+     "t": "22:55",
+     "tone": "neg",
+     "text": "MI6 국장, AI의 암호체계·핵심 인프라 공격 가속 경고",
+     "src": "TNBfolio",
+     "new": false,
+     "url": "https://t.me/TNBfolio/72253",
+     "via": "채널"
+    }
+   ]
+  },
+  {
+   "name": "시장 전망·시각",
+   "stance": "엇갈림",
+   "scope": "시장 전체",
+   "mine": true,
+   "one": "전망은 AI 수익화 우려가 시장을 좌우한다는 쪽과 변동성이 곧 가라앉는다는 쪽으로 갈립니다.",
+   "pro": [
+    "골드만삭스는 시장이 고용보다 오픈AI 수익화 우려에 반응하는 AI 트레이딩 국면이라고 봅니다 (FastStockNews 전달, 개인 의견).",
+    "골드만삭스는 AI 인프라 ROI 우려를 인정하면서도 2028년 이후 수요 가시성이 높은 대만 반도체를 선호합니다 (bornlupin 전달, 개인 의견).",
+    "one_going 운영자는 비트코인 과매도 구간에서 반등이 언제든 나올 수 있다고 봅니다 (단기, 개인 의견).",
+    "shmstory는 돌발 악재 뒤 등판 대기 중인 2라운드 호재가 있다고 정리합니다 (방송 요약, 개인 의견)."
+   ],
+   "con": [
+    "골드만삭스는 주식 약세가 사실상 연준 대신 긴축 효과를 내고 있다고 분석합니다 (FastStockNews 전달).",
+    "CCC 등급 채권 수익률 급등은 자금 조달 부담 신호로 읽힙니다 (TNBfolio)."
+   ],
+   "so": "견해만으로 스트림을 바꾸지 않고, 월요일 외국인 수급과 FOMC(9일) 전 포지션만 점검합니다.",
+   "new": true,
+   "items": [
+    {
+     "t": "13:37",
+     "tone": "neg",
+     "text": "코스피 고가 대비 종가 하락률 상위 11일 중 8일이 올해 3월 이후",
+     "src": "corevalue",
+     "new": true,
+     "url": "https://t.me/corevalue/47940",
+     "via": "채널"
+    },
+    {
+     "t": "12:11",
+     "tone": "neu",
+     "text": "골드만삭스, 모든 자산이 하나의 AI 트레이딩으로 움직인다 (개인 의견)",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://t.me/FastStockNews/128996",
+     "via": "채널"
+    },
+    {
+     "t": "06:24",
+     "tone": "neu",
+     "text": "증시 전망대: 오픈AI·비트코인·외국인 수급, 2라운드 호재 대기 (개인 의견)",
+     "src": "shmstory",
+     "new": false,
+     "url": "https://t.me/shmstory/9302",
+     "via": "채널"
+    }
+   ]
+  },
+  {
+   "name": "업종 리포트 코멘트",
+   "stance": "중립",
+   "scope": "관심 주제",
+   "mine": false,
+   "one": "조선은 LNG선 수주 지속, 은행은 방어적 매력, 2차전지는 실적 양극화로 요약됩니다.",
+   "pro": [
+    "다올투자증권은 한국 조선사의 LNG선 수주 릴레이와 아르헨티나 FLNG 재개를 근거로 듭니다.",
+    "하나증권은 증안펀드 우려가 과도하고 은행주의 방어적 매력이 지속된다고 봅니다.",
+    "에이피알 목표가 50만 원을 유지하고 글로벌 외형 성장을 근거로 듭니다 (IBK투자증권)."
+   ],
+   "con": [
+    "SK증권은 IMO 탄소세 도입이 유보됐지만 규제 방향은 유지됐다고 봅니다.",
+    "하나증권은 ESS 비중에 따라 2차전지 기업 간 실적 양극화가 뚜렷하다고 봅니다.",
+    "메리츠는 대외 불확실성으로 조선에서 보수적 대응을 권고합니다."
+   ],
+   "so": "내 목록에 해당 종목 없음 — 관찰만 합니다.",
+   "new": true,
+   "items": [
+    {
+     "t": "17:38",
+     "tone": "neu",
+     "text": "은행 증안펀드 우려 과도, 방어 매력 지속 (하나)",
+     "src": "butler_works",
+     "new": true,
+     "url": "https://t.me/butler_works/34542",
+     "via": "채널"
+    },
+    {
+     "t": "17:37",
+     "tone": "neu",
+     "text": "2차전지 ESS 비중에 따른 실적 양극화 (하나)",
+     "src": "butler_works",
+     "new": true,
+     "url": "https://t.me/butler_works/34541",
+     "via": "채널"
+    },
+    {
+     "t": "17:35",
+     "tone": "neu",
+     "text": "IMO MEPC 85, 벌칙 유보·방향 유지 (SK증권)",
+     "src": "butler_works",
+     "new": true,
+     "url": "https://t.me/butler_works/34539",
+     "via": "채널"
+    },
+    {
+     "t": "17:33",
+     "tone": "neu",
+     "text": "2027 중국 동정광 공급 부족, 전기동 수입 회복 (하나)",
+     "src": "butler_works",
+     "new": true,
+     "url": "https://t.me/butler_works/34538",
+     "via": "채널"
+    },
+    {
+     "t": "13:35",
+     "tone": "neu",
+     "text": "미디어 업종 숨고르기, 중장기 상승 추세 유지 (대신)",
+     "src": "butler_works",
+     "new": true,
+     "url": "https://t.me/butler_works/34537",
+     "via": "채널"
+    },
+    {
+     "t": "13:34",
+     "tone": "pos",
+     "text": "한국 LNG선 수주 러쉬, 아르헨티나 FLNG 재개 (다올)",
+     "src": "butler_works",
+     "new": true,
+     "url": "https://t.me/butler_works/34536",
+     "via": "채널"
+    },
+    {
+     "t": "09:34",
+     "tone": "neu",
+     "text": "조선 아직은 대응전략을 고수 — HD한국조선해양·피팅주 (메리츠)",
+     "src": "butler_works",
+     "new": false,
+     "url": "https://t.me/butler_works/34534",
+     "via": "채널"
+    },
+    {
+     "t": "09:16",
+     "tone": "pos",
+     "text": "에이피알 목표가 500,000원 유지 (IBK)",
+     "src": "butler_works",
+     "new": false,
+     "url": "https://t.me/butler_works/34533",
+     "via": "채널"
+    }
+   ]
+  }
+ ],
+ "reports": {
+  "counts": {
+   "total": 12,
+   "up": 3,
+   "down": 1,
+   "new": 2,
+   "keep": 3
+  },
+  "one": "오늘 리포트는 12건이고 상향 3건, 하향 1건입니다. 저녁에 티엘비 상향이 추가됐습니다.",
+  "mine": "내 보유 종목 관련 목표가 변경 리포트는 없습니다.",
+  "note": "주말이라 새 리포트가 적고 상향은 삼성증권 AIDC 관련에 몰렸습니다.",
+  "new": true,
+  "sectors": [
+   {
+    "dir": "up",
+    "name": "반도체 기판·소부장",
+    "n": 1,
+    "text": "티엘비 60,000 → 63,000원 (대신증권)",
+    "new": true
+   },
+   {
+    "dir": "up",
+    "name": "IT서비스·AI 데이터센터",
+    "n": 2,
+    "text": "삼성에스디에스 +20% · LG씨엔에스 +14% (삼성증권)",
+    "new": false
+   },
+   {
+    "dir": "down",
+    "name": "미용의료기기",
+    "n": 1,
+    "text": "한스바이오메드 45,000 → 27,000원 (상상인증권)",
+    "new": false
+   },
+   {
+    "dir": "note",
+    "name": "전기전자·IT부품",
+    "n": 2,
+    "text": "대만 EMC·Kinsus 11월 매출 사상 최대 (메리츠)",
+    "new": false
+   }
+  ],
+  "picks": [
+   {
+    "dir": "up",
+    "name": "티엘비",
+    "broker": "대신증권",
+    "t": "13:53",
+    "change": "60,000 → 63,000",
+    "why": "4분기 영업이익 245억 원과 서버향 메모리 ASP 상승, 소캠2 매출 확대를 근거로 듭니다.",
+    "url": "",
+    "new": true
+   },
+   {
+    "dir": "up",
+    "name": "삼성에스디에스",
+    "broker": "삼성증권",
+    "t": "16:55",
+    "change": "250,000 → 300,000",
+    "why": "구미 AIDC와 삼성그룹 AI 리셀링 확대로 성장 가시성이 높아졌다는 근거입니다.",
+    "url": "",
+    "new": false
+   },
+   {
+    "dir": "up",
+    "name": "LG씨엔에스",
+    "broker": "삼성증권",
+    "t": "17:04",
+    "change": "→ 103,000 (+14.4%)",
+    "why": "클라우드 MSP와 AI 데이터센터 DBO가 성장을 이끈다는 근거입니다.",
+    "url": "",
+    "new": false
+   },
+   {
+    "dir": "down",
+    "name": "한스바이오메드",
+    "broker": "상상인증권",
+    "t": "17:52",
+    "change": "45,000 → 27,000",
+    "why": "셀르디엠 매출 정체와 일회성 비용, 업종 멀티플 하락을 반영한 하향입니다.",
+    "url": "",
+    "new": false
+   },
+   {
+    "dir": "note",
+    "name": "에이피알",
+    "broker": "IBK투자증권",
+    "t": "09:16",
+    "change": "500,000 유지",
+    "why": "미국·유럽 외형 성장과 닥터멜락신 인수·의료기기 진출로 재평가를 기대한다는 근거입니다.",
+    "url": "",
+    "new": false
+   },
+   {
+    "dir": "note",
+    "name": "EMC·Kinsus(대만)",
+    "broker": "메리츠",
+    "t": "13:11",
+    "change": "11월 매출 +226% · +55% YoY",
+    "why": "AI용 고부가 CCL·ABF 기판 수요 지속을 보여 주는 대만 동종 업체 월매출입니다.",
+    "url": "",
+    "new": false
+   }
+  ]
+ },
+ "others": [
+  {
+   "group": "기업",
+   "items": [
+    {
+     "t": "22:55",
+     "tone": "neg",
+     "text": "MI6 국장, AI 위험 경고(어제 22:55 보도)",
+     "new": false
+    },
+    {
+     "t": "17:22",
+     "tone": "neg",
+     "text": "공소청 직원용 사이트 해킹 속보",
+     "new": true
+    },
+    {
+     "t": "19:33",
+     "tone": "pos",
+     "text": "노무라, 2027~28년 우주 AI 데이터센터 부품 발주 본격화 전망",
+     "new": true
+    }
+   ]
+  }
+ ],
+ "views": [
+  {
+   "channel": "bornlupin",
+   "id": 0,
+   "who": "골드만삭스 (bornlupin 전달)",
+   "topic": "반도체",
+   "stance": "긍정",
+   "view": "AI 인프라 ROI 우려가 커졌지만 2028년 이후 수요 가시성이 높은 대만 반도체를 선호하고 TSMC 매수를 재확인한다는 시각입니다.",
+   "reason": "AI 서버 공급망 선도 지위",
+   "horizon": "중기"
+  }
+ ],
+ "sources": "텔레그램 채널 요약(2차 자료) · 시세 네이버·Yahoo(비공식) 금요일(12-04) 종가 · 견해는 개인 의견 · 판단은 본인"
+}
