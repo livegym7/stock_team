@@ -2951,12 +2951,12 @@ const NQP=[];function nqPush(q){if(q&&q.price&&q.at&&!NQP.some(x=>x.at==q.at))NQ
 function nqSpark(d){nqPush((D.night||{}).nq);if(!d||!d.c)return d;const last=String(d.last_kst||"").replace("/","-"),add=NQP.filter(x=>x.at.slice(5,16)>last).sort((a,b)=>a.at<b.at?-1:1).map(x=>x.p);return add.length?{...d,c:[...d.c,...add]}:d}
 function pollNight(){
   if(!/^https?:/.test(location.protocol)||document.hidden)return;
-  const hot=route()=="stock"&&ui.kt=="hot"&&!ui.sc;
+  const hot=isMini()||route()=="stock"&&ui.kt=="hot"&&!ui.sc;   // 작은 창의 주도 업종도 1분마다 (2026-12-07)
   fetch("api/quote?night=1"+(hot?"&hot=1":""),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
     if(j.night&&(j.night.nq||j.night.ewy))D.night={...(D.night||{}),...j.night};
     nqPush(j.night&&j.night.nq);
     if(j.hot&&j.hot.items&&j.hot.items.length)D.hotLive=j.hot;
-    if(busy())return;if(hot&&j.hot||route()=="flow"&&(ui.ft||"macro")=="macro")liveRender();else $("#tape").innerHTML=navIndex()}).catch(()=>{})}
+    if(busy())return;if(hot&&j.hot||isMini()||route()=="flow"&&(ui.ft||"macro")=="macro")liveRender();else $("#tape").innerHTML=navIndex()}).catch(()=>{})}
 function navIndex(){const M=((D.live||{}).markets||[]).length?(D.live.markets):((D.pulse||{}).markets||[]),g=k=>M.find(x=>x.market==k)||{},P=((D.pulse||{}).markets||[]).find(x=>x.market=="KOSPI")||{};
   const one=(k,n)=>{const m=g(k);return m.price?`<a href="#flow" data-ft="macro" class="nvi"><span>${n}</span><b class="num">${m.price.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</b><b class="num ${cls(m.change_pct)}">${pc(m.change_pct,2)}</b></a>`:""};
   const f=g("KOSPI").foreign_eok??P.foreign_eok,at=String((D.live||{}).at||"").slice(11,16);
@@ -3391,7 +3391,8 @@ window.addEventListener("scroll",()=>{if(!HOVER)return;hidePop()},{passive:true}
 let LIST_CODES=[];
 function quoteCodes(){const s=new Set(((D.risk||{}).positions||[]).map(p=>p.code));((D.watch_pool||{}).themes||[]).forEach(th=>(th.stocks||[]).forEach(x=>s.add(x.code)));((D.tf_core||{}).items||[]).forEach(x=>s.add(x.code));((D.watch||{}).crossed||[]).forEach(x=>s.add(x.code));if(ui.sc)s.add(ui.sc);   // 오늘 핵심 후보도 1분 시세 (2026-11-16)
   if(route()=="stock"&&!ui.sc&&(!ui.kt||ui.kt=="list"))LIST_CODES.forEach(c=>s.add(c));
-  if(route()=="stock"&&ui.kt=="etf")((D.etfb||{}).items||[]).forEach(x=>s.add(x.code));
+  if(isMini()||route()=="stock"&&ui.kt=="etf")((D.etfb||{}).items||[]).forEach(x=>s.add(x.code));
+  if(isMini())((((D.live||{}).vtop||{}).items)||((D.vtop||{}).items)||[]).slice(0,20).forEach(x=>s.add(x.code));   // 작은 창 둘째 묶음: ETF·거래대금 상위 20 (2026-12-07)
   if(route()=="home")((((D.live||{}).vtop||{}).items)||((D.vtop||{}).items)||[]).slice(0,20).forEach(x=>s.add(x.code));   // '오늘'의 거래대금 상위 20: 등락을 1분 시세로 (2026-12-01)
   if(route()=="stock"&&ui.kt=="setup")((D.tf_core||{}).items||[]).forEach(x=>s.add(x.code));
   if(route()=="stock"&&ui.kt=="setup")(((D.watch||{}).running)||[]).forEach(r=>{if((r.rs||0)>=70)s.add(r.code)});   // 매매 보드의 쉬는 구간 없는 종목 (2026-11-25)
@@ -3424,7 +3425,7 @@ let QLAST=0;function pollQuotes(force){
   const k=kstNow(),hm=k.getUTCHours()*100+k.getUTCMinutes(),wd=k.getUTCDay();
   if(!force&&(wd==0||wd==6||hm<800||hm>2005))return;   // 08:00~20:05 (2026-12-04 사용자 지적): 넥스트레이드 프리마켓(08:00~08:50)·애프터마켓(15:30~20:00)에도 보유 종목 시세가 움직여서 — 전에는 15:45에 멈췄음
   const ifl=!isMini()&&hm>=855&&hm<=1545&&(route()=="home"||(route()=="flow"&&ui.ft=="flows"));   // 장중 수급 흐름을 보고 있으면 1분 값도 함께 (2026-12-02)
-  const top=!isMini()&&((route()=="stock"&&ui.kt=="vtop")||route()=="home");   // 거래대금 탭이나 '오늘'(거래대금 상위 20)을 보고 있으면 순위도 함께 (2026-11-13 · 12-01)
+  const top=isMini()||(route()=="stock"&&ui.kt=="vtop")||route()=="home";   // 작은 창도 거래대금 상위 20 (2026-12-07)   // 거래대금 탭이나 '오늘'(거래대금 상위 20)을 보고 있으면 순위도 함께 (2026-11-13 · 12-01)
   fetch("api/quote?flows=1&world=1"+(top?"&top=1":"")+(ifl?"&iflow=1":"")+"&codes="+quoteCodes().join(","),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.iflow&&j.iflow.markets)D.iflowLive=j.iflow;if(j&&j.futp&&j.futp.t&&!IFP.some(q=>q.date==j.futp.date&&q.t==j.futp.t))IFP.push(j.futp);if(j&&j.top&&j.top.length)D.vtopLive={made_at:j.at,items:j.top};if(j&&j.world)applyWorld(j.world);if(j&&j.markets&&j.markets.length){applyQuote(j);if(!busy())liveRender()}}).catch(()=>{});
 }
 /* 1분 시세가 들어올 때 다시 그리기 (2026-11-16): 소식(정리·채널 원문)은 가격이 없어 띠만 바꾸고 화면은 그대로,
@@ -3596,8 +3597,10 @@ window.addEventListener("scroll",()=>{const b=document.getElementById("totop");i
 window.addEventListener("hashchange",()=>{if(!(route()=="strategy"&&ui.st=="companies")&&ui.cq){ui.cq="";save()}render();window.scrollTo(0,0)});   // 기업 검색어는 기업 탭을 떠나면 지움
 if(!(route()=="strategy"&&ui.st=="companies"))ui.cq="";
 render();
-function pollHighs(first){if(!first&&(document.hidden||busy()))return;try{fetch("highs_live.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const nw=!D.highsLive||D.highsLive.made_at!=j.made_at||JSON.stringify(D.highsLive).length!=JSON.stringify(j).length;D.highsLive=j;if(first)render();else if(nw&&(route()=="home"||(route()=="stock"&&ui.kt=="highs")))liveRender()}).catch(()=>{})}catch(e){}}
-pollHighs(true);setInterval(()=>{const k=kstNow(),hm=k.getUTCHours()*100+k.getUTCMinutes(),wd=k.getUTCDay();if(wd>0&&wd<6&&hm>=900&&hm<=1600)pollHighs()},300000);   // 신고가 장중 파일 5분마다 다시 받기 (2026-11-16, 파일은 깃허브가 20분마다 만듦)
+function pollHighs(first){if(!first&&(document.hidden||busy()))return;try{fetch("highs_live.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const nw=!D.highsLive||D.highsLive.made_at!=j.made_at||JSON.stringify(D.highsLive).length!=JSON.stringify(j).length;D.highsLive=j;if(first)render();else if(nw&&(isMini()||route()=="home"||(route()=="stock"&&ui.kt=="highs")))liveRender()}).catch(()=>{})}catch(e){}}
+pollHighs(true);setInterval(()=>{const k=kstNow(),hm=k.getUTCHours()*100+k.getUTCMinutes(),wd=k.getUTCDay();if(wd>0&&wd<6&&hm>=900&&hm<=1600){pollHighs();pollThemes()}},300000);
+/* 급등 테마는 장중 알림이 20분마다 live.json에 싣는다 — 화면을 연 뒤에도 5분마다 다시 받아 테마만 새것으로 (2026-12-07, 작은 창·주목 탭) */
+function pollThemes(){if(document.hidden)return;try{fetch("live.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const t=j&&j.hot_themes,o=(D.live||{}).hot_themes;if(!t||!(t.themes||[]).length||(o&&String(o.at||"")>=String(t.at||"")))return;D.live=D.live||{};D.live.hot_themes=t;if(!busy()&&(isMini()||(route()=="stock"&&ui.kt=="hot")))liveRender()}).catch(()=>{})}catch(e){}}   // 신고가 장중 파일 5분마다 다시 받기 (2026-11-16, 파일은 깃허브가 20분마다 만듦)
 try{fetch("live.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){applyLive(j);render()}}).catch(()=>{}).finally(()=>{pollQuotes(true);setInterval(pollQuotes,60000);pollNight();setInterval(pollNight,60000)})}catch(e){}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){pollQuotes();pollNight()}});
 window.addEventListener("focus",()=>{if(Date.now()-QLAST>50000){pollQuotes();pollNight()}});   // 다른 창 뒤에 있다가 앞으로 오면 1분을 기다리지 않고 바로 (2026-12-04)
