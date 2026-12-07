@@ -1055,10 +1055,234 @@ def run_leader(years=10, with_delisted=True, limit=None):
             row["by_group"] = dict(Counter(t["group"] for t in ts).most_common(12))
             row["recent"] = [{k: t[k] for k in ("date", "stock", "group", "gain", "tv_eok", "r", "how")} for t in ts[-15:]]
         out["variants"].append(row)
+    (CACHE / f"leader_sig{_sfx(years)}.json").write_text(json.dumps(A, ensure_ascii=False))          # 다음 날 매도 시험(--leader-exit) 재료
     out["seconds"] = round(time.time() - t0)
     (DATA / "backtest" / f"long_leader{_sfx(years)}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     return {"period": out["period"], "variants": [{"name": v["name"], "n": v["signals"], **{k: v["per_signal"].get(k) for k in ("win_rate", "avg_r", "profit_factor", "max_dd_r")},
                                                    "cagr": v["account"].get("cagr_pct"), "mdd": v["account"].get("max_dd_pct")} for v in out["variants"]], "seconds": out["seconds"]}
+
+
+def _yahoo_bars(code, market, interval):
+    """야후 장중 봉(60m = 약 3년, 5m = 60일) → {날짜: [(시각, 시, 고, 저, 종)]}. 하루 한 번 캐시."""
+    sfx = {"KOSPI": ".KS", "KOSDAQ": ".KQ"}.get(market)
+    if not sfx:
+        return {}
+    rng = {"60m": "730d", "5m": "60d"}[interval]
+    path = CACHE / f"yahoo_{interval}" / f"{code}.json"
+    today = datetime.now(KST).strftime("%Y%m%d")
+    if path.exists():
+        d = json.loads(path.read_text())
+        if d.get("day") == today:
+            return d["bars"]
+    bars = defaultdict(list)
+    try:
+        raw = json.loads(http_get(f"https://query1.finance.yahoo.com/v8/finance/chart/{code}{sfx}", {"interval": interval, "range": rng},
+                                  headers={"User-Agent": "Mozilla/5.0"}))
+        r = raw["chart"]["result"][0]
+        q = r["indicators"]["quote"][0]
+        for k, t in enumerate(r.get("timestamp") or []):
+            dt = datetime.fromtimestamp(t, KST)
+            o, h, l, c = q["open"][k], q["high"][k], q["low"][k], q["close"][k]
+            if None in (o, h, l, c) or not (q["volume"][k] or 0):
+                continue
+            bars[dt.strftime("%Y%m%d")].append((dt.strftime("%H%M"), o, h, l, c))
+    except Exception:
+        return {}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"day": today, "bars": bars}))
+    return bars
+
+
+def _sell_next_day(entry, day, bars, tp=None, sl=None, until="close", gap=None, trail=None, optimistic=False):
+    """종가 진입 → 다음 날 안에 정리. day = 다음 날 일봉(네이버), bars = 그날 장중 봉(시각 순, 없으면 일봉 하나로 대신).
+    tp/sl = 익절/손절 %, until = '1000'·'1100'(그 시각 봉이 끝날 때 가격에 매도) 또는 'close'(종가), gap = 시가가 이 % 아래면 시가에 매도,
+    trail = 그날 고점에서 이 %만큼 밀리면 매도(5분봉용). 한 봉 안에서 손절·익절이 다 닿으면 손절로 본다(optimistic=True면 익절)."""
+    o = day["open"]
+    stop = entry * (1 - sl / 100) if sl else None
+    tgt = entry * (1 + tp / 100) if tp else None
+    if gap is not None and o <= entry * (1 + gap / 100):
+        return o, "시가(약하게 열림)"
+    if stop and o <= stop:
+        return o, "시가 손절"
+    if tgt and o >= tgt:
+        return o, "시가 익절"
+    peak = o
+    use = [b for b in bars if until == "close" or b[0] < until]
+    for _, bo, bh, bl, bc in use:
+        hs = stop and bl <= stop
+        ht = tgt and bh >= tgt
+        tr = trail and bl <= peak * (1 - trail / 100)
+        if hs and ht:
+            return (tgt, "익절") if optimistic else (stop, "손절")
+        if hs:
+            return stop, "손절"
+        if tr and not ht:
+            return max(bl, peak * (1 - trail / 100)), "고점 대비 밀림"
+        if ht:
+            return tgt, "익절"
+        peak = max(peak, bh)
+    if until == "close" or not use:
+        return day["close"], "종가"
+    return use[-1][4], f"{until[:2]}시"
+
+
+def run_leader_exit(years=10):
+    """대장주 종가 매수 → 다음 날 정리 규칙 비교 (2026-12-07 사용자 요청, 비교 자료 · 부록 전략 후보 — 매매 규칙을 바꾸지 않는다).
+    매수 = run_leader의 대장주(거래대금 상위 20 ∩ 상승률 상위 20 · 동반 상승 업종 중 중앙값 1위 · 거래대금 우선) 중
+    기본: 상한가(+29.5%↑) 제외 + 종가가 그날 범위 위쪽 25% 안. 매도 = 다음 날 안에 끝냄(시가 / 익절·손절 / 시각 / 약하게 열리면 시가 / 고점 대비 밀림).
+    ① 60분봉(야후, 약 3년) — 손절·익절 순서를 1시간 단위로 가림 ② 10년 일봉 — 순서 모름(손절 먼저로 계산) ③ 5분봉(60일) — 고점 대비 밀림 점검.
+    비용 왕복 0.23% 반영(슬리피지는 따로 −0.2%p 줄도 표시)."""
+    import statistics as stt
+    t0 = time.time()
+    sf = CACHE / f"leader_sig{_sfx(years)}.json"
+    if not sf.exists():
+        run_leader(years)
+    sig = json.loads(sf.read_text())
+    cost = B.rules()["cost"]
+    mk = {s["code"]: s["market"] for s in load_universe()["stocks"]}
+    lim = lambda t: t["gain"] < 29.5  # noqa: E731
+    SETS = {"기본(상한가 제외 + 종가가 고가 근처)": lambda t: lim(t) and t["clv"] >= 0.75,
+            "참고: 상한가 포함 + 종가가 고가 근처": lambda t: t["clv"] >= 0.75,
+            "참고: 조건 없음(대장주 전부)": lambda t: True}
+    daily = {}
+    for c in {t["code"] for t in sig}:
+        rows = fetch(c, years)
+        daily[c] = (rows, {r["date"]: i for i, r in enumerate(rows)})
+
+    def nxt(t):
+        rows, ix = daily[t["code"]]
+        i = ix.get(t["date"])
+        return (rows[i]["close"], rows[i + 1]) if i is not None and i + 1 < len(rows) else (None, None)
+
+    RULES = [("A 다음 날 시가 매도", {"until": "open"})]
+    for u in ("1000", "1100", "close"):
+        RULES.append((f"C {u[:2] + '시' if u != 'close' else '종가'} 매도(익절·손절 없음)", {"until": u}))
+    for tp in (3, 5, 7):
+        for sl in (2, 3, 4):
+            for u in ("1000", "1100", "close"):
+                nm = f"B 익절 +{tp}% · 손절 −{sl}% · 못 닿으면 {u[:2] + '시' if u != 'close' else '종가'}"
+                RULES.append((nm, {"tp": tp, "sl": sl, "until": u}))
+                RULES.append(("D " + nm[2:] + " · 시가 −2% 아래면 시가", {"tp": tp, "sl": sl, "until": u, "gap": -2}))
+
+    def run_rule(ts, kw, bars_of, optimistic=False):
+        out = []
+        for t in ts:
+            entry, day = nxt(t)
+            if not day:
+                continue
+            bars = bars_of(t, day)
+            if bars is None:
+                continue
+            if kw.get("until") == "open":
+                px, how = day["open"], "시가"
+            else:
+                px, how = _sell_next_day(entry, day, bars, optimistic=optimistic, **kw)
+            out.append({"date": t["date"], "ret": (px / entry - 1) * 100 - cost * 100, "how": how, "high": (day["high"] / entry - 1) * 100})
+        return out
+
+    def summ(rs, years_span):
+        if not rs:
+            return {"n": 0}
+        x = [r["ret"] for r in rs]
+        eq, peak, mdd = 1.0, 1.0, 0.0
+        for v in x:
+            eq *= 1 + v / 100; peak = max(peak, eq); mdd = min(mdd, eq / peak - 1)
+        wins = [v for v in x if v > 0]
+        loss = [v for v in x if v <= 0]
+        hi = stt.mean(r["high"] for r in rs)
+        by_y = defaultdict(list)
+        for r in rs:
+            by_y[r["date"][:4]].append(r["ret"])
+        return {"n": len(x), "avg_pct": round(stt.mean(x), 2), "median_pct": round(stt.median(x), 2), "win_rate": round(len(wins) / len(x) * 100, 1),
+                "avg_win": round(stt.mean(wins), 2) if wins else 0, "avg_loss": round(stt.mean(loss), 2) if loss else 0,
+                "avg_with_slip_0_2": round(stt.mean(x) - 0.2, 2), "capture_of_high_pct": round(stt.mean(x) / hi * 100, 1) if hi > 0 else None,
+                "all_in_total_pct": round((eq - 1) * 100, 1), "all_in_cagr_pct": round((eq ** (1 / max(0.5, years_span)) - 1) * 100, 1), "all_in_mdd_pct": round(mdd * 100, 1),
+                "how": dict(Counter(r["how"] for r in rs)), "by_year_avg": {y: [len(v), round(stt.mean(v), 2)] for y, v in sorted(by_y.items())}}
+
+    out = {"made_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "define": run_leader_exit.__doc__.strip(),
+           "limits": ["매수는 신호일 네이버 종가(실제 15:20~15:30 체결값과 다름)", "야후 장중 봉은 상장폐지 종목이 없음(생존 편향) · 봉 값은 그날 네이버 종가에 맞춰 비율 보정",
+                      "한 봉 안의 순서는 모름 → 손절·익절이 다 닿으면 손절(보수적) · 10년 일봉은 하루가 한 봉", "all_in = 부록 계좌 전액으로 매번 한 종목(하루 1건) 복리",
+                      "규칙을 많이 비교했으므로 1등 숫자는 실제보다 좋게 나온다 — 주변 숫자도 고르게 좋은지 볼 것"]}
+    # ① 60분봉
+    print("60분봉 받는 중", flush=True)
+    h60 = {}
+    first60 = None
+    for c in sorted({t["code"] for t in sig if t["date"] >= "20231201"}):
+        h60[c] = _yahoo_bars(c, mk.get(c), "60m")
+        time.sleep(0.05)
+        if h60[c]:
+            d0 = min(h60[c])
+            first60 = d0 if first60 is None or d0 < first60 else first60
+
+    def bars60(t, day):
+        b = h60.get(t["code"], {}).get(day["date"])
+        if not b:
+            return None
+        k = day["close"] / b[-1][4] if b[-1][4] else 1
+        return [(hh, o * k, h * k, l * k, c * k) for hh, o, h, l, c in sorted(b)]
+    span60 = None
+    out["hourly"] = {"from": first60, "sets": {}}
+    for sn, sf_ in SETS.items():
+        ts = [t for t in sig if sf_(t) and first60 and t["date"] >= first60]
+        rows = {}
+        # 다음 날 고가가 나온 시각
+        when = Counter()
+        for t in ts:
+            entry, day = nxt(t)
+            b = bars60(t, day) if day else None
+            if b:
+                when[max(b, key=lambda z: z[2])[0][:2] + "시"] += 1
+        res = []
+        for nm, kw in RULES:
+            rs = run_rule(ts, kw, bars60)
+            if span60 is None and rs:
+                span60 = (datetime.strptime(rs[-1]["date"], "%Y%m%d") - datetime.strptime(rs[0]["date"], "%Y%m%d")).days / 365
+            res.append({"rule": nm, **summ(rs, span60 or 1)})
+        res.sort(key=lambda r: -(r.get("avg_pct") or -99))
+        out["hourly"]["sets"][sn] = {"signals": len(ts), "high_hour": dict(sorted(when.items())), "rules": res}
+    # ② 10년 일봉 (하루 = 한 봉, 시각 매도 불가 → 종가만)
+    dayrules = [(nm, kw) for nm, kw in RULES if kw.get("until") in ("open", "close")]
+    out["daily_10y"] = {}
+    for sn, sf_ in SETS.items():
+        ts = [t for t in sig if sf_(t)]
+        span = 10
+        split = sorted(t["date"] for t in ts)[len(ts) // 2] if ts else ""
+        res = []
+        for nm, kw in dayrules:
+            rs = run_rule(ts, kw, lambda t, day: [("0900", day["open"], day["high"], day["low"], day["close"])])
+            ro = run_rule(ts, kw, lambda t, day: [("0900", day["open"], day["high"], day["low"], day["close"])], optimistic=True)
+            sm = summ(rs, span)
+            sm["optimistic_avg_pct"] = summ(ro, span).get("avg_pct")
+            sm["first_half_avg"] = round(stt.mean([r["ret"] for r in rs if r["date"] < split]), 2) if rs else None
+            sm["second_half_avg"] = round(stt.mean([r["ret"] for r in rs if r["date"] >= split]), 2) if rs else None
+            res.append({"rule": nm, **sm})
+        res.sort(key=lambda r: -(r.get("avg_pct") or -99))
+        out["daily_10y"][sn] = {"signals": len(ts), "split": split, "rules": res}
+    # ③ 5분봉 (최근 60일)
+    print("5분봉 받는 중", flush=True)
+    recent = [t for t in sig if t["date"] >= (datetime.now(KST) - timedelta(days=88)).strftime("%Y%m%d")]
+    m5 = {c: _yahoo_bars(c, mk.get(c), "5m") for c in {t["code"] for t in recent}}
+
+    def bars5(t, day):
+        b = m5.get(t["code"], {}).get(day["date"])
+        if not b:
+            return None
+        k = day["close"] / b[-1][4] if b[-1][4] else 1
+        return [(hh, o * k, h * k, l * k, c * k) for hh, o, h, l, c in sorted(b)]
+    R5 = [("A 다음 날 시가 매도", {"until": "open"}), ("C 종가 매도", {"until": "close"}), ("C 10시 매도", {"until": "1000"})]
+    for tr in (2, 3, 4):
+        R5.append((f"E 고점 대비 −{tr}% 밀리면 매도 · 손절 −3% · 아니면 종가", {"trail": tr, "sl": 3, "until": "close"}))
+    for tp, sl in ((3, 2), (3, 3), (5, 3), (5, 4), (7, 4)):
+        R5.append((f"B 익절 +{tp}% · 손절 −{sl}% · 못 닿으면 종가", {"tp": tp, "sl": sl, "until": "close"}))
+    out["min5_60d"] = {}
+    for sn, sf_ in list(SETS.items())[:2]:
+        ts = [t for t in recent if sf_(t)]
+        res = [{"rule": nm, **summ(run_rule(ts, kw, bars5), 0.25)} for nm, kw in R5]
+        out["min5_60d"][sn] = {"signals": len(ts), "rules": res}
+    out["seconds"] = round(time.time() - t0)
+    (DATA / "backtest" / f"long_leader_exit{_sfx(years)}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    top = lambda L: [{k: r.get(k) for k in ("rule", "n", "avg_pct", "median_pct", "win_rate", "all_in_mdd_pct")} for r in L[:6]]  # noqa: E731
+    return {"hourly_main": top(out["hourly"]["sets"][list(SETS)[0]]["rules"]), "daily_main": top(out["daily_10y"][list(SETS)[0]]["rules"]), "seconds": out["seconds"]}
 
 
 if __name__ == "__main__":
@@ -1076,7 +1300,8 @@ if __name__ == "__main__":
     ap.add_argument("--ext", action="store_true", help="끝물 급등 가려내기: 돌파 신호를 이미 올라온 폭으로 나눠 비교 → data/backtest/long_ext.json")
     ap.add_argument("--vol", action="store_true", help="돌파 거래량 문턱 비교(1.5/1.2/1.0/없음 · 대형주 완화 · 포켓피봇 추가)")
     ap.add_argument("--leader", action="store_true", help="업종 대장주 종가 매수(거래대금·상승률 상위 20 교집합) 비교 → data/backtest/long_leader.json")
+    ap.add_argument("--leader-exit", action="store_true", help="대장주 종가 매수 → 다음 날 정리 규칙 비교(60분봉·10년 일봉·5분봉) → data/backtest/long_leader_exit.json")
     ap.add_argument("--zone", action="store_true", help="기준가 돌파와 매물대 돌파 비교 → data/backtest/long_zone.json")
     a = ap.parse_args()
-    res = run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
+    res = run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
     print(json.dumps(res, ensure_ascii=False, indent=1))
