@@ -942,7 +942,9 @@ def run_leader(years=10, with_delisted=True, limit=None):
                 "gain": round((r["close"] / rows[i - 1]["close"] - 1) * 100, 1), "tv_eok": round(r["close"] * r["volume"] / 1e8),
                 "cap_eok": round(cap(c, i)) if cap(c, i) else None, "clv": round((r["close"] - r["low"]) / rng, 2) if rng else 1.0,
                 "align": bool(m120 and r["close"] > m20 > m60 > m120), "market_ok": bench_ok.get(d),
-                "next_open": round((rows[i + 1]["open"] / r["close"] - 1) * 100, 2) if i + 1 < len(rows) else None, **(extra or {})}
+                "next_open": round((rows[i + 1]["open"] / r["close"] - 1) * 100, 2) if i + 1 < len(rows) else None,
+                "next_high": round((rows[i + 1]["high"] / r["close"] - 1) * 100, 2) if i + 1 < len(rows) else None,
+                **{f"f{k}": round((rows[i + k]["close"] / r["close"] - 1) * 100, 2) for k in (1, 2, 3) if i + k < len(rows)}, **(extra or {})}
 
     rnd = random.Random(7)
     A, Bst, C, Dr, E = [], [], [], [], []
@@ -1008,6 +1010,13 @@ def run_leader(years=10, with_delisted=True, limit=None):
             o["second_half"] = {k: B.stats([t for t in cl if t["date"] >= split]).get(k) for k in ("n", "win_rate", "avg_r", "profit_factor")}
             no = [t["next_open"] for t in cl if t["next_open"] is not None]
             o["next_open_avg_pct"] = round(stt.mean(no), 2) if no else None
+            fw = {}                                                       # 산 날 종가 대비 1·2·3일 뒤 종가 등락(%) — 손절·익절과 상관없이 그냥 들고 있었다면
+            for k, key in (("시가(다음 날)", "next_open"), ("고가(다음 날)", "next_high"), ("1일 뒤", "f1"), ("2일 뒤", "f2"), ("3일 뒤", "f3")):
+                xs = [t[key] for t in cl if t.get(key) is not None]
+                if xs:
+                    fw[k] = {"avg": round(stt.mean(xs), 2), "median": round(stt.median(xs), 2), "up_pct": round(sum(1 for x in xs if x > 0) / len(xs) * 100, 1),
+                             "le_m5_pct": round(sum(1 for x in xs if x <= -5) / len(xs) * 100, 1), "ge_p5_pct": round(sum(1 for x in xs if x >= 5) / len(xs) * 100, 1)}
+            o["forward"] = fw
             o["stop_first_day_pct"] = round(sum(1 for t in cl if t["how"] == "손절" and t["days"] == 1) / len(cl) * 100, 1)
         return o
 
