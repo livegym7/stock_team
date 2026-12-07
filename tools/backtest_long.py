@@ -1285,6 +1285,242 @@ def run_leader_exit(years=10):
     return {"hourly_main": top(out["hourly"]["sets"][list(SETS)[0]]["rules"]), "daily_main": top(out["daily_10y"][list(SETS)[0]]["rules"]), "seconds": out["seconds"]}
 
 
+def _flow_P(code, adj_rows, shares_now, days):
+    """종목의 날짜별 수급 오실레이터 위치 P (flow_osc.py와 같은 식: (외국인+기관 순매수 ÷ 상장주식수) 6일−22일 평균 → 3일 평활 → 최근 60개 중 위치).
+    과거 순매수 수량은 그때 기준(수정 전)이라 '수정 종가 ÷ 그때 종가'로 지금 주식 수 기준에 맞춘다(액면분할 보정, 유상증자는 못 맞춤)."""
+    import flow_osc as FO
+    path = CACHE / "flows_long" / f"{code}.json"
+    today = datetime.now(KST).strftime("%Y%m%d")
+    rows = None
+    if path.exists():
+        d = json.loads(path.read_text())
+        if d.get("day", "") >= (datetime.now(KST) - timedelta(days=5)).strftime("%Y%m%d") and d.get("days", 0) >= days:
+            rows = d["rows"]
+    if rows is None:
+        rows = sorted(FO.fetch_trend(code, days), key=lambda r: r["d"])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"day": today, "days": days, "rows": rows}))
+    adj = {r["date"]: r["close"] for r in adj_rows}
+    ratio, dates = [], []
+    for r in rows:
+        a = adj.get(r["d"])
+        if not a or not r["c"] or not shares_now:
+            continue
+        ratio.append((r["f"] + r["i"]) * (r["c"] / a) / shares_now)
+        dates.append(r["d"])
+    sm = FO._sma
+    raw = [None if x is None or y is None else x - y for x, y in zip(sm(ratio, FO.SHORT), sm(ratio, FO.LONG))]
+    osc = sm(raw, FO.SMOOTH)
+    P = {}
+    hist = []
+    for d, x in zip(dates, osc):
+        if x is None:
+            continue
+        hist.append(x)
+        w = hist[-FO.WINDOW:]
+        if len(w) >= FO.WINDOW:
+            P[d] = round(sum(1 for y in w if y <= x) / len(w) * 100, 1)
+    return P
+
+
+def run_flow(years=10, flow_years=5):
+    """수급 오실레이터 '빈집 진입 · 찬집 익절' 검증 (2026-12-07 사용자 요청, 비교 자료 — flow_osc는 표시만, 매매 규칙을 바꾸지 않는다).
+    빈집 = P ≤ 10 (최근 60개 중 가장 비어 있는 쪽), 찬집 = P ≥ 90. 대상 = 지금 시총 2천억↑ 개별 종목(상장폐지 종목은 수급 자료가 없어 빠짐 → 생존 편향).
+    ① 사건 분석: P 구간별로 그 뒤 5·10·20·60일 수익률을 '같은 날 전체 대상 평균' 대비 초과 수익으로 비교(추세 위/아래 나눠서)
+    ② 단독 전략: 상승 추세(종가 > 20 > 60 > 120일선)에서 빈집에 들어온 날 종가 매수 → 찬집이면 매도(손절 −8%, 최대 60일) vs 같은 추세의 아무 날 매수
+    ③ 지금 돌파 규칙(10년 계산의 돌파 신호 중 수급 자료가 있는 기간): 산 날 P별 성적 + 3R 뒤 나머지를 찬집에서 파는 것과 지금(20일선) 비교.
+    비용 왕복 0.23%."""
+    import statistics as stt
+    t0 = time.time()
+    R = B.rules()
+    cost = R["cost"]
+    uni = [s for s in load_universe()["stocks"] if not B.is_etf(s["name"]) and s.get("market") in ("KOSPI", "KOSDAQ") and s["market_cap_eok"] >= S.RULES["min_mcap_eok"]]
+    days_need = int(250 * flow_years) + 120
+    print(f"대상 {len(uni)}종목 · 수급 {days_need}일씩 받는 중", flush=True)
+
+    def one(s):
+        rows = fetch(s["code"], years)
+        if len(rows) < 300:
+            return None
+        sh = s["market_cap_eok"] * 1e8 / rows[-1]["close"]
+        try:
+            P = _flow_P(s["code"], rows, sh, days_need)
+        except Exception:
+            return None
+        return s, rows, P
+    with ThreadPoolExecutor(6) as ex:
+        data = [x for x in ex.map(one, uni) if x and x[2]]
+    print(f"수급 계산 {len(data)}종목 · {round(time.time() - t0)}초", flush=True)
+    H = (5, 10, 20, 60)
+    # 같은 날 전체 평균 (초과 수익의 기준)
+    fsum = defaultdict(lambda: [0.0] * len(H)); fcnt = defaultdict(lambda: [0] * len(H))
+    per = []
+    for s, rows, P in data:
+        c = [r["close"] for r in rows]
+        for i in range(120, len(rows)):
+            d = rows[i]["date"]
+            if d not in P:
+                continue
+            fw = [(c[i + h] / c[i] - 1) * 100 if i + h < len(rows) else None for h in H]
+            for k, x in enumerate(fw):
+                if x is not None:
+                    fsum[d][k] += x; fcnt[d][k] += 1
+            m20, m60, m120 = sum(c[i - 19:i + 1]) / 20, sum(c[i - 59:i + 1]) / 60, sum(c[i - 119:i + 1]) / 120
+            prevP = P.get(rows[i - 1]["date"])
+            per.append((d, P[d], prevP, c[i] > m20 > m60 > m120, c[i] < m60, fw))
+    base = {d: [fsum[d][k] / fcnt[d][k] if fcnt[d][k] else None for k in range(len(H))] for d in fsum}
+
+    def bucket(p):
+        return "빈집 0~10" if p <= 10 else "10~30" if p <= 30 else "30~70" if p <= 70 else "70~90" if p < 90 else "찬집 90~100"
+
+    def ev(items):
+        out = {}
+        for k, h in enumerate(H):
+            xs = [it[5][k] - base[it[0]][k] for it in items if it[5][k] is not None and base[it[0]][k] is not None]
+            raw = [it[5][k] for it in items if it[5][k] is not None]
+            if xs:
+                out[f"{h}일"] = {"n": len(xs), "excess_avg": round(stt.mean(xs), 2), "excess_median": round(stt.median(xs), 2),
+                                "raw_avg": round(stt.mean(raw), 2), "beat_pct": round(sum(1 for x in xs if x > 0) / len(xs) * 100, 1)}
+        return out
+    out = {"made_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "define": run_flow.__doc__.strip(), "universe": len(data),
+           "period": [min(x[0] for x in per), max(x[0] for x in per)] if per else None,
+           "limits": ["지금 시총 2천억↑ 상장 종목만(상장폐지·작아진 종목 없음 → 생존 편향)", "과거 순매수 수량은 액면분할만 보정(유상증자·감자는 못 맞춤)",
+                      "순매수는 네이버 투자자별 매매동향(장 마감 확정치, 비공식) · 신호일 종가 진입", "사건 분석의 날들은 서로 겹쳐(연속된 날) 건수만큼 독립적이지 않음"],
+           "event": {}}
+    for nm, f in (("전체", lambda it: True), ("상승 추세(종가>20>60>120일선)", lambda it: it[3]), ("하락 쪽(종가<60일선)", lambda it: it[4])):
+        g = defaultdict(list)
+        for it in per:
+            if f(it):
+                g[bucket(it[1])].append(it)
+        out["event"][nm] = {b: ev(g[b]) for b in ("빈집 0~10", "10~30", "30~70", "70~90", "찬집 90~100") if g[b]}
+        # 처음 들어온 날만 (어제는 밖, 오늘 안)
+        out["event"][nm]["빈집에 처음 들어온 날"] = ev([it for it in per if f(it) and it[1] <= 10 and (it[2] or 100) > 10])
+        out["event"][nm]["찬집에 처음 들어온 날"] = ev([it for it in per if f(it) and it[1] >= 90 and (it[2] or 0) < 90])
+
+    # ② 단독 전략
+    def strat(entry_ok, exit_rule, max_days=60):
+        trades = []
+        for s, rows, P in data:
+            c = [r["close"] for r in rows]
+            busy = -1
+            for i in range(120, len(rows) - 1):
+                d = rows[i]["date"]
+                if i <= busy or d not in P:
+                    continue
+                m20, m60, m120 = sum(c[i - 19:i + 1]) / 20, sum(c[i - 59:i + 1]) / 60, sum(c[i - 119:i + 1]) / 120
+                if not (c[i] > m20 > m60 > m120) or not entry_ok(P[d], P.get(rows[i - 1]["date"]), s["code"], d):
+                    continue
+                e = c[i]; stop = e * (1 - R["one_r"]); px = None
+                for j in range(i + 1, min(len(rows), i + 1 + max_days)):
+                    r = rows[j]
+                    if r["low"] <= stop:
+                        px, how = min(r["open"], stop), "손절"; break
+                    if exit_rule(P.get(r["date"]), c, j):
+                        px, how = r["close"], "찬집" if exit_rule.__name__ == "full" else "규칙"; break
+                if px is None:
+                    if j >= len(rows) - 1 and j - i < max_days:
+                        break                                        # 아직 끝나지 않은 거래는 뺌
+                    px, how = rows[j]["close"], f"{max_days}일"
+                ret = (px / e - 1) * 100 - cost * 100
+                trades.append({"date": d, "ret": ret, "r": ret / (R["one_r"] * 100), "days": j - i, "how": how})
+                busy = j
+        return trades
+
+    def tstat(ts):
+        if not ts:
+            return {"n": 0}
+        x = [t["ret"] for t in ts]
+        rr = [t["r"] for t in ts]
+        split = sorted(t["date"] for t in ts)[len(ts) // 2]
+        return {"n": len(ts), "avg_pct": round(stt.mean(x), 2), "median_pct": round(stt.median(x), 2), "win_rate": round(sum(1 for v in x if v > 0) / len(x) * 100, 1),
+                "avg_r": round(stt.mean(rr), 2), "avg_days": round(stt.mean(t["days"] for t in ts), 1), "pct_per_day": round(stt.mean(x) / max(1, stt.mean(t["days"] for t in ts)), 3),
+                "how": dict(Counter(t["how"] for t in ts)),
+                "first_half_avg": round(stt.mean([t["ret"] for t in ts if t["date"] < split]), 2), "second_half_avg": round(stt.mean([t["ret"] for t in ts if t["date"] >= split]), 2)}
+    import random
+    rnd = random.Random(11)
+
+    def full(p, c, j):
+        return p is not None and p >= 90
+    def ma20(p, c, j):
+        return c[j] < sum(c[j - 19:j + 1]) / 20
+    def full80(p, c, j):
+        return p is not None and p >= 80
+    hold20 = lambda p, c, j: False  # noqa: E731
+    first_empty = lambda p, q, code, d: p <= 10 and (q or 100) > 10  # noqa: E731
+    any_day = lambda p, q, code, d: rnd.random() < 0.08  # noqa: E731
+    full80.__name__ = "full"
+    out["standalone"] = {
+        "빈집 진입 → 찬집(P≥90) 매도": tstat(strat(first_empty, full)),
+        "빈집 진입 → P≥80 매도": tstat(strat(first_empty, full80)),
+        "빈집 진입 → 20일선 이탈 매도": tstat(strat(first_empty, ma20)),
+        "빈집 진입 → 20일 보유": tstat(strat(first_empty, hold20, 20)),
+        "비교: 아무 날(8% 무작위) 진입 → 찬집 매도": tstat(strat(any_day, full)),
+        "비교: 아무 날 진입 → 20일선 이탈 매도": tstat(strat(any_day, ma20)),
+        "비교: 찬집에 처음 들어온 날 진입 → 20일선 이탈 매도": tstat(strat(lambda p, q, code, d: p >= 90 and (q or 0) < 90, ma20)),
+    }
+    print(f"단독 전략 끝 · {round(time.time() - t0)}초", flush=True)
+
+    # ③ 지금 돌파 규칙과 섞기
+    cf = CACHE / f"long_cand_port{_sfx(years)}.json"
+    if cf.exists():
+        cand = json.loads(cf.read_text())["cand"]
+    else:
+        cand, _, _ = run(years, None, True, portfolio=True)
+        cf.write_text(json.dumps({"cand": cand}, ensure_ascii=False))
+    Pof = {s["code"]: (P, rows) for s, rows, P in data}
+    brk = [t for t in cand if t["kind"] == "돌파" and t["code"] in Pof and t["date"] in Pof[t["code"]][0]]
+
+    def sim_exit(rows, i, mode):
+        e = rows[i]["close"]; unit = e * R["one_r"]; stop = e - unit; tgt = e + R["take_r"] * unit
+        c = [r["close"] for r in rows]
+        P = mode[1]
+        took, real, left = False, 0.0, 1.0
+        fee = lambda frac, px: frac * px * cost / unit  # noqa: E731
+        for j in range(i + 1, len(rows)):
+            r = rows[j]
+            if r["low"] <= stop:
+                px = min(r["open"], stop)
+                return real + left * (px - e) / unit - fee(left, px), j - i
+            if not took and r["high"] >= tgt:
+                px = max(r["open"], tgt)
+                real += R["take_pct"] * (px - e) / unit - fee(R["take_pct"], px); left -= R["take_pct"]; took, stop = True, e
+            p = P.get(r["date"])
+            hot = p is not None and p >= 90
+            if mode[0] == "찬집 전량(이익 중)" and hot and c[j] > e:
+                return real + left * (c[j] - e) / unit - fee(left, c[j]), j - i
+            if took and j >= 20:
+                below = c[j] < sum(c[j - 19:j + 1]) / 20
+                if (mode[0] == "지금 규칙" and below) or (mode[0] == "3R 뒤 찬집 또는 20일선" and (below or hot)) or (mode[0] == "찬집 전량(이익 중)" and below):
+                    return real + left * (c[j] - e) / unit - fee(left, c[j]), j - i
+        return None, None
+    res3 = {"signals": len(brk), "by_entry_P": {}, "exit_modes": {}}
+    g = defaultdict(list)
+    for t in brk:
+        if t["exit"]:
+            g[bucket(Pof[t["code"]][0][t["date"]])].append(t)
+    for b in ("빈집 0~10", "10~30", "30~70", "70~90", "찬집 90~100"):
+        if g[b]:
+            res3["by_entry_P"][b] = {k: B.stats([{**t, "took": bool(t["be"]), "days": 0} for t in g[b]]).get(k) for k in ("n", "win_rate", "avg_r", "profit_factor")}
+    for mode in ("지금 규칙", "3R 뒤 찬집 또는 20일선", "찬집 전량(이익 중)"):
+        rs = []
+        for t in brk:
+            P, rows = Pof[t["code"]]
+            i = next((k for k, r in enumerate(rows) if r["date"] == t["date"]), None)
+            if i is None:
+                continue
+            r, dd = sim_exit(rows, i, (mode, P))
+            if r is not None:
+                rs.append((r, dd))
+        if rs:
+            x = [a for a, _ in rs]
+            res3["exit_modes"][mode] = {"n": len(x), "avg_r": round(stt.mean(x), 2), "win_rate": round(sum(1 for a in x if a > 0) / len(x) * 100, 1),
+                                        "big_win_ge3r_pct": round(sum(1 for a in x if a >= 3) / len(x) * 100, 1), "avg_days": round(stt.mean(d for _, d in rs), 1)}
+    out["breakout"] = res3
+    out["seconds"] = round(time.time() - t0)
+    (DATA / "backtest" / "long_flow.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"universe": out["universe"], "period": out["period"], "standalone": out["standalone"], "breakout": res3, "seconds": out["seconds"]}
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="긴 기간 백테스트 (상장폐지 종목 포함 · 그날 시총) — 비교 자료")
     ap.add_argument("--years", type=float, default=5)
@@ -1301,7 +1537,8 @@ if __name__ == "__main__":
     ap.add_argument("--vol", action="store_true", help="돌파 거래량 문턱 비교(1.5/1.2/1.0/없음 · 대형주 완화 · 포켓피봇 추가)")
     ap.add_argument("--leader", action="store_true", help="업종 대장주 종가 매수(거래대금·상승률 상위 20 교집합) 비교 → data/backtest/long_leader.json")
     ap.add_argument("--leader-exit", action="store_true", help="대장주 종가 매수 → 다음 날 정리 규칙 비교(60분봉·10년 일봉·5분봉) → data/backtest/long_leader_exit.json")
+    ap.add_argument("--flow", action="store_true", help="수급 오실레이터 빈집 진입·찬집 익절 검증 → data/backtest/long_flow.json")
     ap.add_argument("--zone", action="store_true", help="기준가 돌파와 매물대 돌파 비교 → data/backtest/long_zone.json")
     a = ap.parse_args()
-    res = run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
+    res = run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
     print(json.dumps(res, ensure_ascii=False, indent=1))
