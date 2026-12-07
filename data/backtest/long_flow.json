@@ -1,0 +1,825 @@
+{
+ "made_at": "2026-12-07 13:13",
+ "define": "수급 오실레이터 '빈집 진입 · 찬집 익절' 검증 (2026-12-07 사용자 요청, 비교 자료 — flow_osc는 표시만, 매매 규칙을 바꾸지 않는다).\n빈집 = P ≤ 10 (최근 60개 중 가장 비어 있는 쪽), 찬집 = P ≥ 90. 대상 = 지금 시총 2천억↑ 개별 종목(상장폐지 종목은 수급 자료가 없어 빠짐 → 생존 편향).\n① 사건 분석: P 구간별로 그 뒤 5·10·20·60일 수익률을 '같은 날 전체 대상 평균' 대비 초과 수익으로 비교(추세 위/아래 나눠서)\n② 단독 전략: 상승 추세(종가 > 20 > 60 > 120일선)에서 빈집에 들어온 날 종가 매수 → 찬집이면 매도(손절 −8%, 최대 60일) vs 같은 추세의 아무 날 매수\n③ 지금 돌파 규칙(10년 계산의 돌파 신호 중 수급 자료가 있는 기간): 산 날 P별 성적 + 3R 뒤 나머지를 찬집에서 파는 것과 지금(20일선) 비교.\n비용 왕복 0.23%.",
+ "universe": 775,
+ "period": [
+  "20210830",
+  "20261204"
+ ],
+ "limits": [
+  "지금 시총 2천억↑ 상장 종목만(상장폐지·작아진 종목 없음 → 생존 편향)",
+  "과거 순매수 수량은 액면분할만 보정(유상증자·감자는 못 맞춤)",
+  "순매수는 네이버 투자자별 매매동향(장 마감 확정치, 비공식) · 신호일 종가 진입",
+  "사건 분석의 날들은 서로 겹쳐(연속된 날) 건수만큼 독립적이지 않음"
+ ],
+ "event": {
+  "전체": {
+   "빈집 0~10": {
+    "5일": {
+     "n": 104039,
+     "excess_avg": 0.01,
+     "excess_median": -0.83,
+     "raw_avg": 0.34,
+     "beat_pct": 42.5
+    },
+    "10일": {
+     "n": 103747,
+     "excess_avg": -0.01,
+     "excess_median": -1.38,
+     "raw_avg": 0.67,
+     "beat_pct": 41.4
+    },
+    "20일": {
+     "n": 102869,
+     "excess_avg": 0.04,
+     "excess_median": -2.28,
+     "raw_avg": 1.4,
+     "beat_pct": 40.6
+    },
+    "60일": {
+     "n": 99899,
+     "excess_avg": -0.13,
+     "excess_median": -5.24,
+     "raw_avg": 4.5,
+     "beat_pct": 38.1
+    }
+   },
+   "10~30": {
+    "5일": {
+     "n": 174669,
+     "excess_avg": 0.0,
+     "excess_median": -0.74,
+     "raw_avg": 0.31,
+     "beat_pct": 43.0
+    },
+    "10일": {
+     "n": 173985,
+     "excess_avg": -0.01,
+     "excess_median": -1.2,
+     "raw_avg": 0.67,
+     "beat_pct": 42.1
+    },
+    "20일": {
+     "n": 172529,
+     "excess_avg": 0.0,
+     "excess_median": -2.0,
+     "raw_avg": 1.3,
+     "beat_pct": 41.3
+    },
+    "60일": {
+     "n": 167167,
+     "excess_avg": 0.13,
+     "excess_median": -4.76,
+     "raw_avg": 4.28,
+     "beat_pct": 39.0
+    }
+   },
+   "30~70": {
+    "5일": {
+     "n": 367028,
+     "excess_avg": -0.02,
+     "excess_median": -0.71,
+     "raw_avg": 0.32,
+     "beat_pct": 43.1
+    },
+    "10일": {
+     "n": 365419,
+     "excess_avg": -0.04,
+     "excess_median": -1.19,
+     "raw_avg": 0.61,
+     "beat_pct": 42.2
+    },
+    "20일": {
+     "n": 361961,
+     "excess_avg": -0.09,
+     "excess_median": -2.06,
+     "raw_avg": 1.22,
+     "beat_pct": 41.1
+    },
+    "60일": {
+     "n": 349723,
+     "excess_avg": 0.03,
+     "excess_median": -4.6,
+     "raw_avg": 3.97,
+     "beat_pct": 39.2
+    }
+   },
+   "70~90": {
+    "5일": {
+     "n": 161596,
+     "excess_avg": 0.01,
+     "excess_median": -0.72,
+     "raw_avg": 0.34,
+     "beat_pct": 43.3
+    },
+    "10일": {
+     "n": 160797,
+     "excess_avg": 0.02,
+     "excess_median": -1.21,
+     "raw_avg": 0.53,
+     "beat_pct": 42.3
+    },
+    "20일": {
+     "n": 159558,
+     "excess_avg": 0.01,
+     "excess_median": -2.08,
+     "raw_avg": 1.14,
+     "beat_pct": 41.2
+    },
+    "60일": {
+     "n": 153775,
+     "excess_avg": -0.03,
+     "excess_median": -4.72,
+     "raw_avg": 4.26,
+     "beat_pct": 38.9
+    }
+   },
+   "찬집 90~100": {
+    "5일": {
+     "n": 119848,
+     "excess_avg": 0.03,
+     "excess_median": -0.75,
+     "raw_avg": 0.34,
+     "beat_pct": 43.2
+    },
+    "10일": {
+     "n": 119357,
+     "excess_avg": 0.11,
+     "excess_median": -1.24,
+     "raw_avg": 0.6,
+     "beat_pct": 42.5
+    },
+    "20일": {
+     "n": 118638,
+     "excess_avg": 0.23,
+     "excess_median": -2.15,
+     "raw_avg": 1.23,
+     "beat_pct": 41.2
+    },
+    "60일": {
+     "n": 113991,
+     "excess_avg": -0.12,
+     "excess_median": -5.27,
+     "raw_avg": 4.86,
+     "beat_pct": 38.5
+    }
+   },
+   "빈집에 처음 들어온 날": {
+    "5일": {
+     "n": 23681,
+     "excess_avg": -0.01,
+     "excess_median": -0.82,
+     "raw_avg": 0.27,
+     "beat_pct": 42.5
+    },
+    "10일": {
+     "n": 23622,
+     "excess_avg": -0.03,
+     "excess_median": -1.4,
+     "raw_avg": 0.65,
+     "beat_pct": 41.4
+    },
+    "20일": {
+     "n": 23412,
+     "excess_avg": 0.01,
+     "excess_median": -2.35,
+     "raw_avg": 1.31,
+     "beat_pct": 40.6
+    },
+    "60일": {
+     "n": 22745,
+     "excess_avg": 0.0,
+     "excess_median": -5.16,
+     "raw_avg": 4.47,
+     "beat_pct": 38.3
+    }
+   },
+   "찬집에 처음 들어온 날": {
+    "5일": {
+     "n": 26171,
+     "excess_avg": 0.07,
+     "excess_median": -0.74,
+     "raw_avg": 0.46,
+     "beat_pct": 43.5
+    },
+    "10일": {
+     "n": 26025,
+     "excess_avg": 0.12,
+     "excess_median": -1.21,
+     "raw_avg": 0.65,
+     "beat_pct": 42.7
+    },
+    "20일": {
+     "n": 25872,
+     "excess_avg": 0.17,
+     "excess_median": -2.11,
+     "raw_avg": 1.24,
+     "beat_pct": 41.3
+    },
+    "60일": {
+     "n": 24913,
+     "excess_avg": 0.22,
+     "excess_median": -5.1,
+     "raw_avg": 4.87,
+     "beat_pct": 38.8
+    }
+   }
+  },
+  "상승 추세(종가>20>60>120일선)": {
+   "빈집 0~10": {
+    "5일": {
+     "n": 19324,
+     "excess_avg": 0.47,
+     "excess_median": -1.05,
+     "raw_avg": 0.77,
+     "beat_pct": 43.2
+    },
+    "10일": {
+     "n": 19293,
+     "excess_avg": 0.92,
+     "excess_median": -1.69,
+     "raw_avg": 1.6,
+     "beat_pct": 42.5
+    },
+    "20일": {
+     "n": 19218,
+     "excess_avg": 1.33,
+     "excess_median": -2.96,
+     "raw_avg": 2.92,
+     "beat_pct": 40.7
+    },
+    "60일": {
+     "n": 19010,
+     "excess_avg": 1.44,
+     "excess_median": -7.14,
+     "raw_avg": 7.29,
+     "beat_pct": 37.6
+    }
+   },
+   "10~30": {
+    "5일": {
+     "n": 25978,
+     "excess_avg": 0.21,
+     "excess_median": -0.97,
+     "raw_avg": 0.54,
+     "beat_pct": 43.1
+    },
+    "10일": {
+     "n": 25937,
+     "excess_avg": 0.35,
+     "excess_median": -1.53,
+     "raw_avg": 1.08,
+     "beat_pct": 42.4
+    },
+    "20일": {
+     "n": 25856,
+     "excess_avg": 0.41,
+     "excess_median": -2.89,
+     "raw_avg": 1.93,
+     "beat_pct": 40.4
+    },
+    "60일": {
+     "n": 25591,
+     "excess_avg": 0.71,
+     "excess_median": -6.52,
+     "raw_avg": 6.0,
+     "beat_pct": 38.5
+    }
+   },
+   "30~70": {
+    "5일": {
+     "n": 51693,
+     "excess_avg": 0.17,
+     "excess_median": -0.91,
+     "raw_avg": 0.53,
+     "beat_pct": 43.4
+    },
+    "10일": {
+     "n": 51606,
+     "excess_avg": 0.27,
+     "excess_median": -1.43,
+     "raw_avg": 0.99,
+     "beat_pct": 42.5
+    },
+    "20일": {
+     "n": 51426,
+     "excess_avg": 0.33,
+     "excess_median": -2.53,
+     "raw_avg": 1.77,
+     "beat_pct": 41.7
+    },
+    "60일": {
+     "n": 50734,
+     "excess_avg": 0.34,
+     "excess_median": -6.21,
+     "raw_avg": 5.37,
+     "beat_pct": 38.3
+    }
+   },
+   "70~90": {
+    "5일": {
+     "n": 27317,
+     "excess_avg": 0.19,
+     "excess_median": -0.93,
+     "raw_avg": 0.58,
+     "beat_pct": 43.4
+    },
+    "10일": {
+     "n": 27259,
+     "excess_avg": 0.41,
+     "excess_median": -1.54,
+     "raw_avg": 1.18,
+     "beat_pct": 42.9
+    },
+    "20일": {
+     "n": 27187,
+     "excess_avg": 0.76,
+     "excess_median": -2.68,
+     "raw_avg": 2.31,
+     "beat_pct": 41.6
+    },
+    "60일": {
+     "n": 26782,
+     "excess_avg": 1.03,
+     "excess_median": -6.23,
+     "raw_avg": 6.57,
+     "beat_pct": 38.9
+    }
+   },
+   "찬집 90~100": {
+    "5일": {
+     "n": 24973,
+     "excess_avg": 0.22,
+     "excess_median": -1.06,
+     "raw_avg": 0.68,
+     "beat_pct": 43.1
+    },
+    "10일": {
+     "n": 24916,
+     "excess_avg": 0.57,
+     "excess_median": -1.74,
+     "raw_avg": 1.49,
+     "beat_pct": 41.9
+    },
+    "20일": {
+     "n": 24822,
+     "excess_avg": 0.99,
+     "excess_median": -3.09,
+     "raw_avg": 2.64,
+     "beat_pct": 40.0
+    },
+    "60일": {
+     "n": 24514,
+     "excess_avg": 1.16,
+     "excess_median": -7.47,
+     "raw_avg": 7.42,
+     "beat_pct": 37.6
+    }
+   },
+   "빈집에 처음 들어온 날": {
+    "5일": {
+     "n": 4591,
+     "excess_avg": 0.27,
+     "excess_median": -1.11,
+     "raw_avg": 0.62,
+     "beat_pct": 43.2
+    },
+    "10일": {
+     "n": 4584,
+     "excess_avg": 0.68,
+     "excess_median": -1.79,
+     "raw_avg": 1.48,
+     "beat_pct": 41.7
+    },
+    "20일": {
+     "n": 4566,
+     "excess_avg": 1.03,
+     "excess_median": -3.03,
+     "raw_avg": 2.59,
+     "beat_pct": 41.0
+    },
+    "60일": {
+     "n": 4524,
+     "excess_avg": 1.04,
+     "excess_median": -7.04,
+     "raw_avg": 6.8,
+     "beat_pct": 38.1
+    }
+   },
+   "찬집에 처음 들어온 날": {
+    "5일": {
+     "n": 5249,
+     "excess_avg": 0.33,
+     "excess_median": -1.06,
+     "raw_avg": 0.72,
+     "beat_pct": 43.2
+    },
+    "10일": {
+     "n": 5242,
+     "excess_avg": 0.6,
+     "excess_median": -1.63,
+     "raw_avg": 1.5,
+     "beat_pct": 42.5
+    },
+    "20일": {
+     "n": 5227,
+     "excess_avg": 0.87,
+     "excess_median": -2.93,
+     "raw_avg": 2.48,
+     "beat_pct": 40.7
+    },
+    "60일": {
+     "n": 5161,
+     "excess_avg": 1.85,
+     "excess_median": -7.03,
+     "raw_avg": 7.65,
+     "beat_pct": 38.2
+    }
+   }
+  },
+  "하락 쪽(종가<60일선)": {
+   "빈집 0~10": {
+    "5일": {
+     "n": 50833,
+     "excess_avg": -0.08,
+     "excess_median": -0.71,
+     "raw_avg": 0.33,
+     "beat_pct": 42.4
+    },
+    "10일": {
+     "n": 50636,
+     "excess_avg": -0.2,
+     "excess_median": -1.19,
+     "raw_avg": 0.67,
+     "beat_pct": 41.4
+    },
+    "20일": {
+     "n": 49934,
+     "excess_avg": -0.21,
+     "excess_median": -1.98,
+     "raw_avg": 1.39,
+     "beat_pct": 40.7
+    },
+    "60일": {
+     "n": 48456,
+     "excess_avg": -0.53,
+     "excess_median": -4.27,
+     "raw_avg": 3.71,
+     "beat_pct": 38.9
+    }
+   },
+   "10~30": {
+    "5일": {
+     "n": 96949,
+     "excess_avg": -0.04,
+     "excess_median": -0.66,
+     "raw_avg": 0.32,
+     "beat_pct": 43.0
+    },
+    "10일": {
+     "n": 96421,
+     "excess_avg": -0.05,
+     "excess_median": -1.08,
+     "raw_avg": 0.75,
+     "beat_pct": 42.1
+    },
+    "20일": {
+     "n": 95188,
+     "excess_avg": 0.01,
+     "excess_median": -1.72,
+     "raw_avg": 1.51,
+     "beat_pct": 41.8
+    },
+    "60일": {
+     "n": 92091,
+     "excess_avg": 0.06,
+     "excess_median": -4.18,
+     "raw_avg": 3.83,
+     "beat_pct": 39.4
+    }
+   },
+   "30~70": {
+    "5일": {
+     "n": 220208,
+     "excess_avg": -0.04,
+     "excess_median": -0.64,
+     "raw_avg": 0.36,
+     "beat_pct": 43.2
+    },
+    "10일": {
+     "n": 218928,
+     "excess_avg": -0.06,
+     "excess_median": -1.07,
+     "raw_avg": 0.68,
+     "beat_pct": 42.4
+    },
+    "20일": {
+     "n": 215995,
+     "excess_avg": -0.07,
+     "excess_median": -1.85,
+     "raw_avg": 1.43,
+     "beat_pct": 41.4
+    },
+    "60일": {
+     "n": 208482,
+     "excess_avg": -0.0,
+     "excess_median": -4.15,
+     "raw_avg": 3.65,
+     "beat_pct": 39.6
+    }
+   },
+   "70~90": {
+    "5일": {
+     "n": 88632,
+     "excess_avg": -0.02,
+     "excess_median": -0.64,
+     "raw_avg": 0.34,
+     "beat_pct": 43.3
+    },
+    "10일": {
+     "n": 88034,
+     "excess_avg": -0.03,
+     "excess_median": -1.07,
+     "raw_avg": 0.46,
+     "beat_pct": 42.4
+    },
+    "20일": {
+     "n": 87057,
+     "excess_avg": -0.08,
+     "excess_median": -1.79,
+     "raw_avg": 1.09,
+     "beat_pct": 41.5
+    },
+    "60일": {
+     "n": 83624,
+     "excess_avg": -0.27,
+     "excess_median": -4.16,
+     "raw_avg": 3.61,
+     "beat_pct": 39.3
+    }
+   },
+   "찬집 90~100": {
+    "5일": {
+     "n": 48847,
+     "excess_avg": -0.01,
+     "excess_median": -0.62,
+     "raw_avg": 0.3,
+     "beat_pct": 43.4
+    },
+    "10일": {
+     "n": 48549,
+     "excess_avg": 0.03,
+     "excess_median": -0.99,
+     "raw_avg": 0.33,
+     "beat_pct": 43.0
+    },
+    "20일": {
+     "n": 48160,
+     "excess_avg": 0.17,
+     "excess_median": -1.62,
+     "raw_avg": 0.98,
+     "beat_pct": 42.4
+    },
+    "60일": {
+     "n": 45898,
+     "excess_avg": -0.21,
+     "excess_median": -4.13,
+     "raw_avg": 3.91,
+     "beat_pct": 39.6
+    }
+   },
+   "빈집에 처음 들어온 날": {
+    "5일": {
+     "n": 11578,
+     "excess_avg": -0.03,
+     "excess_median": -0.66,
+     "raw_avg": 0.3,
+     "beat_pct": 43.1
+    },
+    "10일": {
+     "n": 11541,
+     "excess_avg": -0.11,
+     "excess_median": -1.17,
+     "raw_avg": 0.71,
+     "beat_pct": 42.0
+    },
+    "20일": {
+     "n": 11374,
+     "excess_avg": -0.09,
+     "excess_median": -1.96,
+     "raw_avg": 1.43,
+     "beat_pct": 41.0
+    },
+    "60일": {
+     "n": 11044,
+     "excess_avg": -0.12,
+     "excess_median": -4.2,
+     "raw_avg": 3.89,
+     "beat_pct": 39.3
+    }
+   },
+   "찬집에 처음 들어온 날": {
+    "5일": {
+     "n": 11485,
+     "excess_avg": -0.01,
+     "excess_median": -0.61,
+     "raw_avg": 0.46,
+     "beat_pct": 43.6
+    },
+    "10일": {
+     "n": 11378,
+     "excess_avg": 0.04,
+     "excess_median": -0.99,
+     "raw_avg": 0.49,
+     "beat_pct": 42.9
+    },
+    "20일": {
+     "n": 11285,
+     "excess_avg": 0.08,
+     "excess_median": -1.6,
+     "raw_avg": 1.08,
+     "beat_pct": 42.1
+    },
+    "60일": {
+     "n": 10802,
+     "excess_avg": -0.12,
+     "excess_median": -4.19,
+     "raw_avg": 4.04,
+     "beat_pct": 39.7
+    }
+   }
+  }
+ },
+ "standalone": {
+  "빈집 진입 → 찬집(P≥90) 매도": {
+   "n": 3906,
+   "avg_pct": 1.05,
+   "median_pct": -8.23,
+   "win_rate": 33.2,
+   "avg_r": 0.13,
+   "avg_days": 14.1,
+   "pct_per_day": 0.074,
+   "how": {
+    "찬집": 1446,
+    "손절": 2384,
+    "60일": 76
+   },
+   "first_half_avg": 0.07,
+   "second_half_avg": 2.02
+  },
+  "빈집 진입 → P≥80 매도": {
+   "n": 4015,
+   "avg_pct": 0.76,
+   "median_pct": -8.23,
+   "win_rate": 37.0,
+   "avg_r": 0.1,
+   "avg_days": 11.0,
+   "pct_per_day": 0.069,
+   "how": {
+    "찬집": 1815,
+    "손절": 2196,
+    "60일": 4
+   },
+   "first_half_avg": 0.09,
+   "second_half_avg": 1.44
+  },
+  "빈집 진입 → 20일선 이탈 매도": {
+   "n": 3856,
+   "avg_pct": 0.93,
+   "median_pct": -2.94,
+   "win_rate": 25.2,
+   "avg_r": 0.12,
+   "avg_days": 8.5,
+   "pct_per_day": 0.109,
+   "how": {
+    "규칙": 2907,
+    "손절": 942,
+    "60일": 7
+   },
+   "first_half_avg": 0.47,
+   "second_half_avg": 1.39
+  },
+  "빈집 진입 → 20일 보유": {
+   "n": 3836,
+   "avg_pct": 1.16,
+   "median_pct": -8.23,
+   "win_rate": 32.5,
+   "avg_r": 0.15,
+   "avg_days": 12.7,
+   "pct_per_day": 0.092,
+   "how": {
+    "20일": 1620,
+    "손절": 2216
+   },
+   "first_half_avg": 0.23,
+   "second_half_avg": 2.09
+  },
+  "비교: 아무 날(8% 무작위) 진입 → 찬집 매도": {
+   "n": 7566,
+   "avg_pct": 0.68,
+   "median_pct": -3.77,
+   "win_rate": 37.7,
+   "avg_r": 0.09,
+   "avg_days": 11.6,
+   "pct_per_day": 0.059,
+   "how": {
+    "60일": 142,
+    "손절": 3572,
+    "찬집": 3852
+   },
+   "first_half_avg": -0.2,
+   "second_half_avg": 1.56
+  },
+  "비교: 아무 날 진입 → 20일선 이탈 매도": {
+   "n": 7179,
+   "avg_pct": 0.76,
+   "median_pct": -2.87,
+   "win_rate": 24.6,
+   "avg_r": 0.1,
+   "avg_days": 9.2,
+   "pct_per_day": 0.083,
+   "how": {
+    "손절": 1601,
+    "규칙": 5566,
+    "60일": 12
+   },
+   "first_half_avg": 0.15,
+   "second_half_avg": 1.37
+  },
+  "비교: 찬집에 처음 들어온 날 진입 → 20일선 이탈 매도": {
+   "n": 4520,
+   "avg_pct": 1.76,
+   "median_pct": -3.72,
+   "win_rate": 27.5,
+   "avg_r": 0.22,
+   "avg_days": 10.8,
+   "pct_per_day": 0.163,
+   "how": {
+    "규칙": 3099,
+    "손절": 1404,
+    "60일": 17
+   },
+   "first_half_avg": 0.5,
+   "second_half_avg": 3.02
+  }
+ },
+ "breakout": {
+  "signals": 1229,
+  "by_entry_P": {
+   "빈집 0~10": {
+    "n": 85,
+    "win_rate": 29.4,
+    "avg_r": 0.16,
+    "profit_factor": 1.22
+   },
+   "10~30": {
+    "n": 180,
+    "win_rate": 33.3,
+    "avg_r": 0.38,
+    "profit_factor": 1.54
+   },
+   "30~70": {
+    "n": 385,
+    "win_rate": 32.2,
+    "avg_r": 0.34,
+    "profit_factor": 1.49
+   },
+   "70~90": {
+    "n": 267,
+    "win_rate": 33.0,
+    "avg_r": 0.26,
+    "profit_factor": 1.37
+   },
+   "찬집 90~100": {
+    "n": 309,
+    "win_rate": 30.4,
+    "avg_r": 0.41,
+    "profit_factor": 1.56
+   }
+  },
+  "exit_modes": {
+   "지금 규칙": {
+    "n": 1226,
+    "avg_r": 0.34,
+    "win_rate": 31.9,
+    "big_win_ge3r_pct": 13.1,
+    "avg_days": 17.1
+   },
+   "3R 뒤 찬집 또는 20일선": {
+    "n": 1228,
+    "avg_r": 0.3,
+    "win_rate": 32.0,
+    "big_win_ge3r_pct": 13.5,
+    "avg_days": 14.7
+   },
+   "찬집 전량(이익 중)": {
+    "n": 1228,
+    "avg_r": 0.18,
+    "win_rate": 47.5,
+    "big_win_ge3r_pct": 6.8,
+    "avg_days": 7.8
+   }
+  }
+ },
+ "seconds": 3430
+}
