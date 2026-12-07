@@ -96,9 +96,8 @@ def delisted_shares(codes_rows, names):
     return cache
 
 
-def run(years=5, limit=None, with_delisted=True, workers=6, portfolio=False, loose_ia=False):
-    t0 = time.time()
-    R = B.rules()
+def _load(years, limit=None, with_delisted=True, workers=6):
+    """종목 목록(지금 상장 + 상장폐지) → 일봉 받기 → 주식 수. run()·run_leader()가 같이 쓴다."""
     listed = [s for s in load_universe()["stocks"] if not B.is_etf(s["name"]) and s.get("market") not in ("KONEX", "2")]
     have = {s["code"] for s in load_universe()["stocks"]}
     names = json.loads(NAMES.read_text()) if NAMES.exists() else {}
@@ -122,6 +121,14 @@ def run(years=5, limit=None, with_delisted=True, workers=6, portfolio=False, loo
     shares = {}
     for s, rows in data:
         shares[s["code"]] = (dsh.get(s["code"]) if s.get("delisted") else s["market_cap_eok"] * 1e8 / rows[-1]["close"]) or None
+    return data, shares, names
+
+
+def run(years=5, limit=None, with_delisted=True, workers=6, portfolio=False, loose_ia=False):
+    t0 = time.time()
+    R = B.rules()
+    data, shares, names = _load(years, limit, with_delisted, workers)
+    last_day = max(rows[-1]["date"] for _, rows in data)
     closes = {s["code"]: {r["date"]: r["close"] for r in rows} for s, rows in data}
     MIN = S.RULES["min_mcap_eok"]
 
@@ -883,6 +890,167 @@ def run_ia(years=10, with_delisted=True):
     (DATA / "backtest" / f"long_ia{_sfx(years)}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     return {k: out[k] for k in ("made_at", "by_ia", "seconds")}
 
+def run_leader(years=10, with_delisted=True, limit=None):
+    """업종 대장주 종가 매수 (2026-12-07 사용자 요청, 비교 자료 — 매매 규칙을 바꾸지 않는다).
+    매일 ① 전 종목(ETF·우선주·스팩 제외, 상장폐지 포함) 거래대금 상위 20 ∩ 상승률 상위 20 = 후보
+    ② 후보 중 시총 2천억↑(주식 수 모르면 통과) + 그 업종이 '동반 상승'(screener.IA_RULE, 업종 = sector_map custom → 네이버 업종)
+    ③ 후보가 있는 업종 가운데 그날 업종 중앙값이 가장 높은 업종 1개 → 그 업종 후보 중 거래대금 1위를 그날 종가에 산다.
+    매도는 지금 규칙 그대로(backtest.simulate): −8% 손절 · 3R(+24%)에 절반 익절 + 손절가 본전 · 그 뒤 20일선 종가 이탈 시 나머지. 비용 왕복 0.23%.
+    거래대금 = 종가 × 거래량(일봉에 거래대금이 없어 어림)."""
+    import random
+    import statistics as stt
+    t0 = time.time()
+    R = B.rules()
+    data, shares, names = _load(years, limit, with_delisted)
+    MIN = S.RULES["min_mcap_eok"]
+    rows_of = {s["code"]: rows for s, rows in data}
+    name_of = {s["code"]: s["name"] for s, _ in data}
+    dead = {s["code"] for s, _ in data if s.get("delisted")}
+    idx = {c: {r["date"]: i for i, r in enumerate(rows)} for c, rows in rows_of.items()}
+    from sector_map import custom_map
+    cmap = custom_map()
+    ind_of = {s["code"]: (cmap.get(s["code"]) or "네이버:" + s["industry"]) for s, _ in data if s["code"] not in dead}
+    by_ind = defaultdict(list)
+    for c, g in ind_of.items():
+        by_ind[g].append(c)
+    import sector_etf
+    bench = sector_etf.daily("KOSPI", "코스피", int(250 * (years + 1.3)))["rows"]
+    bc = [r["close"] for r in bench]
+    bench_ok = {bench[i]["date"]: bc[i] > sum(bc[i - 19:i + 1]) / 20 for i in range(19, len(bench))}
+    last_day = max(rows[-1]["date"] for rows in rows_of.values())
+    first = (datetime.strptime(last_day, "%Y%m%d") - timedelta(days=int(365 * years))).strftime("%Y%m%d")
+    days = sorted({r["date"] for r in bench if r["date"] >= first})
+    split = days[len(days) // 2]
+
+    def cap(c, i):
+        sh = shares.get(c)
+        return sh * rows_of[c][i]["close"] / 1e8 if sh else None
+
+    def ma(c, i, n):
+        rows = rows_of[c]
+        return sum(r["close"] for r in rows[i - n + 1:i + 1]) / n if i >= n - 1 else None
+
+    def trade(c, i, d, tag, extra=None):
+        rows = rows_of[c]
+        sim = B.simulate(rows, i, R)
+        if c in dead and not sim["exit"]:
+            sim["exit"], sim["how"] = rows[-1]["date"], "상장폐지까지 보유"
+        r = rows[i]
+        rng = r["high"] - r["low"]
+        m20, m60, m120 = ma(c, i, 20), ma(c, i, 60), ma(c, i, 120)
+        return {"code": c, "stock": name_of[c], "date": d, "kind": tag, "rs": 0, **sim, "group": ind_of.get(c, "상장폐지"),
+                "gain": round((r["close"] / rows[i - 1]["close"] - 1) * 100, 1), "tv_eok": round(r["close"] * r["volume"] / 1e8),
+                "cap_eok": round(cap(c, i)) if cap(c, i) else None, "clv": round((r["close"] - r["low"]) / rng, 2) if rng else 1.0,
+                "align": bool(m120 and r["close"] > m20 > m60 > m120), "market_ok": bench_ok.get(d),
+                "next_open": round((rows[i + 1]["open"] / r["close"] - 1) * 100, 2) if i + 1 < len(rows) else None, **(extra or {})}
+
+    rnd = random.Random(7)
+    A, Bst, C, Dr, E = [], [], [], [], []
+    for d in days:
+        snap = []
+        for c, ix in idx.items():
+            i = ix.get(d)
+            if i is None or i < 1:
+                continue
+            r, p = rows_of[c][i], rows_of[c][i - 1]
+            if not p["close"] or not r["volume"]:
+                continue
+            snap.append((c, i, r["close"] * r["volume"], r["close"] / p["close"] - 1))
+        if len(snap) < 100:
+            continue
+        top_v = sorted(snap, key=lambda x: -x[2])[:20]
+        top_g = {x[0] for x in sorted(snap, key=lambda x: -x[3])[:20]}
+        inter = [x for x in top_v if x[0] in top_g]                       # 거래대금 순서 유지
+        at = {x[0]: x for x in snap}
+        sec = {}                                                          # 업종 → (판정, 중앙값%) — 시총 2천억↑ 종목 모두로
+
+        def sector(g):
+            if g not in sec:
+                xs = [at[c][3] for c in by_ind[g] if c in at and (cap(c, at[c][1]) or 0) >= MIN]
+                lab, _, med = S.industry_action(xs)
+                sec[g] = (lab, med, xs)
+            return sec[g]
+
+        def ia_excl(c):                                                    # 지금 규칙처럼 자기를 뺀 같은 업종으로 판정
+            g = ind_of[c]
+            xs = [at[o][3] for o in by_ind[g] if o != c and o in at and (cap(o, at[o][1]) or 0) >= MIN]
+            return S.industry_action(xs)[0] == "동반 상승"
+        big = [x for x in inter if (cap(x[0], x[1]) is None or cap(x[0], x[1]) >= MIN)]
+        if big:
+            x = big[0]
+            C.append(trade(x[0], x[1], d, "업종 조건 없이 교집합 거래대금 1위"))
+        ok = [x for x in big if x[0] in ind_of and ia_excl(x[0])]
+        if ok:
+            best_g = max({ind_of[x[0]] for x in ok}, key=lambda g: sector(g)[1] or -99)
+            x = next(x for x in ok if ind_of[x[0]] == best_g)
+            A.append(trade(x[0], x[1], d, "대장", {"sec_med": sector(best_g)[1], "n_cand": len(ok)}))
+            others = [at[c] for c in by_ind[best_g] if c != x[0] and c in at and at[c][3] >= 0.02 and at[c][2] >= 1e10 and (cap(c, at[c][1]) or 0) >= MIN]
+            if others:
+                o = rnd.choice(others)
+                Dr.append(trade(o[0], o[1], d, "같은 업종 다른 종목(무작위)"))
+        # 그날 가장 센 업종(엄격): 동반 상승 업종 중 중앙값 1위 — 후보가 그 업종에 없으면 그날은 안 삼
+        passing = [g for g in by_ind if sector(g)[0] == "동반 상승"]
+        if passing:
+            top = max(passing, key=lambda g: sector(g)[1])
+            x = next((x for x in ok if ind_of[x[0]] == top), None)
+            if x:
+                Bst.append(trade(x[0], x[1], d, "대장(최강 업종 엄격)"))
+            mem = [at[c] for c in by_ind[top] if c in at and at[c][3] >= 0.02 and (cap(c, at[c][1]) or 0) >= MIN]
+            if mem:
+                y = max(mem, key=lambda z: z[2])
+                E.append(trade(y[0], y[1], d, "최강 업종 거래대금 1위(+2%↑, 교집합 조건 없음)"))
+
+    def st(ts):
+        cl = [t for t in ts if t["exit"]]
+        o = B.stats(cl)
+        if cl:
+            o["first_half"] = {k: B.stats([t for t in cl if t["date"] < split]).get(k) for k in ("n", "win_rate", "avg_r", "profit_factor")}
+            o["second_half"] = {k: B.stats([t for t in cl if t["date"] >= split]).get(k) for k in ("n", "win_rate", "avg_r", "profit_factor")}
+            no = [t["next_open"] for t in cl if t["next_open"] is not None]
+            o["next_open_avg_pct"] = round(stt.mean(no), 2) if no else None
+            o["stop_first_day_pct"] = round(sum(1 for t in cl if t["how"] == "손절" and t["days"] == 1) / len(cl) * 100, 1)
+        return o
+
+    def acct(ts):
+        v = account(ts, days, "rs")
+        by_year = v.pop("by_year", None); v.pop("curve", None)
+        return v, by_year
+    lim = lambda t: t["gain"] < 29.5  # noqa: E731
+    VAR = [("① 기본안: 대장주 (교집합 · 동반 상승 업종 중 중앙값 1위 · 거래대금 우선)", A, None),
+           ("② ① + 상한가(+29.5%↑) 제외", A, lim),
+           ("③ ① + 코스피 20일선 위", A, lambda t: t["market_ok"]),
+           ("④ ① + 종가가 그날 범위 위쪽 25% 안", A, lambda t: t["clv"] >= 0.75),
+           ("⑤ ① + 대장주 정배열(종가 > 20 > 60 > 120일선)", A, lambda t: t["align"]),
+           ("⑥ ① + 상한가 제외 + 코스피 20일선 위 + 정배열", A, lambda t: lim(t) and t["market_ok"] and t["align"]),
+           ("비교 ⓐ 그날 최강 업종(엄격)의 대장주만", Bst, None),
+           ("비교 ⓑ 업종 조건 없이 교집합 거래대금 1위", C, None),
+           ("비교 ⓒ 같은 업종 다른 종목 무작위 1개(+2%↑·거래대금 100억↑)", Dr, None),
+           ("비교 ⓓ 최강 업종 거래대금 1위(+2%↑, 교집합 조건 없음)", E, None)]
+    out = {"made_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "years": years, "period": [days[0], days[-1]], "split": split,
+           "universe": {"all": len(data), "delisted": len(dead)}, "define": run_leader.__doc__.strip(),
+           "limits": ["업종 분류는 지금 기준 · 상장폐지 종목은 업종이 없어 ①·ⓐ 후보에서 빠짐(ⓑ에는 들어감)", "거래대금 = 종가 × 거래량 어림 · 순위는 상장폐지 포함 전 종목(시총 무관)",
+                      "일봉만 · 신호일 종가 진입(실제 15:20 근처 가격과 다름, 상한가 종가는 사기 어려움) · 같은 날 손절·3R 둘 다 닿으면 손절", "슬리피지 없음 · 수수료·세금 왕복 0.23%",
+                      "per_signal = 신호를 모두 샀다고 본 성적(같은 종목 연속 신호도 셈) · account = 계좌 하나(종목당 위험 2%, 동시 위험 6% = 3종목, 같은 종목 중복 안 삼)"],
+           "variants": []}
+    ref = DATA / "backtest" / "long_ia_10y.json"
+    if ref.exists():
+        v0 = json.loads(ref.read_text())["variants"][0]
+        out["reference_breakout"] = {"name": "지금 규칙(기준가 돌파) — long_ia_10y.json(2026-11-24 계산)에서 옮김", "per_signal": v0["per_signal"],
+                                     **{k: v0.get(k) for k in ("cagr_pct", "max_dd_pct", "total_ret_pct", "taken")}}
+    for nm, src, f in VAR:
+        ts = [t for t in src if f is None or f(t)]
+        a, by_year = acct(ts)
+        row = {"name": nm, "signals": len(ts), "per_signal": st(ts), "account": a}
+        if nm.startswith("①"):
+            row["by_year"] = by_year
+            row["by_group"] = dict(Counter(t["group"] for t in ts).most_common(12))
+            row["recent"] = [{k: t[k] for k in ("date", "stock", "group", "gain", "tv_eok", "r", "how")} for t in ts[-15:]]
+        out["variants"].append(row)
+    out["seconds"] = round(time.time() - t0)
+    (DATA / "backtest" / f"long_leader{_sfx(years)}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"period": out["period"], "variants": [{"name": v["name"], "n": v["signals"], **{k: v["per_signal"].get(k) for k in ("win_rate", "avg_r", "profit_factor", "max_dd_r")},
+                                                   "cagr": v["account"].get("cagr_pct"), "mdd": v["account"].get("max_dd_pct")} for v in out["variants"]], "seconds": out["seconds"]}
+
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="긴 기간 백테스트 (상장폐지 종목 포함 · 그날 시총) — 비교 자료")
@@ -898,7 +1066,8 @@ if __name__ == "__main__":
     ap.add_argument("--clx", action="store_true", help="보유 중 끝물 급등이 나오면 파는 것과 지금 규칙 비교 → data/backtest/long_clx.json")
     ap.add_argument("--ext", action="store_true", help="끝물 급등 가려내기: 돌파 신호를 이미 올라온 폭으로 나눠 비교 → data/backtest/long_ext.json")
     ap.add_argument("--vol", action="store_true", help="돌파 거래량 문턱 비교(1.5/1.2/1.0/없음 · 대형주 완화 · 포켓피봇 추가)")
+    ap.add_argument("--leader", action="store_true", help="업종 대장주 종가 매수(거래대금·상승률 상위 20 교집합) 비교 → data/backtest/long_leader.json")
     ap.add_argument("--zone", action="store_true", help="기준가 돌파와 매물대 돌파 비교 → data/backtest/long_zone.json")
     a = ap.parse_args()
-    res = run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
+    res = run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
     print(json.dumps(res, ensure_ascii=False, indent=1))
