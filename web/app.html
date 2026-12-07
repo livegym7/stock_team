@@ -1102,7 +1102,8 @@ function xlData(){const C={},put=(r,c,v,cl,go)=>{if(v!=null&&v!=="")C[r+":"+c]=[
   const ln=r=>{const t=[];if(r.sg){if(r.sg.bo)t.push("기준");if(r.sg.zb)t.push("매물");if(!r.sg.bo&&!r.sg.zb)t.push("고점")}else(r.yd.k||[]).forEach(k=>t.push(k=="기준가"?"기준":k=="매물대"?"매물":"고점"));
     const f=r.sg?!!(r.sg.bo&&r.sg.vr>=u.vol&&r.sg.ia):r.yd.formal;return (f?"●":"")+t.join("/")};
   const k1=(MK.KOSPI||{}).change_pct,k2=(MK.KOSDAQ||{}).change_pct;
-  put(0,0,"일일 현황","l b");put(0,1,String((D.live||{}).at||D.built_at||"").slice(5,16),"l ov");put(0,3,"K1","l");put(0,4,P(k1),c(k1));put(0,6,"K2","l");put(0,7,P(k2),c(k2));
+  put(0,0,"일일 현황","l b");put(0,1,String((D.live||{}).at||D.built_at||"").slice(5,16),"l ov");const P2=v=>v==null||isNaN(v)?"":v.toFixed(2)+"%",nq=((D.night||{}).nq||{}).change_pct;   // 지수 등락은 소수 둘째 자리 · 나스닥 100 선물 추가 (2026-12-07 사용자 요청)
+  put(0,3,"K1","l");put(0,4,P2(k1),c(k1));put(0,6,"K2","l");put(0,7,P2(k2),c(k2));put(0,11,"NQ","l");put(0,12,P2(nq),c(nq));
   ["항목","단가","증감","차액","지표"].forEach((t,i)=>put(1,i,t,"h"));
   [sigDayName()=="오늘 넘음"?"오늘 신규":md((D.watch||{}).as_of)+" 신규",md(ydDay())+" 신규"].forEach((t,j)=>[t,"구분","단가","증감"].forEach((x,i)=>put(1,6+j*5+i,x,"h")));
   ps.forEach((x,i)=>{const r=2+i,tc=todayChg(x.code);put(r,0,esc(x.name),"l",x.code);put(r,1,w(x.price));put(r,2,P(tc),c(tc));put(r,3,N(x.pnl_won),c(x.pnl_won));const pp=x.avg_price&&x.price?(x.price/x.avg_price-1)*100:null;put(r,4,P(pp),c(pp))});
