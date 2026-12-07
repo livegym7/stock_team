@@ -1109,7 +1109,23 @@ function xlData(){const C={},put=(r,c,v,cl,go)=>{if(v!=null&&v!=="")C[r+":"+c]=[
   const tot=ps.reduce((a,x)=>a+(x.pnl_won||0),0),cost=ps.reduce((a,x)=>a+(x.avg_price||0)*(x.qty||0),0),sr=2+ps.length;
   put(sr,0,"합계","l b");put(sr,3,N(tot)||"0",c(tot)+" b");put(sr,4,P(cost?tot/cost*100:null),c(tot)+" b");
   [S,Y].forEach((L,j)=>L.forEach((r,i)=>{const q=nowPx(r.code),R=2+i,c0=6+j*5;put(R,c0,esc(r.name),"l",r.code);put(R,c0+1,ln(r),"l");put(R,c0+2,w(q.p));put(R,c0+3,P(q.chg),c(q.chg))}));
-  return {C,rows:Math.max(sr,1+S.length,1+Y.length)+1,sum:`D${sr+1}`,fx:ps.length?`=SUM(D3:D${sr})`:""}}
+  /* 아래 둘째 묶음 (2026-12-07 사용자 요청): A~E 거래대금 상위 20 · G~J 신고가 60·200일 · L~O 급등 테마·몰리는 업종 → ETF */
+  const b2=Math.max(sr,1+S.length,1+Y.length)+2;let e2=b2;
+  const V=[D.vtopLive,(D.live||{}).vtop,D.vtop].filter(x=>x&&(x.items||[]).length).sort((a,b)=>String(b.made_at||"").localeCompare(String(a.made_at||"")))[0];
+  ["거래대금","단가","증감","대금(억)","RS"].forEach((t,i)=>put(b2,i,t,"h"));
+  ((V||{}).items||[]).slice(0,20).forEach((x,i)=>{const q=liveQuote(x.code),p=(q&&q.price)||x.price,ch=q&&q.change_pct!=null?q.change_pct:x.chg,r=b2+1+i;
+    put(r,0,esc(x.name),"l",x.code);put(r,1,w(p));put(r,2,P(ch),c(ch));put(r,3,w(x.value_eok));put(r,4,x.rs??"");e2=Math.max(e2,r)});
+  const {use:HU}=highsData(),HI=((HU||{}).items||[]).filter(x=>(x.today||[]).includes(60)).sort((a,b)=>(b.today.includes(200)-a.today.includes(200))||((b.vol_x||0)-(a.vol_x||0)));
+  ["신고가 "+HI.length,"구분","단가","증감"].forEach((t,i)=>put(b2,6+i,t,"h"));
+  HI.forEach((x,i)=>{const q=nowPx(x.code),p=q.p||x.close,ch=q.chg??x.chg,r=b2+1+i;put(r,6,esc(x.name),"l",x.code);put(r,7,x.today.includes(200)?"200일":"60일","l");put(r,8,w(p));put(r,9,P(ch),c(ch));e2=Math.max(e2,r)});
+  let r3=b2;["테마·업종","구분","종목","증감"].forEach((t,i)=>put(r3,11+i,t,"h"));
+  (hotThemes().themes||[]).forEach(x=>{r3++;put(r3,11,esc(x.theme),"l");put(r3,12,"급등","l");put(r3,13,"10%↑ "+x.up_n);put(r3,14,P(x.avg),c(x.avg))});
+  hotGroups().filter(x=>x.sum>0).slice(0,8).forEach(x=>{r3++;put(r3,11,esc(x.g),"l");put(r3,12,"주도","l");put(r3,13,x.v.length+"종목");put(r3,14,P(x.avg),c(x.avg))});
+  const EB=(D.etfb||{}).items||[];if(EB.length){r3+=2;["ETF","코스피比","단가","증감"].forEach((t,i)=>put(r3,11+i,t,"h"));
+    EB.map(x=>{const q=liveQuote(x.code);return {...x,p:(q&&q.price)||x.price,ch:q&&q.change_pct!=null?q.change_pct:x.chg}}).sort((a,b)=>(b.ch??-99)-(a.ch??-99))
+      .forEach(x=>{r3++;const vs=x.ch!=null&&k1!=null?x.ch-k1:null;put(r3,11,esc(x.name),"l");put(r3,12,P(vs),c(vs));put(r3,13,w(x.p));put(r3,14,P(x.ch),c(x.ch))})}
+  e2=Math.max(e2,r3);
+  return {C,rows:e2+1,sum:`D${sr+1}`,fx:ps.length?`=SUM(D3:D${sr})`:""}}
 function viewMini(){const sh=xlSh(),notes=xlNotes(),X=sh?{C:{},rows:0,sum:null}:xlData();
   let nc=XLW.length,wsum=30+XLW.reduce((a,b)=>a+b,0);while(wsum<innerWidth){nc++;wsum+=XLD}nc+=3;   // 창 폭만큼 빈 칸을 더 + 옆으로 밀면 이어지는 여유 3칸
   const nr=Math.max(X.rows+3,Math.ceil((innerHeight-46-22)/XLH)+1)+10,W=i=>i<XLW.length?XLW[i]:XLD;
