@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""신고가 모아보기 (2026-11-13 사용자 확정): 60일·200일 신고가 종목 · 업종 묶음 · 최근 20일 개수 흐름.
+"""신고가 모아보기 (2026-11-13 사용자 확정): 60일·240일 신고가 종목 · 업종 묶음 · 최근 20일 개수 흐름.
 
 기준 (사용자 확정): 고가 기준(오늘 고가가 직전 N거래일 최고가를 넘으면), 시총 2천억↑(감시 목록 일봉 캐시 범위),
 웹에만 표시(텔레그램 없음). 장 마감 확정 + 장중 20분마다(09:20~15:40, 깃허브 알림 작업) 참고용.
 
   python3 tools/new_highs.py eod                  # 일봉 캐시로 계산 → JSON (web_build가 D.highs로 넣음)
-  python3 tools/new_highs.py base --out x.json    # 장중 비교용 기준선 (종목별 직전 60·200일 최고가, 50일 평균 거래량)
+  python3 tools/new_highs.py base --out x.json    # 장중 비교용 기준선 (종목별 직전 60·240일 최고가, 50일 평균 거래량)
   python3 tools/new_highs.py live --base x.json --out y.json   # 장중: 네이버 현재가와 비교 (토큰 0)
 
 Claude 토큰을 쓰지 않는다. 주문 기능 없음. 시세는 네이버(비공식).
@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import CACHE, DATA, http_get  # noqa: E402
 from strategy_prep import KST  # noqa: E402
 
-WINDOWS = (60, 200)
+WINDOWS = (60, 240)
 MIN_CAP = 2000   # 억 원
 POLLING = "https://polling.finance.naver.com/api/realtime/domestic/stock/"
 
@@ -99,9 +99,9 @@ def eod():
         i = len(rows) - 1
         for k in range(max(0, i - 19), i + 1):   # 최근 20일 개수 흐름
             d = rows[k]["date"]
-            h = hist.setdefault(d, {"date": d, "n60": 0, "n200": 0})
+            h = hist.setdefault(d, {"date": d, "n60": 0, "n240": 0})
             h["n60"] += hit(rows, k, 60)
-            h["n200"] += hit(rows, k, 200)
+            h["n240"] += hit(rows, k, 240)
         flags = [n for n in WINDOWS if hit(rows, i, n)]
         recent = [n for n in WINDOWS if any(hit(rows, j, n) for j in range(max(n, i - 4), i + 1))]
         if not recent:
@@ -128,15 +128,15 @@ def groups(items):
     g = {}
     for x in items:
         if x["today"]:
-            e = g.setdefault(x["group"], {"group": x["group"], "n60": 0, "n200": 0, "names": []})
+            e = g.setdefault(x["group"], {"group": x["group"], "n60": 0, "n240": 0, "names": []})
             e["n60"] += 60 in x["today"]
-            e["n200"] += 200 in x["today"]
+            e["n240"] += 240 in x["today"]
             e["names"].append(x["name"])
-    return sorted(g.values(), key=lambda e: (-e["n60"], -e["n200"]))[:15]
+    return sorted(g.values(), key=lambda e: (-e["n60"], -e["n240"]))[:15]
 
 
 def base():
-    """장중 비교용 기준선: 마지막 '완성된' 봉까지의 직전 60·200일 최고가."""
+    """장중 비교용 기준선: 마지막 '완성된' 봉까지의 직전 60·240일 최고가."""
     info = universe_info()
     now = datetime.now(KST)
     today = now.strftime("%Y%m%d")
@@ -149,7 +149,7 @@ def base():
         if rows[-1]["date"] == today and not closed:   # 장중에 받은 미완성 오늘 봉은 뺀다
             rows = rows[:-1]
         out[code] = {"n": s["name"], "g": s["group"], "rs": rsm.get(code, s["rs"]), "p": int(s["pool"]), "h": int(s["held"]),
-                     "h60": max(r["high"] for r in rows[-60:]), "h200": max(r["high"] for r in rows[-200:]) if len(rows) >= 200 else None,
+                     "h60": max(r["high"] for r in rows[-60:]), "h240": max(r["high"] for r in rows[-240:]) if len(rows) >= 240 else None,
                      "v50": round(sum(r["volume"] for r in rows[-50:]) / len(rows[-50:])), "c": rows[-1]["close"], "d": rows[-1]["date"],
                      "hi250": max(r["high"] for r in rows[-250:])}
     return {"made_at": now.strftime("%Y-%m-%d %H:%M"), "stocks": out}
@@ -205,11 +205,11 @@ def live(base_path, out_path, prev_path=None):
     Path(out_path).write_text(json.dumps(o, ensure_ascii=False), encoding="utf-8")
     if prev_path:
         Path(prev_path).write_text(json.dumps({"made_at": o["made_at"], "items": [{"code": x["code"]} for x in items]}), encoding="utf-8")
-    return {"made_at": o["made_at"], "quoted": len(q), "n60": sum(60 in x["today"] for x in items), "n200": sum(200 in x["today"] for x in items)}
+    return {"made_at": o["made_at"], "quoted": len(q), "n60": sum(60 in x["today"] for x in items), "n240": sum(240 in x["today"] for x in items)}
 
 
 def main():
-    ap = argparse.ArgumentParser(description="60·200일 신고가 모아보기")
+    ap = argparse.ArgumentParser(description="60·240일 신고가 모아보기")
     sp = ap.add_subparsers(dest="cmd", required=True)
     sp.add_parser("eod")
     b = sp.add_parser("base"); b.add_argument("--out", required=True)
@@ -220,7 +220,7 @@ def main():
     if a.cmd == "eod":
         o = eod()
         print(json.dumps({k: o[k] for k in ("as_of", "universe")} | {"n": len(o["items"]), "today60": sum(60 in x["today"] for x in o["items"]),
-                          "today200": sum(200 in x["today"] for x in o["items"]), "history": o["history"][-5:]}, ensure_ascii=False))
+                          "today240": sum(240 in x["today"] for x in o["items"]), "history": o["history"][-5:]}, ensure_ascii=False))
     elif a.cmd == "base":
         o = base()
         Path(a.out).write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

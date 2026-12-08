@@ -48,6 +48,7 @@ RULES = {
 # 인더스트리 액션 (사용자 확정 2026-11-03: 돌파 신호의 필수 조건, 포켓피봇은 제외)
 # 같은 업종(config/sector_map.csv custom → 없으면 네이버 업종, 시총 2천억↑) 종목 중
 # 40% 이상이 +2%↑ 이거나 업종 중앙값이 +1.5%↑ 이면 '동반 상승'. 비교할 종목이 3개 미만이면 '확인 불가'(=통과 못 함).
+ZONE_DAYS = 240   # 최대 매물대의 봉 수 = 웹 차트 표시 기간 (2026-12-08 사용자 확정: 200 → 240, 화면 차트도 240일)
 NH_DAYS = 60   # 신고가 선의 기간(표시용): 매매 보드 · 신고가 탭 모두 60일 (2026-11-25 통일)
 IA_RULE = {"up": 0.02, "min_up_share": 40, "min_median": 1.5, "min_peers": 3}
 
@@ -146,11 +147,11 @@ def volume_zones(rows, nb=40):
 
 def max_zone(rows, nb=10, merge=0.7):
     """최대 매물대 = 웹 차트(app.html candleChart의 매물대, 키움 MTS 방식)와 같은 계산:
-    최근 200봉 · 저가~고가 10칸 · 거래량을 종가 칸에 · 가장 큰 칸(차트의 빨간 막대)의 상단 가격과 비중%.
+    최근 ZONE_DAYS(240)봉 · 저가~고가 10칸 · 거래량을 종가 칸에 · 가장 큰 칸(차트의 빨간 막대)의 상단 가격과 비중%.
     가장 큰 칸 바로 옆 칸이 그 70% 이상이면 한 덩어리로 본다(2026-11-24 사용자 확정: 두 칸이 비슷하면 봉 한두 개 차이로
     빨간 막대가 옆 칸으로 옮겨 가 신호 날짜가 틀어짐 — 삼현 11/23). top = 덩어리의 맨 위, pct = 덩어리 비중.
     (2026-11-18 사용자 요청: 차트 빨간 막대 상단 기준 · 표시만, 매매 규칙 아님)"""
-    rows = rows[-200:]
+    rows = rows[-ZONE_DAYS:]
     if len(rows) < 60:
         return None
     lo, hi = min(r["low"] for r in rows), max(r["high"] for r in rows)
@@ -399,7 +400,7 @@ def run(codes_info, workers=4, cut=None):
         hi60 = max(r["high"] for r in rows[-(NH_DAYS + 1):-1]) if len(rows) > NH_DAYS + 1 else None
         if hi60 and rows[-1]["close"] > hi60 and vr and vr >= RULES["breakout_vol"]:
             ev.append("60일 신고가")
-        # 참고 신호: 매물대 돌파 — 어제 종가 ≤ 최대 매물대(차트 빨간 막대, 어제까지 200봉) 상단 < 오늘 종가 + 거래량 1.5배 (2026-11-23 사용자 확정: 참고 신호, 정식 신호·30건에 넣지 않음)
+        # 참고 신호: 매물대 돌파 — 어제 종가 ≤ 최대 매물대(차트 빨간 막대, 어제까지 240봉) 상단 < 오늘 종가 + 거래량 1.5배 (2026-11-23 사용자 확정: 참고 신호, 정식 신호·30건에 넣지 않음)
         pz_prev = max_zone(rows[:-1]) if len(rows) > 61 else None
         if pz_prev and rows[-2]["close"] <= pz_prev["top"] < rows[-1]["close"] and vr and vr >= RULES["breakout_vol"]:
             ev.append("매물대 돌파")
@@ -448,7 +449,7 @@ def run(codes_info, workers=4, cut=None):
         pz = max_zone(rows)
         if pz:
             item["max_zone_prev"] = pz_prev   # 어제까지의 최대 매물대 — 목록 기준일에 넘었는지 본 선(그날은 화면이 이 선을 보여 줌, 2026-11-25)
-            item["max_zone"] = pz   # 차트 빨간 막대(200봉·10칸 최대 매물대) 상단·비중 (2026-11-18 표시만, 규칙 아님)
+            item["max_zone"] = pz   # 차트 빨간 막대(240봉·10칸 최대 매물대) 상단·비중 (2026-11-18 표시만, 규칙 아님)
         results.append(item)
     return results
 

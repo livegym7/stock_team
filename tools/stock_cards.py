@@ -3,7 +3,7 @@
 
 조건 (토큰 0으로 고름):
   1) 보유 종목·관찰 풀에 있는데 카드가 없음
-  2) 200일 신고가(최근 5일) + RS 80 이상인데 카드가 없음
+  2) 240일 신고가(최근 5일) + RS 80 이상인데 카드가 없음
   3) 최근 7일 리포트 2건 이상 또는 채널 3곳 이상이 다뤘는데 카드가 없음
   (+ 카드가 180일 넘게 갱신되지 않은 보유·관찰 풀 종목)
 
@@ -55,8 +55,8 @@ def queue(top=10):
         elif comp[c].get("updated", "") < old:
             add(c, "보유·관찰 풀, 카드 180일 지남", 3)
     for x in (d.get("highs") or {}).get("items") or []:
-        if 200 in (x.get("recent5") or []) and (x.get("rs") or 0) >= 80 and not has(x["code"]):
-            add(x["code"], f"200일 신고가 + RS {x.get('rs')}", 1)
+        if 240 in (x.get("recent5") or []) and (x.get("rs") or 0) >= 80 and not has(x["code"]):
+            add(x["code"], f"240일 신고가 + RS {x.get('rs')}", 1)
     week = (now - timedelta(days=7)).strftime("%Y-%m-%d")
     chan = {}
     for p in d.get("channels") or []:

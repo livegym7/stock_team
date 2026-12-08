@@ -37,7 +37,7 @@ def ma(c, n, i):
 
 def zone_band(rows, nb=10, merge=0.7):
     """screener.max_zone과 같은 계산 + 덩어리의 아래쪽 가격."""
-    rows = rows[-200:]
+    rows = rows[-S.ZONE_DAYS:]
     lo, hi = min(r["low"] for r in rows), max(r["high"] for r in rows)
     bs = (hi - lo) / nb
     b = [0.0] * nb
@@ -176,7 +176,7 @@ def main():
               for x in members.get(g, []) if x != code and data[x]["idx"].get(day, 0) > 0]
         ia, share, med = S.industry_action(xs) if xs else ("확인 불가", None, None)
         zb = zone_band(prevrows) if len(prevrows) >= 60 else (None, None)
-        hi60, hi200, hi250 = max(h[i - 60:i]), max(h[max(0, i - 200):i]), max(h[max(0, i - 250):i])
+        hi60, hi240, hi250 = max(h[i - 60:i]), max(h[max(0, i - 240):i]), max(h[max(0, i - 250):i])
         tr = [max(h[k], c[k - 1]) - min(lo[k], c[k - 1]) for k in range(i - 14, i)]
         atr = sum(tr) / 14 / c[i - 1] * 100
         rng = t["high"] - t["low"]
@@ -253,7 +253,7 @@ def main():
                        "no_base": not base, "setups": setups, "gate_miss": miss, "rs": rs,
                        "zone_low": zb[0], "zone_top": zb[1], "buy_vs_zone_top": pct(p, zb[1]),
                        "zone_pos": None if not zb[1] else "위" if p > zb[1] else "안" if p >= zb[0] else "아래",
-                       "buy_vs_hi60": pct(p, hi60), "close_over_hi60": t["close"] > hi60, "buy_vs_hi200": pct(p, hi200), "close_over_hi250": t["close"] > hi250,
+                       "buy_vs_hi60": pct(p, hi60), "close_over_hi60": t["close"] > hi60, "buy_vs_hi240": pct(p, hi240), "close_over_hi250": t["close"] > hi250,
                        "signal": kind, "events": ev},
             "volume": {"ratio": vr, "value_eok": round(t["close"] * t["volume"] / 1e8), "value20_eok": extra["value20_eok"], "dryup": base.get("vol_dryup"),
                        "pre5_ratio": round(sum(v[i - 5:i]) / 5 / vol50, 2) if vol50 else None},

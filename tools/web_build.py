@@ -1590,7 +1590,7 @@ def write_html(data, only=None, light=False):
 
 def cards_source():
     """깊은 카드 큐(stock_cards.py queue)의 재료를 저장소 파일만으로 만든다 — web/last_data.json이 없는 대화(리서치 데스크)용.
-    시세를 받지 않으므로 '200일 신고가' 조건은 빠진다(보유·관찰 풀, 리포트·채널 언급 조건만)."""
+    시세를 받지 않으므로 '240일 신고가' 조건은 빠진다(보유·관찰 풀, 리포트·채널 언급 조건만)."""
     t, allp = tg_data()
     from universe import load as load_universe
     uni = {s["name"]: s for s in load_universe()["stocks"]}

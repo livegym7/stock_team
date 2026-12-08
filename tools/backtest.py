@@ -163,8 +163,8 @@ def scan(stock, rows, rs_at, bench_ok, R, ia_at=None, require_ia=True, cap_at=No
         pp = downs and v[i] > max(downs) and 0.97 <= c[i] / ma10 <= 1.05
         mode = S.RULES.get("breakout_mode", "base")          # base: 베이스 기준가 돌파 / d55: 55일 신고가 돌파 / both / zone_cmp: 기준가와 매물대 돌파를 나눠 비교(backtest_long --zone)
         zb = False
-        if mode == "zone_cmp" and v[i] >= S.RULES["breakout_vol"] * vol50:     # 매물대 돌파 = 어제 종가 ≤ 최대 매물대(차트 빨간 막대, 어제까지 200봉) 상단 < 오늘 종가 + 거래량 1.5배
-            mz = S.max_zone(rows[max(0, i - 200):i])
+        if mode == "zone_cmp" and v[i] >= S.RULES["breakout_vol"] * vol50:     # 매물대 돌파 = 어제 종가 ≤ 최대 매물대(차트 빨간 막대, 어제까지 240봉) 상단 < 오늘 종가 + 거래량 1.5배
+            mz = S.max_zone(rows[max(0, i - S.ZONE_DAYS):i])
             zb = bool(mz and c[i - 1] <= mz["top"] < c[i])
         if not (brk or pp or zb):
             continue

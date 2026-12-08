@@ -1110,15 +1110,15 @@ function xlData(){const C={},put=(r,c,v,cl,go)=>{if(v!=null&&v!=="")C[r+":"+c]=[
   const tot=ps.reduce((a,x)=>a+(x.pnl_won||0),0),cost=ps.reduce((a,x)=>a+(x.avg_price||0)*(x.qty||0),0),sr=2+ps.length;
   put(sr,0,"합계","l b");put(sr,3,N(tot)||"0",c(tot)+" b");put(sr,4,P(cost?tot/cost*100:null),c(tot)+" b");
   [S,Y].forEach((L,j)=>L.forEach((r,i)=>{const q=nowPx(r.code),R=2+i,c0=6+j*5;put(R,c0,esc(r.name),"l",r.code);put(R,c0+1,ln(r),"l");put(R,c0+2,w(q.p));put(R,c0+3,P(q.chg),c(q.chg))}));
-  /* 아래 둘째 묶음 (2026-12-07 사용자 요청): A~E 거래대금 상위 20 · G~J 신고가 60·200일 · L~O 급등 테마·몰리는 업종 → ETF */
+  /* 아래 둘째 묶음 (2026-12-07 사용자 요청): A~E 거래대금 상위 20 · G~J 신고가 60·240일 · L~O 급등 테마·몰리는 업종 → ETF */
   const b2=Math.max(sr,1+S.length,1+Y.length)+2;let e2=b2;
   const V=[D.vtopLive,(D.live||{}).vtop,D.vtop].filter(x=>x&&(x.items||[]).length).sort((a,b)=>String(b.made_at||"").localeCompare(String(a.made_at||"")))[0];
   ["거래대금","단가","증감","대금(억)","RS"].forEach((t,i)=>put(b2,i,t,"h"));
   ((V||{}).items||[]).slice(0,20).forEach((x,i)=>{const q=liveQuote(x.code),p=(q&&q.price)||x.price,ch=q&&q.change_pct!=null?q.change_pct:x.chg,r=b2+1+i;
     put(r,0,esc(x.name),"l",x.code);put(r,1,w(p));put(r,2,P(ch),c(ch));put(r,3,w(x.value_eok));put(r,4,x.rs??"");e2=Math.max(e2,r)});
-  const {use:HU}=highsData(),HI=((HU||{}).items||[]).filter(x=>(x.today||[]).includes(60)).sort((a,b)=>(b.today.includes(200)-a.today.includes(200))||((b.vol_x||0)-(a.vol_x||0)));
+  const {use:HU}=highsData(),HI=((HU||{}).items||[]).filter(x=>(x.today||[]).includes(60)).sort((a,b)=>(b.today.includes(240)-a.today.includes(240))||((b.vol_x||0)-(a.vol_x||0)));
   ["신고가 "+HI.length,"구분","단가","증감"].forEach((t,i)=>put(b2,6+i,t,"h"));
-  HI.forEach((x,i)=>{const q=nowPx(x.code),p=q.p||x.close,ch=q.chg??x.chg,r=b2+1+i;put(r,6,esc(x.name),"l",x.code);put(r,7,x.today.includes(200)?"200일":"60일","l");put(r,8,w(p));put(r,9,P(ch),c(ch));e2=Math.max(e2,r)});
+  HI.forEach((x,i)=>{const q=nowPx(x.code),p=q.p||x.close,ch=q.chg??x.chg,r=b2+1+i;put(r,6,esc(x.name),"l",x.code);put(r,7,x.today.includes(240)?"240일":"60일","l");put(r,8,w(p));put(r,9,P(ch),c(ch));e2=Math.max(e2,r)});
   let r3=b2;["테마·업종","구분","종목","증감"].forEach((t,i)=>put(r3,11+i,t,"h"));
   (hotThemes().themes||[]).forEach(x=>{r3++;put(r3,11,esc(x.theme),"l");put(r3,12,"급등","l");put(r3,13,"10%↑ "+x.up_n);put(r3,14,P(x.avg),c(x.avg))});
   hotGroups().filter(x=>x.sum>0).slice(0,8).forEach(x=>{r3++;put(r3,11,esc(x.g),"l");put(r3,12,"주도","l");put(r3,13,x.v.length+"종목");put(r3,14,P(x.avg),c(x.avg))});
@@ -1514,7 +1514,7 @@ function peerTable(sel){
 /* ---------- 종목 페이지 하나로 (2026-11-13 사용자 확정): 어디서 들어와도 같은 모양, 칸 순서 고정, 빈 칸은 한 줄 ---------- */
 function stockMarks(c){const t=c.trend||{},H=(D.highs||{}).items||[],h=H.find(x=>x.code==c.code),pos=((D.risk||{}).positions||[]).some(p=>p.code==c.code),
   pool=((D.watch_pool||{}).themes||[]).find(th=>(th.stocks||[]).some(s=>s.code==c.code));
-  return [pos?`<span class="pill ok">⭐ 보유</span>`:"",pool?`<span class="pill">🎯 관찰 풀 ${esc(pool.id||"")}</span>`:"",h&&(h.today||[]).length?`<span class="pill warn">🏔 ${h.today.includes(200)?"200":"60"}일 신고가</span>`:"",
+  return [pos?`<span class="pill ok">⭐ 보유</span>`:"",pool?`<span class="pill">🎯 관찰 풀 ${esc(pool.id||"")}</span>`:"",h&&(h.today||[]).length?`<span class="pill warn">🏔 ${h.today.includes(240)?"240":"60"}일 신고가</span>`:"",
     flowTag(c.code),t.rs!=null?rsBadge(t):"",c.card!==false&&!c.pseudo&&c.one_liner?`<span class="pill" title="Claude가 쓴 깊은 카드">📇 깊은 카드</span>`:`<span class="pill" title="자동 기본 카드 (네이버 기업 개요)">기본 카드</span>`].join("")}
 function stockNews(c){const ev=[];
   // 2026-11-26: 종목 꼬리표(글마다 앞의 서너 종목)만 보면 나열된 글의 뒤쪽 종목이 빠진다 → 본문에 이름이 나온 글도(이름 3자 이상만 — 짧은 이름은 다른 종목 이름에 섞임). 줄 제목 = 종목 이름이 든 줄 > 머리말이 아닌 첫 줄
@@ -2274,13 +2274,13 @@ function mcCard(x,o){o=o||{};const r=x.rows||[];if(r.length<30)return `<div clas
   MCREG[x.symbol]={x,o};
   return `<div class="mcc" data-ixm="${esc(x.symbol)}" title="누르면 크게 봅니다" role="button" tabindex="0"><div class="mch"><b>${esc(x.name)}</b><span class="num">${x.close>=1000?w(x.close):x.close}</span><span class="num ${cls(o.inv?-x.d1:x.d1)}">${pc(x.d1,2)}</span></div>
    <div class="mcs num"><span>1주 <b class="${cls(x.w1)}">${pc(x.w1,1)}</b></span><span>1개월 <b class="${cls(x.m1)}">${pc(x.m1,1)}</b></span><span>고점 대비 ${pc(x.off_high,1)}</span><span>20일선 ${x.above20?'<b class="up">위</b>':'<b class="down">아래</b>'}</span></div>
-   ${candleChart(r,{w:360,h:170,n:200,ma:[20,60],vp:false,vol:false,fs:10})}${o.note?`<div class="mcn">${o.note}</div>`:""}${x.live_at?`<div class="mcn">${x.live_open?"장중":"마감"} ${x.live_at} 현지 시각 · 네이버 ${x.live_delay||15}분 지연 · 1분마다 갱신</div>`:""}</div>`}
+   ${candleChart(r,{w:360,h:170,n:240,ma:[20,60],vp:false,vol:false,fs:10})}${o.note?`<div class="mcn">${o.note}</div>`:""}${x.live_at?`<div class="mcn">${x.live_open?"장중":"마감"} ${x.live_at} 현지 시각 · 네이버 ${x.live_delay||15}분 지연 · 1분마다 갱신</div>`:""}</div>`}
 function mcGrid(L,o){return `<div class="mcg">${L.map(x=>mcCard(x,typeof o=="function"?o(x):o)).join("")}</div>`}
 function relChart(){const M=D.macro_board||{},K=(D.index_daily||{}).KOSPI||[],f=(sym)=>(([...(M.index||[]),...(M.peers||[])].find(x=>x.symbol==sym)||{}).rows||[]).map(r=>r[4]);
-  const S=[["코스피",K.map(r=>r[4]),"var(--accent)",2.6],["대만 가권",f("^TWII"),"#2bb3a3",1.5],["닛케이",f("^N225"),"#e58a3a",1.5],["S&P 500",f("^GSPC"),"#8b7cf6",1.5]].map(([n,c,col,sw])=>{const a=c.slice(-200);return {n,col,sw,v:a.map(x=>(x/a[0]-1)*100)}}).filter(x=>x.v.length>10);
+  const S=[["코스피",K.map(r=>r[4]),"var(--accent)",2.6],["대만 가권",f("^TWII"),"#2bb3a3",1.5],["닛케이",f("^N225"),"#e58a3a",1.5],["S&P 500",f("^GSPC"),"#8b7cf6",1.5]].map(([n,c,col,sw])=>{const a=c.slice(-240);return {n,col,sw,v:a.map(x=>(x/a[0]-1)*100)}}).filter(x=>x.v.length>10);
   if(!S.length)return "";const W=720,H=200,L=40,Rr=10,T=10,B=10,all=S.flatMap(x=>x.v),lo=Math.min(...all,0)-1,hi=Math.max(...all,0)+1,y=v=>(T+(hi-v)/(hi-lo)*(H-T-B)).toFixed(1),ns='vector-effect="non-scaling-stroke"';
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="200" preserveAspectRatio="none" role="img" aria-label="코스피와 다른 시장 200일 비교"><line x1="${L}" x2="${W-Rr}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-dasharray="3 3" ${ns}/>${S.map(x=>`<path d="${x.v.map((v,i)=>(i?"L":"M")+(L+i/(x.v.length-1)*(W-L-Rr)).toFixed(1)+" "+y(v)).join("")}" fill="none" stroke="${x.col}" stroke-width="${x.sw}" ${ns}/>`).join("")}</svg>
-   <div class="sumlg">${S.map(x=>`<span><i style="background:${x.col}"></i>${x.n} <b class="${cls(x.v[x.v.length-1])}">${pc(x.v[x.v.length-1],1)}</b></span>`).join("")}<span class="muted">최근 200거래일 · 출발점을 0%로 맞춤</span></div>`}
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="200" preserveAspectRatio="none" role="img" aria-label="코스피와 다른 시장 240일 비교"><line x1="${L}" x2="${W-Rr}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-dasharray="3 3" ${ns}/>${S.map(x=>`<path d="${x.v.map((v,i)=>(i?"L":"M")+(L+i/(x.v.length-1)*(W-L-Rr)).toFixed(1)+" "+y(v)).join("")}" fill="none" stroke="${x.col}" stroke-width="${x.sw}" ${ns}/>`).join("")}</svg>
+   <div class="sumlg">${S.map(x=>`<span><i style="background:${x.col}"></i>${x.n} <b class="${cls(x.v[x.v.length-1])}">${pc(x.v[x.v.length-1],1)}</b></span>`).join("")}<span class="muted">최근 240거래일 · 출발점을 0%로 맞춤</span></div>`}
 function macroVerdict(){const M=D.macro_board||{},K=(D.index_daily||{}).KOSPI||[],c=K.map(r=>r[4]),m=((D.live||{}).markets||[]).find(x=>x.market=="KOSPI")||{},kp=m.price||c[c.length-1],ma20=c.length>=20?c.slice(-20).reduce((a,b)=>a+b,0)/20:null;
   const g=s=>(M.rates||[]).find(x=>x.symbol==s)||{},fx=g("KRW=X"),vix=g("^VIX"),sox=(M.index||[]).find(x=>x.symbol=="^SOX")||{},L=M.liquidity||{};
   const it=[];const add=(ok,t)=>it.push([ok,t]);
@@ -2297,29 +2297,29 @@ function ixCard(code,name){const X=(D.index_daily||{})[code]||[];if(X.length<60)
   const dd=r.slice(-25).filter((x,i,a)=>i>0&&x[4]<a[i-1][4]*0.998&&x[5]>a[i-1][5]).length;
   return `<div class="mcc" data-ixz="${code}" data-ixzn="${esc(name)}" title="누르면 크게 봅니다 (거래량·120일선)" role="button" tabindex="0"><div class="mch"><b>${name}</b><span class="num">${l[4].toLocaleString("en-US",{maximumFractionDigits:2})}</span><span class="num ${cls(chg)}">${pc(chg,2)}</span><small class="muted">${m&&m.price?"실시간 "+esc(String(m.at||"").slice(11,16)):"마감"}</small></div>
    <div class="mcs num">${maPos(r,[20,60,120])}</div>
-   ${candleChart(rr,{w:360,h:170,n:mode=="w"?52:200,ma:mode=="w"?[10,20]:[20,60],vp:false,vol:false,fs:10})}${mode!="w"?`<div class="mcn"><span style="color:var(--down)">●</span> 분산일 ${dd}일 <span class="muted">(최근 25거래일 중 0.2% 넘게 내리면서 거래량이 는 날)</span></div>`:""}</div>`}
+   ${candleChart(rr,{w:360,h:170,n:mode=="w"?52:240,ma:mode=="w"?[10,20]:[20,60],vp:false,vol:false,fs:10})}${mode!="w"?`<div class="mcn"><span style="color:var(--down)">●</span> 분산일 ${dd}일 <span class="muted">(최근 25거래일 중 0.2% 넘게 내리면서 거래량이 는 날)</span></div>`:""}</div>`}
 /* 차트 크게 보기 (2026-11-24, 11-25 통일): 코스피·코스닥과 매크로 카드(피어그룹·해외 지수 등)가 같은 화면 — 차트든 바깥이든 아무 곳이나 누르면 닫힘(Esc도). 지수의 일봉/주봉은 매크로 탭 선택을 따른다 */
 function zoomBox(name,px,chg,sub,r,rr,ma,o){ixZoomClose();const ph=innerWidth<=820,el=document.createElement("div");el.id="ixzoom";el.className="ixzoom";el.title="누르면 닫힙니다";
   el.innerHTML=`<div class="ixzbox" role="dialog" aria-label="${esc(name)} 차트 크게 보기"><div class="ixh"><b style="font-size:15px">${esc(name)}</b> <b class="num" style="font-size:19px">${px}</b> <b class="num ${cls(o.inv?-chg:chg)}" style="font-size:15px">${pc(chg,2)}</b> <small class="muted">${sub}</small> <small>${maPos(r,[20,60,120])}</small></div>
-   ${candleChart(rr,{w:ph?640:1280,h:ph?620:640,n:o.n||200,ma,vp:false,vol:!!o.vol,vlab:"거래량",dd:!!o.dd,axis:true})}<div class="src">${maLegend(ma)} · ${o.src} · 화면을 누르면 닫힙니다</div></div>`;
+   ${candleChart(rr,{w:ph?640:1280,h:ph?620:640,n:o.n||240,ma,vp:false,vol:!!o.vol,vlab:"거래량",dd:!!o.dd,axis:true})}<div class="src">${maLegend(ma)} · ${o.src} · 화면을 누르면 닫힙니다</div></div>`;
   document.body.appendChild(el)}
 function ixZoom(code,name){const X=(D.index_daily||{})[code]||[];if(X.length<60)return;
   const m=((D.live||{}).markets||[]).find(x=>x.market==code),mode=ui.mkw||"d",r=liveRow(X,m&&m.price?{price:m.price,open:m.open,high:m.high,low:m.low,at:m.at}:null),rr=mode=="w"?weekly(r):r,l=r[r.length-1],pv=r[r.length-2],chg=m&&m.change_pct!=null?m.change_pct:(l[4]/pv[4]-1)*100;
-  zoomBox(name,l[4].toLocaleString("en-US",{maximumFractionDigits:2}),chg,mode=="w"?"주봉 1년":"일봉 200일",r,rr,mode=="w"?[10,20]:[20,60,120],{n:mode=="w"?52:200,vol:true,dd:mode!="w",src:"출처: 네이버 일봉(비공식)"})}
+  zoomBox(name,l[4].toLocaleString("en-US",{maximumFractionDigits:2}),chg,mode=="w"?"주봉 1년":"일봉 240일",r,rr,mode=="w"?[10,20]:[20,60,120],{n:mode=="w"?52:240,vol:true,dd:mode!="w",src:"출처: 네이버 일봉(비공식)"})}
 function mcZoom(sym){const g=MCREG[sym]||{},x=g.x,r=x&&x.rows||[];if(r.length<30)return;
-  zoomBox(x.name,x.close>=1000?w(x.close):x.close,x.d1,"일봉 200일",r,r,[20,60,120],{vol:r.slice(-60).some(v=>v[5]>0),inv:(g.o||{}).inv,src:x.live_at?`${x.live_open?"장중":"마감"} ${x.live_at} 현지 시각 · 네이버 ${x.live_delay||15}분 지연`:"출처: Yahoo Finance 일봉(비공식)"})}
+  zoomBox(x.name,x.close>=1000?w(x.close):x.close,x.d1,"일봉 240일",r,r,[20,60,120],{vol:r.slice(-60).some(v=>v[5]>0),inv:(g.o||{}).inv,src:x.live_at?`${x.live_open?"장중":"마감"} ${x.live_at} 현지 시각 · 네이버 ${x.live_delay||15}분 지연`:"출처: Yahoo Finance 일봉(비공식)"})}
 function ixZoomClose(){const e=document.getElementById("ixzoom");if(e)e.remove()}
 document.addEventListener("click",e=>{if(e.target.closest("#ixzoom")){ixZoomClose();return}const z=e.target.closest("[data-ixz]"),m=e.target.closest("[data-ixm]");if(z)ixZoom(z.dataset.ixz,z.dataset.ixzn);else if(m)mcZoom(m.dataset.ixm)});
 document.addEventListener("keydown",e=>{if(e.key=="Escape")ixZoomClose();else if((e.key=="Enter"||e.key==" ")&&e.target.matches&&e.target.matches("[data-ixz],[data-ixm]")){e.preventDefault();e.target.click()}});
 function liqPanel(){const L=(D.macro_board||{}).liquidity;if(!L||!L.series)return `<div class="empty">유동성 자료가 아직 없습니다</div>`;
-  const jo=v=>(v/10000).toFixed(1)+"조",S=L.series.slice(-200),la=L.last,pos=k=>`<div class="lqp" title="최근 1년 범위 안 위치"><i style="left:${L.pos[k]}%"></i></div><small class="muted">1년 범위 ${L.pos[k]}% 위치</small>`;
+  const jo=v=>(v/10000).toFixed(1)+"조",S=L.series.slice(-240),la=L.last,pos=k=>`<div class="lqp" title="최근 1년 범위 안 위치"><i style="left:${L.pos[k]}%"></i></div><small class="muted">1년 범위 ${L.pos[k]}% 위치</small>`;
   const tile=(t,v,sub,k)=>`<div class="tile"><span>${t}</span><b>${v}</b><small class="muted">${sub}</small>${k?pos(k):""}</div>`;
   const W=720,H=180,Lp=8,ser=[["고객 예탁금",S.map(x=>x.deposit),"var(--accent)"],["신용잔고",S.map(x=>x.credit),"#e0323a"]].map(([n,a,c])=>({n,c,v:a.map(x=>(x/a[0]-1)*100)})),all=ser.flatMap(x=>x.v),lo=Math.min(...all)-2,hi=Math.max(...all)+2,y=v=>(8+(hi-v)/(hi-lo)*(H-16)).toFixed(1),ns='vector-effect="non-scaling-stroke"';
   return `<div class="grid g4">${tile("고객 예탁금",jo(la.deposit),`전일 ${L.d1.deposit>=0?"+":""}${w(L.d1.deposit)}억 · 1개월 ${pc(L.m1_pct.deposit,1)}`,"deposit")}
     ${tile("신용잔고 (빚내서 산 주식)",jo(la.credit),`코스피 ${jo(la.credit_kospi)} · 코스닥 ${jo(la.credit_kosdaq)} · 1개월 ${pc(L.m1_pct.credit,1)}`,"credit")}
     ${tile("신용잔고 ÷ 예탁금",la.ratio+"%","높을수록 빚 비중이 큼 (과열 참고)","ratio")}
     ${tile("미수금 반대매매",w(la.forced)+"억",`미수금 ${w(la.misu)}억 대비 ${la.forced_pct}% · 급락 뒤 늘면 강제 청산`,"forced")}</div>
-   <svg viewBox="0 0 ${W} ${H}" width="100%" height="180" preserveAspectRatio="none" role="img" aria-label="예탁금과 신용잔고 200일 흐름" style="margin-top:8px"><line x1="${Lp}" x2="${W-Lp}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-dasharray="3 3" ${ns}/>${ser.map(x=>`<path d="${x.v.map((v,i)=>(i?"L":"M")+(Lp+i/(x.v.length-1)*(W-2*Lp)).toFixed(1)+" "+y(v)).join("")}" fill="none" stroke="${x.c}" stroke-width="2" ${ns}/>`).join("")}</svg>
+   <svg viewBox="0 0 ${W} ${H}" width="100%" height="180" preserveAspectRatio="none" role="img" aria-label="예탁금과 신용잔고 240일 흐름" style="margin-top:8px"><line x1="${Lp}" x2="${W-Lp}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-dasharray="3 3" ${ns}/>${ser.map(x=>`<path d="${x.v.map((v,i)=>(i?"L":"M")+(Lp+i/(x.v.length-1)*(W-2*Lp)).toFixed(1)+" "+y(v)).join("")}" fill="none" stroke="${x.c}" stroke-width="2" ${ns}/>`).join("")}</svg>
    <div class="sumlg">${ser.map(x=>`<span><i style="background:${x.c}"></i>${x.n} <b class="${cls(x.v[x.v.length-1])}">${pc(x.v[x.v.length-1],1)}</b></span>`).join("")}<span class="muted">${esc(fmtYmd(S[0].date))} ~ ${esc(fmtYmd(L.as_of))} · 시작을 0%로 맞춤</span></div>
    ${src("출처: "+L.source+" · 기준 "+fmtYmd(L.as_of)+" · 신용잔고가 빠르게 늘면 과열, 급락 뒤 반대매매가 늘면 강제 청산 구간(바닥 근처일 때가 많음) — 참고 지표, 매매 규칙 아님")}`}
 function usSectors(){const M=D.macro_board||{},S=[...(M.sectors||[])].sort((a,b)=>(b.d1??-99)-(a.d1??-99)),open=ui.usx;
@@ -2331,12 +2331,12 @@ function macroTab(){const M=D.macro_board;if(!M)return tfMarket("macro");const t
   const tabs=`<div class="chips" style="margin-bottom:10px">${[["kr","🇰🇷 한국"],["us","🇺🇸 미국"],["rate","💵 금리·유동성"]].map(([k,n])=>`<button class="chip ${t==k?"on":""}" data-mk="${k}">${n}</button>`).join("")}</div>`;
   const H=(h,sub)=>`<h3 class="mh3">${h}${sub?` <small class="muted">${sub}</small>`:""}</h3>`;
   const body=t=="kr"?`${macroVerdict()}
-     <div class="ixh" style="margin:2px 0 6px"><b>코스피 · 코스닥</b> <small class="muted">누르면 크게</small><span style="margin-left:auto" class="cg2"><button class="chip ${mode=="d"?"on":""}" data-mkw="d">일봉 200일</button><button class="chip ${mode=="w"?"on":""}" data-mkw="w">주봉 1년</button></span></div>
-     <div class="mkkr">${ixCard("KOSPI","코스피")}${ixCard("KOSDAQ","코스닥")}<div class="mkrel"><div class="mkrh"><b>한국이 강한가</b> <small class="muted">코스피를 대만·일본·미국과 같은 출발점에 놓고 비교 · 200일</small></div>${relChart()}</div></div>
-     ${H("피어그룹","한국과 비교할 시장 · 일봉 200일 · 20·60일선 · 누르면 크게 · 닛케이·대만·상해는 장중 1분마다 갱신(15~20분 지연), EWY는 간밤 종가")}${mcGrid(M.peers||[])}`
-   :t=="us"?`${H("주요 지수","일봉 200일 · 20·60일선 · 누르면 크게")}${mcGrid(M.index||[])}
+     <div class="ixh" style="margin:2px 0 6px"><b>코스피 · 코스닥</b> <small class="muted">누르면 크게</small><span style="margin-left:auto" class="cg2"><button class="chip ${mode=="d"?"on":""}" data-mkw="d">일봉 240일</button><button class="chip ${mode=="w"?"on":""}" data-mkw="w">주봉 1년</button></span></div>
+     <div class="mkkr">${ixCard("KOSPI","코스피")}${ixCard("KOSDAQ","코스닥")}<div class="mkrel"><div class="mkrh"><b>한국이 강한가</b> <small class="muted">코스피를 대만·일본·미국과 같은 출발점에 놓고 비교 · 240일</small></div>${relChart()}</div></div>
+     ${H("피어그룹","한국과 비교할 시장 · 일봉 240일 · 20·60일선 · 누르면 크게 · 닛케이·대만·상해는 장중 1분마다 갱신(15~20분 지연), EWY는 간밤 종가")}${mcGrid(M.peers||[])}`
+   :t=="us"?`${H("주요 지수","일봉 240일 · 20·60일선 · 누르면 크게")}${mcGrid(M.index||[])}
      ${H("미국 산업 지도","간밤 강한 순 · 산업을 누르면 대표 종목 캔들이 펼쳐집니다")}${usSectors()}`
-   :`${H("금리 · 환율 · 원자재","일봉 200일 · 누르면 크게")}${mcGrid(M.rates||[],x=>({note:{"KRW=X":"오르면 원화 약세 → 외국인 수급에 부담","DX-Y.NYB":"오르면 달러 강세 → 신흥국 자금에 부담","^TNX":"오르면 성장주 할인율 부담","^VIX":"20 넘으면 경계 · 30 넘으면 공포","CL=F":"내리면 항공·화학에 우호, 정유에 부담"}[x.symbol]}))}
+   :`${H("금리 · 환율 · 원자재","일봉 240일 · 누르면 크게")}${mcGrid(M.rates||[],x=>({note:{"KRW=X":"오르면 원화 약세 → 외국인 수급에 부담","DX-Y.NYB":"오르면 달러 강세 → 신흥국 자금에 부담","^TNX":"오르면 성장주 할인율 부담","^VIX":"20 넘으면 경계 · 30 넘으면 공포","CL=F":"내리면 항공·화학에 우호, 정유에 부담"}[x.symbol]}))}
      ${H("유동성 · 레버리지","증시 주변 자금과 빚 · 하루 늦게 나옴")}<div class="panel">${liqPanel()}</div>`;
   return tabs+body+src(`해외 일봉: Yahoo Finance(비공식) 전일 마감 기준 · ${esc(M.made_at||"")} 수집 · 코스피·코스닥은 장중 1분 시세 · 출처·시각은 각 칸 참고`)}
 document.addEventListener("click",e=>{const a=e.target.closest("[data-mk]"),b=e.target.closest("[data-mkw]"),c=e.target.closest("[data-usx]");
@@ -2536,7 +2536,7 @@ function vtopTab(){
    <td class="num"><b>${w(r.price)}</b></td><td class="num ${cls(r.chg)}">${pc(r.chg,2)}</td><td class="num">${r.rs??"-"}</td><td class="num"><b>${w(r.value_eok)}</b></td><td class="num">${w(r.cap_eok)}</td>
    <td>${ma(r.a20)} · ${ma(r.a60)}</td><td>${bar(r)}</td><td class="num">${pc(r.off)}</td><td>${flowTag(r.code)||"-"}</td></tr>`).join("")}</table></div>
   ${src("소형 = 시총 2천억 미만(관리 대상 밖이라 RS·이평선·수급 칸이 비어 있음, 매매 규칙상 진입 대상 아님) · 52주 위치 = 1년 저가(왼쪽)~고가(오른쪽) 사이 지금 가격 · 20·60일선 = 마지막 일봉 기준 이동평균 위/아래 · ⭐ 보유 🎯 관찰 풀 🏔 오늘 신고가 · 종목에 마우스를 올리면 차트, 누르면 종목 페이지 · 출처: 네이버 거래대금 상위(비공식)")}`}
-/* ---------- 신고가 모아보기 (2026-11-13): 60·200일, 고가 기준, 시총 2천억↑ · 마감 확정 + 장중 20분 참고 ---------- */
+/* ---------- 신고가 모아보기 (2026-11-13): 60·240일, 고가 기준, 시총 2천억↑ · 마감 확정 + 장중 20분 참고 ---------- */
 function highsData(){const E=D.highs,L=D.highsLive,today=kstNow().toISOString().slice(0,10);
   const liveOk=L&&String(L.made_at||"").slice(0,10)==today&&(!E||E.as_of!=today.replace(/-/g,""));
   return {E,L:liveOk?L:null,use:liveOk&&ui.hm!="eod"?L:E}}
@@ -2562,26 +2562,26 @@ function coreBox(){   // 핵심 후보 매일 갱신: 기술 2/3↑ + 펀더 0�
 function fmtYmd(d){d=String(d||"");return d.length==8?d.slice(4,6)+"/"+d.slice(6):d}
 function highsTab(){
   const {E,L,use}=highsData();if(!use||!use.items)return `<div class="empty">신고가 데이터가 아직 없습니다 (다음 웹 갱신 때 생깁니다)</div>`;
-  const live=use.mode=="live",win=+(ui.hw||60),rng=live?"today":(ui.hr||"today"),pool=!!ui.hp;
+  const live=use.mode=="live",win=[60,240].includes(+ui.hw)?+ui.hw:60,rng=live?"today":(ui.hr||"today"),pool=!!ui.hp;
   let it=use.items.filter(x=>(rng=="today"?x.today:x.recent5||[]).includes(win));if(pool)it=it.filter(x=>x.pool||x.held);
   const S=ui.hs||{k:"vol_x",d:"desc"},val=(x,k)=>k=="name"||k=="group"?String(x[k]||""):k=="c20"?((x.count20||{})[win]??-1e9):k=="hold"?+!!x.hold:(x[k]??-1e9);
   it.sort((a,b)=>{const va=val(a,S.k),vb=val(b,S.k);return (typeof va=="string"?va.localeCompare(vb):va-vb)*(S.d=="asc"?1:-1)});
-  const all=use.items.filter(x=>(x.today||[]).length),n60=all.filter(x=>x.today.includes(60)).length,n200=all.filter(x=>x.today.includes(200)).length;
+  const all=use.items.filter(x=>(x.today||[]).length),n60=all.filter(x=>x.today.includes(60)).length,n240=all.filter(x=>x.today.includes(240)).length;
   const H=(E&&E.history)||[],mx=Math.max(1,...H.map(h=>h.n60));
-  const bars=H.length?`<div style="display:flex;align-items:flex-end;gap:2px;height:46px;margin-top:6px">${H.map(h=>`<div title="${fmtYmd(h.date)} 60일 ${h.n60} · 200일 ${h.n200}" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><div style="height:${(Math.max(0,h.n60-h.n200)/mx*100).toFixed(0)}%;background:#a9d7e8;border-radius:2px 2px 0 0"></div><div style="height:${(h.n200/mx*100).toFixed(0)}%;background:#1f8fb8"></div></div>`).join("")}</div><div class="src" style="margin:2px 0 0">최근 ${H.length}거래일 마감 기준 · 연한 막대 = 60일 신고가 수, 진한 부분 = 200일 · 늘면 상승이 넓어지고, 줄면 일부 종목만 오르는 장</div>`:"";
+  const bars=H.length?`<div style="display:flex;align-items:flex-end;gap:2px;height:46px;margin-top:6px">${H.map(h=>`<div title="${fmtYmd(h.date)} 60일 ${h.n60} · 240일 ${h.n240}" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><div style="height:${(Math.max(0,h.n60-h.n240)/mx*100).toFixed(0)}%;background:#a9d7e8;border-radius:2px 2px 0 0"></div><div style="height:${(h.n240/mx*100).toFixed(0)}%;background:#1f8fb8"></div></div>`).join("")}</div><div class="src" style="margin:2px 0 0">최근 ${H.length}거래일 마감 기준 · 연한 막대 = 60일 신고가 수, 진한 부분 = 240일 · 늘면 상승이 넓어지고, 줄면 일부 종목만 오르는 장</div>`:"";
   const th=(k,n,l)=>`<th class="sortable${l?" l":""}${S.k==k?" on":""}" data-hsort="${k}">${n}<span class="sar">${S.k==k?(S.d=="asc"?"▲":"▼"):"↕"}</span></th>`;
   const chip=(key,v,n,on)=>`<button class="chip ${on?"on":""}" data-hk="${key}" data-hv="${v}">${n}</button>`;
   return `<div class="sub" style="margin-top:-6px">${live?`<b>장중 ${esc(String(use.made_at).slice(11))}</b> 참고 목록 (20분마다, 09:20~15:40) · 확정은 장 마감 후`:`<b>${esc(fmtYmd(use.as_of))} 마감</b> 확정 목록`} · ${esc(use.rule||"")} · 대상 ${use.universe||"-"}종목</div>
   <div class="grid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:12px">
-   <div class="bx" style="padding:12px 14px"><div class="muted" style="font-size:12px">${live?"지금까지":"오늘"} 신고가</div><div style="font-size:22px;font-weight:700"><span class="num">${n60}</span> <small class="muted" style="font-size:12px">60일</small> · <span class="num">${n200}</span> <small class="muted" style="font-size:12px">200일</small></div>${bars}</div>
+   <div class="bx" style="padding:12px 14px"><div class="muted" style="font-size:12px">${live?"지금까지":"오늘"} 신고가</div><div style="font-size:22px;font-weight:700"><span class="num">${n60}</span> <small class="muted" style="font-size:12px">60일</small> · <span class="num">${n240}</span> <small class="muted" style="font-size:12px">240일</small></div>${bars}</div>
    <div class="bx" style="padding:12px 14px"><div class="muted" style="font-size:12px;margin-bottom:6px">업종별 (60일 신고가 많은 순)</div>${(use.groups||[]).slice(0,8).map(g=>`<div style="display:flex;gap:8px;font-size:13px;padding:2px 0"><b style="min-width:7em">${esc(g.group)}</b><span class="num">${g.n60}</span><small class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${g.names.slice(0,5).map(n=>`<span data-pop="${esc(n)}">${esc(n)}</span>`).join(", ")}</small></div>`).join("")||`<div class="muted">없음</div>`}</div>
   </div>
-  <div class="chips" style="margin-bottom:8px">${chip("hw",60,"60일",win==60)}${chip("hw",200,"200일",win==200)}
+  <div class="chips" style="margin-bottom:8px">${chip("hw",60,"60일",win==60)}${chip("hw",240,"240일",win==240)}
    ${live?"":`<span style="width:10px"></span>${chip("hr","today","오늘",rng=="today")}${chip("hr","r5","최근 5일",rng=="r5")}`}
    <span style="width:10px"></span>${chip("hp",pool?"":"1","🎯 관찰 풀·보유만",pool)}
    ${L&&E?`<span style="width:10px"></span>${chip("hm",live?"eod":"live",live?"직전 마감 보기":"장중 보기",false)}`:""}</div>
   ${it.length?`<div class="tw"><table class="slist"><tr>${th("name","종목",1)}${th("close",live?"현재가":"종가")}${th("chg","오늘")}${th("rs","RS")}${th("vol_x",live?"거래량 배수*":"거래량 배수")}${live?th("hold","상태"):th("c20","20일 내 횟수")}${th("to_52w","52주 고점 대비")}</tr>
-   ${it.map(x=>`<tr class="click" data-cq="${esc(x.name)}"><td class="l"><b class="stk">${esc(x.name)}</b>${x.held?" ⭐":""}${x.pool?" 🎯":""}${x.new?" 🆕":""}${(x.today||[]).includes(200)?' <span class="pill">200일</span>':""}<br><small class="muted">${esc(x.group||"")}</small></td><td class="num"><b>${w(x.close)}</b></td><td class="num ${cls(x.chg)}">${pc(x.chg,2)}</td><td class="num">${x.rs??"-"}</td><td class="num">${x.vol_x!=null?x.vol_x.toFixed(1)+"배":"-"}</td><td>${live?(x.hold?'🟢 버팀':'⚪ 밀림'):`<span class="num">${(x.count20||{})[win]??"-"}</span>${(x.count20||{})[win]==1?' <small class="muted">처음</small>':""}`}</td><td class="num">${x.to_52w<0?x.to_52w.toFixed(1)+"%":"고점"}</td></tr>`).join("")}</table></div>`:`<div class="empty">조건에 맞는 종목이 없습니다</div>`}
+   ${it.map(x=>`<tr class="click" data-cq="${esc(x.name)}"><td class="l"><b class="stk">${esc(x.name)}</b>${x.held?" ⭐":""}${x.pool?" 🎯":""}${x.new?" 🆕":""}${(x.today||[]).includes(240)?' <span class="pill">240일</span>':""}<br><small class="muted">${esc(x.group||"")}</small></td><td class="num"><b>${w(x.close)}</b></td><td class="num ${cls(x.chg)}">${pc(x.chg,2)}</td><td class="num">${x.rs??"-"}</td><td class="num">${x.vol_x!=null?x.vol_x.toFixed(1)+"배":"-"}</td><td>${live?(x.hold?'🟢 버팀':'⚪ 밀림'):`<span class="num">${(x.count20||{})[win]??"-"}</span>${(x.count20||{})[win]==1?' <small class="muted">처음</small>':""}`}</td><td class="num">${x.to_52w<0?x.to_52w.toFixed(1)+"%":"고점"}</td></tr>`).join("")}</table></div>`:`<div class="empty">조건에 맞는 종목이 없습니다</div>`}
   ${src((live?"* 거래량 배수 = 지금까지 거래량 ÷ (50일 평균 × 장 경과 비율), 시간 보정 추정 · 🟢 버팀 = 현재가도 직전 60일 최고가 위, ⚪ 밀림 = 고가만 넘고 내려옴 · 🆕 = 직전 20분 회차 이후 새로 들어옴 · ":"20일 내 횟수 = 최근 20거래일 동안 이 신고가가 몇 번 나왔나(1 = 처음) · ")+"⭐ 보유 🎯 관찰 풀 · 종목에 마우스를 올리면 차트 · 출처: 네이버 일봉·현재가(비공식) · 판단은 본인")}`;
 }
 
@@ -3125,7 +3125,7 @@ function fax(v){return v>=10000?Math.round(v).toLocaleString("en-US"):v.toLocale
 function myTrades(code){const L=((D.trades||{}).log||[]).filter(t=>t.code==code&&(t.type=="buy"||t.type=="sell")).sort((a,b)=>(a.date||"").localeCompare(b.date||""));if(!L.length)return "";
   return `<div class="mytr"><b>내 매매</b> ${L.map(t=>`<span><i class="${t.type=="buy"?"up":"down"}">${t.type=="buy"?"▲":"▼"}</i> ${(t.date||"").slice(5).replace("-","/")} ${t.type=="buy"?"매수":"매도"} ${t.qty||""}주 @${w(t.price)}${t.r!=null?` <b class="${cls(t.r)}">${t.r>0?"+":""}${t.r}R</b>`:""}</span>`).join("")}</div>`}
 function candleChart(all,o){
-  o=Object.assign({w:640,h:220,n:200,ma:[20,60],vp:true,axis:true,dates:true,label:true,vol:true,vlab:"거래대금"},o||{});
+  o=Object.assign({w:640,h:220,n:240,ma:[20,60],vp:true,axis:true,dates:true,label:true,vol:true,vlab:"거래대금"},o||{});
   if(!all||all.length<5)return `<div class="empty" style="padding:10px">차트 데이터가 없습니다</div>`;
   const mas=o.ma.map(n=>[n,maArr(all,n)]), st=Math.max(0,all.length-o.n), R=all.slice(st);
   let lo=Math.min(...R.map(r=>r[3])),hi=Math.max(...R.map(r=>r[2]));
@@ -3137,10 +3137,10 @@ function candleChart(all,o){
   const pv=o.pv>0?o.pv:null,pvIn=pv&&pv<=hi*1.25&&pv>=lo*0.8;if(pvIn){hi=Math.max(hi,pv);lo=Math.min(lo,pv)}
   const HL=(o.hl||[]).filter(x=>x&&x.v>0&&x.v<=hi*1.3&&x.v>=lo*0.75);HL.forEach(x=>{hi=Math.max(hi,x.v);lo=Math.min(lo,x.v)});   // 거래 카드: 손절가·3R 가로선 (2026-12-02)   // 기준가 선: 범위를 25%까지만 넓히고 더 멀면 맨 위 글자로만
   const pad=(hi-lo)*0.04||1;lo-=pad;hi+=pad;
-  const y=v=>(PT+(hi-v)/(hi-lo)*ph), step=pw/R.length, x=i=>PL+i*step+step/2, cw=step<4?Math.max(1.6,step*0.8):Math.min(9,step*0.66),WK=step<4?0.6:1;   // 좁은 차트(팝업 200일)는 꼬리 가늘게·몸통 넓게 (2026-11-16 사용자 확정 ②안)
+  const y=v=>(PT+(hi-v)/(hi-lo)*ph), step=pw/R.length, x=i=>PL+i*step+step/2, cw=step<4?Math.max(1.6,step*0.8):Math.min(9,step*0.66),WK=step<4?0.6:1;   // 좁은 차트(팝업 240일)는 꼬리 가늘게·몸통 넓게 (2026-11-16 사용자 확정 ②안)
   let g="";
-  if(o.vp){/* 키움 MTS 방식에 맞춤(2026-11-13): 마지막 봉을 뺀 200봉(= 어제까지, 2026-11-25 사용자 확정: 오늘 봉이 어제 정해진 매물대를 넘었는지 차트에서 바로 보이게 · 매매 보드의 매물대 선과 같은 계산) · 10칸 · 거래량을 종가 칸에 · 최대 매물대 빨강(비슷하게 큰 옆 칸은 함께), 현재가 칸 노랑 */
-    const V=R.length>61?R.slice(-201,-1):R.slice(-200),B=10,vl=Math.min(...V.map(r=>r[3])),vh=Math.max(...V.map(r=>r[2])),bs=(vh-vl)/B||1,bins=new Array(B).fill(0);
+  if(o.vp){/* 키움 MTS 방식에 맞춤(2026-11-13): 마지막 봉을 뺀 240봉(= 어제까지, 2026-11-25 사용자 확정: 오늘 봉이 어제 정해진 매물대를 넘었는지 차트에서 바로 보이게 · 매매 보드의 매물대 선과 같은 계산) · 10칸 · 거래량을 종가 칸에 · 최대 매물대 빨강(비슷하게 큰 옆 칸은 함께), 현재가 칸 노랑 */
+    const V=R.length>61?R.slice(-241,-1):R.slice(-240),B=10,vl=Math.min(...V.map(r=>r[3])),vh=Math.max(...V.map(r=>r[2])),bs=(vh-vl)/B||1,bins=new Array(B).fill(0);
     const bi=p=>Math.min(B-1,Math.max(0,Math.floor((p-vl)/bs)));
     V.forEach(r=>{bins[bi(r[4])]+=r[5]});
     const mx=Math.max(...bins)||1,poc=bins.indexOf(mx),cur=bi(R[R.length-1][4]);
@@ -3278,7 +3278,7 @@ function stockChartBox(c){
     const r=liveRow(rows,liveQuote(c.code));
     const rr=mode=="w"?weekly(r):r;
     const q=liveQuote(c.code),lp=(q&&q.price)||(r.length?r[r.length-1][4]:null),lc=q&&q.change_pct!=null?q.change_pct:(r.length>1?(r[r.length-1][4]/r[r.length-2][4]-1)*100:null);   // 2026-11-19: 차트 머리에 현재가·오늘 등락률 (1분 시세, 없으면 마지막 봉)
-    el.innerHTML=`<div class="ixh"><b class="num" style="font-size:19px">${w(lp)}</b> <b class="num ${cls(lc)}" style="font-size:15px">${lc!=null?pc(lc,2):""}</b> <small class="muted">${q&&q.price?"실시간 "+esc(String(q.at||"").slice(11,16)):"마감"}</small> <small>${maPos(r,[20,60,120])}</small><span style="margin-left:auto" class="cg2"><button class="chip ${mode=="d"?"on":""}" data-scw="d">일봉 200일</button><button class="chip ${mode=="w"?"on":""}" data-scw="w">주봉 1년</button></span></div>${candleChart(rr,{w:600,h:400,n:mode=="w"?52:200,ma:mode=="w"?[10,20]:[20,60,120],vp:true,pv:pivotOf(c.code),tg:c.target_hist,tr:((D.trades||{}).log||[]).filter(t=>t.code==c.code),rs:(D.index_daily||{}).KOSPI?(mode=="w"?weekly(D.index_daily.KOSPI):D.index_daily.KOSPI):null})}${myTrades(c.code)}<div class="src">${maLegend(mode=="w"?[10,20]:[20,60,120])} · 출처: 네이버 일봉(비공식) <details class="srcd"><summary>차트 읽는 법</summary>매물대 막대 = 어제까지 200일(오늘 봉은 뺌 — 오늘 봉이 빨간 막대 위로 올라섰으면 매물대 돌파) · 빨강 = 최대 매물대, 노랑 = 지금 가격이 있는 칸 · <span style="color:#7c4dff">보라 선 = RS선(주가÷코스피), ● = 주가보다 먼저 신고가(참고)</span> · 점 = 리포트 목표가 (<span class="up">● 상향</span> <span class="down">● 하향</span> <span class="muted">● 신규·유지</span>, ▲ = 차트 위로 벗어남, 점에 마우스를 올리면 증권사·날짜) · 매물대 = 최근 200봉 거래량을 종가 기준 10칸으로(빨강 = 가장 많이 · 비슷하게 큰 옆 칸은 함께, 노랑 = 현재가 칸) · 출처: 네이버 일봉(비공식), 채널 리포트 요약(2차 자료)</details></div>`}),0);
+    el.innerHTML=`<div class="ixh"><b class="num" style="font-size:19px">${w(lp)}</b> <b class="num ${cls(lc)}" style="font-size:15px">${lc!=null?pc(lc,2):""}</b> <small class="muted">${q&&q.price?"실시간 "+esc(String(q.at||"").slice(11,16)):"마감"}</small> <small>${maPos(r,[20,60,120])}</small><span style="margin-left:auto" class="cg2"><button class="chip ${mode=="d"?"on":""}" data-scw="d">일봉 240일</button><button class="chip ${mode=="w"?"on":""}" data-scw="w">주봉 1년</button></span></div>${candleChart(rr,{w:600,h:400,n:mode=="w"?52:240,ma:mode=="w"?[10,20]:[20,60,120],vp:true,pv:pivotOf(c.code),tg:c.target_hist,tr:((D.trades||{}).log||[]).filter(t=>t.code==c.code),rs:(D.index_daily||{}).KOSPI?(mode=="w"?weekly(D.index_daily.KOSPI):D.index_daily.KOSPI):null})}${myTrades(c.code)}<div class="src">${maLegend(mode=="w"?[10,20]:[20,60,120])} · 출처: 네이버 일봉(비공식) <details class="srcd"><summary>차트 읽는 법</summary>매물대 막대 = 어제까지 240일(오늘 봉은 뺌 — 오늘 봉이 빨간 막대 위로 올라섰으면 매물대 돌파) · 빨강 = 최대 매물대, 노랑 = 지금 가격이 있는 칸 · <span style="color:#7c4dff">보라 선 = RS선(주가÷코스피), ● = 주가보다 먼저 신고가(참고)</span> · 점 = 리포트 목표가 (<span class="up">● 상향</span> <span class="down">● 하향</span> <span class="muted">● 신규·유지</span>, ▲ = 차트 위로 벗어남, 점에 마우스를 올리면 증권사·날짜) · 매물대 = 최근 240봉 거래량을 종가 기준 10칸으로(빨강 = 가장 많이 · 비슷하게 큰 옆 칸은 함께, 노랑 = 현재가 칸) · 출처: 네이버 일봉(비공식), 채널 리포트 요약(2차 자료)</details></div>`}),0);
   return `<div id="${id}" class="schart"><div class="muted" style="padding:20px;font-size:13px">차트 불러오는 중…</div></div>`;
 }
 /* ---------- 종목명 마우스오버 팝업 (휴대폰은 한 번 누르면) ---------- */
@@ -3336,10 +3336,10 @@ function showPop(t,sub){   // sub = ETF 팝업 안에서 띄우는 두 번째 �
   }else{left=Math.min(Math.max(8,r.left),innerWidth-pw-8);top=r.bottom+6;if(top+ph>innerHeight-8)top=Math.max(8,r.top-ph-6)}
   top=Math.max(8,Math.min(top,innerHeight-ph-8));P.style.left=left+"px";P.style.top=top+"px"};
   place();
-  ohlcGet(c.code).then(rows=>{if((sub?pop2For:popFor)!=c.code)return;if(c.pseudo&&rows&&rows.length&&!c.trend.price){c.trend=trendFrom(rows,c.trend.rs);if(sub)pop2For=null;else popFor=null;showPop(t,sub);return}const el=$("#"+CID);if(!el)return;const draw=()=>{const e2=$("#"+CID);if(e2&&rows)e2.innerHTML=candleChart(liveRow(rows,liveQuote(c.code)),{w:HOVER?430:260,h:popChartH(P),n:200,ma:[20,60],vp:true,pv:pivotOf(c.code),tr:((D.trades||{}).log||[]).filter(t=>t.code==c.code),tr_mini:true,axis:false,dates:true,label:true})};
+  ohlcGet(c.code).then(rows=>{if((sub?pop2For:popFor)!=c.code)return;if(c.pseudo&&rows&&rows.length&&!c.trend.price){c.trend=trendFrom(rows,c.trend.rs);if(sub)pop2For=null;else popFor=null;showPop(t,sub);return}const el=$("#"+CID);if(!el)return;const draw=()=>{const e2=$("#"+CID);if(e2&&rows)e2.innerHTML=candleChart(liveRow(rows,liveQuote(c.code)),{w:HOVER?430:260,h:popChartH(P),n:240,ma:[20,60],vp:true,pv:pivotOf(c.code),tr:((D.trades||{}).log||[]).filter(t=>t.code==c.code),tr_mini:true,axis:false,dates:true,label:true})};
    if(rows&&HTTP){const q0=liveQuote(c.code),fresh=q0&&q0.open&&q0.at&&(Date.now()-new Date(String(q0.at).slice(0,16)+":00+09:00"))<90000;
      if(!fresh)fetch("api/quote?codes="+c.code,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const q=j&&(j.quotes||{})[c.code];if(!q||(sub?pop2For:popFor)!=c.code)return;D.live=D.live||{};D.live.quotes=Object.assign(D.live.quotes||{},{[c.code]:q});draw();place()}).catch(()=>{})}
-   el.innerHTML=rows?candleChart(liveRow(rows,liveQuote(c.code)),{w:HOVER?430:260,h:popChartH(P),n:200,ma:[20,60],vp:true,pv:pivotOf(c.code),tr:((D.trades||{}).log||[]).filter(t=>t.code==c.code),tr_mini:true,axis:false,dates:true,label:true}):`<div class="muted" style="font-size:12px;padding:30px 0;text-align:center">차트 없음</div>`;place()});
+   el.innerHTML=rows?candleChart(liveRow(rows,liveQuote(c.code)),{w:HOVER?430:260,h:popChartH(P),n:240,ma:[20,60],vp:true,pv:pivotOf(c.code),tr:((D.trades||{}).log||[]).filter(t=>t.code==c.code),tr_mini:true,axis:false,dates:true,label:true}):`<div class="muted" style="font-size:12px;padding:30px 0;text-align:center">차트 없음</div>`;place()});
 }
 function hidePop2(){const P=$("#pop2");if(P){P.hidden=true;pop2For=null}}
 /* 업종 이름 마우스오버 → 주요 종목 팝업 (2026-11-15 사용자 확정): 표의 업종 칸 글자가 레이더 업종 이름과 같으면 */
@@ -3419,7 +3419,7 @@ function applyWorld(W){const M=D.macro_board||{};(M.peers||[]).forEach(x=>{const
   const row=[day,q.open,Math.max(q.high||q.price,q.price),Math.min(q.low||q.price,q.price),q.price,0];
   if(l[0]==day)r[r.length-1]=row;else r.push(row);
   const c=r.map(v=>v[4]),ret=n=>c.length>n?Math.round((c[c.length-1]/c[c.length-1-n]-1)*1000)/10:null,ma20=c.slice(-20).reduce((a,b)=>a+b,0)/20;
-  Object.assign(x,{close:q.price,d1:q.change_pct,w1:ret(5),m1:ret(21),above20:q.price>ma20,off_high:Math.round((q.price/Math.max(...r.slice(-200).map(v=>v[2]))-1)*1000)/10,
+  Object.assign(x,{close:q.price,d1:q.change_pct,w1:ret(5),m1:ret(21),above20:q.price>ma20,off_high:Math.round((q.price/Math.max(...r.slice(-240).map(v=>v[2]))-1)*1000)/10,
     live_at:q.at.slice(11,16),live_delay:q.delay,live_open:q.status=="OPEN"})})}
 let QLAST=0;function pollQuotes(force){
   if(!/^https?:/.test(location.protocol)||document.hidden)return;QLAST=Date.now();
