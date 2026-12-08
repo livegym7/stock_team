@@ -1,0 +1,4797 @@
+{
+ "made_at": "2026-12-08 16:06",
+ "define": "갭 분석 (2026-12-08 사용자 요청, 비교 자료 — 매매 규칙을 바꾸지 않는다). \"가격의 속도가 빨라지는 곳은 갭\"이라는 글을 과거 자료로 확인.\n갭 = 시가가 전날 고가보다 위(상승 갭) / 전날 저가보다 아래(하락 갭)이고 전날 종가 대비 ±2% 이상. 대상 = 그날 시총 2천억↑ · 20일 평균 거래대금 50억↑(상장폐지 포함).\n상승 갭 종류(전날까지의 자리): 돌파 갭 = 시가가 60일 고가 위 + 직전 20일 상승 15% 미만(쉬다가) / 진행 갭 = 60일 고가 위 + 직전 20일 +15~40%(달리는 중) /\n  소진 후보 = 직전 20일 +40%↑(이미 급등) / 보통 갭 = 60일 고가 아래(구간 안).\n당일 모양: 갭런 = 갭을 안 메우고(저가 > 전날 고가) 양봉 / 갭 지킨 음봉 / 메웠다 회복(저가 ≤ 전날 고가, 양봉) / 메우고 밀림.\n그 뒤 1·3·5·10·20·60일 수익률(그날 종가 기준)과 같은 날 대상 평균 대비 초과 수익, 갭 메움 비율, 지금 매도 규칙으로 산 성적(R), 섬 모양 반전, 기준가 돌파 신호의 갭 여부, 60분봉 첫 1시간.",
+ "period": [
+  "20161209",
+  "20261207"
+ ],
+ "split": "20230508",
+ "universe": {
+  "all": 2745,
+  "delisted": 358
+ },
+ "limits": [
+  "일봉만(장중 순서 모름) · 수익률은 갭 난 날 종가 기준(당일 모양은 종가에야 알 수 있음)",
+  "초과 수익 = 같은 날 대상 전체 평균 대비",
+  "갭 종류는 Claude가 숫자로 정한 것(글에는 정의 없음)",
+  "사건이 많아 평균이 작아도 통계로는 뚜렷해 보일 수 있음 — 크기(%)를 볼 것 · 비용(왕복 0.23%)은 rule(지금 매도 규칙 R)에만 반영",
+  "시총은 지금 주식 수로 어림 · 업종 무관"
+ ],
+ "up": {
+  "all": {
+   "n": 41883,
+   "1일": {
+    "avg": 0.23,
+    "median": -0.08,
+    "excess": 0.11,
+    "up_pct": 47.2
+   },
+   "3일": {
+    "avg": 0.05,
+    "median": -0.7,
+    "excess": -0.16,
+    "up_pct": 44.7
+   },
+   "5일": {
+    "avg": -0.14,
+    "median": -1.11,
+    "excess": -0.31,
+    "up_pct": 43.6
+   },
+   "10일": {
+    "avg": -0.13,
+    "median": -1.65,
+    "excess": -0.41,
+    "up_pct": 43.9
+   },
+   "20일": {
+    "avg": -0.05,
+    "median": -2.86,
+    "excess": -0.71,
+    "up_pct": 42.5
+   },
+   "60일": {
+    "avg": 0.71,
+    "median": -6.41,
+    "excess": -0.57,
+    "up_pct": 39.9
+   },
+   "gap_avg": 4.73,
+   "open_to_close_avg": -0.84,
+   "open_to_close_up_pct": 36.4,
+   "fill0_pct": 70.3,
+   "fullfill0_pct": 45.1,
+   "fill5_pct": 86.0,
+   "fill20_pct": 92.1,
+   "rule": {
+    "n": 41641,
+    "win_rate": 27.3,
+    "avg_r": 0.07,
+    "profit_factor": 1.1,
+    "reach_3r_pct": 27.3
+   }
+  },
+  "by_type": {
+   "돌파 갭(쉬다가 60일 고가 위)": {
+    "n": 1325,
+    "1일": {
+     "avg": 0.64,
+     "median": 0.0,
+     "excess": 0.71,
+     "up_pct": 47.8
+    },
+    "3일": {
+     "avg": 0.58,
+     "median": -0.4,
+     "excess": 0.49,
+     "up_pct": 46.4
+    },
+    "5일": {
+     "avg": 0.76,
+     "median": -0.4,
+     "excess": 0.64,
+     "up_pct": 46.3
+    },
+    "10일": {
+     "avg": 1.06,
+     "median": -0.5,
+     "excess": 0.72,
+     "up_pct": 46.6
+    },
+    "20일": {
+     "avg": 1.53,
+     "median": -0.96,
+     "excess": 1.09,
+     "up_pct": 46.1
+    },
+    "60일": {
+     "avg": 4.01,
+     "median": -1.73,
+     "excess": 1.74,
+     "up_pct": 46.1
+    },
+    "gap_avg": 6.65,
+    "open_to_close_avg": -1.08,
+    "open_to_close_up_pct": 35.5,
+    "fill0_pct": 57.9,
+    "fullfill0_pct": 39.5,
+    "fill5_pct": 74.9,
+    "fill20_pct": 83.0,
+    "rule": {
+     "n": 1321,
+     "win_rate": 32.9,
+     "avg_r": 0.28,
+     "profit_factor": 1.41,
+     "reach_3r_pct": 32.9
+    }
+   },
+   "진행 갭(달리는 중 60일 고가 위)": {
+    "n": 2940,
+    "1일": {
+     "avg": 0.6,
+     "median": 0.13,
+     "excess": 0.53,
+     "up_pct": 50.8
+    },
+    "3일": {
+     "avg": 0.49,
+     "median": -0.54,
+     "excess": 0.35,
+     "up_pct": 46.5
+    },
+    "5일": {
+     "avg": 0.58,
+     "median": -1.07,
+     "excess": 0.31,
+     "up_pct": 44.7
+    },
+    "10일": {
+     "avg": 0.97,
+     "median": -1.38,
+     "excess": 0.55,
+     "up_pct": 44.8
+    },
+    "20일": {
+     "avg": 1.21,
+     "median": -3.23,
+     "excess": 0.86,
+     "up_pct": 42.2
+    },
+    "60일": {
+     "avg": 4.45,
+     "median": -3.52,
+     "excess": 1.94,
+     "up_pct": 44.6
+    },
+    "gap_avg": 6.04,
+    "open_to_close_avg": -1.2,
+    "open_to_close_up_pct": 35.5,
+    "fill0_pct": 66.8,
+    "fullfill0_pct": 49.8,
+    "fill5_pct": 82.8,
+    "fill20_pct": 90.0,
+    "rule": {
+     "n": 2938,
+     "win_rate": 28.4,
+     "avg_r": 0.16,
+     "profit_factor": 1.22,
+     "reach_3r_pct": 28.3
+    }
+   },
+   "소진 후보(직전 20일 +40%↑)": {
+    "n": 5425,
+    "1일": {
+     "avg": -0.01,
+     "median": -0.41,
+     "excess": -0.02,
+     "up_pct": 45.4
+    },
+    "3일": {
+     "avg": -0.67,
+     "median": -2.17,
+     "excess": -0.7,
+     "up_pct": 40.9
+    },
+    "5일": {
+     "avg": -0.88,
+     "median": -3.17,
+     "excess": -0.97,
+     "up_pct": 39.6
+    },
+    "10일": {
+     "avg": -1.06,
+     "median": -4.85,
+     "excess": -1.26,
+     "up_pct": 39.2
+    },
+    "20일": {
+     "avg": -2.34,
+     "median": -8.42,
+     "excess": -2.51,
+     "up_pct": 35.4
+    },
+    "60일": {
+     "avg": -5.34,
+     "median": -15.59,
+     "excess": -6.21,
+     "up_pct": 32.3
+    },
+    "gap_avg": 6.63,
+    "open_to_close_avg": -1.36,
+    "open_to_close_up_pct": 35.7,
+    "fill0_pct": 71.6,
+    "fullfill0_pct": 55.8,
+    "fill5_pct": 88.4,
+    "fill20_pct": 93.4,
+    "rule": {
+     "n": 5412,
+     "win_rate": 25.0,
+     "avg_r": -0.07,
+     "profit_factor": 0.91,
+     "reach_3r_pct": 25.0
+    }
+   },
+   "보통 갭(60일 고가 아래)": {
+    "n": 32193,
+    "1일": {
+     "avg": 0.22,
+     "median": -0.11,
+     "excess": 0.06,
+     "up_pct": 47.1
+    },
+    "3일": {
+     "avg": 0.1,
+     "median": -0.58,
+     "excess": -0.15,
+     "up_pct": 45.1
+    },
+    "5일": {
+     "avg": -0.12,
+     "median": -0.95,
+     "excess": -0.3,
+     "up_pct": 44.1
+    },
+    "10일": {
+     "avg": -0.12,
+     "median": -1.42,
+     "excess": -0.41,
+     "up_pct": 44.5
+    },
+    "20일": {
+     "avg": 0.16,
+     "median": -2.29,
+     "excess": -0.62,
+     "up_pct": 43.6
+    },
+    "60일": {
+     "avg": 1.26,
+     "median": -5.73,
+     "excess": 0.06,
+     "up_pct": 40.6
+    },
+    "gap_avg": 4.22,
+    "open_to_close_avg": -0.71,
+    "open_to_close_up_pct": 36.6,
+    "fill0_pct": 71.0,
+    "fullfill0_pct": 43.1,
+    "fill5_pct": 86.4,
+    "fill20_pct": 92.5,
+    "rule": {
+     "n": 31970,
+     "win_rate": 27.3,
+     "avg_r": 0.08,
+     "profit_factor": 1.11,
+     "reach_3r_pct": 27.3
+    }
+   }
+  },
+  "by_shape": {
+   "갭런(갭 지키고 양봉)": {
+    "n": 8915,
+    "1일": {
+     "avg": 0.38,
+     "median": 0.0,
+     "excess": 0.31,
+     "up_pct": 48.0
+    },
+    "3일": {
+     "avg": 0.43,
+     "median": -0.33,
+     "excess": 0.1,
+     "up_pct": 47.2
+    },
+    "5일": {
+     "avg": 0.25,
+     "median": -0.87,
+     "excess": -0.08,
+     "up_pct": 45.3
+    },
+    "10일": {
+     "avg": 0.57,
+     "median": -1.1,
+     "excess": 0.06,
+     "up_pct": 45.9
+    },
+    "20일": {
+     "avg": 0.61,
+     "median": -2.0,
+     "excess": -0.17,
+     "up_pct": 44.6
+    },
+    "60일": {
+     "avg": 1.3,
+     "median": -5.99,
+     "excess": 0.38,
+     "up_pct": 41.2
+    },
+    "gap_avg": 5.65,
+    "open_to_close_avg": 5.0,
+    "open_to_close_up_pct": 96.2,
+    "fill0_pct": 0.0,
+    "fullfill0_pct": 0.0,
+    "fill5_pct": 45.3,
+    "fill20_pct": 68.3,
+    "rule": {
+     "n": 8841,
+     "win_rate": 30.7,
+     "avg_r": 0.21,
+     "profit_factor": 1.28,
+     "reach_3r_pct": 30.7
+    }
+   },
+   "갭 지킨 음봉": {
+    "n": 3506,
+    "1일": {
+     "avg": 0.53,
+     "median": 0.0,
+     "excess": 0.29,
+     "up_pct": 48.9
+    },
+    "3일": {
+     "avg": 0.46,
+     "median": -0.34,
+     "excess": 0.17,
+     "up_pct": 47.3
+    },
+    "5일": {
+     "avg": 0.29,
+     "median": -0.67,
+     "excess": 0.16,
+     "up_pct": 45.2
+    },
+    "10일": {
+     "avg": -0.05,
+     "median": -1.44,
+     "excess": -0.17,
+     "up_pct": 44.3
+    },
+    "20일": {
+     "avg": -0.32,
+     "median": -2.75,
+     "excess": -0.63,
+     "up_pct": 41.3
+    },
+    "60일": {
+     "avg": 0.06,
+     "median": -5.85,
+     "excess": -1.15,
+     "up_pct": 40.7
+    },
+    "gap_avg": 7.69,
+    "open_to_close_avg": -2.74,
+    "open_to_close_up_pct": 0.0,
+    "fill0_pct": 0.0,
+    "fullfill0_pct": 0.0,
+    "fill5_pct": 72.2,
+    "fill20_pct": 86.5,
+    "rule": {
+     "n": 3484,
+     "win_rate": 28.3,
+     "avg_r": 0.11,
+     "profit_factor": 1.15,
+     "reach_3r_pct": 28.2
+    }
+   },
+   "메웠다 회복(양봉)": {
+    "n": 7002,
+    "1일": {
+     "avg": 0.18,
+     "median": -0.24,
+     "excess": 0.12,
+     "up_pct": 45.6
+    },
+    "3일": {
+     "avg": 0.16,
+     "median": -0.86,
+     "excess": -0.1,
+     "up_pct": 44.3
+    },
+    "5일": {
+     "avg": 0.03,
+     "median": -1.2,
+     "excess": -0.26,
+     "up_pct": 43.8
+    },
+    "10일": {
+     "avg": 0.34,
+     "median": -1.48,
+     "excess": -0.11,
+     "up_pct": 45.1
+    },
+    "20일": {
+     "avg": 0.86,
+     "median": -2.62,
+     "excess": -0.13,
+     "up_pct": 43.9
+    },
+    "60일": {
+     "avg": 1.24,
+     "median": -6.58,
+     "excess": 0.08,
+     "up_pct": 40.2
+    },
+    "gap_avg": 3.58,
+    "open_to_close_avg": 3.74,
+    "open_to_close_up_pct": 95.0,
+    "fill0_pct": 100.0,
+    "fullfill0_pct": 28.5,
+    "fill5_pct": 100.0,
+    "fill20_pct": 100.0,
+    "rule": {
+     "n": 6975,
+     "win_rate": 27.5,
+     "avg_r": 0.1,
+     "profit_factor": 1.13,
+     "reach_3r_pct": 27.5
+    }
+   },
+   "메우고 밀림(음봉)": {
+    "n": 22460,
+    "1일": {
+     "avg": 0.14,
+     "median": -0.13,
+     "excess": -0.01,
+     "up_pct": 47.1
+    },
+    "3일": {
+     "avg": -0.2,
+     "median": -0.85,
+     "excess": -0.34,
+     "up_pct": 43.5
+    },
+    "5일": {
+     "avg": -0.41,
+     "median": -1.27,
+     "excess": -0.5,
+     "up_pct": 42.6
+    },
+    "10일": {
+     "avg": -0.56,
+     "median": -1.97,
+     "excess": -0.74,
+     "up_pct": 42.6
+    },
+    "20일": {
+     "avg": -0.55,
+     "median": -3.29,
+     "excess": -1.12,
+     "up_pct": 41.4
+    },
+    "60일": {
+     "avg": 0.42,
+     "median": -6.64,
+     "excess": -1.06,
+     "up_pct": 39.2
+    },
+    "gap_avg": 4.27,
+    "open_to_close_avg": -4.29,
+    "open_to_close_up_pct": 0.0,
+    "fill0_pct": 100.0,
+    "fullfill0_pct": 75.2,
+    "fill5_pct": 100.0,
+    "fill20_pct": 100.0,
+    "rule": {
+     "n": 22341,
+     "win_rate": 25.7,
+     "avg_r": 0.01,
+     "profit_factor": 1.01,
+     "reach_3r_pct": 25.7
+    }
+   }
+  },
+  "by_size": {
+   "2~5%": {
+    "n": 30281,
+    "1일": {
+     "avg": 0.23,
+     "median": 0.0,
+     "excess": 0.11,
+     "up_pct": 47.6
+    },
+    "3일": {
+     "avg": 0.12,
+     "median": -0.5,
+     "excess": -0.03,
+     "up_pct": 45.6
+    },
+    "5일": {
+     "avg": 0.06,
+     "median": -0.83,
+     "excess": -0.05,
+     "up_pct": 44.7
+    },
+    "10일": {
+     "avg": 0.18,
+     "median": -1.17,
+     "excess": -0.04,
+     "up_pct": 45.2
+    },
+    "20일": {
+     "avg": 0.62,
+     "median": -2.0,
+     "excess": -0.05,
+     "up_pct": 44.3
+    },
+    "60일": {
+     "avg": 2.13,
+     "median": -4.58,
+     "excess": 0.63,
+     "up_pct": 42.4
+    },
+    "gap_avg": 3.08,
+    "open_to_close_avg": -0.51,
+    "open_to_close_up_pct": 37.3,
+    "fill0_pct": 76.0,
+    "fullfill0_pct": 50.7,
+    "fill5_pct": 89.0,
+    "fill20_pct": 94.0,
+    "rule": {
+     "n": 30098,
+     "win_rate": 27.4,
+     "avg_r": 0.09,
+     "profit_factor": 1.11,
+     "reach_3r_pct": 27.4
+    }
+   },
+   "5~10%": {
+    "n": 8764,
+    "1일": {
+     "avg": 0.08,
+     "median": -0.3,
+     "excess": -0.04,
+     "up_pct": 45.9
+    },
+    "3일": {
+     "avg": -0.31,
+     "median": -1.39,
+     "excess": -0.63,
+     "up_pct": 42.0
+    },
+    "5일": {
+     "avg": -0.62,
+     "median": -1.92,
+     "excess": -0.91,
+     "up_pct": 41.5
+    },
+    "10일": {
+     "avg": -0.99,
+     "median": -2.93,
+     "excess": -1.33,
+     "up_pct": 41.3
+    },
+    "20일": {
+     "avg": -1.66,
+     "median": -5.42,
+     "excess": -2.26,
+     "up_pct": 38.2
+    },
+    "60일": {
+     "avg": -2.54,
+     "median": -11.59,
+     "excess": -3.07,
+     "up_pct": 34.1
+    },
+    "gap_avg": 6.79,
+    "open_to_close_avg": -1.29,
+    "open_to_close_up_pct": 34.2,
+    "fill0_pct": 62.2,
+    "fullfill0_pct": 34.6,
+    "fill5_pct": 82.4,
+    "fill20_pct": 89.9,
+    "rule": {
+     "n": 8721,
+     "win_rate": 26.0,
+     "avg_r": 0.01,
+     "profit_factor": 1.01,
+     "reach_3r_pct": 26.0
+    }
+   },
+   "10%↑": {
+    "n": 2838,
+    "1일": {
+     "avg": 0.67,
+     "median": 0.0,
+     "excess": 0.47,
+     "up_pct": 46.7
+    },
+    "3일": {
+     "avg": 0.33,
+     "median": -1.87,
+     "excess": -0.15,
+     "up_pct": 43.5
+    },
+    "5일": {
+     "avg": -0.77,
+     "median": -3.36,
+     "excess": -1.27,
+     "up_pct": 38.5
+    },
+    "10일": {
+     "avg": -0.72,
+     "median": -4.7,
+     "excess": -1.56,
+     "up_pct": 38.1
+    },
+    "20일": {
+     "avg": -2.31,
+     "median": -7.56,
+     "excess": -3.09,
+     "up_pct": 36.0
+    },
+    "60일": {
+     "avg": -4.65,
+     "median": -13.87,
+     "excess": -5.93,
+     "up_pct": 31.6
+    },
+    "gap_avg": 16.03,
+    "open_to_close_avg": -2.98,
+    "open_to_close_up_pct": 32.7,
+    "fill0_pct": 35.6,
+    "fullfill0_pct": 17.3,
+    "fill5_pct": 65.6,
+    "fill20_pct": 78.4,
+    "rule": {
+     "n": 2822,
+     "win_rate": 30.0,
+     "avg_r": 0.14,
+     "profit_factor": 1.19,
+     "reach_3r_pct": 29.9
+    }
+   }
+  },
+  "by_volume": {
+   "거래량 3배↑": {
+    "n": 9446,
+    "1일": {
+     "avg": 0.14,
+     "median": -0.14,
+     "excess": 0.14,
+     "up_pct": 46.8
+    },
+    "3일": {
+     "avg": -0.25,
+     "median": -1.46,
+     "excess": -0.32,
+     "up_pct": 42.0
+    },
+    "5일": {
+     "avg": -0.42,
+     "median": -2.29,
+     "excess": -0.56,
+     "up_pct": 40.2
+    },
+    "10일": {
+     "avg": -0.46,
+     "median": -3.09,
+     "excess": -0.71,
+     "up_pct": 40.1
+    },
+    "20일": {
+     "avg": -1.24,
+     "median": -5.35,
+     "excess": -1.52,
+     "up_pct": 37.3
+    },
+    "60일": {
+     "avg": -2.02,
+     "median": -10.11,
+     "excess": -3.32,
+     "up_pct": 35.0
+    },
+    "gap_avg": 7.0,
+    "open_to_close_avg": 0.97,
+    "open_to_close_up_pct": 53.0,
+    "fill0_pct": 53.1,
+    "fullfill0_pct": 32.6,
+    "fill5_pct": 73.9,
+    "fill20_pct": 84.6,
+    "rule": {
+     "n": 9417,
+     "win_rate": 25.6,
+     "avg_r": -0.03,
+     "profit_factor": 0.96,
+     "reach_3r_pct": 25.6
+    }
+   },
+   "1.5~3배": {
+    "n": 9307,
+    "1일": {
+     "avg": 0.18,
+     "median": -0.15,
+     "excess": 0.1,
+     "up_pct": 46.3
+    },
+    "3일": {
+     "avg": 0.01,
+     "median": -0.75,
+     "excess": -0.22,
+     "up_pct": 44.0
+    },
+    "5일": {
+     "avg": -0.01,
+     "median": -1.08,
+     "excess": -0.35,
+     "up_pct": 43.4
+    },
+    "10일": {
+     "avg": 0.15,
+     "median": -1.42,
+     "excess": -0.44,
+     "up_pct": 44.4
+    },
+    "20일": {
+     "avg": 0.09,
+     "median": -2.7,
+     "excess": -0.71,
+     "up_pct": 42.8
+    },
+    "60일": {
+     "avg": 1.34,
+     "median": -5.28,
+     "excess": -0.83,
+     "up_pct": 42.0
+    },
+    "gap_avg": 4.68,
+    "open_to_close_avg": -0.61,
+    "open_to_close_up_pct": 42.9,
+    "fill0_pct": 66.0,
+    "fullfill0_pct": 40.3,
+    "fill5_pct": 83.6,
+    "fill20_pct": 90.9,
+    "rule": {
+     "n": 9238,
+     "win_rate": 27.6,
+     "avg_r": 0.09,
+     "profit_factor": 1.12,
+     "reach_3r_pct": 27.6
+    }
+   },
+   "1.5배 미만": {
+    "n": 23130,
+    "1일": {
+     "avg": 0.29,
+     "median": 0.0,
+     "excess": 0.09,
+     "up_pct": 47.6
+    },
+    "3일": {
+     "avg": 0.18,
+     "median": -0.45,
+     "excess": -0.07,
+     "up_pct": 46.2
+    },
+    "5일": {
+     "avg": -0.07,
+     "median": -0.78,
+     "excess": -0.2,
+     "up_pct": 45.1
+    },
+    "10일": {
+     "avg": -0.1,
+     "median": -1.24,
+     "excess": -0.28,
+     "up_pct": 45.2
+    },
+    "20일": {
+     "avg": 0.38,
+     "median": -1.96,
+     "excess": -0.37,
+     "up_pct": 44.5
+    },
+    "60일": {
+     "avg": 1.59,
+     "median": -5.39,
+     "excess": 0.66,
+     "up_pct": 41.1
+    },
+    "gap_avg": 3.83,
+    "open_to_close_avg": -1.67,
+    "open_to_close_up_pct": 26.9,
+    "fill0_pct": 79.1,
+    "fullfill0_pct": 52.1,
+    "fill5_pct": 91.9,
+    "fill20_pct": 95.7,
+    "rule": {
+     "n": 22986,
+     "win_rate": 27.8,
+     "avg_r": 0.11,
+     "profit_factor": 1.14,
+     "reach_3r_pct": 27.8
+    }
+   }
+  },
+  "by_market": {
+   "코스피 20일선 아래": {
+    "n": 15928,
+    "1일": {
+     "avg": 0.37,
+     "median": 0.0,
+     "excess": 0.05,
+     "up_pct": 49.6
+    },
+    "3일": {
+     "avg": 0.36,
+     "median": -0.25,
+     "excess": -0.16,
+     "up_pct": 47.7
+    },
+    "5일": {
+     "avg": 0.09,
+     "median": -0.57,
+     "excess": -0.41,
+     "up_pct": 46.4
+    },
+    "10일": {
+     "avg": 0.34,
+     "median": -0.79,
+     "excess": -0.51,
+     "up_pct": 46.9
+    },
+    "20일": {
+     "avg": 1.08,
+     "median": -1.47,
+     "excess": -0.84,
+     "up_pct": 46.0
+    },
+    "60일": {
+     "avg": 1.51,
+     "median": -5.53,
+     "excess": -0.94,
+     "up_pct": 41.1
+    },
+    "gap_avg": 4.83,
+    "open_to_close_avg": -1.29,
+    "open_to_close_up_pct": 33.8,
+    "fill0_pct": 73.1,
+    "fullfill0_pct": 47.3,
+    "fill5_pct": 87.2,
+    "fill20_pct": 92.2,
+    "rule": {
+     "n": 15803,
+     "win_rate": 28.4,
+     "avg_r": 0.15,
+     "profit_factor": 1.19,
+     "reach_3r_pct": 28.4
+    }
+   },
+   "코스피 20일선 위": {
+    "n": 25955,
+    "1일": {
+     "avg": 0.15,
+     "median": -0.23,
+     "excess": 0.14,
+     "up_pct": 45.6
+    },
+    "3일": {
+     "avg": -0.15,
+     "median": -0.93,
+     "excess": -0.16,
+     "up_pct": 42.9
+    },
+    "5일": {
+     "avg": -0.28,
+     "median": -1.46,
+     "excess": -0.26,
+     "up_pct": 41.9
+    },
+    "10일": {
+     "avg": -0.41,
+     "median": -2.12,
+     "excess": -0.36,
+     "up_pct": 42.1
+    },
+    "20일": {
+     "avg": -0.73,
+     "median": -3.81,
+     "excess": -0.63,
+     "up_pct": 40.4
+    },
+    "60일": {
+     "avg": 0.23,
+     "median": -6.99,
+     "excess": -0.35,
+     "up_pct": 39.3
+    },
+    "gap_avg": 4.67,
+    "open_to_close_avg": -0.57,
+    "open_to_close_up_pct": 37.9,
+    "fill0_pct": 68.7,
+    "fullfill0_pct": 43.7,
+    "fill5_pct": 85.3,
+    "fill20_pct": 92.1,
+    "rule": {
+     "n": 25838,
+     "win_rate": 26.6,
+     "avg_r": 0.03,
+     "profit_factor": 1.04,
+     "reach_3r_pct": 26.5
+    }
+   }
+  },
+  "by_half": {
+   "뒤 절반": {
+    "n": 20951,
+    "1일": {
+     "avg": 0.1,
+     "median": -0.26,
+     "excess": -0.01,
+     "up_pct": 46.0
+    },
+    "3일": {
+     "avg": 0.06,
+     "median": -0.72,
+     "excess": -0.15,
+     "up_pct": 45.0
+    },
+    "5일": {
+     "avg": -0.15,
+     "median": -1.09,
+     "excess": -0.28,
+     "up_pct": 44.1
+    },
+    "10일": {
+     "avg": -0.19,
+     "median": -1.83,
+     "excess": -0.32,
+     "up_pct": 43.8
+    },
+    "20일": {
+     "avg": -0.11,
+     "median": -3.2,
+     "excess": -0.51,
+     "up_pct": 42.3
+    },
+    "60일": {
+     "avg": 0.82,
+     "median": -7.84,
+     "excess": 0.46,
+     "up_pct": 39.3
+    },
+    "gap_avg": 4.85,
+    "open_to_close_avg": -0.65,
+    "open_to_close_up_pct": 38.1,
+    "fill0_pct": 69.7,
+    "fullfill0_pct": 43.4,
+    "fill5_pct": 85.7,
+    "fill20_pct": 92.1,
+    "rule": {
+     "n": 20709,
+     "win_rate": 27.6,
+     "avg_r": 0.09,
+     "profit_factor": 1.12,
+     "reach_3r_pct": 27.6
+    }
+   },
+   "앞 절반": {
+    "n": 20932,
+    "1일": {
+     "avg": 0.37,
+     "median": 0.0,
+     "excess": 0.23,
+     "up_pct": 48.3
+    },
+    "3일": {
+     "avg": 0.03,
+     "median": -0.68,
+     "excess": -0.18,
+     "up_pct": 44.5
+    },
+    "5일": {
+     "avg": -0.13,
+     "median": -1.14,
+     "excess": -0.35,
+     "up_pct": 43.1
+    },
+    "10일": {
+     "avg": -0.06,
+     "median": -1.5,
+     "excess": -0.5,
+     "up_pct": 44.0
+    },
+    "20일": {
+     "avg": 0.01,
+     "median": -2.65,
+     "excess": -0.9,
+     "up_pct": 42.7
+    },
+    "60일": {
+     "avg": 0.61,
+     "median": -5.37,
+     "excess": -1.56,
+     "up_pct": 40.6
+    },
+    "gap_avg": 4.61,
+    "open_to_close_avg": -1.03,
+    "open_to_close_up_pct": 34.6,
+    "fill0_pct": 71.0,
+    "fullfill0_pct": 46.7,
+    "fill5_pct": 86.3,
+    "fill20_pct": 92.2,
+    "rule": {
+     "n": 20932,
+     "win_rate": 26.9,
+     "avg_r": 0.05,
+     "profit_factor": 1.07,
+     "reach_3r_pct": 26.9
+    }
+   }
+  },
+  "type_x_shape": {
+   "돌파 갭(쉬다가 60일 고가 위)": {
+    "갭런(갭 지키고 양봉)": {
+     "n": 376,
+     "1일": {
+      "avg": 0.89,
+      "median": 0.19,
+      "excess": 1.12,
+      "up_pct": 53.2
+     },
+     "3일": {
+      "avg": 1.3,
+      "median": 0.18,
+      "excess": 1.2,
+      "up_pct": 50.5
+     },
+     "5일": {
+      "avg": 0.98,
+      "median": -0.3,
+      "excess": 0.87,
+      "up_pct": 46.9
+     },
+     "10일": {
+      "avg": 1.41,
+      "median": -1.3,
+      "excess": 1.37,
+      "up_pct": 44.3
+     },
+     "20일": {
+      "avg": 2.66,
+      "median": -1.08,
+      "excess": 2.71,
+      "up_pct": 45.6
+     },
+     "60일": {
+      "avg": 6.17,
+      "median": -0.84,
+      "excess": 5.13,
+      "up_pct": 48.4
+     },
+     "gap_avg": 8.27,
+     "open_to_close_avg": 5.23,
+     "open_to_close_up_pct": 93.6,
+     "fill0_pct": 0.0,
+     "fullfill0_pct": 0.0,
+     "fill5_pct": 30.1,
+     "fill20_pct": 52.5,
+     "rule": {
+      "n": 375,
+      "win_rate": 34.4,
+      "avg_r": 0.38,
+      "profit_factor": 1.56,
+      "reach_3r_pct": 34.4
+     }
+    },
+    "갭 지킨 음봉": {
+     "n": 182,
+     "1일": {
+      "avg": 1.6,
+      "median": 0.06,
+      "excess": 1.6,
+      "up_pct": 50.0
+     },
+     "3일": {
+      "avg": 1.02,
+      "median": -0.59,
+      "excess": 1.03,
+      "up_pct": 46.2
+     },
+     "5일": {
+      "avg": 2.25,
+      "median": -0.09,
+      "excess": 2.15,
+      "up_pct": 47.5
+     },
+     "10일": {
+      "avg": 3.61,
+      "median": -0.79,
+      "excess": 3.0,
+      "up_pct": 47.5
+     },
+     "20일": {
+      "avg": 4.05,
+      "median": -0.22,
+      "excess": 3.3,
+      "up_pct": 48.1
+     },
+     "60일": {
+      "avg": 6.08,
+      "median": -0.23,
+      "excess": 3.21,
+      "up_pct": 49.7
+     },
+     "gap_avg": 10.62,
+     "open_to_close_avg": -3.75,
+     "open_to_close_up_pct": 0.0,
+     "fill0_pct": 0.0,
+     "fullfill0_pct": 0.0,
+     "fill5_pct": 61.9,
+     "fill20_pct": 74.6,
+     "rule": {
+      "n": 182,
+      "win_rate": 38.5,
+      "avg_r": 0.61,
+      "profit_factor": 1.96,
+      "reach_3r_pct": 38.5
+     }
+    },
+    "메웠다 회복(양봉)": {
+     "n": 128,
+     "1일": {
+      "avg": 0.55,
+      "median": 0.0,
+      "excess": 0.52,
+      "up_pct": 45.3
+     },
+     "3일": {
+      "avg": 0.27,
+      "median": -0.58,
+      "excess": 0.09,
+      "up_pct": 44.5
+     },
+     "5일": {
+      "avg": 0.75,
+      "median": -0.26,
+      "excess": 0.58,
+      "up_pct": 46.9
+     },
+     "10일": {
+      "avg": 0.52,
+      "median": -1.84,
+      "excess": 0.17,
+      "up_pct": 45.3
+     },
+     "20일": {
+      "avg": 1.35,
+      "median": -0.38,
+      "excess": 0.81,
+      "up_pct": 48.4
+     },
+     "60일": {
+      "avg": 3.13,
+      "median": -3.02,
+      "excess": 2.52,
+      "up_pct": 45.3
+     },
+     "gap_avg": 3.67,
+     "open_to_close_avg": 3.48,
+     "open_to_close_up_pct": 93.0,
+     "fill0_pct": 100.0,
+     "fullfill0_pct": 28.9,
+     "fill5_pct": 100.0,
+     "fill20_pct": 100.0,
+     "rule": {
+      "n": 128,
+      "win_rate": 32.0,
+      "avg_r": 0.12,
+      "profit_factor": 1.17,
+      "reach_3r_pct": 32.0
+     }
+    },
+    "메우고 밀림(음봉)": {
+     "n": 639,
+     "1일": {
+      "avg": 0.24,
+      "median": -0.24,
+      "excess": 0.24,
+      "up_pct": 44.6
+     },
+     "3일": {
+      "avg": 0.08,
+      "median": -0.58,
+      "excess": -0.01,
+      "up_pct": 44.3
+     },
+     "5일": {
+      "avg": 0.21,
+      "median": -0.51,
+      "excess": 0.08,
+      "up_pct": 45.4
+     },
+     "10일": {
+      "avg": 0.23,
+      "median": -0.24,
+      "excess": -0.21,
+      "up_pct": 48.0
+     },
+     "20일": {
+      "avg": 0.17,
+      "median": -1.21,
+      "excess": -0.43,
+      "up_pct": 45.4
+     },
+     "60일": {
+      "avg": 2.31,
+      "median": -2.33,
+      "excess": -0.85,
+      "up_pct": 43.9
+     },
+     "gap_avg": 5.16,
+     "open_to_close_avg": -4.94,
+     "open_to_close_up_pct": 0.0,
+     "fill0_pct": 100.0,
+     "fullfill0_pct": 76.1,
+     "fill5_pct": 100.0,
+     "fill20_pct": 100.0,
+     "rule": {
+      "n": 636,
+      "win_rate": 30.5,
+      "avg_r": 0.17,
+      "profit_factor": 1.23,
+      "reach_3r_pct": 30.5
+     }
+    }
+   },
+   "진행 갭(달리는 중 60일 고가 위)": {
+    "갭런(갭 지키고 양봉)": {
+     "n": 670,
+     "1일": {
+      "avg": 0.82,
+      "median": 0.23,
+      "excess": 0.91,
+      "up_pct": 53.3
+     },
+     "3일": {
+      "avg": 0.35,
+      "median": -0.85,
+      "excess": 0.39,
+      "up_pct": 46.1
+     },
+     "5일": {
+      "avg": 0.7,
+      "median": -1.36,
+      "excess": 0.65,
+      "up_pct": 45.5
+     },
+     "10일": {
+      "avg": 1.56,
+      "median": -1.47,
+      "excess": 1.6,
+      "up_pct": 44.9
+     },
+     "20일": {
+      "avg": 1.26,
+      "median": -3.79,
+      "excess": 1.45,
+      "up_pct": 42.5
+     },
+     "60일": {
+      "avg": 4.02,
+      "median": -3.8,
+      "excess": 2.88,
+      "up_pct": 45.7
+     },
+     "gap_avg": 7.77,
+     "open_to_close_avg": 6.01,
+     "open_to_close_up_pct": 96.4,
+     "fill0_pct": 0.0,
+     "fullfill0_pct": 0.0,
+     "fill5_pct": 38.2,
+     "fill20_pct": 63.0,
+     "rule": {
+      "n": 670,
+      "win_rate": 30.9,
+      "avg_r": 0.22,
+      "profit_factor": 1.31,
+      "reach_3r_pct": 30.9
+     }
+    },
+    "갭 지킨 음봉": {
+     "n": 307,
+     "1일": {
+      "avg": 0.59,
+      "median": 0.12,
+      "excess": 0.43,
+      "up_pct": 50.8
+     },
+     "3일": {
+      "avg": 0.37,
+      "median": -0.68,
+      "excess": 0.27,
+      "up_pct": 46.6
+     },
+     "5일": {
+      "avg": 0.83,
+      "median": -0.82,
+      "excess": 0.5,
+      "up_pct": 45.6
+     },
+     "10일": {
+      "avg": 0.46,
+      "median": -1.48,
+      "excess": -0.12,
+      "up_pct": 42.8
+     },
+     "20일": {
+      "avg": 0.56,
+      "median": -3.98,
+      "excess": 0.14,
+      "up_pct": 36.3
+     },
+     "60일": {
+      "avg": 3.46,
+      "median": -2.15,
+      "excess": -0.27,
+      "up_pct": 45.8
+     },
+     "gap_avg": 10.08,
+     "open_to_close_avg": -3.7,
+     "open_to_close_up_pct": 0.0,
+     "fill0_pct": 0.0,
+     "fullfill0_pct": 0.3,
+     "fill5_pct": 70.0,
+     "fill20_pct": 85.0,
+     "rule": {
+      "n": 307,
+      "win_rate": 28.3,
+      "avg_r": 0.12,
+      "profit_factor": 1.16,
+      "reach_3r_pct": 27.7
+     }
+    },
+    "메웠다 회복(양봉)": {
+     "n": 417,
+     "1일": {
+      "avg": 0.27,
+      "median": 0.0,
+      "excess": 0.27,
+      "up_pct": 48.7
+     },
+     "3일": {
+      "avg": 0.71,
+      "median": 0.0,
+      "excess": 0.77,
+      "up_pct": 49.9
+     },
+     "5일": {
+      "avg": 1.06,
+      "median": -0.52,
+      "excess": 0.91,
+      "up_pct": 47.5
+     },
+     "10일": {
+      "avg": 1.73,
+      "median": -0.63,
+      "excess": 1.77,
+      "up_pct": 46.0
+     },
+     "20일": {
+      "avg": 3.47,
+      "median": -3.12,
+      "excess": 3.42,
+      "up_pct": 45.3
+     },
+     "60일": {
+      "avg": 8.12,
+      "median": -3.24,
+      "excess": 5.5,
+      "up_pct": 43.9
+     },
+     "gap_avg": 3.68,
+     "open_to_close_avg": 4.06,
+     "open_to_close_up_pct": 95.7,
+     "fill0_pct": 100.0,
+     "fullfill0_pct": 47.2,
+     "fill5_pct": 100.0,
+     "fill20_pct": 100.0,
+     "rule": {
+      "n": 417,
+      "win_rate": 27.8,
+      "avg_r": 0.19,
+      "profit_factor": 1.25,
+      "reach_3r_pct": 27.8
+     }
+    },
+    "메우고 밀림(음봉)": {
+     "n": 1546,
+     "1일": {
+      "avg": 0.59,
+      "median": 0.11,
+      "excess": 0.46,
+      "up_pct": 50.3
+     },
+     "3일": {
+      "avg": 0.51,
+      "median": -0.56,
+      "excess": 0.23,
+      "up_pct": 45.8
+     },
+     "5일": {
+      "avg": 0.35,
+      "median": -1.17,
+      "excess": -0.05,
+      "up_pct": 43.5
+     },
+     "10일": {
+      "avg": 0.61,
+      "median": -1.51,
+      "excess": -0.1,
+      "up_pct": 44.8
+     },
+     "20일": {
+      "avg": 0.71,
+      "median": -2.84,
+      "excess": 0.05,
+      "up_pct": 42.4
+     },
+     "60일": {
+      "avg": 3.85,
+      "median": -3.77,
+      "excess": 1.0,
+      "up_pct": 44.0
+     },
+     "gap_avg": 5.13,
+     "open_to_close_avg": -5.25,
+     "open_to_close_up_pct": 0.0,
+     "fill0_pct": 100.0,
+     "fullfill0_pct": 81.8,
+     "fill5_pct": 100.0,
+     "fill20_pct": 100.0,
+     "rule": {
+      "n": 1544,
+      "win_rate": 27.4,
+      "avg_r": 0.14,
+      "profit_factor": 1.18,
+      "reach_3r_pct": 27.4
+     }
+    }
+   },
+   "소진 후보(직전 20일 +40%↑)": {
+    "갭런(갭 지키고 양봉)": {
+     "n": 1162,
+     "1일": {
+      "avg": 0.74,
+      "median": 0.0,
+      "excess": 0.73,
+      "up_pct": 47.7
+     },
+     "3일": {
+      "avg": -0.77,
+      "median": -1.94,
+      "excess": -0.69,
+      "up_pct": 41.9
+     },
+     "5일": {
+      "avg": -1.67,
+      "median": -4.32,
+      "excess": -1.62,
+      "up_pct": 39.9
+     },
+     "10일": {
+      "avg": -1.5,
+      "median": -5.96,
+      "excess": -1.57,
+      "up_pct": 39.9
+     },
+     "20일": {
+      "avg": -3.38,
+      "median": -9.35,
+      "excess": -3.27,
+      "up_pct": 35.6
+     },
+     "60일": {
+      "avg": -7.84,
+      "median": -18.71,
+      "excess": -7.55,
+      "up_pct": 31.4
+     },
+     "gap_avg": 9.24,
+     "open_to_close_avg": 8.1,
+     "open_to_close_up_pct": 93.8,
+     "fill0_pct": 0.0,
+     "fullfill0_pct": 0.1,
+     "fill5_pct": 52.5,
+     "fill20_pct": 72.5,
+     "rule": {
+      "n": 1158,
+      "win_rate": 30.8,
+      "avg_r": 0.1,
+      "profit_factor": 1.13,
+      "reach_3r_pct": 30.9
+     }
+    },
+    "갭 지킨 음봉": {
+     "n": 381,
+     "1일": {
+      "avg": -0.61,
+      "median": -0.39,
+      "excess": -0.41,
+      "up_pct": 44.1
+     },
+     "3일": {
+      "avg": -0.61,
+      "median": -2.59,
+      "excess": -0.53,
+      "up_pct": 41.5
+     },
+     "5일": {
+      "avg": -1.36,
+      "median": -4.02,
+      "excess": -1.25,
+      "up_pct": 36.2
+     },
+     "10일": {
+      "avg": -1.45,
+      "median": -5.24,
+      "excess": -1.38,
+      "up_pct": 36.2
+     },
+     "20일": {
+      "avg": -4.61,
+      "median": -10.11,
+      "excess": -4.17,
+      "up_pct": 32.1
+     },
+     "60일": {
+      "avg": -6.47,
+      "median": -16.3,
+      "excess": -7.39,
+      "up_pct": 31.0
+     },
+     "gap_avg": 11.41,
+     "open_to_close_avg": -4.23,
+     "open_to_close_up_pct": 0.0,
+     "fill0_pct": 0.0,
+     "fullfill0_pct": 0.0,
+     "fill5_pct": 79.8,
+     "fill20_pct": 90.0,
+     "rule": {
+      "n": 381,
+      "win_rate": 22.6,
+      "avg_r": -0.22,
+      "profit_factor": 0.74,
+      "reach_3r_pct": 22.6
+     }
+    },
+    "메웠다 회복(양봉)": {
+     "n": 878,
+     "1일": {
+      "avg": 0.61,
+      "median": -0.16,
+      "excess": 0.6,
+      "up_pct": 47.2
+     },
+     "3일": {
+      "avg": 0.17,
+      "median": -1.76,
+      "excess": 0.12,
+      "up_pct": 43.4
+     },
+     "5일": {
+      "avg": 0.12,
+      "median": -2.82,
+      "excess": 0.03,
+      "up_pct": 40.5
+     },
+     "10일": {
+      "avg": 0.34,
+      "median": -3.04,
+      "excess": 0.09,
+      "up_pct": 43.0
+     },
+     "20일": {
+      "avg": -0.72,
+      "median": -8.53,
+      "excess": -0.64,
+      "up_pct": 38.4
+     },
+     "60일": {
+      "avg": -3.75,
+      "median": -14.8,
+      "excess": -3.64,
+      "up_pct": 33.5
+     },
+     "gap_avg": 4.31,
+     "open_to_close_avg": 5.72,
+     "open_to_close_up_pct": 96.2,
+     "fill0_pct": 100.0,
+     "fullfill0_pct": 48.4,
+     "fill5_pct": 100.0,
+     "fill20_pct": 100.0,
+     "rule": {
+      "n": 877,
+      "win_rate": 27.1,
+      "avg_r": 0.05,
+      "profit_factor": 1.06,
+      "reach_3r_pct": 27.1
+     }
+    },
+    "메우고 밀림(음봉)": {
+     "n": 3004,
+     "1일": {
+      "avg": -0.41,
+      "median": -0.65,
+      "excess": -0.44,
+      "up_pct": 44.2
+     },
+     "3일": {
+      "avg": -0.88,
+      "median": -2.34,
+      "excess": -0.95,
+      "up_pct": 39.7
+     },
+     "5일": {
+      "avg": -0.81,
+      "median": -2.92,
+      "excess": -0.97,
+      "up_pct": 39.6
+     },
+     "10일": {
+      "avg": -1.24,
+      "median": -5.03,
+      "excess": -1.53,
+      "up_pct": 38.2
+     },
+     "20일": {
+      "avg": -2.11,
+      "median": -8.14,
+      "excess": -2.56,
+      "up_pct": 34.8
+     },
+     "60일": {
+      "avg": -4.71,
+      "median": -14.58,
+      "excess": -6.3,
+      "up_pct": 32.4
+     },
+     "gap_avg": 5.68,
+     "open_to_close_avg": -6.72,
+     "open_to_close_up_pct": 0.0,
+     "fill0_pct": 100.0,
+     "fullfill0_pct": 86.7,
+     "fill5_pct": 100.0,
+     "fill20_pct": 100.0,
+     "rule": {
+      "n": 2996,
+      "win_rate": 22.5,
+      "avg_r": -0.16,
+      "profit_factor": 0.81,
+      "reach_3r_pct": 22.5
+     }
+    }
+   },
+   "보통 갭(60일 고가 아래)": {
+    "갭런(갭 지키고 양봉)": {
+     "n": 6707,
+     "1일": {
+      "avg": 0.25,
+      "median": 0.0,
+      "excess": 0.14,
+      "up_pct": 47.2
+     },
+     "3일": {
+      "avg": 0.59,
+      "median": -0.19,
+      "excess": 0.15,
+      "up_pct": 48.0
+     },
+     "5일": {
+      "avg": 0.5,
+      "median": -0.6,
+      "excess": 0.06,
+      "up_pct": 46.1
+     },
+     "10일": {
+      "avg": 0.78,
+      "median": -0.71,
+      "excess": 0.12,
+      "up_pct": 47.2
+     },
+     "20일": {
+      "avg": 1.13,
+      "median": -1.19,
+      "excess": 0.04,
+      "up_pct": 46.4
+     },
+     "60일": {
+      "avg": 2.33,
+      "median": -4.93,
+      "excess": 1.24,
+      "up_pct": 42.0
+     },
+     "gap_avg": 4.67,
+     "open_to_close_avg": 4.34,
+     "open_to_close_up_pct": 96.7,
+     "fill0_pct": 0.0,
+     "fullfill0_pct": 0.0,
+     "fill5_pct": 45.5,
+     "fill20_pct": 68.9,
+     "rule": {
+      "n": 6638,
+      "win_rate": 30.4,
+      "avg_r": 0.21,
+      "profit_factor": 1.29,
+      "reach_3r_pct": 30.4
+     }
+    },
+    "갭 지킨 음봉": {
+     "n": 2636,
+     "1일": {
+      "avg": 0.62,
+      "median": 0.0,
+      "excess": 0.29,
+      "up_pct": 49.2
+     },
+     "3일": {
+      "avg": 0.58,
+      "median": -0.16,
+      "excess": 0.2,
+      "up_pct": 48.3
+     },
+     "5일": {
+      "avg": 0.33,
+      "median": -0.44,
+      "excess": 0.18,
+      "up_pct": 46.3
+     },
+     "10일": {
+      "avg": -0.15,
+      "median": -1.17,
+      "excess": -0.22,
+      "up_pct": 45.4
+     },
+     "20일": {
+      "avg": -0.09,
+      "median": -2.18,
+      "excess": -0.48,
+      "up_pct": 42.8
+     },
+     "60일": {
+      "avg": 0.19,
+      "median": -5.22,
+      "excess": -0.65,
+      "up_pct": 40.8
+     },
+     "gap_avg": 6.68,
+     "open_to_close_avg": -2.34,
+     "open_to_close_up_pct": 0.0,
+     "fill0_pct": 0.0,
+     "fullfill0_pct": 0.0,
+     "fill5_pct": 72.1,
+     "fill20_pct": 87.1,
+     "rule": {
+      "n": 2614,
+      "win_rate": 28.4,
+      "avg_r": 0.12,
+      "profit_factor": 1.16,
+      "reach_3r_pct": 28.4
+     }
+    },
+    "메웠다 회복(양봉)": {
+     "n": 5579,
+     "1일": {
+      "avg": 0.1,
+      "median": -0.29,
+      "excess": 0.02,
+      "up_pct": 45.1
+     },
+     "3일": {
+      "avg": 0.11,
+      "median": -0.85,
+      "excess": -0.21,
+      "up_pct": 44.0
+     },
+     "5일": {
+      "avg": -0.08,
+      "median": -1.07,
+      "excess": -0.42,
+      "up_pct": 44.0
+     },
+     "10일": {
+      "avg": 0.23,
+      "median": -1.37,
+      "excess": -0.28,
+      "up_pct": 45.4
+     },
+     "20일": {
+      "avg": 0.9,
+      "median": -2.17,
+      "excess": -0.34,
+      "up_pct": 44.5
+     },
+     "60일": {
+      "avg": 1.47,
+      "median": -5.96,
+      "excess": 0.21,
+      "up_pct": 40.9
+     },
+     "gap_avg": 3.46,
+     "open_to_close_avg": 3.41,
+     "open_to_close_up_pct": 94.8,
+     "fill0_pct": 100.0,
+     "fullfill0_pct": 23.9,
+     "fill5_pct": 100.0,
+     "fill20_pct": 100.0,
+     "rule": {
+      "n": 5553,
+      "win_rate": 27.4,
+      "avg_r": 0.1,
+      "profit_factor": 1.13,
+      "reach_3r_pct": 27.4
+     }
+    },
+    "메우고 밀림(음봉)": {
+     "n": 17271,
+     "1일": {
+      "avg": 0.19,
+      "median": -0.1,
+      "excess": 0.02,
+      "up_pct": 47.4
+     },
+     "3일": {
+      "avg": -0.16,
+      "median": -0.73,
+      "excess": -0.3,
+      "up_pct": 43.9
+     },
+     "5일": {
+      "avg": -0.43,
+      "median": -1.12,
+      "excess": -0.48,
+      "up_pct": 42.9
+     },
+     "10일": {
+      "avg": -0.57,
+      "median": -1.77,
+      "excess": -0.68,
+      "up_pct": 43.0
+     },
+     "20일": {
+      "avg": -0.42,
+      "median": -2.81,
+      "excess": -1.0,
+      "up_pct": 42.3
+     },
+     "60일": {
+      "avg": 0.94,
+      "median": -5.97,
+      "excess": -0.34,
+      "up_pct": 39.8
+     },
+     "gap_avg": 3.91,
+     "open_to_close_avg": -3.76,
+     "open_to_close_up_pct": 0.0,
+     "fill0_pct": 100.0,
+     "fullfill0_pct": 72.5,
+     "fill5_pct": 100.0,
+     "fill20_pct": 100.0,
+     "rule": {
+      "n": 17165,
+      "win_rate": 25.9,
+      "avg_r": 0.02,
+      "profit_factor": 1.03,
+      "reach_3r_pct": 25.9
+     }
+    }
+   }
+  },
+  "type_x_half": {
+   "돌파 갭(쉬다가 60일 고가 위)": {
+    "뒤 절반": {
+     "n": 582,
+     "1일": {
+      "avg": 0.33,
+      "median": -0.19,
+      "excess": 0.48,
+      "up_pct": 45.7
+     },
+     "3일": {
+      "avg": 0.63,
+      "median": -0.11,
+      "excess": 0.24,
+      "up_pct": 49.2
+     },
+     "5일": {
+      "avg": 1.12,
+      "median": 0.0,
+      "excess": 0.57,
+      "up_pct": 49.7
+     },
+     "10일": {
+      "avg": 1.61,
+      "median": -0.12,
+      "excess": 0.77,
+      "up_pct": 48.9
+     },
+     "20일": {
+      "avg": 2.0,
+      "median": -0.85,
+      "excess": 0.52,
+      "up_pct": 46.8
+     },
+     "60일": {
+      "avg": 6.21,
+      "median": -0.13,
+      "excess": 1.34,
+      "up_pct": 49.9
+     },
+     "gap_avg": 6.94,
+     "open_to_close_avg": -0.86,
+     "open_to_close_up_pct": 36.9,
+     "fill0_pct": 58.4,
+     "fullfill0_pct": 39.9,
+     "fill5_pct": 74.7,
+     "fill20_pct": 82.3,
+     "rule": {
+      "n": 578,
+      "win_rate": 36.9,
+      "avg_r": 0.47,
+      "profit_factor": 1.71,
+      "reach_3r_pct": 36.9
+     }
+    },
+    "앞 절반": {
+     "n": 743,
+     "1일": {
+      "avg": 0.89,
+      "median": 0.0,
+      "excess": 0.88,
+      "up_pct": 49.5
+     },
+     "3일": {
+      "avg": 0.54,
+      "median": -0.57,
+      "excess": 0.68,
+      "up_pct": 44.1
+     },
+     "5일": {
+      "avg": 0.48,
+      "median": -0.73,
+      "excess": 0.69,
+      "up_pct": 43.6
+     },
+     "10일": {
+      "avg": 0.63,
+      "median": -0.91,
+      "excess": 0.68,
+      "up_pct": 44.8
+     },
+     "20일": {
+      "avg": 1.16,
+      "median": -1.14,
+      "excess": 1.53,
+      "up_pct": 45.6
+     },
+     "60일": {
+      "avg": 2.32,
+      "median": -3.0,
+      "excess": 2.05,
+      "up_pct": 43.3
+     },
+     "gap_avg": 6.42,
+     "open_to_close_avg": -1.24,
+     "open_to_close_up_pct": 34.5,
+     "fill0_pct": 57.5,
+     "fullfill0_pct": 39.2,
+     "fill5_pct": 75.1,
+     "fill20_pct": 83.6,
+     "rule": {
+      "n": 743,
+      "win_rate": 29.7,
+      "avg_r": 0.14,
+      "profit_factor": 1.19,
+      "reach_3r_pct": 29.7
+     }
+    }
+   },
+   "진행 갭(달리는 중 60일 고가 위)": {
+    "뒤 절반": {
+     "n": 1514,
+     "1일": {
+      "avg": 0.56,
+      "median": 0.0,
+      "excess": 0.46,
+      "up_pct": 49.3
+     },
+     "3일": {
+      "avg": 0.87,
+      "median": -0.18,
+      "excess": 0.6,
+      "up_pct": 48.6
+     },
+     "5일": {
+      "avg": 0.93,
+      "median": -0.78,
+      "excess": 0.26,
+      "up_pct": 46.5
+     },
+     "10일": {
+      "avg": 1.55,
+      "median": -0.79,
+      "excess": 0.55,
+      "up_pct": 46.9
+     },
+     "20일": {
+      "avg": 2.48,
+      "median": -1.78,
+      "excess": 1.48,
+      "up_pct": 46.2
+     },
+     "60일": {
+      "avg": 7.59,
+      "median": 0.0,
+      "excess": 3.33,
+      "up_pct": 49.7
+     },
+     "gap_avg": 5.94,
+     "open_to_close_avg": -0.89,
+     "open_to_close_up_pct": 36.6,
+     "fill0_pct": 67.2,
+     "fullfill0_pct": 48.0,
+     "fill5_pct": 82.3,
+     "fill20_pct": 89.6,
+     "rule": {
+      "n": 1512,
+      "win_rate": 30.1,
+      "avg_r": 0.24,
+      "profit_factor": 1.32,
+      "reach_3r_pct": 30.0
+     }
+    },
+    "앞 절반": {
+     "n": 1426,
+     "1일": {
+      "avg": 0.63,
+      "median": 0.22,
+      "excess": 0.6,
+      "up_pct": 52.3
+     },
+     "3일": {
+      "avg": 0.09,
+      "median": -0.86,
+      "excess": 0.08,
+      "up_pct": 44.3
+     },
+     "5일": {
+      "avg": 0.22,
+      "median": -1.39,
+      "excess": 0.35,
+      "up_pct": 42.8
+     },
+     "10일": {
+      "avg": 0.36,
+      "median": -1.88,
+      "excess": 0.55,
+      "up_pct": 42.6
+     },
+     "20일": {
+      "avg": -0.13,
+      "median": -4.42,
+      "excess": 0.2,
+      "up_pct": 37.9
+     },
+     "60일": {
+      "avg": 1.2,
+      "median": -6.28,
+      "excess": 0.5,
+      "up_pct": 39.3
+     },
+     "gap_avg": 6.15,
+     "open_to_close_avg": -1.54,
+     "open_to_close_up_pct": 34.4,
+     "fill0_pct": 66.3,
+     "fullfill0_pct": 51.6,
+     "fill5_pct": 83.2,
+     "fill20_pct": 90.4,
+     "rule": {
+      "n": 1426,
+      "win_rate": 26.5,
+      "avg_r": 0.08,
+      "profit_factor": 1.11,
+      "reach_3r_pct": 26.4
+     }
+    }
+   },
+   "소진 후보(직전 20일 +40%↑)": {
+    "뒤 절반": {
+     "n": 2604,
+     "1일": {
+      "avg": -0.21,
+      "median": -0.63,
+      "excess": -0.2,
+      "up_pct": 44.2
+     },
+     "3일": {
+      "avg": -0.76,
+      "median": -1.94,
+      "excess": -0.74,
+      "up_pct": 41.0
+     },
+     "5일": {
+      "avg": -0.68,
+      "median": -2.65,
+      "excess": -0.76,
+      "up_pct": 40.8
+     },
+     "10일": {
+      "avg": -1.03,
+      "median": -4.75,
+      "excess": -1.1,
+      "up_pct": 40.0
+     },
+     "20일": {
+      "avg": -1.93,
+      "median": -8.08,
+      "excess": -1.78,
+      "up_pct": 36.6
+     },
+     "60일": {
+      "avg": -5.0,
+      "median": -16.53,
+      "excess": -4.97,
+      "up_pct": 33.2
+     },
+     "gap_avg": 6.44,
+     "open_to_close_avg": -1.32,
+     "open_to_close_up_pct": 35.9,
+     "fill0_pct": 72.7,
+     "fullfill0_pct": 54.0,
+     "fill5_pct": 89.4,
+     "fill20_pct": 93.9,
+     "rule": {
+      "n": 2591,
+      "win_rate": 24.4,
+      "avg_r": -0.08,
+      "profit_factor": 0.9,
+      "reach_3r_pct": 24.4
+     }
+    },
+    "앞 절반": {
+     "n": 2821,
+     "1일": {
+      "avg": 0.17,
+      "median": -0.16,
+      "excess": 0.15,
+      "up_pct": 46.6
+     },
+     "3일": {
+      "avg": -0.58,
+      "median": -2.3,
+      "excess": -0.65,
+      "up_pct": 40.8
+     },
+     "5일": {
+      "avg": -1.06,
+      "median": -3.6,
+      "excess": -1.16,
+      "up_pct": 38.4
+     },
+     "10일": {
+      "avg": -1.08,
+      "median": -4.96,
+      "excess": -1.41,
+      "up_pct": 38.5
+     },
+     "20일": {
+      "avg": -2.71,
+      "median": -8.73,
+      "excess": -3.18,
+      "up_pct": 34.3
+     },
+     "60일": {
+      "avg": -5.65,
+      "median": -14.79,
+      "excess": -7.34,
+      "up_pct": 31.5
+     },
+     "gap_avg": 6.79,
+     "open_to_close_avg": -1.39,
+     "open_to_close_up_pct": 35.4,
+     "fill0_pct": 70.5,
+     "fullfill0_pct": 57.5,
+     "fill5_pct": 87.5,
+     "fill20_pct": 93.0,
+     "rule": {
+      "n": 2821,
+      "win_rate": 25.6,
+      "avg_r": -0.06,
+      "profit_factor": 0.92,
+      "reach_3r_pct": 25.6
+     }
+    }
+   },
+   "보통 갭(60일 고가 아래)": {
+    "뒤 절반": {
+     "n": 16251,
+     "1일": {
+      "avg": 0.09,
+      "median": -0.26,
+      "excess": -0.04,
+      "up_pct": 46.0
+     },
+     "3일": {
+      "avg": 0.1,
+      "median": -0.64,
+      "excess": -0.13,
+      "up_pct": 45.2
+     },
+     "5일": {
+      "avg": -0.21,
+      "median": -1.0,
+      "excess": -0.28,
+      "up_pct": 44.2
+     },
+     "10일": {
+      "avg": -0.29,
+      "median": -1.71,
+      "excess": -0.32,
+      "up_pct": 43.9
+     },
+     "20일": {
+      "avg": -0.14,
+      "median": -2.81,
+      "excess": -0.53,
+      "up_pct": 42.7
+     },
+     "60일": {
+      "avg": 0.93,
+      "median": -7.58,
+      "excess": 1.05,
+      "up_pct": 38.9
+     },
+     "gap_avg": 4.42,
+     "open_to_close_avg": -0.52,
+     "open_to_close_up_pct": 38.6,
+     "fill0_pct": 69.8,
+     "fullfill0_pct": 41.4,
+     "fill5_pct": 85.9,
+     "fill20_pct": 92.4,
+     "rule": {
+      "n": 16028,
+      "win_rate": 27.5,
+      "avg_r": 0.1,
+      "profit_factor": 1.12,
+      "reach_3r_pct": 27.5
+     }
+    },
+    "앞 절반": {
+     "n": 15942,
+     "1일": {
+      "avg": 0.36,
+      "median": 0.0,
+      "excess": 0.17,
+      "up_pct": 48.2
+     },
+     "3일": {
+      "avg": 0.11,
+      "median": -0.53,
+      "excess": -0.16,
+      "up_pct": 45.1
+     },
+     "5일": {
+      "avg": -0.02,
+      "median": -0.89,
+      "excess": -0.32,
+      "up_pct": 43.9
+     },
+     "10일": {
+      "avg": 0.06,
+      "median": -1.13,
+      "excess": -0.49,
+      "up_pct": 45.1
+     },
+     "20일": {
+      "avg": 0.45,
+      "median": -1.87,
+      "excess": -0.71,
+      "up_pct": 44.4
+     },
+     "60일": {
+      "avg": 1.58,
+      "median": -4.29,
+      "excess": -0.9,
+      "up_pct": 42.1
+     },
+     "gap_avg": 4.01,
+     "open_to_close_avg": -0.91,
+     "open_to_close_up_pct": 34.5,
+     "fill0_pct": 72.2,
+     "fullfill0_pct": 44.7,
+     "fill5_pct": 86.9,
+     "fill20_pct": 92.6,
+     "rule": {
+      "n": 15942,
+      "win_rate": 27.1,
+      "avg_r": 0.07,
+      "profit_factor": 1.09,
+      "reach_3r_pct": 27.1
+     }
+    }
+   }
+  },
+  "breakout_run_x_volume": {
+   "거래량 3배↑": {
+    "n": 260,
+    "1일": {
+     "avg": 0.31,
+     "median": 0.15,
+     "excess": 0.56,
+     "up_pct": 50.8
+    },
+    "3일": {
+     "avg": 0.8,
+     "median": -0.25,
+     "excess": 0.69,
+     "up_pct": 48.8
+    },
+    "5일": {
+     "avg": 0.41,
+     "median": -0.73,
+     "excess": 0.47,
+     "up_pct": 46.7
+    },
+    "10일": {
+     "avg": 0.61,
+     "median": -2.13,
+     "excess": 0.76,
+     "up_pct": 41.3
+    },
+    "20일": {
+     "avg": 1.49,
+     "median": -2.77,
+     "excess": 1.92,
+     "up_pct": 40.5
+    },
+    "60일": {
+     "avg": 5.07,
+     "median": -2.93,
+     "excess": 3.95,
+     "up_pct": 46.7
+    },
+    "gap_avg": 8.71,
+    "open_to_close_avg": 6.65,
+    "open_to_close_up_pct": 98.1,
+    "fill0_pct": 0.0,
+    "fullfill0_pct": 0.0,
+    "fill5_pct": 26.3,
+    "fill20_pct": 50.6,
+    "rule": {
+     "n": 259,
+     "win_rate": 30.9,
+     "avg_r": 0.21,
+     "profit_factor": 1.28,
+     "reach_3r_pct": 30.9
+    }
+   },
+   "1.5~3배": {
+    "n": 87,
+    "1일": {
+     "avg": 1.17,
+     "median": 0.22,
+     "excess": 1.28,
+     "up_pct": 57.5
+    },
+    "3일": {
+     "avg": 1.06,
+     "median": 0.2,
+     "excess": 1.19,
+     "up_pct": 51.7
+    },
+    "5일": {
+     "avg": 1.4,
+     "median": 0.0,
+     "excess": 1.04,
+     "up_pct": 49.4
+    },
+    "10일": {
+     "avg": 2.35,
+     "median": 0.4,
+     "excess": 2.13,
+     "up_pct": 50.6
+    },
+    "20일": {
+     "avg": 5.49,
+     "median": 2.78,
+     "excess": 4.88,
+     "up_pct": 58.6
+    },
+    "60일": {
+     "avg": 8.22,
+     "median": 2.07,
+     "excess": 6.36,
+     "up_pct": 52.3
+    },
+    "gap_avg": 5.26,
+    "open_to_close_avg": 2.46,
+    "open_to_close_up_pct": 92.0,
+    "fill0_pct": 0.0,
+    "fullfill0_pct": 0.0,
+    "fill5_pct": 40.2,
+    "fill20_pct": 55.2,
+    "rule": {
+     "n": 87,
+     "win_rate": 37.9,
+     "avg_r": 0.44,
+     "profit_factor": 1.67,
+     "reach_3r_pct": 37.9
+    }
+   },
+   "1.5배 미만": {
+    "n": 29,
+    "1일": {
+     "avg": 5.27,
+     "median": 0.51,
+     "excess": 5.68,
+     "up_pct": 62.1
+    },
+    "3일": {
+     "avg": 6.45,
+     "median": 1.45,
+     "excess": 5.83,
+     "up_pct": 62.1
+    },
+    "5일": {
+     "avg": 4.8,
+     "median": -0.68,
+     "excess": 3.92,
+     "up_pct": 41.4
+    },
+    "10일": {
+     "avg": 5.72,
+     "median": 1.29,
+     "excess": 4.48,
+     "up_pct": 51.7
+    },
+    "20일": {
+     "avg": 4.6,
+     "median": 1.52,
+     "excess": 3.21,
+     "up_pct": 51.7
+    },
+    "60일": {
+     "avg": 9.79,
+     "median": 1.04,
+     "excess": 11.94,
+     "up_pct": 51.7
+    },
+    "gap_avg": 13.38,
+    "open_to_close_avg": 0.81,
+    "open_to_close_up_pct": 58.6,
+    "fill0_pct": 0.0,
+    "fullfill0_pct": 0.0,
+    "fill5_pct": 34.5,
+    "fill20_pct": 62.1,
+    "rule": {
+     "n": 29,
+     "win_rate": 55.2,
+     "avg_r": 1.79,
+     "profit_factor": 4.87,
+     "reach_3r_pct": 55.2
+    }
+   }
+  },
+  "breakout_run_x_market": {
+   "코스피 20일선 아래": {
+    "n": 97,
+    "1일": {
+     "avg": 1.01,
+     "median": 0.46,
+     "excess": 1.07,
+     "up_pct": 54.6
+    },
+    "3일": {
+     "avg": 0.76,
+     "median": 0.0,
+     "excess": 0.54,
+     "up_pct": 48.5
+    },
+    "5일": {
+     "avg": -0.15,
+     "median": 0.0,
+     "excess": -0.43,
+     "up_pct": 48.5
+    },
+    "10일": {
+     "avg": -0.55,
+     "median": -1.55,
+     "excess": -0.56,
+     "up_pct": 41.2
+    },
+    "20일": {
+     "avg": -1.73,
+     "median": -1.94,
+     "excess": -0.77,
+     "up_pct": 42.3
+    },
+    "60일": {
+     "avg": 0.28,
+     "median": -8.8,
+     "excess": 0.07,
+     "up_pct": 38.9
+    },
+    "gap_avg": 10.63,
+    "open_to_close_avg": 5.53,
+    "open_to_close_up_pct": 90.7,
+    "fill0_pct": 0.0,
+    "fullfill0_pct": 0.0,
+    "fill5_pct": 26.8,
+    "fill20_pct": 52.6,
+    "rule": {
+     "n": 96,
+     "win_rate": 37.5,
+     "avg_r": 0.48,
+     "profit_factor": 1.75,
+     "reach_3r_pct": 37.5
+    }
+   },
+   "코스피 20일선 위": {
+    "n": 279,
+    "1일": {
+     "avg": 0.85,
+     "median": 0.18,
+     "excess": 1.14,
+     "up_pct": 52.7
+    },
+    "3일": {
+     "avg": 1.48,
+     "median": 0.21,
+     "excess": 1.43,
+     "up_pct": 51.3
+    },
+    "5일": {
+     "avg": 1.37,
+     "median": -0.37,
+     "excess": 1.32,
+     "up_pct": 46.4
+    },
+    "10일": {
+     "avg": 2.09,
+     "median": -1.03,
+     "excess": 2.04,
+     "up_pct": 45.3
+    },
+    "20일": {
+     "avg": 4.19,
+     "median": -0.49,
+     "excess": 3.92,
+     "up_pct": 46.8
+    },
+    "60일": {
+     "avg": 8.19,
+     "median": 0.9,
+     "excess": 6.87,
+     "up_pct": 51.6
+    },
+    "gap_avg": 7.45,
+    "open_to_close_avg": 5.12,
+    "open_to_close_up_pct": 94.6,
+    "fill0_pct": 0.0,
+    "fullfill0_pct": 0.0,
+    "fill5_pct": 31.3,
+    "fill20_pct": 52.5,
+    "rule": {
+     "n": 279,
+     "win_rate": 33.3,
+     "avg_r": 0.35,
+     "profit_factor": 1.49,
+     "reach_3r_pct": 33.3
+    }
+   }
+  },
+  "breakout_run_x_size": {
+   "2~5%": {
+    "n": 195,
+    "1일": {
+     "avg": 0.63,
+     "median": 0.15,
+     "excess": 0.6,
+     "up_pct": 51.3
+    },
+    "3일": {
+     "avg": 0.78,
+     "median": 0.0,
+     "excess": 0.82,
+     "up_pct": 49.2
+    },
+    "5일": {
+     "avg": 0.51,
+     "median": -0.3,
+     "excess": 0.52,
+     "up_pct": 45.1
+    },
+    "10일": {
+     "avg": 0.68,
+     "median": -0.51,
+     "excess": 0.63,
+     "up_pct": 45.6
+    },
+    "20일": {
+     "avg": 1.37,
+     "median": -0.2,
+     "excess": 1.23,
+     "up_pct": 49.2
+    },
+    "60일": {
+     "avg": 6.43,
+     "median": 1.34,
+     "excess": 5.41,
+     "up_pct": 53.4
+    },
+    "gap_avg": 3.14,
+    "open_to_close_avg": 3.8,
+    "open_to_close_up_pct": 95.9,
+    "fill0_pct": 0.0,
+    "fullfill0_pct": 0.0,
+    "fill5_pct": 40.5,
+    "fill20_pct": 61.5,
+    "rule": {
+     "n": 195,
+     "win_rate": 31.3,
+     "avg_r": 0.2,
+     "profit_factor": 1.27,
+     "reach_3r_pct": 31.3
+    }
+   },
+   "5~10%": {
+    "n": 80,
+    "1일": {
+     "avg": 0.14,
+     "median": 0.15,
+     "excess": 0.24,
+     "up_pct": 51.2
+    },
+    "3일": {
+     "avg": 1.39,
+     "median": 1.56,
+     "excess": 1.14,
+     "up_pct": 56.2
+    },
+    "5일": {
+     "avg": 1.38,
+     "median": 0.91,
+     "excess": 1.0,
+     "up_pct": 51.2
+    },
+    "10일": {
+     "avg": 3.59,
+     "median": 0.15,
+     "excess": 3.6,
+     "up_pct": 50.0
+    },
+    "20일": {
+     "avg": 5.11,
+     "median": -0.01,
+     "excess": 5.24,
+     "up_pct": 50.0
+    },
+    "60일": {
+     "avg": 9.95,
+     "median": 0.78,
+     "excess": 8.76,
+     "up_pct": 50.6
+    },
+    "gap_avg": 6.84,
+    "open_to_close_avg": 7.41,
+    "open_to_close_up_pct": 100.0,
+    "fill0_pct": 0.0,
+    "fullfill0_pct": 0.0,
+    "fill5_pct": 20.0,
+    "fill20_pct": 40.0,
+    "rule": {
+     "n": 79,
+     "win_rate": 36.7,
+     "avg_r": 0.59,
+     "profit_factor": 1.9,
+     "reach_3r_pct": 36.7
+    }
+   },
+   "10%↑": {
+    "n": 101,
+    "1일": {
+     "avg": 1.99,
+     "median": 1.69,
+     "excess": 2.82,
+     "up_pct": 58.4
+    },
+    "3일": {
+     "avg": 2.21,
+     "median": -0.71,
+     "excess": 2.0,
+     "up_pct": 48.5
+    },
+    "5일": {
+     "avg": 1.58,
+     "median": -1.71,
+     "excess": 1.44,
+     "up_pct": 47.0
+    },
+    "10일": {
+     "avg": 1.08,
+     "median": -4.46,
+     "excess": 1.02,
+     "up_pct": 37.0
+    },
+    "20일": {
+     "avg": 3.22,
+     "median": -7.76,
+     "excess": 3.55,
+     "up_pct": 35.0
+    },
+    "60일": {
+     "avg": 2.67,
+     "median": -12.29,
+     "excess": 1.73,
+     "up_pct": 37.0
+    },
+    "gap_avg": 19.32,
+    "open_to_close_avg": 6.25,
+    "open_to_close_up_pct": 84.2,
+    "fill0_pct": 0.0,
+    "fullfill0_pct": 0.0,
+    "fill5_pct": 18.0,
+    "fill20_pct": 45.0,
+    "rule": {
+     "n": 101,
+     "win_rate": 38.6,
+     "avg_r": 0.57,
+     "profit_factor": 1.88,
+     "reach_3r_pct": 38.6
+    }
+   }
+  }
+ },
+ "down": {
+  "all": {
+   "n": 37955,
+   "1일": {
+    "avg": -0.0,
+    "median": -0.12,
+    "excess": -0.05,
+    "up_pct": 47.4
+   },
+   "3일": {
+    "avg": 0.23,
+    "median": -0.31,
+    "excess": -0.05,
+    "up_pct": 47.3
+   },
+   "5일": {
+    "avg": 0.54,
+    "median": -0.27,
+    "excess": -0.01,
+    "up_pct": 48.1
+   },
+   "10일": {
+    "avg": 0.91,
+    "median": -0.31,
+    "excess": 0.01,
+    "up_pct": 48.5
+   },
+   "20일": {
+    "avg": 0.55,
+    "median": -1.4,
+    "excess": -0.37,
+    "up_pct": 46.0
+   },
+   "60일": {
+    "avg": 2.63,
+    "median": -3.8,
+    "excess": -0.35,
+    "up_pct": 43.4
+   },
+   "gap_avg": -3.98,
+   "open_to_close_avg": 0.36,
+   "open_to_close_up_pct": 53.4,
+   "fill0_pct": 63.5,
+   "fill5_pct": 84.3,
+   "fill20_pct": 91.0
+  },
+  "by_type": {
+   "급등 뒤 하락 갭(직전 20일 +40%↑)": {
+    "n": 3460,
+    "1일": {
+     "avg": -0.15,
+     "median": -0.6,
+     "excess": -0.23,
+     "up_pct": 44.0
+    },
+    "3일": {
+     "avg": -0.15,
+     "median": -1.43,
+     "excess": -0.47,
+     "up_pct": 42.7
+    },
+    "5일": {
+     "avg": 0.36,
+     "median": -1.7,
+     "excess": -0.21,
+     "up_pct": 43.6
+    },
+    "10일": {
+     "avg": 0.45,
+     "median": -2.68,
+     "excess": -0.48,
+     "up_pct": 43.0
+    },
+    "20일": {
+     "avg": -1.37,
+     "median": -6.22,
+     "excess": -2.09,
+     "up_pct": 37.3
+    },
+    "60일": {
+     "avg": -4.15,
+     "median": -14.16,
+     "excess": -6.57,
+     "up_pct": 32.4
+    },
+    "gap_avg": -4.98,
+    "open_to_close_avg": 0.15,
+    "open_to_close_up_pct": 49.1,
+    "fill0_pct": 71.8,
+    "fill5_pct": 86.9,
+    "fill20_pct": 92.0
+   },
+   "보통 하락 갭(60일선 아래)": {
+    "n": 12178,
+    "1일": {
+     "avg": -0.01,
+     "median": 0.0,
+     "excess": -0.01,
+     "up_pct": 48.4
+    },
+    "3일": {
+     "avg": 0.25,
+     "median": -0.13,
+     "excess": 0.02,
+     "up_pct": 48.7
+    },
+    "5일": {
+     "avg": 0.58,
+     "median": 0.07,
+     "excess": 0.07,
+     "up_pct": 50.0
+    },
+    "10일": {
+     "avg": 0.96,
+     "median": 0.24,
+     "excess": 0.24,
+     "up_pct": 50.6
+    },
+    "20일": {
+     "avg": 1.22,
+     "median": -0.14,
+     "excess": 0.27,
+     "up_pct": 49.3
+    },
+    "60일": {
+     "avg": 2.28,
+     "median": -3.11,
+     "excess": 0.4,
+     "up_pct": 44.3
+    },
+    "gap_avg": -3.52,
+    "open_to_close_avg": 0.27,
+    "open_to_close_up_pct": 52.8,
+    "fill0_pct": 62.6,
+    "fill5_pct": 84.7,
+    "fill20_pct": 91.5
+   },
+   "상승 추세 중 하락 갭(60일선 위)": {
+    "n": 17755,
+    "1일": {
+     "avg": 0.04,
+     "median": -0.15,
+     "excess": -0.03,
+     "up_pct": 47.0
+    },
+    "3일": {
+     "avg": 0.29,
+     "median": -0.39,
+     "excess": -0.04,
+     "up_pct": 46.4
+    },
+    "5일": {
+     "avg": 0.51,
+     "median": -0.44,
+     "excess": -0.05,
+     "up_pct": 46.9
+    },
+    "10일": {
+     "avg": 0.85,
+     "median": -0.59,
+     "excess": -0.06,
+     "up_pct": 47.4
+    },
+    "20일": {
+     "avg": -0.0,
+     "median": -2.23,
+     "excess": -0.7,
+     "up_pct": 43.2
+    },
+    "60일": {
+     "avg": 3.59,
+     "median": -4.27,
+     "excess": 0.27,
+     "up_pct": 42.7
+    },
+    "gap_avg": -3.8,
+    "open_to_close_avg": 0.32,
+    "open_to_close_up_pct": 53.4,
+    "fill0_pct": 64.6,
+    "fill5_pct": 84.8,
+    "fill20_pct": 91.0
+   },
+   "이탈 갭(60일 저가 아래)": {
+    "n": 4562,
+    "1일": {
+     "avg": -0.07,
+     "median": 0.0,
+     "excess": -0.08,
+     "up_pct": 48.7
+    },
+    "3일": {
+     "avg": 0.24,
+     "median": 0.18,
+     "excess": 0.05,
+     "up_pct": 50.5
+    },
+    "5일": {
+     "avg": 0.68,
+     "median": 0.35,
+     "excess": 0.11,
+     "up_pct": 51.3
+    },
+    "10일": {
+     "avg": 1.36,
+     "median": 0.55,
+     "excess": 0.1,
+     "up_pct": 51.8
+    },
+    "20일": {
+     "avg": 2.38,
+     "median": 1.82,
+     "excess": 0.57,
+     "up_pct": 54.6
+    },
+    "60일": {
+     "avg": 5.14,
+     "median": 1.68,
+     "excess": 0.13,
+     "up_pct": 53.1
+    },
+    "gap_avg": -5.19,
+    "open_to_close_avg": 0.91,
+    "open_to_close_up_pct": 57.9,
+    "fill0_pct": 55.1,
+    "fill5_pct": 79.3,
+    "fill20_pct": 88.7
+   }
+  },
+  "by_shape": {
+   "갭 못 메우고 음봉": {
+    "n": 9834,
+    "1일": {
+     "avg": 0.66,
+     "median": 0.39,
+     "excess": 0.08,
+     "up_pct": 53.8
+    },
+    "3일": {
+     "avg": 0.89,
+     "median": 0.2,
+     "excess": 0.11,
+     "up_pct": 50.8
+    },
+    "5일": {
+     "avg": 1.3,
+     "median": 0.28,
+     "excess": 0.11,
+     "up_pct": 51.2
+    },
+    "10일": {
+     "avg": 1.78,
+     "median": 0.44,
+     "excess": 0.3,
+     "up_pct": 51.2
+    },
+    "20일": {
+     "avg": 0.96,
+     "median": -0.9,
+     "excess": -0.24,
+     "up_pct": 47.1
+    },
+    "60일": {
+     "avg": 4.11,
+     "median": -2.84,
+     "excess": 0.37,
+     "up_pct": 45.2
+    },
+    "gap_avg": -4.25,
+    "open_to_close_avg": -3.82,
+    "open_to_close_up_pct": 0.0,
+    "fill0_pct": 0.0,
+    "fill5_pct": 52.3,
+    "fill20_pct": 71.8
+   },
+   "갭 못 메운 양봉": {
+    "n": 4037,
+    "1일": {
+     "avg": -0.63,
+     "median": -0.5,
+     "excess": -0.3,
+     "up_pct": 43.0
+    },
+    "3일": {
+     "avg": -0.08,
+     "median": -0.5,
+     "excess": -0.15,
+     "up_pct": 45.4
+    },
+    "5일": {
+     "avg": 0.44,
+     "median": -0.31,
+     "excess": 0.06,
+     "up_pct": 47.5
+    },
+    "10일": {
+     "avg": 0.63,
+     "median": -0.41,
+     "excess": -0.01,
+     "up_pct": 48.3
+    },
+    "20일": {
+     "avg": 0.14,
+     "median": -1.45,
+     "excess": -0.16,
+     "up_pct": 45.2
+    },
+    "60일": {
+     "avg": 2.66,
+     "median": -3.47,
+     "excess": -0.1,
+     "up_pct": 43.5
+    },
+    "gap_avg": -6.27,
+    "open_to_close_avg": 1.76,
+    "open_to_close_up_pct": 90.9,
+    "fill0_pct": 0.0,
+    "fill5_pct": 68.5,
+    "fill20_pct": 84.3
+   },
+   "메우고 회복(양봉)": {
+    "n": 17021,
+    "1일": {
+     "avg": -0.39,
+     "median": -0.5,
+     "excess": -0.16,
+     "up_pct": 42.8
+    },
+    "3일": {
+     "avg": -0.28,
+     "median": -0.72,
+     "excess": -0.19,
+     "up_pct": 44.5
+    },
+    "5일": {
+     "avg": -0.06,
+     "median": -0.77,
+     "excess": -0.18,
+     "up_pct": 45.2
+    },
+    "10일": {
+     "avg": 0.4,
+     "median": -0.75,
+     "excess": -0.17,
+     "up_pct": 46.8
+    },
+    "20일": {
+     "avg": 0.48,
+     "median": -1.47,
+     "excess": -0.37,
+     "up_pct": 45.8
+    },
+    "60일": {
+     "avg": 1.73,
+     "median": -4.62,
+     "excess": -0.56,
+     "up_pct": 42.4
+    },
+    "gap_avg": -3.57,
+    "open_to_close_avg": 3.74,
+    "open_to_close_up_pct": 97.4,
+    "fill0_pct": 100.0,
+    "fill5_pct": 100.0,
+    "fill20_pct": 100.0
+   },
+   "메웠다 다시 밀림": {
+    "n": 7063,
+    "1일": {
+     "avg": 0.35,
+     "median": 0.25,
+     "excess": 0.18,
+     "up_pct": 52.0
+    },
+    "3일": {
+     "avg": 0.7,
+     "median": 0.13,
+     "excess": 0.11,
+     "up_pct": 50.3
+    },
+    "5일": {
+     "avg": 1.0,
+     "median": 0.35,
+     "excess": 0.18,
+     "up_pct": 51.4
+    },
+    "10일": {
+     "avg": 1.11,
+     "median": -0.18,
+     "excess": 0.08,
+     "up_pct": 49.1
+    },
+    "20일": {
+     "avg": 0.36,
+     "median": -1.82,
+     "excess": -0.66,
+     "up_pct": 45.1
+    },
+    "60일": {
+     "avg": 2.75,
+     "median": -3.85,
+     "excess": -0.97,
+     "up_pct": 43.5
+    },
+    "gap_avg": -3.3,
+    "open_to_close_avg": -2.76,
+    "open_to_close_up_pct": 0.0,
+    "fill0_pct": 100.0,
+    "fill5_pct": 100.0,
+    "fill20_pct": 100.0
+   }
+  },
+  "by_size": {
+   "2~5%": {
+    "n": 31014,
+    "1일": {
+     "avg": -0.05,
+     "median": -0.1,
+     "excess": -0.04,
+     "up_pct": 47.4
+    },
+    "3일": {
+     "avg": 0.06,
+     "median": -0.37,
+     "excess": -0.04,
+     "up_pct": 46.7
+    },
+    "5일": {
+     "avg": 0.23,
+     "median": -0.39,
+     "excess": -0.03,
+     "up_pct": 47.3
+    },
+    "10일": {
+     "avg": 0.57,
+     "median": -0.43,
+     "excess": 0.04,
+     "up_pct": 47.9
+    },
+    "20일": {
+     "avg": 0.2,
+     "median": -1.51,
+     "excess": -0.22,
+     "up_pct": 45.5
+    },
+    "60일": {
+     "avg": 2.35,
+     "median": -3.74,
+     "excess": -0.12,
+     "up_pct": 43.3
+    },
+    "gap_avg": -3.03,
+    "open_to_close_avg": 0.28,
+    "open_to_close_up_pct": 52.7,
+    "fill0_pct": 67.9,
+    "fill5_pct": 86.8,
+    "fill20_pct": 92.7
+   },
+   "5~10%": {
+    "n": 5770,
+    "1일": {
+     "avg": 0.21,
+     "median": -0.11,
+     "excess": -0.01,
+     "up_pct": 48.1
+    },
+    "3일": {
+     "avg": 0.83,
+     "median": 0.0,
+     "excess": -0.13,
+     "up_pct": 49.8
+    },
+    "5일": {
+     "avg": 1.88,
+     "median": 0.45,
+     "excess": 0.18,
+     "up_pct": 51.6
+    },
+    "10일": {
+     "avg": 2.94,
+     "median": 0.82,
+     "excess": 0.13,
+     "up_pct": 52.5
+    },
+    "20일": {
+     "avg": 2.91,
+     "median": -0.16,
+     "excess": -0.53,
+     "up_pct": 49.4
+    },
+    "60일": {
+     "avg": 6.14,
+     "median": -2.6,
+     "excess": -0.21,
+     "up_pct": 46.4
+    },
+    "gap_avg": -6.64,
+    "open_to_close_avg": 0.54,
+    "open_to_close_up_pct": 56.4,
+    "fill0_pct": 48.3,
+    "fill5_pct": 77.0,
+    "fill20_pct": 87.2
+   },
+   "10%↑": {
+    "n": 1171,
+    "1일": {
+     "avg": 0.05,
+     "median": -0.72,
+     "excess": -0.51,
+     "up_pct": 44.8
+    },
+    "3일": {
+     "avg": 1.85,
+     "median": 0.11,
+     "excess": 0.13,
+     "up_pct": 50.1
+    },
+    "5일": {
+     "avg": 2.16,
+     "median": 1.14,
+     "excess": -0.27,
+     "up_pct": 52.3
+    },
+    "10일": {
+     "avg": -0.19,
+     "median": -1.51,
+     "excess": -1.34,
+     "up_pct": 45.5
+    },
+    "20일": {
+     "avg": -2.16,
+     "median": -4.36,
+     "excess": -3.56,
+     "up_pct": 40.7
+    },
+    "60일": {
+     "avg": -7.27,
+     "median": -12.2,
+     "excess": -7.7,
+     "up_pct": 33.0
+    },
+    "gap_avg": -16.17,
+    "open_to_close_avg": 1.73,
+    "open_to_close_up_pct": 56.6,
+    "fill0_pct": 21.3,
+    "fill5_pct": 52.8,
+    "fill20_pct": 65.6
+   }
+  },
+  "type_x_shape": {
+   "급등 뒤 하락 갭(직전 20일 +40%↑)": {
+    "갭 못 메우고 음봉": {
+     "n": 794,
+     "1일": {
+      "avg": 0.49,
+      "median": 0.0,
+      "excess": 0.15,
+      "up_pct": 49.0
+     },
+     "3일": {
+      "avg": 0.29,
+      "median": -1.02,
+      "excess": -0.11,
+      "up_pct": 44.6
+     },
+     "5일": {
+      "avg": 0.6,
+      "median": -1.58,
+      "excess": -0.29,
+      "up_pct": 44.1
+     },
+     "10일": {
+      "avg": 1.76,
+      "median": -1.36,
+      "excess": 0.23,
+      "up_pct": 46.5
+     },
+     "20일": {
+      "avg": -1.26,
+      "median": -5.28,
+      "excess": -2.07,
+      "up_pct": 38.2
+     },
+     "60일": {
+      "avg": -1.89,
+      "median": -11.72,
+      "excess": -5.18,
+      "up_pct": 32.5
+     },
+     "gap_avg": -5.91,
+     "open_to_close_avg": -5.84,
+     "open_to_close_up_pct": 0.0,
+     "fill0_pct": 0.0,
+     "fill5_pct": 50.4,
+     "fill20_pct": 69.5
+    },
+    "갭 못 메운 양봉": {
+     "n": 183,
+     "1일": {
+      "avg": -0.12,
+      "median": -0.52,
+      "excess": -0.38,
+      "up_pct": 40.4
+     },
+     "3일": {
+      "avg": 1.32,
+      "median": -1.57,
+      "excess": 0.88,
+      "up_pct": 41.5
+     },
+     "5일": {
+      "avg": 3.52,
+      "median": -0.29,
+      "excess": 2.68,
+      "up_pct": 48.6
+     },
+     "10일": {
+      "avg": 3.06,
+      "median": -0.51,
+      "excess": 1.71,
+      "up_pct": 48.1
+     },
+     "20일": {
+      "avg": 0.75,
+      "median": -4.84,
+      "excess": -0.22,
+      "up_pct": 37.2
+     },
+     "60일": {
+      "avg": 1.96,
+      "median": -9.86,
+      "excess": -0.41,
+      "up_pct": 37.9
+     },
+     "gap_avg": -9.75,
+     "open_to_close_avg": 2.08,
+     "open_to_close_up_pct": 88.0,
+     "fill0_pct": 0.0,
+     "fill5_pct": 68.3,
+     "fill20_pct": 80.9
+    },
+    "메우고 회복(양봉)": {
+     "n": 1579,
+     "1일": {
+      "avg": -0.46,
+      "median": -1.02,
+      "excess": -0.42,
+      "up_pct": 40.9
+     },
+     "3일": {
+      "avg": -0.64,
+      "median": -1.79,
+      "excess": -0.82,
+      "up_pct": 41.6
+     },
+     "5일": {
+      "avg": -0.0,
+      "median": -1.94,
+      "excess": -0.38,
+      "up_pct": 42.1
+     },
+     "10일": {
+      "avg": -0.22,
+      "median": -3.62,
+      "excess": -0.77,
+      "up_pct": 40.9
+     },
+     "20일": {
+      "avg": -1.26,
+      "median": -6.83,
+      "excess": -1.91,
+      "up_pct": 37.8
+     },
+     "60일": {
+      "avg": -4.97,
+      "median": -15.16,
+      "excess": -6.71,
+      "up_pct": 32.5
+     },
+     "gap_avg": -4.4,
+     "open_to_close_avg": 5.25,
+     "open_to_close_up_pct": 97.3,
+     "fill0_pct": 100.0,
+     "fill5_pct": 100.0,
+     "fill20_pct": 100.0
+    },
+    "메웠다 다시 밀림": {
+     "n": 904,
+     "1일": {
+      "avg": -0.16,
+      "median": -0.34,
+      "excess": -0.23,
+      "up_pct": 45.9
+     },
+     "3일": {
+      "avg": 0.02,
+      "median": -1.25,
+      "excess": -0.43,
+      "up_pct": 43.4
+     },
+     "5일": {
+      "avg": 0.16,
+      "median": -1.7,
+      "excess": -0.42,
+      "up_pct": 44.7
+     },
+     "10일": {
+      "avg": -0.05,
+      "median": -2.71,
+      "excess": -1.04,
+      "up_pct": 42.7
+     },
+     "20일": {
+      "avg": -2.09,
+      "median": -6.5,
+      "excess": -2.8,
+      "up_pct": 35.7
+     },
+     "60일": {
+      "avg": -5.96,
+      "median": -15.02,
+      "excess": -8.83,
+      "up_pct": 31.0
+     },
+     "gap_avg": -4.22,
+     "open_to_close_avg": -3.89,
+     "open_to_close_up_pct": 0.0,
+     "fill0_pct": 100.0,
+     "fill5_pct": 100.0,
+     "fill20_pct": 100.0
+    }
+   },
+   "보통 하락 갭(60일선 아래)": {
+    "갭 못 메우고 음봉": {
+     "n": 3344,
+     "1일": {
+      "avg": 0.29,
+      "median": 0.32,
+      "excess": 0.06,
+      "up_pct": 53.2
+     },
+     "3일": {
+      "avg": 0.69,
+      "median": 0.39,
+      "excess": 0.13,
+      "up_pct": 51.8
+     },
+     "5일": {
+      "avg": 0.89,
+      "median": 0.31,
+      "excess": 0.12,
+      "up_pct": 51.5
+     },
+     "10일": {
+      "avg": 1.5,
+      "median": 0.53,
+      "excess": 0.38,
+      "up_pct": 51.7
+     },
+     "20일": {
+      "avg": 1.31,
+      "median": 0.0,
+      "excess": 0.08,
+      "up_pct": 49.6
+     },
+     "60일": {
+      "avg": 2.94,
+      "median": -2.52,
+      "excess": 0.48,
+      "up_pct": 45.7
+     },
+     "gap_avg": -3.67,
+     "open_to_close_avg": -3.46,
+     "open_to_close_up_pct": 0.0,
+     "fill0_pct": 0.0,
+     "fill5_pct": 54.0,
+     "fill20_pct": 74.0
+    },
+    "갭 못 메운 양봉": {
+     "n": 1210,
+     "1일": {
+      "avg": -0.14,
+      "median": 0.0,
+      "excess": -0.18,
+      "up_pct": 48.1
+     },
+     "3일": {
+      "avg": 0.39,
+      "median": -0.2,
+      "excess": 0.08,
+      "up_pct": 47.9
+     },
+     "5일": {
+      "avg": 0.95,
+      "median": 0.15,
+      "excess": 0.35,
+      "up_pct": 50.6
+     },
+     "10일": {
+      "avg": 0.76,
+      "median": 0.21,
+      "excess": 0.47,
+      "up_pct": 50.6
+     },
+     "20일": {
+      "avg": 0.05,
+      "median": -1.78,
+      "excess": 0.75,
+      "up_pct": 44.1
+     },
+     "60일": {
+      "avg": 1.09,
+      "median": -4.39,
+      "excess": 1.11,
+      "up_pct": 41.3
+     },
+     "gap_avg": -4.7,
+     "open_to_close_avg": 1.41,
+     "open_to_close_up_pct": 90.8,
+     "fill0_pct": 0.0,
+     "fill5_pct": 73.1,
+     "fill20_pct": 87.1
+    },
+    "메우고 회복(양봉)": {
+     "n": 5453,
+     "1일": {
+      "avg": -0.33,
+      "median": -0.4,
+      "excess": -0.09,
+      "up_pct": 43.7
+     },
+     "3일": {
+      "avg": -0.28,
+      "median": -0.5,
+      "excess": -0.12,
+      "up_pct": 45.4
+     },
+     "5일": {
+      "avg": 0.05,
+      "median": -0.34,
+      "excess": -0.13,
+      "up_pct": 47.6
+     },
+     "10일": {
+      "avg": 0.55,
+      "median": -0.12,
+      "excess": 0.09,
+      "up_pct": 49.2
+     },
+     "20일": {
+      "avg": 1.11,
+      "median": 0.0,
+      "excess": 0.13,
+      "up_pct": 49.6
+     },
+     "60일": {
+      "avg": 1.49,
+      "median": -3.66,
+      "excess": 0.05,
+      "up_pct": 42.9
+     },
+     "gap_avg": -3.34,
+     "open_to_close_avg": 3.4,
+     "open_to_close_up_pct": 97.8,
+     "fill0_pct": 100.0,
+     "fill5_pct": 100.0,
+     "fill20_pct": 100.0
+    },
+    "메웠다 다시 밀림": {
+     "n": 2171,
+     "1일": {
+      "avg": 0.37,
+      "median": 0.34,
+      "excess": 0.18,
+      "up_pct": 52.9
+     },
+     "3일": {
+      "avg": 0.8,
+      "median": 0.54,
+      "excess": 0.17,
+      "up_pct": 52.5
+     },
+     "5일": {
+      "avg": 1.22,
+      "median": 0.73,
+      "excess": 0.31,
+      "up_pct": 53.8
+     },
+     "10일": {
+      "avg": 1.28,
+      "median": 0.61,
+      "excess": 0.24,
+      "up_pct": 52.6
+     },
+     "20일": {
+      "avg": 2.06,
+      "median": 0.43,
+      "excess": 0.65,
+      "up_pct": 51.1
+     },
+     "60일": {
+      "avg": 3.93,
+      "median": -1.59,
+      "excess": 0.77,
+      "up_pct": 47.3
+     },
+     "gap_avg": -3.09,
+     "open_to_close_avg": -2.45,
+     "open_to_close_up_pct": 0.0,
+     "fill0_pct": 100.0,
+     "fill5_pct": 100.0,
+     "fill20_pct": 100.0
+    }
+   },
+   "상승 추세 중 하락 갭(60일선 위)": {
+    "갭 못 메우고 음봉": {
+     "n": 4474,
+     "1일": {
+      "avg": 0.82,
+      "median": 0.34,
+      "excess": 0.01,
+      "up_pct": 53.3
+     },
+     "3일": {
+      "avg": 0.9,
+      "median": 0.0,
+      "excess": -0.03,
+      "up_pct": 49.5
+     },
+     "5일": {
+      "avg": 1.42,
+      "median": 0.13,
+      "excess": 0.02,
+      "up_pct": 50.2
+     },
+     "10일": {
+      "avg": 1.72,
+      "median": 0.15,
+      "excess": -0.07,
+      "up_pct": 50.3
+     },
+     "20일": {
+      "avg": 0.76,
+      "median": -1.53,
+      "excess": -0.7,
+      "up_pct": 45.2
+     },
+     "60일": {
+      "avg": 5.75,
+      "median": -2.83,
+      "excess": 1.06,
+      "up_pct": 45.2
+     },
+     "gap_avg": -4.14,
+     "open_to_close_avg": -3.71,
+     "open_to_close_up_pct": 0.0,
+     "fill0_pct": 0.0,
+     "fill5_pct": 52.0,
+     "fill20_pct": 70.7
+    },
+    "갭 못 메운 양봉": {
+     "n": 1816,
+     "1일": {
+      "avg": -0.36,
+      "median": -0.54,
+      "excess": 0.08,
+      "up_pct": 42.1
+     },
+     "3일": {
+      "avg": 0.23,
+      "median": -0.62,
+      "excess": 0.1,
+      "up_pct": 44.4
+     },
+     "5일": {
+      "avg": 0.77,
+      "median": -0.36,
+      "excess": 0.25,
+      "up_pct": 46.9
+     },
+     "10일": {
+      "avg": 1.41,
+      "median": -0.36,
+      "excess": 0.41,
+      "up_pct": 48.4
+     },
+     "20일": {
+      "avg": -0.29,
+      "median": -2.16,
+      "excess": -0.38,
+      "up_pct": 42.3
+     },
+     "60일": {
+      "avg": 3.86,
+      "median": -3.58,
+      "excess": 0.34,
+      "up_pct": 42.9
+     },
+     "gap_avg": -5.74,
+     "open_to_close_avg": 1.67,
+     "open_to_close_up_pct": 92.5,
+     "fill0_pct": 0.0,
+     "fill5_pct": 69.6,
+     "fill20_pct": 84.7
+    },
+    "메우고 회복(양봉)": {
+     "n": 8042,
+     "1일": {
+      "avg": -0.4,
+      "median": -0.49,
+      "excess": -0.19,
+      "up_pct": 42.7
+     },
+     "3일": {
+      "avg": -0.19,
+      "median": -0.74,
+      "excess": -0.18,
+      "up_pct": 44.1
+     },
+     "5일": {
+      "avg": -0.18,
+      "median": -0.97,
+      "excess": -0.27,
+      "up_pct": 43.8
+     },
+     "10일": {
+      "avg": 0.2,
+      "median": -1.04,
+      "excess": -0.22,
+      "up_pct": 45.5
+     },
+     "20일": {
+      "avg": -0.13,
+      "median": -2.54,
+      "excess": -0.54,
+      "up_pct": 42.6
+     },
+     "60일": {
+      "avg": 2.48,
+      "median": -5.31,
+      "excess": 0.19,
+      "up_pct": 41.2
+     },
+     "gap_avg": -3.43,
+     "open_to_close_avg": 3.52,
+     "open_to_close_up_pct": 97.0,
+     "fill0_pct": 100.0,
+     "fill5_pct": 100.0,
+     "fill20_pct": 100.0
+    },
+    "메웠다 다시 밀림": {
+     "n": 3423,
+     "1일": {
+      "avg": 0.29,
+      "median": 0.22,
+      "excess": 0.23,
+      "up_pct": 51.6
+     },
+     "3일": {
+      "avg": 0.63,
+      "median": 0.0,
+      "excess": 0.18,
+      "up_pct": 49.0
+     },
+     "5일": {
+      "avg": 0.82,
+      "median": 0.0,
+      "excess": 0.19,
+      "up_pct": 49.8
+     },
+     "10일": {
+      "avg": 0.95,
+      "median": -0.6,
+      "excess": 0.07,
+      "up_pct": 47.3
+     },
+     "20일": {
+      "avg": -0.55,
+      "median": -2.46,
+      "excess": -1.27,
+      "up_pct": 42.7
+     },
+     "60일": {
+      "avg": 3.23,
+      "median": -4.27,
+      "excess": -0.62,
+      "up_pct": 42.8
+     },
+     "gap_avg": -3.17,
+     "open_to_close_avg": -2.63,
+     "open_to_close_up_pct": 0.0,
+     "fill0_pct": 100.0,
+     "fill5_pct": 100.0,
+     "fill20_pct": 100.0
+    }
+   },
+   "이탈 갭(60일 저가 아래)": {
+    "갭 못 메우고 음봉": {
+     "n": 1222,
+     "1일": {
+      "avg": 1.21,
+      "median": 0.88,
+      "excess": 0.37,
+      "up_pct": 59.8
+     },
+     "3일": {
+      "avg": 1.75,
+      "median": 1.34,
+      "excess": 0.73,
+      "up_pct": 57.0
+     },
+     "5일": {
+      "avg": 2.41,
+      "median": 2.03,
+      "excess": 0.7,
+      "up_pct": 58.9
+     },
+     "10일": {
+      "avg": 2.74,
+      "median": 1.83,
+      "excess": 1.46,
+      "up_pct": 56.2
+     },
+     "20일": {
+      "avg": 2.23,
+      "median": 1.65,
+      "excess": 1.76,
+      "up_pct": 53.7
+     },
+     "60일": {
+      "avg": 5.17,
+      "median": 1.59,
+      "excess": 1.26,
+      "up_pct": 52.6
+     },
+     "gap_avg": -5.19,
+     "open_to_close_avg": -3.93,
+     "open_to_close_up_pct": 0.0,
+     "fill0_pct": 0.0,
+     "fill5_pct": 50.1,
+     "fill20_pct": 71.5
+    },
+    "갭 못 메운 양봉": {
+     "n": 828,
+     "1일": {
+      "avg": -2.06,
+      "median": -1.19,
+      "excess": -1.29,
+      "up_pct": 38.2
+     },
+     "3일": {
+      "avg": -1.73,
+      "median": -0.86,
+      "excess": -1.24,
+      "up_pct": 44.6
+     },
+     "5일": {
+      "avg": -1.71,
+      "median": -1.28,
+      "excess": -1.36,
+      "up_pct": 43.8
+     },
+     "10일": {
+      "avg": -1.84,
+      "median": -1.14,
+      "excess": -2.01,
+      "up_pct": 44.6
+     },
+     "20일": {
+      "avg": 1.12,
+      "median": 1.96,
+      "excess": -1.0,
+      "up_pct": 55.1
+     },
+     "60일": {
+      "avg": 2.31,
+      "median": 0.06,
+      "excess": -3.05,
+      "up_pct": 50.0
+     },
+     "gap_avg": -8.97,
+     "open_to_close_avg": 2.38,
+     "open_to_close_up_pct": 88.4,
+     "fill0_pct": 0.0,
+     "fill5_pct": 59.4,
+     "fill20_pct": 79.8
+    },
+    "메우고 회복(양봉)": {
+     "n": 1947,
+     "1일": {
+      "avg": -0.45,
+      "median": -0.66,
+      "excess": -0.03,
+      "up_pct": 42.7
+     },
+     "3일": {
+      "avg": -0.34,
+      "median": -0.52,
+      "excess": 0.05,
+      "up_pct": 46.3
+     },
+     "5일": {
+      "avg": 0.05,
+      "median": -0.56,
+      "excess": 0.2,
+      "up_pct": 46.4
+     },
+     "10일": {
+      "avg": 1.29,
+      "median": 0.21,
+      "excess": -0.22,
+      "up_pct": 50.7
+     },
+     "20일": {
+      "avg": 2.67,
+      "median": 1.95,
+      "excess": 0.17,
+      "up_pct": 55.4
+     },
+     "60일": {
+      "avg": 4.87,
+      "median": 1.77,
+      "excess": -0.26,
+      "up_pct": 53.9
+     },
+     "gap_avg": -4.12,
+     "open_to_close_avg": 4.41,
+     "open_to_close_up_pct": 98.2,
+     "fill0_pct": 100.0,
+     "fill5_pct": 100.0,
+     "fill20_pct": 100.0
+    },
+    "메웠다 다시 밀림": {
+     "n": 565,
+     "1일": {
+      "avg": 1.43,
+      "median": 1.12,
+      "excess": 0.58,
+      "up_pct": 61.1
+     },
+     "3일": {
+      "avg": 1.86,
+      "median": 1.91,
+      "excess": 0.41,
+      "up_pct": 60.0
+     },
+     "5일": {
+      "avg": 2.56,
+      "median": 3.18,
+      "excess": 0.63,
+      "up_pct": 63.0
+     },
+     "10일": {
+      "avg": 3.28,
+      "median": 2.07,
+      "excess": 1.37,
+      "up_pct": 56.4
+     },
+     "20일": {
+      "avg": 3.58,
+      "median": 1.21,
+      "excess": 1.66,
+      "up_pct": 53.2
+     },
+     "60일": {
+      "avg": 9.9,
+      "median": 4.11,
+      "excess": 3.4,
+      "up_pct": 55.2
+     },
+     "gap_avg": -3.39,
+     "open_to_close_avg": -2.88,
+     "open_to_close_up_pct": 0.0,
+     "fill0_pct": 100.0,
+     "fill5_pct": 100.0,
+     "fill20_pct": 100.0
+    }
+   }
+  }
+ },
+ "island": {
+  "top_all": {
+   "n": 622,
+   "1일": {
+    "avg": -0.08,
+    "median": -0.33,
+    "excess": -0.07,
+    "up_pct": 44.7
+   },
+   "3일": {
+    "avg": 0.37,
+    "median": -0.4,
+    "excess": -0.09,
+    "up_pct": 48.4
+   },
+   "5일": {
+    "avg": 1.21,
+    "median": -0.43,
+    "excess": 0.21,
+    "up_pct": 47.4
+   },
+   "10일": {
+    "avg": 0.5,
+    "median": -0.81,
+    "excess": -0.36,
+    "up_pct": 46.5
+   },
+   "20일": {
+    "avg": 0.79,
+    "median": -1.65,
+    "excess": -0.81,
+    "up_pct": 45.4
+   },
+   "60일": {
+    "avg": 3.94,
+    "median": -4.6,
+    "excess": 1.47,
+    "up_pct": 42.8
+   }
+  },
+  "top_after_runup(직전 20일 +15%↑)": {
+   "n": 210,
+   "1일": {
+    "avg": 0.55,
+    "median": -0.04,
+    "excess": 0.2,
+    "up_pct": 48.1
+   },
+   "3일": {
+    "avg": -0.99,
+    "median": -1.19,
+    "excess": -1.19,
+    "up_pct": 44.3
+   },
+   "5일": {
+    "avg": 0.42,
+    "median": -1.38,
+    "excess": -0.33,
+    "up_pct": 41.0
+   },
+   "10일": {
+    "avg": -0.52,
+    "median": -2.63,
+    "excess": -1.53,
+    "up_pct": 42.9
+   },
+   "20일": {
+    "avg": -1.67,
+    "median": -4.4,
+    "excess": -2.74,
+    "up_pct": 38.8
+   },
+   "60일": {
+    "avg": 3.41,
+    "median": -6.33,
+    "excess": -1.25,
+    "up_pct": 41.3
+   }
+  },
+  "bottom_all": {
+   "n": 775,
+   "1일": {
+    "avg": 0.28,
+    "median": -0.16,
+    "excess": 0.06,
+    "up_pct": 47.5
+   },
+   "3일": {
+    "avg": 0.71,
+    "median": 0.16,
+    "excess": 0.07,
+    "up_pct": 50.8
+   },
+   "5일": {
+    "avg": 0.86,
+    "median": 0.3,
+    "excess": -0.03,
+    "up_pct": 51.4
+   },
+   "10일": {
+    "avg": 1.64,
+    "median": 0.18,
+    "excess": 0.31,
+    "up_pct": 50.4
+   },
+   "20일": {
+    "avg": -1.46,
+    "median": -4.49,
+    "excess": -1.64,
+    "up_pct": 39.0
+   },
+   "60일": {
+    "avg": 4.14,
+    "median": -6.06,
+    "excess": 2.77,
+    "up_pct": 40.3
+   }
+  },
+  "bottom_after_drop(직전 20일 −15%↓)": {
+   "n": 165,
+   "1일": {
+    "avg": 1.2,
+    "median": 0.41,
+    "excess": 0.42,
+    "up_pct": 52.1
+   },
+   "3일": {
+    "avg": 2.17,
+    "median": 1.25,
+    "excess": 0.96,
+    "up_pct": 57.6
+   },
+   "5일": {
+    "avg": 0.74,
+    "median": -0.27,
+    "excess": 0.85,
+    "up_pct": 48.5
+   },
+   "10일": {
+    "avg": 0.1,
+    "median": 0.53,
+    "excess": 0.17,
+    "up_pct": 51.3
+   },
+   "20일": {
+    "avg": 1.49,
+    "median": -0.12,
+    "excess": 1.01,
+    "up_pct": 49.7
+   },
+   "60일": {
+    "avg": -4.89,
+    "median": -11.87,
+    "excess": -3.37,
+    "up_pct": 31.0
+   }
+  }
+ },
+ "breakout_signals": {
+  "시가 +0~2%": {
+   "n": 1238,
+   "win_rate": 30.5,
+   "avg_r": 0.22,
+   "profit_factor": 1.3,
+   "reach_3r_pct": 30.5
+  },
+  "시가 마이너스에서 장중 돌파": {
+   "n": 255,
+   "win_rate": 29.8,
+   "avg_r": 0.16,
+   "profit_factor": 1.22,
+   "reach_3r_pct": 29.8
+  },
+  "갭으로 시작(시가 > 전날 고가 · +2%↑)": {
+   "n": 561,
+   "win_rate": 32.8,
+   "avg_r": 0.29,
+   "profit_factor": 1.41,
+   "reach_3r_pct": 32.8
+  }
+ },
+ "hourly": {
+  "n": 14146,
+  "from": "20231211",
+  "all": {
+   "n": 14146,
+   "1일": {
+    "avg": 0.24,
+    "median": -0.15,
+    "excess": 0.03,
+    "up_pct": 47.4
+   },
+   "3일": {
+    "avg": 0.2,
+    "median": -0.64,
+    "excess": -0.12,
+    "up_pct": 45.7
+   },
+   "5일": {
+    "avg": 0.04,
+    "median": -0.92,
+    "excess": -0.25,
+    "up_pct": 44.9
+   },
+   "10일": {
+    "avg": -0.07,
+    "median": -1.77,
+    "excess": -0.31,
+    "up_pct": 44.2
+   },
+   "20일": {
+    "avg": 0.21,
+    "median": -3.01,
+    "excess": -0.47,
+    "up_pct": 42.7
+   },
+   "60일": {
+    "avg": 1.44,
+    "median": -7.77,
+    "excess": 0.93,
+    "up_pct": 39.7
+   },
+   "gap_avg": 5.03,
+   "open_to_close_avg": -0.68,
+   "open_to_close_up_pct": 37.9,
+   "fill0_pct": 68.7,
+   "fullfill0_pct": 42.3,
+   "fill5_pct": 85.2,
+   "fill20_pct": 91.8,
+   "rule": {
+    "n": 13968,
+    "win_rate": 27.9,
+    "avg_r": 0.12,
+    "profit_factor": 1.16,
+    "reach_3r_pct": 27.9
+   },
+   "after_10am_to_close_avg": -0.32,
+   "after_10am_up_pct": 41.1,
+   "high_hour": {
+    "09시": 9701,
+    "10시": 1192,
+    "11시": 704,
+    "12시": 530,
+    "13시": 810,
+    "14시": 1209
+   }
+  },
+  "by_first_hour": {
+   "첫 1시간 양봉 · 갭 메움": {
+    "n": 1915,
+    "1일": {
+     "avg": 0.21,
+     "median": -0.31,
+     "excess": 0.07,
+     "up_pct": 47.2
+    },
+    "3일": {
+     "avg": 0.65,
+     "median": -0.21,
+     "excess": 0.06,
+     "up_pct": 48.5
+    },
+    "5일": {
+     "avg": 0.24,
+     "median": -0.76,
+     "excess": -0.0,
+     "up_pct": 46.6
+    },
+    "10일": {
+     "avg": 0.21,
+     "median": -1.09,
+     "excess": 0.46,
+     "up_pct": 46.8
+    },
+    "20일": {
+     "avg": 0.45,
+     "median": -2.34,
+     "excess": -0.31,
+     "up_pct": 44.5
+    },
+    "60일": {
+     "avg": -1.2,
+     "median": -9.59,
+     "excess": -0.02,
+     "up_pct": 37.1
+    },
+    "gap_avg": 3.95,
+    "open_to_close_avg": 2.41,
+    "open_to_close_up_pct": 66.0,
+    "fill0_pct": 87.0,
+    "fullfill0_pct": 25.0,
+    "fill5_pct": 95.5,
+    "fill20_pct": 97.2,
+    "rule": {
+     "n": 1855,
+     "win_rate": 26.2,
+     "avg_r": 0.01,
+     "profit_factor": 1.01,
+     "reach_3r_pct": 26.2
+    },
+    "after_10am_to_close_avg": -0.05,
+    "after_10am_up_pct": 43.9,
+    "high_hour": {
+     "09시": 816,
+     "10시": 347,
+     "11시": 166,
+     "12시": 125,
+     "13시": 179,
+     "14시": 282
+    }
+   },
+   "첫 1시간 양봉 · 갭 지킴": {
+    "n": 3666,
+    "1일": {
+     "avg": 0.35,
+     "median": 0.0,
+     "excess": 0.17,
+     "up_pct": 48.2
+    },
+    "3일": {
+     "avg": 0.15,
+     "median": -0.58,
+     "excess": -0.07,
+     "up_pct": 46.1
+    },
+    "5일": {
+     "avg": -0.05,
+     "median": -0.95,
+     "excess": -0.18,
+     "up_pct": 44.8
+    },
+    "10일": {
+     "avg": -0.29,
+     "median": -1.88,
+     "excess": -0.14,
+     "up_pct": 43.1
+    },
+    "20일": {
+     "avg": 0.65,
+     "median": -3.51,
+     "excess": 0.55,
+     "up_pct": 42.1
+    },
+    "60일": {
+     "avg": 1.47,
+     "median": -8.54,
+     "excess": 2.35,
+     "up_pct": 40.1
+    },
+    "gap_avg": 5.34,
+    "open_to_close_avg": 3.68,
+    "open_to_close_up_pct": 75.9,
+    "fill0_pct": 22.7,
+    "fullfill0_pct": 7.6,
+    "fill5_pct": 59.8,
+    "fill20_pct": 77.7,
+    "rule": {
+     "n": 3630,
+     "win_rate": 27.9,
+     "avg_r": 0.18,
+     "profit_factor": 1.24,
+     "reach_3r_pct": 27.9
+    },
+    "after_10am_to_close_avg": -0.44,
+    "after_10am_up_pct": 39.5,
+    "high_hour": {
+     "09시": 1956,
+     "10시": 550,
+     "11시": 263,
+     "12시": 200,
+     "13시": 306,
+     "14시": 391
+    }
+   },
+   "첫 1시간 음봉 · 갭 메움": {
+    "n": 6101,
+    "1일": {
+     "avg": 0.23,
+     "median": -0.18,
+     "excess": 0.01,
+     "up_pct": 46.9
+    },
+    "3일": {
+     "avg": 0.16,
+     "median": -0.71,
+     "excess": -0.11,
+     "up_pct": 45.0
+    },
+    "5일": {
+     "avg": -0.01,
+     "median": -0.95,
+     "excess": -0.3,
+     "up_pct": 44.4
+    },
+    "10일": {
+     "avg": 0.04,
+     "median": -1.86,
+     "excess": -0.5,
+     "up_pct": 44.5
+    },
+    "20일": {
+     "avg": 0.0,
+     "median": -2.78,
+     "excess": -0.93,
+     "up_pct": 43.0
+    },
+    "60일": {
+     "avg": 1.92,
+     "median": -7.08,
+     "excess": 0.36,
+     "up_pct": 40.3
+    },
+    "gap_avg": 4.3,
+    "open_to_close_avg": -3.65,
+    "open_to_close_up_pct": 12.2,
+    "fill0_pct": 98.9,
+    "fullfill0_pct": 75.2,
+    "fill5_pct": 99.5,
+    "fill20_pct": 99.8,
+    "rule": {
+     "n": 6042,
+     "win_rate": 27.9,
+     "avg_r": 0.09,
+     "profit_factor": 1.12,
+     "reach_3r_pct": 27.9
+    },
+    "after_10am_to_close_avg": -0.29,
+    "after_10am_up_pct": 41.7,
+    "high_hour": {
+     "09시": 5042,
+     "10시": 175,
+     "11시": 166,
+     "12시": 125,
+     "13시": 220,
+     "14시": 373
+    }
+   },
+   "첫 1시간 음봉 · 갭 지킴": {
+    "n": 2464,
+    "1일": {
+     "avg": 0.13,
+     "median": -0.14,
+     "excess": -0.13,
+     "up_pct": 47.5
+    },
+    "3일": {
+     "avg": 0.05,
+     "median": -0.79,
+     "excess": -0.35,
+     "up_pct": 44.5
+    },
+    "5일": {
+     "avg": 0.14,
+     "median": -0.76,
+     "excess": -0.42,
+     "up_pct": 45.3
+    },
+    "10일": {
+     "avg": -0.23,
+     "median": -1.94,
+     "excess": -0.69,
+     "up_pct": 43.0
+    },
+    "20일": {
+     "avg": -0.12,
+     "median": -3.37,
+     "excess": -0.95,
+     "up_pct": 41.7
+    },
+    "60일": {
+     "avg": 2.19,
+     "median": -7.02,
+     "excess": 0.99,
+     "up_pct": 39.6
+    },
+    "gap_avg": 7.19,
+    "open_to_close_avg": -2.19,
+    "open_to_close_up_pct": 23.1,
+    "fill0_pct": 48.3,
+    "fullfill0_pct": 25.6,
+    "fill5_pct": 79.5,
+    "fill20_pct": 88.9,
+    "rule": {
+     "n": 2441,
+     "win_rate": 29.5,
+     "avg_r": 0.21,
+     "profit_factor": 1.28,
+     "reach_3r_pct": 29.5
+    },
+    "after_10am_to_close_avg": -0.43,
+    "after_10am_up_pct": 39.8,
+    "high_hour": {
+     "09시": 1887,
+     "10시": 120,
+     "11시": 109,
+     "12시": 80,
+     "13시": 105,
+     "14시": 163
+    }
+   }
+  },
+  "breakout_gap_by_first_hour": {
+   "첫 1시간 양봉 · 갭 메움": {
+    "n": 18,
+    "1일": {
+     "avg": 2.66,
+     "median": -0.38,
+     "excess": 2.62,
+     "up_pct": 38.9
+    },
+    "3일": {
+     "avg": 3.24,
+     "median": 0.82,
+     "excess": 2.69,
+     "up_pct": 55.6
+    },
+    "5일": {
+     "avg": 7.72,
+     "median": 5.24,
+     "excess": 7.41,
+     "up_pct": 83.3
+    },
+    "10일": {
+     "avg": 8.89,
+     "median": 7.08,
+     "excess": 7.4,
+     "up_pct": 77.8
+    },
+    "20일": {
+     "avg": 6.53,
+     "median": 5.01,
+     "excess": 4.28,
+     "up_pct": 66.7
+    },
+    "60일": {
+     "avg": 0.43,
+     "median": -9.47,
+     "excess": -1.0,
+     "up_pct": 47.1
+    },
+    "gap_avg": 3.86,
+    "open_to_close_avg": 5.13,
+    "open_to_close_up_pct": 83.3,
+    "fill0_pct": 83.3,
+    "fullfill0_pct": 16.7,
+    "fill5_pct": 88.9,
+    "fill20_pct": 88.9,
+    "rule": {
+     "n": 18,
+     "win_rate": 50.0,
+     "avg_r": 0.63,
+     "profit_factor": 2.22,
+     "reach_3r_pct": 50.0
+    },
+    "after_10am_to_close_avg": 1.18,
+    "after_10am_up_pct": 66.7,
+    "high_hour": {
+     "09시": 7,
+     "10시": 5,
+     "12시": 3,
+     "13시": 2,
+     "14시": 1
+    }
+   },
+   "첫 1시간 양봉 · 갭 지킴": {
+    "n": 113,
+    "1일": {
+     "avg": 0.04,
+     "median": -0.48,
+     "excess": 0.47,
+     "up_pct": 45.1
+    },
+    "3일": {
+     "avg": 0.94,
+     "median": 0.55,
+     "excess": 0.32,
+     "up_pct": 52.2
+    },
+    "5일": {
+     "avg": 1.4,
+     "median": 1.06,
+     "excess": 0.58,
+     "up_pct": 53.1
+    },
+    "10일": {
+     "avg": 1.72,
+     "median": -0.91,
+     "excess": 0.41,
+     "up_pct": 45.1
+    },
+    "20일": {
+     "avg": 3.12,
+     "median": -1.72,
+     "excess": 0.86,
+     "up_pct": 46.0
+    },
+    "60일": {
+     "avg": 11.5,
+     "median": -2.41,
+     "excess": 7.04,
+     "up_pct": 49.5
+    },
+    "gap_avg": 8.39,
+    "open_to_close_avg": 4.19,
+    "open_to_close_up_pct": 77.0,
+    "fill0_pct": 14.2,
+    "fullfill0_pct": 3.5,
+    "fill5_pct": 42.5,
+    "fill20_pct": 61.9,
+    "rule": {
+     "n": 112,
+     "win_rate": 33.9,
+     "avg_r": 0.54,
+     "profit_factor": 1.77,
+     "reach_3r_pct": 33.9
+    },
+    "after_10am_to_close_avg": -0.4,
+    "after_10am_up_pct": 33.6,
+    "high_hour": {
+     "09시": 72,
+     "10시": 12,
+     "11시": 10,
+     "12시": 4,
+     "13시": 7,
+     "14시": 8
+    }
+   },
+   "첫 1시간 음봉 · 갭 메움": {
+    "n": 154,
+    "1일": {
+     "avg": 0.1,
+     "median": -0.2,
+     "excess": 0.2,
+     "up_pct": 46.1
+    },
+    "3일": {
+     "avg": 0.12,
+     "median": -0.47,
+     "excess": -0.32,
+     "up_pct": 47.1
+    },
+    "5일": {
+     "avg": 0.45,
+     "median": -0.38,
+     "excess": -0.23,
+     "up_pct": 43.8
+    },
+    "10일": {
+     "avg": 1.08,
+     "median": -1.09,
+     "excess": 0.16,
+     "up_pct": 46.4
+    },
+    "20일": {
+     "avg": 2.03,
+     "median": -0.27,
+     "excess": 0.57,
+     "up_pct": 48.7
+    },
+    "60일": {
+     "avg": 9.36,
+     "median": 2.48,
+     "excess": 1.91,
+     "up_pct": 54.4
+    },
+    "gap_avg": 4.7,
+    "open_to_close_avg": -4.38,
+    "open_to_close_up_pct": 8.4,
+    "fill0_pct": 99.4,
+    "fullfill0_pct": 84.4,
+    "fill5_pct": 99.3,
+    "fill20_pct": 100.0,
+    "rule": {
+     "n": 153,
+     "win_rate": 35.9,
+     "avg_r": 0.5,
+     "profit_factor": 1.76,
+     "reach_3r_pct": 35.9
+    },
+    "after_10am_to_close_avg": 0.1,
+    "after_10am_up_pct": 47.4,
+    "high_hour": {
+     "09시": 136,
+     "10시": 1,
+     "11시": 1,
+     "12시": 2,
+     "13시": 5,
+     "14시": 9
+    }
+   },
+   "첫 1시간 음봉 · 갭 지킴": {
+    "n": 96,
+    "1일": {
+     "avg": -0.31,
+     "median": -0.74,
+     "excess": 0.3,
+     "up_pct": 43.8
+    },
+    "3일": {
+     "avg": -1.77,
+     "median": -1.98,
+     "excess": -1.56,
+     "up_pct": 36.2
+    },
+    "5일": {
+     "avg": -0.81,
+     "median": -2.35,
+     "excess": -1.02,
+     "up_pct": 37.0
+    },
+    "10일": {
+     "avg": -0.18,
+     "median": -2.43,
+     "excess": -0.33,
+     "up_pct": 42.4
+    },
+    "20일": {
+     "avg": -1.01,
+     "median": -3.05,
+     "excess": -0.53,
+     "up_pct": 41.3
+    },
+    "60일": {
+     "avg": 1.89,
+     "median": -2.84,
+     "excess": -2.46,
+     "up_pct": 41.3
+    },
+    "gap_avg": 10.48,
+    "open_to_close_avg": -2.62,
+    "open_to_close_up_pct": 26.0,
+    "fill0_pct": 33.3,
+    "fullfill0_pct": 14.6,
+    "fill5_pct": 70.7,
+    "fill20_pct": 79.3,
+    "rule": {
+     "n": 94,
+     "win_rate": 29.8,
+     "avg_r": 0.1,
+     "profit_factor": 1.14,
+     "reach_3r_pct": 29.8
+    },
+    "after_10am_to_close_avg": 0.09,
+    "after_10am_up_pct": 41.7,
+    "high_hour": {
+     "09시": 76,
+     "10시": 3,
+     "11시": 2,
+     "12시": 4,
+     "13시": 3,
+     "14시": 8
+    }
+   }
+  }
+ },
+ "seconds": 303
+}

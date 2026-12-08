@@ -1521,6 +1521,201 @@ def run_flow(years=10, flow_years=5):
     return {"universe": out["universe"], "period": out["period"], "standalone": out["standalone"], "breakout": res3, "seconds": out["seconds"]}
 
 
+def run_gap(years=10, with_delisted=True):
+    """갭 분석 (2026-12-08 사용자 요청, 비교 자료 — 매매 규칙을 바꾸지 않는다). "가격의 속도가 빨라지는 곳은 갭"이라는 글을 과거 자료로 확인.
+    갭 = 시가가 전날 고가보다 위(상승 갭) / 전날 저가보다 아래(하락 갭)이고 전날 종가 대비 ±2% 이상. 대상 = 그날 시총 2천억↑ · 20일 평균 거래대금 50억↑(상장폐지 포함).
+    상승 갭 종류(전날까지의 자리): 돌파 갭 = 시가가 60일 고가 위 + 직전 20일 상승 15% 미만(쉬다가) / 진행 갭 = 60일 고가 위 + 직전 20일 +15~40%(달리는 중) /
+      소진 후보 = 직전 20일 +40%↑(이미 급등) / 보통 갭 = 60일 고가 아래(구간 안).
+    당일 모양: 갭런 = 갭을 안 메우고(저가 > 전날 고가) 양봉 / 갭 지킨 음봉 / 메웠다 회복(저가 ≤ 전날 고가, 양봉) / 메우고 밀림.
+    그 뒤 1·3·5·10·20·60일 수익률(그날 종가 기준)과 같은 날 대상 평균 대비 초과 수익, 갭 메움 비율, 지금 매도 규칙으로 산 성적(R), 섬 모양 반전, 기준가 돌파 신호의 갭 여부, 60분봉 첫 1시간."""
+    import statistics as stt
+    t0 = time.time()
+    R = B.rules()
+    data, shares, names = _load(years, None, with_delisted)
+    MIN = S.RULES["min_mcap_eok"]
+    import sector_etf
+    bench = sector_etf.daily("KOSPI", "코스피", int(250 * (years + 1.3)))["rows"]
+    bc = [r["close"] for r in bench]
+    bench_ok = {bench[i]["date"]: bc[i] > sum(bc[i - 19:i + 1]) / 20 for i in range(19, len(bench))}
+    last_day = max(rows[-1]["date"] for _, rows in data)
+    first = (datetime.strptime(last_day, "%Y%m%d") - timedelta(days=int(365 * years))).strftime("%Y%m%d")
+    H = (1, 3, 5, 10, 20, 60)
+    bsum = defaultdict(lambda: [0.0] * len(H)); bcnt = defaultdict(lambda: [0] * len(H))
+    ups, downs, isl_top, isl_bot = [], [], [], []
+    rows_of = {}
+    for s, rows in data:
+        code = s["code"]; rows_of[code] = rows
+        sh = shares.get(code)
+        n = len(rows)
+        o = [r["open"] for r in rows]; h = [r["high"] for r in rows]; lo = [r["low"] for r in rows]; c = [r["close"] for r in rows]; v = [r["volume"] for r in rows]
+        tv = [c[k] * v[k] for k in range(n)]
+        for i in range(130, n):
+            d = rows[i]["date"]
+            if d < first:
+                continue
+            if sh and sh * c[i - 1] / 1e8 < MIN:
+                continue
+            if sum(tv[i - 20:i]) / 20 < 5e9:
+                continue
+            fw = [(c[i + k] / c[i] - 1) * 100 if i + k < n else None for k in H]
+            for k, x in enumerate(fw):
+                if x is not None:
+                    bsum[d][k] += x; bcnt[d][k] += 1
+            g = o[i] / c[i - 1] - 1
+            up = o[i] > h[i - 1] and 0.02 <= g <= 0.31
+            dn = o[i] < lo[i - 1] and -0.31 <= g <= -0.02
+            if not (up or dn):
+                continue
+            ext = c[i - 1] / c[i - 21] - 1
+            v50 = sum(v[i - 50:i]) / 50
+            ma60 = sum(c[i - 60:i]) / 60
+            hi60, lo60 = max(h[i - 60:i]), min(lo[i - 60:i])
+            ev = {"d": d, "code": code, "name": s["name"], "gap": round(g * 100, 2), "ext": round(ext * 100, 1), "volr": round(v[i] / v50, 2) if v50 else None,
+                  "mkt": bench_ok.get(d), "fw": fw, "oc": (c[i] / o[i] - 1) * 100, "day": (c[i] / c[i - 1] - 1) * 100, "i": i}
+            if up:
+                ev["type"] = "소진 후보(직전 20일 +40%↑)" if ext >= 0.4 else ("돌파 갭(쉬다가 60일 고가 위)" if ext < 0.15 else "진행 갭(달리는 중 60일 고가 위)") if o[i] > hi60 else "보통 갭(60일 고가 아래)"
+                held = lo[i] > h[i - 1]
+                ev["shape"] = ("갭런(갭 지키고 양봉)" if c[i] >= o[i] else "갭 지킨 음봉") if held else ("메웠다 회복(양봉)" if c[i] >= o[i] else "메우고 밀림(음봉)")
+                ev["fill0"] = not held
+                ev["fullfill0"] = lo[i] <= c[i - 1]
+                ev["fill5"] = min(lo[i:i + 6]) <= h[i - 1] if i + 5 < n else None
+                ev["fill20"] = min(lo[i:i + 21]) <= h[i - 1] if i + 20 < n else None
+                sim = B.simulate(rows, i, R)
+                if s.get("delisted") and not sim["exit"]:
+                    sim["exit"] = rows[-1]["date"]
+                ev["r"] = sim["r"] if sim["exit"] else None
+                ev["took"] = sim["took"]
+                ups.append(ev)
+                for j in range(i + 1, min(n, i + 11)):                    # 섬 모양 반전(위): 갭으로 올라가 머물다 갭으로 내려옴
+                    if min(lo[i:j]) <= h[i - 1]:
+                        break
+                    if h[j] < min(lo[i:j]):
+                        isl_top.append({"d": rows[j]["date"], "code": code, "days": j - i, "ext": ev["ext"], "fw": [(c[j + k] / c[j] - 1) * 100 if j + k < n else None for k in H]})
+                        break
+            else:
+                ev["type"] = "급등 뒤 하락 갭(직전 20일 +40%↑)" if ext >= 0.4 else "이탈 갭(60일 저가 아래)" if o[i] < lo60 else "상승 추세 중 하락 갭(60일선 위)" if c[i - 1] > ma60 else "보통 하락 갭(60일선 아래)"
+                held = h[i] < lo[i - 1]
+                ev["shape"] = ("갭 못 메우고 음봉" if c[i] < o[i] else "갭 못 메운 양봉") if held else ("메우고 회복(양봉)" if c[i] >= o[i] else "메웠다 다시 밀림")
+                ev["fill0"] = not held
+                ev["fill5"] = max(h[i:i + 6]) >= lo[i - 1] if i + 5 < n else None
+                ev["fill20"] = max(h[i:i + 21]) >= lo[i - 1] if i + 20 < n else None
+                downs.append(ev)
+                for j in range(i + 1, min(n, i + 11)):                    # 섬 모양 반전(아래)
+                    if max(h[i:j]) >= lo[i - 1]:
+                        break
+                    if lo[j] > max(h[i:j]):
+                        isl_bot.append({"d": rows[j]["date"], "code": code, "days": j - i, "ext": ev["ext"], "fw": [(c[j + k] / c[j] - 1) * 100 if j + k < n else None for k in H]})
+                        break
+    base = {d: [bsum[d][k] / bcnt[d][k] if bcnt[d][k] else None for k in range(len(H))] for d in bsum}
+    print(f"상승 갭 {len(ups)} · 하락 갭 {len(downs)} · 섬(위) {len(isl_top)} · 섬(아래) {len(isl_bot)} · {round(time.time() - t0)}초", flush=True)
+
+    def agg(evs, full=True):
+        if not evs:
+            return {"n": 0}
+        out = {"n": len(evs)}
+        for k, hh in enumerate(H):
+            xs = [e["fw"][k] for e in evs if e["fw"][k] is not None]
+            ex = [e["fw"][k] - base[e["d"]][k] for e in evs if e["fw"][k] is not None and base.get(e["d"], [None] * 6)[k] is not None]
+            if xs:
+                out[f"{hh}일"] = {"avg": round(stt.mean(xs), 2), "median": round(stt.median(xs), 2), "excess": round(stt.mean(ex), 2) if ex else None,
+                                 "up_pct": round(sum(1 for x in xs if x > 0) / len(xs) * 100, 1)}
+        if full and "oc" in evs[0]:
+            out["gap_avg"] = round(stt.mean(e["gap"] for e in evs), 2)
+            out["open_to_close_avg"] = round(stt.mean(e["oc"] for e in evs), 2)
+            out["open_to_close_up_pct"] = round(sum(1 for e in evs if e["oc"] > 0) / len(evs) * 100, 1)
+            for key in ("fill0", "fullfill0", "fill5", "fill20"):
+                xs = [e[key] for e in evs if e.get(key) is not None]
+                if xs:
+                    out[key + "_pct"] = round(sum(xs) / len(xs) * 100, 1)
+            rs = [e for e in evs if e.get("r") is not None]
+            if rs:
+                st = B.stats([{"r": e["r"], "exit": e["d"], "took": e["took"], "days": 0} for e in rs])
+                out["rule"] = {k: st.get(k) for k in ("n", "win_rate", "avg_r", "profit_factor", "reach_3r_pct")}
+        return out
+
+    def by(evs, key, order=None, full=True):
+        g = defaultdict(list)
+        for e in evs:
+            g[key(e)].append(e)
+        return {k: agg(g[k], full) for k in (order or sorted(g, key=str)) if g.get(k)}
+    size = lambda e: "2~5%" if abs(e["gap"]) < 5 else "5~10%" if abs(e["gap"]) < 10 else "10%↑"  # noqa: E731
+    volb = lambda e: "거래량 3배↑" if (e["volr"] or 0) >= 3 else "1.5~3배" if (e["volr"] or 0) >= 1.5 else "1.5배 미만"  # noqa: E731
+    half = sorted(e["d"] for e in ups)[len(ups) // 2] if ups else ""
+    TU = ["돌파 갭(쉬다가 60일 고가 위)", "진행 갭(달리는 중 60일 고가 위)", "소진 후보(직전 20일 +40%↑)", "보통 갭(60일 고가 아래)"]
+    SU = ["갭런(갭 지키고 양봉)", "갭 지킨 음봉", "메웠다 회복(양봉)", "메우고 밀림(음봉)"]
+    out = {"made_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "define": run_gap.__doc__.strip(), "period": [first, last_day], "split": half,
+           "universe": {"all": len(data), "delisted": sum(1 for s, _ in data if s.get("delisted"))},
+           "limits": ["일봉만(장중 순서 모름) · 수익률은 갭 난 날 종가 기준(당일 모양은 종가에야 알 수 있음)", "초과 수익 = 같은 날 대상 전체 평균 대비", "갭 종류는 Claude가 숫자로 정한 것(글에는 정의 없음)",
+                      "사건이 많아 평균이 작아도 통계로는 뚜렷해 보일 수 있음 — 크기(%)를 볼 것 · 비용(왕복 0.23%)은 rule(지금 매도 규칙 R)에만 반영", "시총은 지금 주식 수로 어림 · 업종 무관"],
+           "up": {"all": agg(ups), "by_type": by(ups, lambda e: e["type"], TU), "by_shape": by(ups, lambda e: e["shape"], SU), "by_size": by(ups, size, ["2~5%", "5~10%", "10%↑"]),
+                  "by_volume": by(ups, volb, ["거래량 3배↑", "1.5~3배", "1.5배 미만"]), "by_market": by(ups, lambda e: "코스피 20일선 위" if e["mkt"] else "코스피 20일선 아래"),
+                  "by_half": by(ups, lambda e: "앞 절반" if e["d"] < half else "뒤 절반"),
+                  "type_x_shape": {t: by([e for e in ups if e["type"] == t], lambda e: e["shape"], SU) for t in TU},
+                  "type_x_half": {t: by([e for e in ups if e["type"] == t], lambda e: "앞 절반" if e["d"] < half else "뒤 절반") for t in TU},
+                  "breakout_run_x_volume": by([e for e in ups if e["type"] == TU[0] and e["shape"] == SU[0]], volb, ["거래량 3배↑", "1.5~3배", "1.5배 미만"]),
+                  "breakout_run_x_market": by([e for e in ups if e["type"] == TU[0] and e["shape"] == SU[0]], lambda e: "코스피 20일선 위" if e["mkt"] else "코스피 20일선 아래"),
+                  "breakout_run_x_size": by([e for e in ups if e["type"] == TU[0] and e["shape"] == SU[0]], size, ["2~5%", "5~10%", "10%↑"])},
+           "down": {"all": agg(downs), "by_type": by(downs, lambda e: e["type"]), "by_shape": by(downs, lambda e: e["shape"]), "by_size": by(downs, size, ["2~5%", "5~10%", "10%↑"]),
+                    "type_x_shape": {t: by([e for e in downs if e["type"] == t], lambda e: e["shape"]) for t in sorted({e["type"] for e in downs})}},
+           "island": {"top_all": agg(isl_top, False), "top_after_runup(직전 20일 +15%↑)": agg([e for e in isl_top if e["ext"] >= 15], False),
+                      "bottom_all": agg(isl_bot, False), "bottom_after_drop(직전 20일 −15%↓)": agg([e for e in isl_bot if e["ext"] <= -15], False)}}
+    # 기준가 돌파 신호: 갭으로 넘었나, 장중에 넘었나
+    cf = CACHE / f"long_cand_port{_sfx(years)}.json"
+    if cf.exists():
+        cand = json.loads(cf.read_text())["cand"]
+        ix = {}
+        def kind(t):
+            rows = rows_of.get(t["code"])
+            if not rows:
+                return None
+            m = ix.setdefault(t["code"], {r["date"]: k for k, r in enumerate(rows)})
+            i = m.get(t["date"])
+            if not i:
+                return None
+            g = rows[i]["open"] / rows[i - 1]["close"] - 1
+            return "갭으로 시작(시가 > 전날 고가 · +2%↑)" if rows[i]["open"] > rows[i - 1]["high"] and g >= 0.02 else "시가 +0~2%" if g >= 0 else "시가 마이너스에서 장중 돌파"
+        g = defaultdict(list)
+        for t in cand:
+            if t["kind"] == "돌파" and t["exit"] and t.get("ia") == "동반 상승" and (t.get("vol_ratio") or 0) >= S.RULES["breakout_vol"]:
+                k = kind(t)
+                if k:
+                    g[k].append({**t, "took": bool(t["be"]), "days": 0})
+        out["breakout_signals"] = {k: {x: B.stats(v).get(x) for x in ("n", "win_rate", "avg_r", "profit_factor", "reach_3r_pct")} for k, v in g.items()}
+    # 60분봉: 상승 갭 날 첫 1시간
+    print("60분봉 받는 중", flush=True)
+    mk = {s["code"]: s["market"] for s in load_universe()["stocks"]}
+    recent = [e for e in ups if e["d"] >= "20231210" and mk.get(e["code"]) in ("KOSPI", "KOSDAQ")]
+    codes = sorted({e["code"] for e in recent})
+    with ThreadPoolExecutor(4) as ex:
+        bars = dict(zip(codes, ex.map(lambda c: _yahoo_bars(c, mk[c], "60m"), codes)))
+    hh = []
+    for e in recent:
+        b = sorted(bars.get(e["code"], {}).get(e["d"]) or [])
+        if len(b) < 4 or b[0][0][:2] != "09":
+            continue
+        rows = rows_of[e["code"]]; i = e["i"]
+        k = rows[i]["close"] / b[-1][4] if b[-1][4] else 1
+        o1, c1, l1 = b[0][1] * k, b[0][4] * k, b[0][3] * k
+        ph = rows[i - 1]["high"]
+        e2 = {**e, "first": ("첫 1시간 양봉" if c1 >= o1 else "첫 1시간 음봉") + (" · 갭 지킴" if l1 > ph else " · 갭 메움"),
+              "rest": (rows[i]["close"] / c1 - 1) * 100, "hi_hour": max(b, key=lambda z: z[2])[0][:2] + "시", "lo_hour": min(b, key=lambda z: z[3])[0][:2] + "시"}
+        hh.append(e2)
+    def agg_h(evs):
+        a = agg(evs)
+        a["after_10am_to_close_avg"] = round(stt.mean(e["rest"] for e in evs), 2)
+        a["after_10am_up_pct"] = round(sum(1 for e in evs if e["rest"] > 0) / len(evs) * 100, 1)
+        a["high_hour"] = dict(sorted(Counter(e["hi_hour"] for e in evs).items()))
+        return a
+    g = defaultdict(list)
+    for e in hh:
+        g[e["first"]].append(e)
+    out["hourly"] = {"n": len(hh), "from": min((e["d"] for e in hh), default=None), "all": agg_h(hh) if hh else {}, "by_first_hour": {k: agg_h(v) for k, v in sorted(g.items())},
+                     "breakout_gap_by_first_hour": {k: agg_h([e for e in v if e["type"] == TU[0]]) for k, v in sorted(g.items()) if any(e["type"] == TU[0] for e in v)}}
+    out["seconds"] = round(time.time() - t0)
+    (DATA / "backtest" / f"long_gap{_sfx(years)}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"up_n": len(ups), "down_n": len(downs), "seconds": out["seconds"]}
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="긴 기간 백테스트 (상장폐지 종목 포함 · 그날 시총) — 비교 자료")
     ap.add_argument("--years", type=float, default=5)
@@ -1538,7 +1733,8 @@ if __name__ == "__main__":
     ap.add_argument("--leader", action="store_true", help="업종 대장주 종가 매수(거래대금·상승률 상위 20 교집합) 비교 → data/backtest/long_leader.json")
     ap.add_argument("--leader-exit", action="store_true", help="대장주 종가 매수 → 다음 날 정리 규칙 비교(60분봉·10년 일봉·5분봉) → data/backtest/long_leader_exit.json")
     ap.add_argument("--flow", action="store_true", help="수급 오실레이터 빈집 진입·찬집 익절 검증 → data/backtest/long_flow.json")
+    ap.add_argument("--gap", action="store_true", help="갭 종류·당일 모양별 그 뒤 흐름과 수익률 → data/backtest/long_gap.json")
     ap.add_argument("--zone", action="store_true", help="기준가 돌파와 매물대 돌파 비교 → data/backtest/long_zone.json")
     a = ap.parse_args()
-    res = run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
+    res = run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
     print(json.dumps(res, ensure_ascii=False, indent=1))
