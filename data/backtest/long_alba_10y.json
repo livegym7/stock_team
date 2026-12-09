@@ -1,0 +1,1448 @@
+{
+ "made_at": "2026-12-10 08:18",
+ "define": "블로그 '알바트로스의 파생 이야기'의 주식 방식 세 가지를 과거 자료로 확인 (2026-12-10 사용자 요청, 비교 자료 — 매매 규칙을 바꾸지 않는다. 블로그는 2차 자료·글쓴이 개인 의견).\n① 지수 120일선 필터: 지수가 이동평균선 위일 때만 정식 돌파 신호를 삼(코스피·코스닥 × 20·35·60·120·240일선) + 지수가 120일선을 깨면 보유분도 정리.\n② 120일선 아래 + RSI 25 근처 매수: 지수(30년) 종가가 120일선 아래이고 RSI(14일)가 25·30 이하인 날에 지수를 샀을 때 그 뒤 수익률. 글에 RSI 기간·대상이 없어 14일·지수로 가정.\n③ 사건이 있을 때만 불타기: 수익 중에 '갭으로 최근 60일 가격 범위를 넘음' 또는 '거래량 실린 60일 고가 돌파'가 나오면 처음 물량의 30%를 더 삼(최대 2번). 글에 기간·배수가 없어 60일·1.5배·+2% 갭으로 가정.",
+ "signals": 2057,
+ "period": [
+  "20161212",
+  "20261130"
+ ],
+ "split": "20230731",
+ "selfcheck_same_as_simulate": "300/300",
+ "limits": [
+  "블로그에 없는 숫자(RSI 기간 14일, 갭·고가 기간 60일, 거래량 1.5배, 갭 +2%, 추가 물량 30%)는 Claude가 정한 가정",
+  "일봉 · 신호일 종가 진입 · 하루 안 순서는 모름(먼저 어제까지의 손절가 → 갭 추가 매수 → 익절 → 종가 사건 → 지수 정리)",
+  "계좌는 같은 날 신호를 아무 순서로 고른 31번의 가운데값 · 종목당 위험 2% · 동시 위험 6% · 비용 0.23%",
+  "지수 30년 자료의 ②는 지수 자체를 산 결과(배당·비용 제외) — 사건 날이 며칠씩 붙어 있어 건수만큼 독립적이지 않음",
+  "여러 조합을 비교했으므로 1등 값은 실제보다 좋게 보임 — 앞·뒤 절반을 함께 볼 것"
+ ],
+ "part1_index_ma_filter": {
+  "지금 규칙(필터 없음)": {
+   "n": 2054,
+   "win_rate": 31.0,
+   "avg_r": 0.23,
+   "profit_factor": 1.32,
+   "max_dd_r": -102.4,
+   "avg_days": 17.4,
+   "first_half_avg_r": 0.14,
+   "second_half_avg_r": 0.33,
+   "loss_over_1r_pct": 4.5,
+   "big_win_5r_pct": 3.3,
+   "added_pct": 0.0,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": 4.4,
+    "cagr_median": 10.8,
+    "cagr_max": 17.9,
+    "max_dd_median": -41.6,
+    "taken_median": 392
+   },
+   "account_first_half_cagr": 6.6,
+   "account_second_half_cagr": 22.8
+  },
+  "코스피 20일선 위일 때만 매수": {
+   "n": 1565,
+   "win_rate": 32.1,
+   "avg_r": 0.28,
+   "profit_factor": 1.39,
+   "max_dd_r": -65.8,
+   "avg_days": 17.7,
+   "first_half_avg_r": 0.17,
+   "second_half_avg_r": 0.38,
+   "loss_over_1r_pct": 4.5,
+   "big_win_5r_pct": 3.2,
+   "added_pct": 0.0,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": 0.9,
+    "cagr_median": 9.0,
+    "cagr_max": 16.6,
+    "max_dd_median": -42.7,
+    "taken_median": 302
+   },
+   "account_first_half_cagr": 7.6,
+   "account_second_half_cagr": 10.9
+  },
+  "코스피 35일선 위일 때만 매수": {
+   "n": 1593,
+   "win_rate": 32.3,
+   "avg_r": 0.29,
+   "profit_factor": 1.41,
+   "max_dd_r": -61.7,
+   "avg_days": 17.4,
+   "first_half_avg_r": 0.18,
+   "second_half_avg_r": 0.39,
+   "loss_over_1r_pct": 4.6,
+   "big_win_5r_pct": 3.5,
+   "added_pct": 0.0,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": 10.2,
+    "cagr_median": 16.6,
+    "cagr_max": 28.1,
+    "max_dd_median": -29.0,
+    "taken_median": 287
+   },
+   "account_first_half_cagr": 9.6,
+   "account_second_half_cagr": 29.9
+  },
+  "코스피 60일선 위일 때만 매수": {
+   "n": 1619,
+   "win_rate": 32.6,
+   "avg_r": 0.31,
+   "profit_factor": 1.44,
+   "max_dd_r": -62.8,
+   "avg_days": 17.0,
+   "first_half_avg_r": 0.2,
+   "second_half_avg_r": 0.41,
+   "loss_over_1r_pct": 4.5,
+   "big_win_5r_pct": 3.5,
+   "added_pct": 0.0,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": 3.8,
+    "cagr_median": 12.7,
+    "cagr_max": 20.4,
+    "max_dd_median": -36.0,
+    "taken_median": 287
+   },
+   "account_first_half_cagr": 7.0,
+   "account_second_half_cagr": 25.0
+  },
+  "코스피 120일선 위일 때만 매수": {
+   "n": 1603,
+   "win_rate": 33.4,
+   "avg_r": 0.35,
+   "profit_factor": 1.5,
+   "max_dd_r": -44.6,
+   "avg_days": 17.0,
+   "first_half_avg_r": 0.29,
+   "second_half_avg_r": 0.4,
+   "loss_over_1r_pct": 4.3,
+   "big_win_5r_pct": 3.7,
+   "added_pct": 0.0,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": 9.2,
+    "cagr_median": 17.8,
+    "cagr_max": 25.3,
+    "max_dd_median": -28.7,
+    "taken_median": 264
+   },
+   "account_first_half_cagr": 14.3,
+   "account_second_half_cagr": 35.6
+  },
+  "코스피 240일선 위일 때만 매수": {
+   "n": 1608,
+   "win_rate": 32.8,
+   "avg_r": 0.32,
+   "profit_factor": 1.45,
+   "max_dd_r": -44.6,
+   "avg_days": 16.8,
+   "first_half_avg_r": 0.25,
+   "second_half_avg_r": 0.37,
+   "loss_over_1r_pct": 4.7,
+   "big_win_5r_pct": 3.4,
+   "added_pct": 0.0,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": 2.6,
+    "cagr_median": 15.5,
+    "cagr_max": 28.3,
+    "max_dd_median": -26.2,
+    "taken_median": 281
+   },
+   "account_first_half_cagr": 9.9,
+   "account_second_half_cagr": 21.3
+  },
+  "코스피 120일선 위일 때만 매수 + 120일선 깨지면 전량 정리": {
+   "n": 1603,
+   "win_rate": 35.0,
+   "avg_r": 0.35,
+   "profit_factor": 1.54,
+   "max_dd_r": -44.6,
+   "avg_days": 15.3,
+   "first_half_avg_r": 0.26,
+   "second_half_avg_r": 0.43,
+   "loss_over_1r_pct": 3.4,
+   "big_win_5r_pct": 3.3,
+   "added_pct": 0.0,
+   "idx_exit_pct": 9.5,
+   "account": {
+    "cagr_min": 11.2,
+    "cagr_median": 18.9,
+    "cagr_max": 27.4,
+    "max_dd_median": -24.7,
+    "taken_median": 299
+   },
+   "account_first_half_cagr": 14.1,
+   "account_second_half_cagr": 47.1
+  },
+  "(매수 필터 없이) 코스피 120일선 깨지면 전량 정리만": {
+   "n": 2057,
+   "win_rate": 37.0,
+   "avg_r": 0.27,
+   "profit_factor": 1.49,
+   "max_dd_r": -44.6,
+   "avg_days": 12.2,
+   "first_half_avg_r": 0.18,
+   "second_half_avg_r": 0.36,
+   "loss_over_1r_pct": 2.8,
+   "big_win_5r_pct": 2.6,
+   "added_pct": 0.0,
+   "idx_exit_pct": 27.1,
+   "account": {
+    "cagr_min": 6.7,
+    "cagr_median": 15.6,
+    "cagr_max": 26.9,
+    "max_dd_median": -29.2,
+    "taken_median": 721
+   },
+   "account_first_half_cagr": 8.8,
+   "account_second_half_cagr": 23.7
+  },
+  "[신호별] 코스피 120일선 위": {
+   "n": 1603,
+   "avg_r": 0.35,
+   "win_rate": 33.4,
+   "first_half_avg_r": 0.29,
+   "second_half_avg_r": 0.4
+  },
+  "[신호별] 코스피 120일선 아래": {
+   "n": 451,
+   "avg_r": -0.17,
+   "win_rate": 22.6,
+   "first_half_avg_r": -0.22,
+   "second_half_avg_r": -0.09
+  },
+  "[참고] 코스피 120일선 위였던 날 비율(%)": 58.7,
+  "코스닥 20일선 위일 때만 매수": {
+   "n": 1494,
+   "win_rate": 32.5,
+   "avg_r": 0.3,
+   "profit_factor": 1.42,
+   "max_dd_r": -47.8,
+   "avg_days": 17.6,
+   "first_half_avg_r": 0.22,
+   "second_half_avg_r": 0.38,
+   "loss_over_1r_pct": 4.2,
+   "big_win_5r_pct": 3.3,
+   "added_pct": 0.0,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": 5.8,
+    "cagr_median": 12.6,
+    "cagr_max": 23.7,
+    "max_dd_median": -30.5,
+    "taken_median": 280
+   },
+   "account_first_half_cagr": 10.5,
+   "account_second_half_cagr": 14.4
+  },
+  "코스닥 35일선 위일 때만 매수": {
+   "n": 1526,
+   "win_rate": 32.7,
+   "avg_r": 0.3,
+   "profit_factor": 1.42,
+   "max_dd_r": -60.1,
+   "avg_days": 17.1,
+   "first_half_avg_r": 0.21,
+   "second_half_avg_r": 0.39,
+   "loss_over_1r_pct": 4.5,
+   "big_win_5r_pct": 3.3,
+   "added_pct": 0.0,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": 2.1,
+    "cagr_median": 11.2,
+    "cagr_max": 19.7,
+    "max_dd_median": -31.4,
+    "taken_median": 299
+   },
+   "account_first_half_cagr": 5.0,
+   "account_second_half_cagr": 23.7
+  },
+  "코스닥 60일선 위일 때만 매수": {
+   "n": 1567,
+   "win_rate": 32.5,
+   "avg_r": 0.31,
+   "profit_factor": 1.43,
+   "max_dd_r": -75.0,
+   "avg_days": 16.9,
+   "first_half_avg_r": 0.21,
+   "second_half_avg_r": 0.41,
+   "loss_over_1r_pct": 4.1,
+   "big_win_5r_pct": 3.6,
+   "added_pct": 0.0,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": 3.6,
+    "cagr_median": 14.4,
+    "cagr_max": 21.0,
+    "max_dd_median": -47.3,
+    "taken_median": 284
+   },
+   "account_first_half_cagr": 3.3,
+   "account_second_half_cagr": 42.7
+  },
+  "코스닥 120일선 위일 때만 매수": {
+   "n": 1577,
+   "win_rate": 33.6,
+   "avg_r": 0.36,
+   "profit_factor": 1.52,
+   "max_dd_r": -51.6,
+   "avg_days": 16.8,
+   "first_half_avg_r": 0.26,
+   "second_half_avg_r": 0.46,
+   "loss_over_1r_pct": 4.4,
+   "big_win_5r_pct": 3.8,
+   "added_pct": 0.0,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": 4.6,
+    "cagr_median": 12.2,
+    "cagr_max": 29.3,
+    "max_dd_median": -38.5,
+    "taken_median": 251
+   },
+   "account_first_half_cagr": 8.2,
+   "account_second_half_cagr": 29.7
+  },
+  "코스닥 240일선 위일 때만 매수": {
+   "n": 1536,
+   "win_rate": 33.3,
+   "avg_r": 0.33,
+   "profit_factor": 1.47,
+   "max_dd_r": -44.6,
+   "avg_days": 16.2,
+   "first_half_avg_r": 0.28,
+   "second_half_avg_r": 0.39,
+   "loss_over_1r_pct": 4.4,
+   "big_win_5r_pct": 3.5,
+   "added_pct": 0.0,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": 9.1,
+    "cagr_median": 15.7,
+    "cagr_max": 28.4,
+    "max_dd_median": -31.7,
+    "taken_median": 255
+   },
+   "account_first_half_cagr": 9.9,
+   "account_second_half_cagr": 30.0
+  },
+  "코스닥 120일선 위일 때만 매수 + 120일선 깨지면 전량 정리": {
+   "n": 1577,
+   "win_rate": 35.4,
+   "avg_r": 0.36,
+   "profit_factor": 1.55,
+   "max_dd_r": -52.7,
+   "avg_days": 14.3,
+   "first_half_avg_r": 0.26,
+   "second_half_avg_r": 0.45,
+   "loss_over_1r_pct": 4.0,
+   "big_win_5r_pct": 3.3,
+   "added_pct": 0.0,
+   "idx_exit_pct": 13.4,
+   "account": {
+    "cagr_min": 5.9,
+    "cagr_median": 12.8,
+    "cagr_max": 26.9,
+    "max_dd_median": -31.7,
+    "taken_median": 290
+   },
+   "account_first_half_cagr": 7.0,
+   "account_second_half_cagr": 35.1
+  },
+  "(매수 필터 없이) 코스닥 120일선 깨지면 전량 정리만": {
+   "n": 2057,
+   "win_rate": 37.2,
+   "avg_r": 0.27,
+   "profit_factor": 1.49,
+   "max_dd_r": -48.7,
+   "avg_days": 11.3,
+   "first_half_avg_r": 0.21,
+   "second_half_avg_r": 0.34,
+   "loss_over_1r_pct": 3.2,
+   "big_win_5r_pct": 2.6,
+   "added_pct": 0.0,
+   "idx_exit_pct": 30.3,
+   "account": {
+    "cagr_min": 6.2,
+    "cagr_median": 13.4,
+    "cagr_max": 21.5,
+    "max_dd_median": -33.8,
+    "taken_median": 729
+   },
+   "account_first_half_cagr": 9.1,
+   "account_second_half_cagr": 27.0
+  },
+  "[신호별] 코스닥 120일선 위": {
+   "n": 1577,
+   "avg_r": 0.36,
+   "win_rate": 33.6,
+   "first_half_avg_r": 0.26,
+   "second_half_avg_r": 0.46
+  },
+  "[신호별] 코스닥 120일선 아래": {
+   "n": 477,
+   "avg_r": -0.19,
+   "win_rate": 22.4,
+   "first_half_avg_r": -0.25,
+   "second_half_avg_r": -0.12
+  },
+  "[참고] 코스닥 120일선 위였던 날 비율(%)": 54.0
+ },
+ "part2_rsi_below_ma120": {
+  "코스피": {
+   "기간": [
+    "19971018",
+    "20261209"
+   ],
+   "모든 날": {
+    "days": 7240,
+    "5일 뒤": {
+     "avg": 0.23,
+     "median": 0.34,
+     "up_pct": 55.5,
+     "worst": -21.6
+    },
+    "10일 뒤": {
+     "avg": 0.45,
+     "median": 0.52,
+     "up_pct": 55.9,
+     "worst": -30.1
+    },
+    "20일 뒤": {
+     "avg": 0.92,
+     "median": 0.84,
+     "up_pct": 56.0,
+     "worst": -37.5
+    },
+    "60일 뒤": {
+     "avg": 3.06,
+     "median": 2.05,
+     "up_pct": 59.8,
+     "worst": -41.5
+    },
+    "120일 뒤": {
+     "avg": 6.62,
+     "median": 2.79,
+     "up_pct": 57.8,
+     "worst": -48.8
+    }
+   },
+   "120일선 위 모든 날": {
+    "days": 4290,
+    "5일 뒤": {
+     "avg": 0.36,
+     "median": 0.36,
+     "up_pct": 56.5,
+     "worst": -21.2
+    },
+    "10일 뒤": {
+     "avg": 0.67,
+     "median": 0.54,
+     "up_pct": 56.8,
+     "worst": -23.2
+    },
+    "20일 뒤": {
+     "avg": 1.32,
+     "median": 0.91,
+     "up_pct": 56.8,
+     "worst": -33.6
+    },
+    "60일 뒤": {
+     "avg": 3.84,
+     "median": 2.26,
+     "up_pct": 61.5,
+     "worst": -41.5
+    },
+    "120일 뒤": {
+     "avg": 7.76,
+     "median": 2.62,
+     "up_pct": 57.8,
+     "worst": -48.8
+    }
+   },
+   "120일선 아래 모든 날": {
+    "days": 2950,
+    "5일 뒤": {
+     "avg": 0.04,
+     "median": 0.32,
+     "up_pct": 54.1,
+     "worst": -21.6
+    },
+    "10일 뒤": {
+     "avg": 0.13,
+     "median": 0.47,
+     "up_pct": 54.6,
+     "worst": -30.1
+    },
+    "20일 뒤": {
+     "avg": 0.33,
+     "median": 0.69,
+     "up_pct": 54.9,
+     "worst": -37.5
+    },
+    "60일 뒤": {
+     "avg": 1.9,
+     "median": 1.72,
+     "up_pct": 57.3,
+     "worst": -40.1
+    },
+    "120일 뒤": {
+     "avg": 4.93,
+     "median": 3.06,
+     "up_pct": 57.7,
+     "worst": -47.0
+    }
+   },
+   "120일선 아래 + RSI 25 이하인 날": {
+    "days": 90,
+    "5일 뒤": {
+     "avg": 2.41,
+     "median": 2.24,
+     "up_pct": 71.1,
+     "worst": -20.5
+    },
+    "10일 뒤": {
+     "avg": 2.39,
+     "median": 1.77,
+     "up_pct": 73.3,
+     "worst": -16.8
+    },
+    "20일 뒤": {
+     "avg": 2.75,
+     "median": 2.27,
+     "up_pct": 71.1,
+     "worst": -11.2
+    },
+    "60일 뒤": {
+     "avg": 5.26,
+     "median": 3.12,
+     "up_pct": 65.2,
+     "worst": -30.1
+    },
+    "120일 뒤": {
+     "avg": 6.12,
+     "median": 5.27,
+     "up_pct": 66.3,
+     "worst": -29.2
+    }
+   },
+   "120일선 아래 + RSI 25 이하 — 사건의 첫날만": {
+    "days": 29,
+    "5일 뒤": {
+     "avg": 1.53,
+     "median": 1.1,
+     "up_pct": 62.1,
+     "worst": -20.5
+    },
+    "10일 뒤": {
+     "avg": 1.12,
+     "median": 0.68,
+     "up_pct": 62.1,
+     "worst": -16.8
+    },
+    "20일 뒤": {
+     "avg": 0.83,
+     "median": 0.46,
+     "up_pct": 55.2,
+     "worst": -11.2
+    },
+    "60일 뒤": {
+     "avg": 2.79,
+     "median": 1.81,
+     "up_pct": 57.1,
+     "worst": -30.1
+    },
+    "120일 뒤": {
+     "avg": 4.22,
+     "median": 3.35,
+     "up_pct": 57.1,
+     "worst": -28.8
+    },
+    "dates": [
+     "19971020",
+     "19971201",
+     "19980403",
+     "19980511",
+     "20000918",
+     "20010912",
+     "20020626",
+     "20021010",
+     "20040510",
+     "20080122",
+     "20080702",
+     "20080901",
+     "20081024",
+     "20110808",
+     "20120516",
+     "20130621",
+     "20141010",
+     "20150820",
+     "20181011",
+     "20190529",
+     "20190805",
+     "20200312",
+     "20211005",
+     "20220125",
+     "20220620",
+     "20220928",
+     "20240805",
+     "20250407",
+     "20261015"
+    ],
+    "산 뒤 60일 안 최대 하락(가운데값·최악)": [
+     -4.2,
+     -38.0
+    ]
+   },
+   "120일선 아래 + RSI 30 이하인 날": {
+    "days": 262,
+    "5일 뒤": {
+     "avg": 1.5,
+     "median": 1.5,
+     "up_pct": 64.9,
+     "worst": -20.5
+    },
+    "10일 뒤": {
+     "avg": 1.02,
+     "median": 1.31,
+     "up_pct": 63.4,
+     "worst": -24.4
+    },
+    "20일 뒤": {
+     "avg": 1.19,
+     "median": 1.54,
+     "up_pct": 59.5,
+     "worst": -19.3
+    },
+    "60일 뒤": {
+     "avg": 2.19,
+     "median": 1.29,
+     "up_pct": 56.8,
+     "worst": -38.4
+    },
+    "120일 뒤": {
+     "avg": 4.62,
+     "median": 3.7,
+     "up_pct": 61.9,
+     "worst": -32.2
+    }
+   },
+   "120일선 아래 + RSI 30 이하 — 사건의 첫날만": {
+    "days": 52,
+    "5일 뒤": {
+     "avg": 0.43,
+     "median": 1.01,
+     "up_pct": 59.6,
+     "worst": -12.4
+    },
+    "10일 뒤": {
+     "avg": 0.01,
+     "median": 0.62,
+     "up_pct": 53.8,
+     "worst": -17.0
+    },
+    "20일 뒤": {
+     "avg": 0.47,
+     "median": -0.39,
+     "up_pct": 46.2,
+     "worst": -19.3
+    },
+    "60일 뒤": {
+     "avg": 1.25,
+     "median": 1.98,
+     "up_pct": 54.9,
+     "worst": -38.4
+    },
+    "120일 뒤": {
+     "avg": 3.0,
+     "median": 1.56,
+     "up_pct": 58.8,
+     "worst": -32.2
+    },
+    "dates": [
+     "19971018",
+     "19971127",
+     "19980401",
+     "19991005",
+     "20000417",
+     "20000728",
+     "20000914",
+     "20010403",
+     "20010711",
+     "20010912",
+     "20020626",
+     "20021007",
+     "20021230",
+     "20030311",
+     "20040510",
+     "20060525",
+     "20070817",
+     "20071123",
+     "20080116",
+     "20080630",
+     "20080901",
+     "20081008",
+     "20100208",
+     "20100525",
+     "20110805",
+     "20120515",
+     "20130613",
+     "20141002",
+     "20141217",
+     "20150818",
+     "20151116",
+     "20160121",
+     "20180207",
+     "20180619",
+     "20181011",
+     "20190509",
+     "20190802",
+     "20200228",
+     "20210819",
+     "20211001",
+     "20220124",
+     "20220512",
+     "20220615",
+     "20220926",
+     "20230102",
+     "20231004",
+     "20240117",
+     "20240805",
+     "20240911",
+     "20241113",
+     "20250407",
+     "20261013"
+    ],
+    "산 뒤 60일 안 최대 하락(가운데값·최악)": [
+     -6.1,
+     -40.0
+    ]
+   },
+   "120일선 아래 + RSI 30 초과인 날(비교)": {
+    "days": 2688,
+    "5일 뒤": {
+     "avg": -0.11,
+     "median": 0.23,
+     "up_pct": 53.0,
+     "worst": -21.6
+    },
+    "10일 뒤": {
+     "avg": 0.04,
+     "median": 0.36,
+     "up_pct": 53.7,
+     "worst": -30.1
+    },
+    "20일 뒤": {
+     "avg": 0.25,
+     "median": 0.61,
+     "up_pct": 54.4,
+     "worst": -37.5
+    },
+    "60일 뒤": {
+     "avg": 1.87,
+     "median": 1.81,
+     "up_pct": 57.4,
+     "worst": -40.1
+    },
+    "120일 뒤": {
+     "avg": 4.96,
+     "median": 2.88,
+     "up_pct": 57.3,
+     "worst": -47.0
+    }
+   },
+   "지금": {
+    "date": "20261209",
+    "close": 5260.88,
+    "ma120": 6475.4,
+    "rsi14": 49.1
+   }
+  },
+  "코스닥": {
+   "기간": [
+    "19971017",
+    "20261209"
+   ],
+   "모든 날": {
+    "days": 7240,
+    "5일 뒤": {
+     "avg": 0.06,
+     "median": 0.29,
+     "up_pct": 53.4,
+     "worst": -26.7
+    },
+    "10일 뒤": {
+     "avg": 0.13,
+     "median": 0.3,
+     "up_pct": 52.4,
+     "worst": -34.1
+    },
+    "20일 뒤": {
+     "avg": 0.25,
+     "median": 0.24,
+     "up_pct": 51.6,
+     "worst": -41.7
+    },
+    "60일 뒤": {
+     "avg": 1.01,
+     "median": 0.05,
+     "up_pct": 50.3,
+     "worst": -55.2
+    },
+    "120일 뒤": {
+     "avg": 2.7,
+     "median": 0.3,
+     "up_pct": 50.6,
+     "worst": -67.0
+    }
+   },
+   "120일선 위 모든 날": {
+    "days": 3599,
+    "5일 뒤": {
+     "avg": 0.3,
+     "median": 0.46,
+     "up_pct": 56.6,
+     "worst": -20.8
+    },
+    "10일 뒤": {
+     "avg": 0.57,
+     "median": 0.62,
+     "up_pct": 55.4,
+     "worst": -26.8
+    },
+    "20일 뒤": {
+     "avg": 1.1,
+     "median": 0.87,
+     "up_pct": 55.7,
+     "worst": -37.2
+    },
+    "60일 뒤": {
+     "avg": 3.31,
+     "median": 0.5,
+     "up_pct": 52.0,
+     "worst": -55.2
+    },
+    "120일 뒤": {
+     "avg": 4.99,
+     "median": -0.19,
+     "up_pct": 49.6,
+     "worst": -67.0
+    }
+   },
+   "120일선 아래 모든 날": {
+    "days": 3641,
+    "5일 뒤": {
+     "avg": -0.17,
+     "median": 0.04,
+     "up_pct": 50.3,
+     "worst": -26.7
+    },
+    "10일 뒤": {
+     "avg": -0.31,
+     "median": -0.09,
+     "up_pct": 49.4,
+     "worst": -34.1
+    },
+    "20일 뒤": {
+     "avg": -0.59,
+     "median": -0.44,
+     "up_pct": 47.5,
+     "worst": -41.7
+    },
+    "60일 뒤": {
+     "avg": -1.29,
+     "median": -0.5,
+     "up_pct": 48.5,
+     "worst": -51.5
+    },
+    "120일 뒤": {
+     "avg": 0.36,
+     "median": 0.73,
+     "up_pct": 51.7,
+     "worst": -65.7
+    }
+   },
+   "120일선 아래 + RSI 25 이하인 날": {
+    "days": 183,
+    "5일 뒤": {
+     "avg": 1.61,
+     "median": 0.49,
+     "up_pct": 55.2,
+     "worst": -12.4
+    },
+    "10일 뒤": {
+     "avg": 2.09,
+     "median": -0.15,
+     "up_pct": 48.6,
+     "worst": -25.1
+    },
+    "20일 뒤": {
+     "avg": 2.5,
+     "median": -0.28,
+     "up_pct": 49.2,
+     "worst": -16.2
+    },
+    "60일 뒤": {
+     "avg": 0.89,
+     "median": 0.66,
+     "up_pct": 50.8,
+     "worst": -42.8
+    },
+    "120일 뒤": {
+     "avg": 4.85,
+     "median": -0.38,
+     "up_pct": 49.2,
+     "worst": -46.7
+    }
+   },
+   "120일선 아래 + RSI 25 이하 — 사건의 첫날만": {
+    "days": 44,
+    "5일 뒤": {
+     "avg": 2.44,
+     "median": 2.46,
+     "up_pct": 68.2,
+     "worst": -10.7
+    },
+    "10일 뒤": {
+     "avg": 1.59,
+     "median": 1.15,
+     "up_pct": 59.1,
+     "worst": -25.1
+    },
+    "20일 뒤": {
+     "avg": 3.2,
+     "median": 2.18,
+     "up_pct": 63.6,
+     "worst": -16.2
+    },
+    "60일 뒤": {
+     "avg": 2.89,
+     "median": 5.47,
+     "up_pct": 61.4,
+     "worst": -36.4
+    },
+    "120일 뒤": {
+     "avg": 3.36,
+     "median": 1.39,
+     "up_pct": 54.5,
+     "worst": -46.7
+    },
+    "dates": [
+     "19971017",
+     "19971124",
+     "19980428",
+     "19980813",
+     "19990930",
+     "20000522",
+     "20000918",
+     "20001221",
+     "20010711",
+     "20010903",
+     "20020624",
+     "20020925",
+     "20030306",
+     "20040729",
+     "20060123",
+     "20060607",
+     "20070816",
+     "20071123",
+     "20080116",
+     "20080624",
+     "20080821",
+     "20081008",
+     "20091127",
+     "20100525",
+     "20110523",
+     "20110809",
+     "20120409",
+     "20120518",
+     "20130625",
+     "20131219",
+     "20150821",
+     "20151214",
+     "20160212",
+     "20160624",
+     "20160829",
+     "20161025",
+     "20181010",
+     "20190709",
+     "20200313",
+     "20211005",
+     "20220127",
+     "20220620",
+     "20220928",
+     "20240805"
+    ],
+    "산 뒤 60일 안 최대 하락(가운데값·최악)": [
+     -7.5,
+     -47.3
+    ]
+   },
+   "120일선 아래 + RSI 30 이하인 날": {
+    "days": 435,
+    "5일 뒤": {
+     "avg": 1.12,
+     "median": 0.54,
+     "up_pct": 54.7,
+     "worst": -24.0
+    },
+    "10일 뒤": {
+     "avg": 1.37,
+     "median": -0.01,
+     "up_pct": 49.7,
+     "worst": -29.1
+    },
+    "20일 뒤": {
+     "avg": 1.39,
+     "median": -0.71,
+     "up_pct": 47.1,
+     "worst": -23.9
+    },
+    "60일 뒤": {
+     "avg": -0.69,
+     "median": -1.13,
+     "up_pct": 47.6,
+     "worst": -42.8
+    },
+    "120일 뒤": {
+     "avg": 2.0,
+     "median": -0.38,
+     "up_pct": 49.7,
+     "worst": -52.3
+    }
+   },
+   "120일선 아래 + RSI 30 이하 — 사건의 첫날만": {
+    "days": 74,
+    "5일 뒤": {
+     "avg": 1.13,
+     "median": 1.41,
+     "up_pct": 63.5,
+     "worst": -24.0
+    },
+    "10일 뒤": {
+     "avg": 1.19,
+     "median": 1.84,
+     "up_pct": 62.2,
+     "worst": -18.8
+    },
+    "20일 뒤": {
+     "avg": 0.85,
+     "median": 1.58,
+     "up_pct": 55.4,
+     "worst": -16.5
+    },
+    "60일 뒤": {
+     "avg": 0.49,
+     "median": 1.46,
+     "up_pct": 54.8,
+     "worst": -38.6
+    },
+    "120일 뒤": {
+     "avg": -0.83,
+     "median": -1.98,
+     "up_pct": 47.2,
+     "worst": -52.3
+    },
+    "dates": [
+     "19971017",
+     "19980420",
+     "19980715",
+     "19990929",
+     "20000404",
+     "20000518",
+     "20000721",
+     "20001130",
+     "20010404",
+     "20010709",
+     "20010831",
+     "20020425",
+     "20020530",
+     "20020909",
+     "20021230",
+     "20030305",
+     "20030922",
+     "20031224",
+     "20040510",
+     "20040623",
+     "20040726",
+     "20050429",
+     "20060123",
+     "20060525",
+     "20061009",
+     "20070123",
+     "20070816",
+     "20071121",
+     "20080115",
+     "20080317",
+     "20080617",
+     "20080819",
+     "20091006",
+     "20100524",
+     "20100827",
+     "20110519",
+     "20110808",
+     "20120404",
+     "20120725",
+     "20121116",
+     "20130617",
+     "20130822",
+     "20131111",
+     "20131216",
+     "20140605",
+     "20141013",
+     "20150820",
+     "20151214",
+     "20160212",
+     "20160624",
+     "20160829",
+     "20161024",
+     "20180619",
+     "20180723",
+     "20181008",
+     "20190513",
+     "20190708",
+     "20200312",
+     "20201026",
+     "20210820",
+     "20211005",
+     "20220125",
+     "20220512",
+     "20220615",
+     "20220926",
+     "20230925",
+     "20240416",
+     "20240725",
+     "20240906",
+     "20241209",
+     "20250331",
+     "20260608",
+     "20260708",
+     "20261106"
+    ],
+    "산 뒤 60일 안 최대 하락(가운데값·최악)": [
+     -10.1,
+     -48.6
+    ]
+   },
+   "120일선 아래 + RSI 30 초과인 날(비교)": {
+    "days": 3206,
+    "5일 뒤": {
+     "avg": -0.35,
+     "median": -0.03,
+     "up_pct": 49.7,
+     "worst": -26.7
+    },
+    "10일 뒤": {
+     "avg": -0.54,
+     "median": -0.09,
+     "up_pct": 49.4,
+     "worst": -34.1
+    },
+    "20일 뒤": {
+     "avg": -0.86,
+     "median": -0.43,
+     "up_pct": 47.6,
+     "worst": -41.7
+    },
+    "60일 뒤": {
+     "avg": -1.38,
+     "median": -0.42,
+     "up_pct": 48.6,
+     "worst": -51.5
+    },
+    "120일 뒤": {
+     "avg": 0.13,
+     "median": 0.81,
+     "up_pct": 52.0,
+     "worst": -65.7
+    }
+   },
+   "지금": {
+    "date": "20261209",
+    "close": 724.63,
+    "ma120": 792.7,
+    "rsi14": 52.4
+   }
+  }
+ },
+ "part3_event_pyramid": {
+  "지금 규칙(불타기 없음)": {
+   "n": 2054,
+   "win_rate": 31.0,
+   "avg_r": 0.23,
+   "profit_factor": 1.32,
+   "max_dd_r": -102.4,
+   "avg_days": 17.4,
+   "first_half_avg_r": 0.14,
+   "second_half_avg_r": 0.33,
+   "loss_over_1r_pct": 4.5,
+   "big_win_5r_pct": 3.3,
+   "added_pct": 0.0,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": 4.4,
+    "cagr_median": 10.8,
+    "cagr_max": 17.9,
+    "max_dd_median": -41.6,
+    "taken_median": 392
+   },
+   "account_first_half_cagr": 6.6,
+   "account_second_half_cagr": 22.8
+  },
+  "갭 사건에만 +30% (최대 2번) · 손절 그대로": {
+   "n": 2054,
+   "win_rate": 31.0,
+   "avg_r": 0.28,
+   "profit_factor": 1.35,
+   "max_dd_r": -117.5,
+   "avg_days": 17.4,
+   "first_half_avg_r": 0.15,
+   "second_half_avg_r": 0.4,
+   "loss_over_1r_pct": 14.6,
+   "big_win_5r_pct": 4.7,
+   "added_pct": 29.0,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": 0.0,
+    "cagr_median": 11.2,
+    "cagr_max": 19.3,
+    "max_dd_median": -40.2,
+    "taken_median": 260
+   },
+   "account_first_half_cagr": 5.9,
+   "account_second_half_cagr": 28.8,
+   "added_trades": {
+    "n": 595,
+    "avg_r": 1.71,
+    "took_pct": 62.2,
+    "stopped_pct": 37.8,
+    "first_add_day_median": 2
+   }
+  },
+  "거래량 실린 60일 고가 돌파에만 +30% · 손절 그대로": {
+   "n": 2054,
+   "win_rate": 31.0,
+   "avg_r": 0.28,
+   "profit_factor": 1.33,
+   "max_dd_r": -130.4,
+   "avg_days": 17.4,
+   "first_half_avg_r": 0.15,
+   "second_half_avg_r": 0.41,
+   "loss_over_1r_pct": 21.8,
+   "big_win_5r_pct": 5.8,
+   "added_pct": 40.5,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": -1.8,
+    "cagr_median": 11.6,
+    "cagr_max": 20.7,
+    "max_dd_median": -45.1,
+    "taken_median": 260
+   },
+   "account_first_half_cagr": 5.8,
+   "account_second_half_cagr": 31.2,
+   "added_trades": {
+    "n": 832,
+    "avg_r": 1.3,
+    "took_pct": 54.1,
+    "stopped_pct": 45.9,
+    "first_add_day_median": 1.0
+   }
+  },
+  "갭 또는 돌파 +30% · 손절 그대로": {
+   "n": 2054,
+   "win_rate": 31.0,
+   "avg_r": 0.31,
+   "profit_factor": 1.35,
+   "max_dd_r": -139.2,
+   "avg_days": 17.4,
+   "first_half_avg_r": 0.17,
+   "second_half_avg_r": 0.45,
+   "loss_over_1r_pct": 26.3,
+   "big_win_5r_pct": 6.3,
+   "added_pct": 50.7,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": -0.9,
+    "cagr_median": 12.6,
+    "cagr_max": 22.2,
+    "max_dd_median": -46.8,
+    "taken_median": 260
+   },
+   "account_first_half_cagr": 5.8,
+   "account_second_half_cagr": 35.1,
+   "added_trades": {
+    "n": 1042,
+    "avg_r": 1.33,
+    "took_pct": 53.6,
+    "stopped_pct": 46.4,
+    "first_add_day_median": 1.0
+   }
+  },
+  "갭 또는 돌파 +30% · 전체 손실 −1R 안으로 손절 올림": {
+   "n": 2056,
+   "win_rate": 27.0,
+   "avg_r": 0.26,
+   "profit_factor": 1.33,
+   "max_dd_r": -129.0,
+   "avg_days": 14.1,
+   "first_half_avg_r": 0.14,
+   "second_half_avg_r": 0.37,
+   "loss_over_1r_pct": 5.3,
+   "big_win_5r_pct": 5.4,
+   "added_pct": 50.8,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": -2.1,
+    "cagr_median": 9.1,
+    "cagr_max": 21.6,
+    "max_dd_median": -56.0,
+    "taken_median": 305
+   },
+   "account_first_half_cagr": -2.8,
+   "account_second_half_cagr": 25.7,
+   "added_trades": {
+    "n": 1044,
+    "avg_r": 1.23,
+    "took_pct": 45.7,
+    "stopped_pct": 54.3,
+    "first_add_day_median": 1.0
+   }
+  },
+  "갭 또는 돌파 +50% · 손절 그대로": {
+   "n": 2054,
+   "win_rate": 31.0,
+   "avg_r": 0.36,
+   "profit_factor": 1.36,
+   "max_dd_r": -164.4,
+   "avg_days": 17.4,
+   "first_half_avg_r": 0.18,
+   "second_half_avg_r": 0.53,
+   "loss_over_1r_pct": 26.3,
+   "big_win_5r_pct": 8.5,
+   "added_pct": 50.7,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": 0.1,
+    "cagr_median": 13.0,
+    "cagr_max": 23.3,
+    "max_dd_median": -54.9,
+    "taken_median": 228
+   },
+   "account_first_half_cagr": 4.7,
+   "account_second_half_cagr": 28.7,
+   "added_trades": {
+    "n": 1042,
+    "avg_r": 1.43,
+    "took_pct": 53.6,
+    "stopped_pct": 46.4,
+    "first_add_day_median": 1.0
+   }
+  },
+  "갭 또는 돌파 +30% · 코스피 120일선 위일 때만": {
+   "n": 2054,
+   "win_rate": 31.0,
+   "avg_r": 0.32,
+   "profit_factor": 1.38,
+   "max_dd_r": -117.7,
+   "avg_days": 17.4,
+   "first_half_avg_r": 0.19,
+   "second_half_avg_r": 0.45,
+   "loss_over_1r_pct": 21.0,
+   "big_win_5r_pct": 5.9,
+   "added_pct": 41.7,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": 0.0,
+    "cagr_median": 13.0,
+    "cagr_max": 23.2,
+    "max_dd_median": -41.6,
+    "taken_median": 260
+   },
+   "account_first_half_cagr": 7.5,
+   "account_second_half_cagr": 34.1,
+   "added_trades": {
+    "n": 856,
+    "avg_r": 1.57,
+    "took_pct": 57.0,
+    "stopped_pct": 43.0,
+    "first_add_day_median": 1.0
+   }
+  },
+  "갭 또는 돌파 +30% · 3R 익절 뒤에도 허용": {
+   "n": 2054,
+   "win_rate": 30.6,
+   "avg_r": 0.32,
+   "profit_factor": 1.36,
+   "max_dd_r": -142.9,
+   "avg_days": 17.4,
+   "first_half_avg_r": 0.16,
+   "second_half_avg_r": 0.48,
+   "loss_over_1r_pct": 26.3,
+   "big_win_5r_pct": 6.8,
+   "added_pct": 53.8,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": -2.5,
+    "cagr_median": 11.5,
+    "cagr_max": 23.0,
+    "max_dd_median": -46.7,
+    "taken_median": 260
+   },
+   "account_first_half_cagr": 5.2,
+   "account_second_half_cagr": 36.5,
+   "added_trades": {
+    "n": 1105,
+    "avg_r": 1.45,
+    "took_pct": 56.2,
+    "stopped_pct": 43.8,
+    "first_add_day_median": 1
+   }
+  },
+  "갭 사건에만 +30% · 손절 올림": {
+   "n": 2055,
+   "win_rate": 29.4,
+   "avg_r": 0.26,
+   "profit_factor": 1.35,
+   "max_dd_r": -114.9,
+   "avg_days": 16.3,
+   "first_half_avg_r": 0.14,
+   "second_half_avg_r": 0.39,
+   "loss_over_1r_pct": 4.7,
+   "big_win_5r_pct": 4.4,
+   "added_pct": 29.0,
+   "idx_exit_pct": 0.0,
+   "account": {
+    "cagr_min": -0.4,
+    "cagr_median": 11.1,
+    "cagr_max": 21.7,
+    "max_dd_median": -39.5,
+    "taken_median": 265
+   },
+   "account_first_half_cagr": 4.6,
+   "account_second_half_cagr": 32.6,
+   "added_trades": {
+    "n": 596,
+    "avg_r": 1.65,
+    "took_pct": 56.7,
+    "stopped_pct": 43.3,
+    "first_add_day_median": 1.5
+   }
+  },
+  "[참고] 사건이 나온 거래를 불타기 없이 했을 때": {
+   "n": 1042,
+   "avg_r": 1.19,
+   "win_rate": 53.6
+  },
+  "[참고] 사건이 안 나온 거래": {
+   "n": 1012,
+   "avg_r": -0.75,
+   "win_rate": 7.8
+  }
+ },
+ "seconds": 29
+}

@@ -2213,6 +2213,201 @@ def run_pyramid(years=10):
     return {"selfcheck": out["selfcheck_same_as_simulate"], "after_reaching": out["after_reaching"], "variants": [{k: v.get(k) for k in ("name", "avg_r", "win_rate", "profit_factor", "max_dd_r")} for v in out["variants"]]}
 
 
+def _rsi(c, n=14):
+    """와일더 방식 RSI. 값이 없는 앞부분은 None."""
+    out = [None] * len(c)
+    if len(c) <= n:
+        return out
+    g = sum(max(c[k] - c[k - 1], 0) for k in range(1, n + 1)) / n
+    l_ = sum(max(c[k - 1] - c[k], 0) for k in range(1, n + 1)) / n
+    out[n] = 100 - 100 / (1 + g / l_) if l_ else 100.0
+    for k in range(n + 1, len(c)):
+        d = c[k] - c[k - 1]
+        g = (g * (n - 1) + max(d, 0)) / n; l_ = (l_ * (n - 1) + max(-d, 0)) / n
+        out[k] = 100 - 100 / (1 + g / l_) if l_ else 100.0
+    return out
+
+
+def _sim_ev(rows, i, R, bad=None, events=(), add=0.3, max_adds=2, stop_mode="keep", ok_day=None, after_take=False):
+    """지금 매도 규칙 + ① 지수 조건이 깨진 날(bad[날짜] = True) 종가에 전량 정리 ② 수익 중에 '사건'이 나오면 추가 매수.
+    사건: gap = 시가가 전날 고가와 직전 60일 고가를 모두 넘고 전날 종가 대비 +2%↑(시가에 삼) / brk = 종가가 직전 60일 고가를 넘고 거래량이 50일 평균의 1.5배↑(종가에 삼).
+    add = 처음 물량 대비 추가 비율. stop_mode: keep / risk1(전체 손실이 −1R 안에 들게 손절가를 올림, 다음 날부터). ok_day[날짜]가 거짓이면 그날은 추가 매수 안 함.
+    bad·events가 비면 backtest.simulate(지금 규칙)와 같다."""
+    E = rows[i]["close"]; unit = E * R["one_r"]
+    S = E - unit; tgt = E + R["take_r"] * unit
+    c = [r["close"] for r in rows]
+    Q, C, real, took, be, done, add_days = 1.0, E, 0.0, False, None, 0, []
+    fee = lambda q, px: q * px * R.get("cost", 0.0) / unit  # noqa: E731
+    res = lambda r_, d, j, how: {"r": round(r_, 2), "exit": d, "days": j - i, "how": how, "took": took, "be": be, "adds": done, "add_days": add_days}  # noqa: E731
+    for j in range(i + 1, len(rows)):
+        r, p = rows[j], rows[j - 1]
+        if r["low"] <= S:
+            px = min(r["open"], S)
+            return res(real + (Q * px - C) / unit - fee(Q, px), r["date"], j, "본전 청산" if took else "손절")
+        newS = S
+        can = events and done < max_adds and (after_take or not took) and j >= 60 and (ok_day is None or ok_day.get(r["date"]))
+        if can and "gap" in events:
+            hi60 = max(x["high"] for x in rows[j - 60:j])
+            if r["open"] > p["high"] and r["open"] > hi60 and r["open"] / p["close"] - 1 >= 0.02 and r["open"] > E:
+                Q += add; C += add * r["open"]; done += 1; add_days.append(j - i)
+                if stop_mode == "risk1":
+                    newS = max(newS, (C - unit) / Q)
+                can = done < max_adds
+        if not took and r["high"] >= tgt:
+            px = max(r["open"], tgt); f = R["take_pct"]
+            real += (f * Q * px - f * C) / unit - fee(f * Q, px); Q *= 1 - f; C *= 1 - f
+            took, be = True, r["date"]; newS = max(newS, E)
+        if can and "brk" in events and (after_take or not took):
+            hi60 = max(x["high"] for x in rows[j - 60:j]); v50 = sum(x["volume"] for x in rows[j - 50:j]) / 50
+            if c[j] > hi60 and c[j] > E and v50 and r["volume"] >= 1.5 * v50 and not (add_days and add_days[-1] == j - i):
+                Q += add; C += add * c[j]; done += 1; add_days.append(j - i)
+                if stop_mode == "risk1":
+                    newS = max(newS, (C - unit) / Q)
+        S = newS
+        if bad and bad.get(r["date"]):
+            return res(real + (Q * c[j] - C) / unit - fee(Q, c[j]), r["date"], j, "지수 이탈 정리")
+        if took and j >= R["trail_ma"] and c[j] < sum(c[j - R["trail_ma"] + 1:j + 1]) / R["trail_ma"]:
+            return res(real + (Q * c[j] - C) / unit - fee(Q, c[j]), r["date"], j, "20일선 이탈")
+    last = rows[-1]["close"]
+    return res(real + (Q * last - C) / unit - fee(Q, last), None, len(rows) - 1, "보유 중(평가)")
+
+
+def run_alba(years=10):
+    """블로그 '알바트로스의 파생 이야기'의 주식 방식 세 가지를 과거 자료로 확인 (2026-12-10 사용자 요청, 비교 자료 — 매매 규칙을 바꾸지 않는다. 블로그는 2차 자료·글쓴이 개인 의견).
+    ① 지수 120일선 필터: 지수가 이동평균선 위일 때만 정식 돌파 신호를 삼(코스피·코스닥 × 20·35·60·120·240일선) + 지수가 120일선을 깨면 보유분도 정리.
+    ② 120일선 아래 + RSI 25 근처 매수: 지수(30년) 종가가 120일선 아래이고 RSI(14일)가 25·30 이하인 날에 지수를 샀을 때 그 뒤 수익률. 글에 RSI 기간·대상이 없어 14일·지수로 가정.
+    ③ 사건이 있을 때만 불타기: 수익 중에 '갭으로 최근 60일 가격 범위를 넘음' 또는 '거래량 실린 60일 고가 돌파'가 나오면 처음 물량의 30%를 더 삼(최대 2번). 글에 기간·배수가 없어 60일·1.5배·+2% 갭으로 가정."""
+    import statistics as stt
+    import sector_etf
+    t0 = time.time()
+    R = B.rules()
+    cand = json.loads((CACHE / f"long_cand_port{_sfx(years)}.json").read_text())["cand"]
+    sig = sorted([t for t in cand if t["kind"] == "돌파"], key=lambda t: t["date"])
+    have = {x["code"] for x in load_universe()["stocks"]}
+    IDX = {}
+    for code, nm in (("KOSPI", "코스피"), ("KOSDAQ", "코스닥")):
+        rows = sector_etf.daily(code, nm, 250 * 30)["rows"]
+        d = [r["date"] for r in rows]; c = [r["close"] for r in rows]
+        ma = {n: {d[k]: sum(c[k - n + 1:k + 1]) / n for k in range(n - 1, len(c))} for n in (20, 35, 60, 120, 240)}
+        IDX[nm] = {"d": d, "c": c, "ma": ma, "above": {n: {x: c[k] > ma[n][x] for k, x in enumerate(d) if x in ma[n]} for n in ma}}
+    ev = []
+    same = 0
+    for t in sig:
+        rows = fetch(t["code"], years)
+        i = next((k for k, r in enumerate(rows) if r["date"] == t["date"]), None)
+        if i is None or i < 60:
+            continue
+        ev.append((t, rows, i))
+        if len(ev) <= 300:
+            same += B.simulate(rows, i, R)["r"] == _sim_ev(rows, i, R)["r"]
+    split = ev[len(ev) // 2][0]["date"]
+
+    def trades(keep=None, **kw):
+        out = []
+        for t, rows, i in ev:
+            if keep and not keep(t):
+                continue
+            sim = _sim_ev(rows, i, R, **kw)
+            if t["code"] not in have and not sim["exit"]:
+                sim["exit"] = rows[-1]["date"]
+            if sim["exit"]:
+                mult = 1 + kw.get("add", 0.3) * kw.get("max_adds", 2) if kw.get("events") else 1
+                out.append({**sim, "code": t["code"], "date": t["date"], "rs": t["rs"], "kind": "돌파", "stop": R["one_r"] / mult, "sec": t["sec_rank"]})
+        return out
+
+    def summ(ts):
+        st = B.stats(ts)
+        o = {k: st.get(k) for k in ("n", "win_rate", "avg_r", "profit_factor", "max_dd_r", "avg_days")}
+        o["first_half_avg_r"] = B.stats([t for t in ts if t["date"] < split]).get("avg_r"); o["second_half_avg_r"] = B.stats([t for t in ts if t["date"] >= split]).get("avg_r")
+        o["loss_over_1r_pct"] = round(sum(1 for t in ts if t["r"] < -1.1) / len(ts) * 100, 1); o["big_win_5r_pct"] = round(sum(1 for t in ts if t["r"] >= 5) / len(ts) * 100, 1)
+        o["added_pct"] = round(sum(1 for t in ts if t["adds"]) / len(ts) * 100, 1)
+        hows = Counter(t["how"] for t in ts); o["idx_exit_pct"] = round(hows.get("지수 이탈 정리", 0) / len(ts) * 100, 1)
+        rr = sorted((_acct_by_stop(ts, seed=k) for k in range(31)), key=lambda x: x["cagr_pct"])
+        o["account"] = {"cagr_min": rr[0]["cagr_pct"], "cagr_median": rr[15]["cagr_pct"], "cagr_max": rr[-1]["cagr_pct"], "max_dd_median": sorted(x["max_dd_pct"] for x in rr)[15], "taken_median": sorted(x["taken"] for x in rr)[15]}
+        # 앞·뒤 절반 계좌(가운데값)
+        for nm, f in (("account_first_half_cagr", lambda t: t["date"] < split), ("account_second_half_cagr", lambda t: t["date"] >= split)):
+            sub = [t for t in ts if f(t)]
+            o[nm] = sorted(_acct_by_stop(sub, seed=k)["cagr_pct"] for k in range(15))[7] if len(sub) > 30 else None
+        return o
+    out = {"made_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "define": run_alba.__doc__.strip(), "signals": len(ev), "period": [ev[0][0]["date"], ev[-1][0]["date"]], "split": split,
+           "selfcheck_same_as_simulate": f"{same}/300",
+           "limits": ["블로그에 없는 숫자(RSI 기간 14일, 갭·고가 기간 60일, 거래량 1.5배, 갭 +2%, 추가 물량 30%)는 Claude가 정한 가정", "일봉 · 신호일 종가 진입 · 하루 안 순서는 모름(먼저 어제까지의 손절가 → 갭 추가 매수 → 익절 → 종가 사건 → 지수 정리)",
+                      "계좌는 같은 날 신호를 아무 순서로 고른 31번의 가운데값 · 종목당 위험 2% · 동시 위험 6% · 비용 0.23%", "지수 30년 자료의 ②는 지수 자체를 산 결과(배당·비용 제외) — 사건 날이 며칠씩 붙어 있어 건수만큼 독립적이지 않음",
+                      "여러 조합을 비교했으므로 1등 값은 실제보다 좋게 보임 — 앞·뒤 절반을 함께 볼 것"]}
+    # ① 지수 이동평균선 필터
+    base = trades()
+    p1 = {"지금 규칙(필터 없음)": summ(base)}
+    for nm in IDX:
+        for n in (20, 35, 60, 120, 240):
+            ab = IDX[nm]["above"][n]
+            p1[f"{nm} {n}일선 위일 때만 매수"] = summ(trades(keep=lambda t, ab=ab: ab.get(t["date"])))
+        ab = IDX[nm]["above"][120]
+        bad = {d: not v for d, v in ab.items()}
+        p1[f"{nm} 120일선 위일 때만 매수 + 120일선 깨지면 전량 정리"] = summ(trades(keep=lambda t, ab=ab: ab.get(t["date"]), bad=bad))
+        p1[f"(매수 필터 없이) {nm} 120일선 깨지면 전량 정리만"] = summ(trades(bad=bad))
+        # 신호별 성적: 위/아래
+        for lab, f in ((f"[신호별] {nm} 120일선 위", lambda t, ab=ab: ab.get(t["date"])), (f"[신호별] {nm} 120일선 아래", lambda t, ab=ab: ab.get(t["date"]) is False)):
+            g = [t for t in base if f(t)]
+            st = B.stats(g) if g else {}
+            p1[lab] = {"n": len(g), "avg_r": st.get("avg_r"), "win_rate": st.get("win_rate"), "first_half_avg_r": B.stats([t for t in g if t["date"] < split]).get("avg_r"), "second_half_avg_r": B.stats([t for t in g if t["date"] >= split]).get("avg_r")}
+        days10 = [x for x in IDX[nm]["d"] if x >= ev[0][0]["date"]]
+        p1[f"[참고] {nm} 120일선 위였던 날 비율(%)"] = round(sum(1 for x in days10 if ab.get(x)) / len(days10) * 100, 1)
+    out["part1_index_ma_filter"] = p1
+    # ② 120일선 아래 + RSI
+    H = (5, 10, 20, 60, 120)
+    p2 = {}
+    for nm, X in IDX.items():
+        d, c = X["d"], X["c"]; rsi = _rsi(c, 14); ma120 = X["ma"][120]
+        fw = lambda k: [(c[k + h] / c[k] - 1) * 100 if k + h < len(c) else None for h in H]  # noqa: E731
+
+        def agg(ks):
+            o = {"days": len(ks)}
+            for a, h in enumerate(H):
+                xs = [fw(k)[a] for k in ks if fw(k)[a] is not None]
+                if xs:
+                    o[f"{h}일 뒤"] = {"avg": round(stt.mean(xs), 2), "median": round(stt.median(xs), 2), "up_pct": round(sum(1 for x in xs if x > 0) / len(xs) * 100, 1), "worst": round(min(xs), 1)}
+            return o
+        allk = [k for k in range(260, len(c)) if d[k] in ma120 and rsi[k] is not None]
+        below = [k for k in allk if c[k] < ma120[d[k]]]
+        res = {"기간": [d[allk[0]], d[-1]], "모든 날": agg(allk), "120일선 위 모든 날": agg([k for k in allk if c[k] >= ma120[d[k]]]), "120일선 아래 모든 날": agg(below)}
+        for th in (25, 30):
+            ks = [k for k in below if rsi[k] <= th]
+            firsts = [k for a, k in enumerate(ks) if a == 0 or k - ks[a - 1] > 20]              # 20거래일 넘게 떨어져 있으면 새 사건
+            res[f"120일선 아래 + RSI {th} 이하인 날"] = agg(ks)
+            res[f"120일선 아래 + RSI {th} 이하 — 사건의 첫날만"] = {**agg(firsts), "dates": [d[k] for k in firsts]}
+            # 첫날에 사서 견딘 최대 손실(그 뒤 60일 안 최저 종가)
+            dd = [min(c[k:k + 61]) / c[k] - 1 for k in firsts if k + 60 < len(c)]
+            res[f"120일선 아래 + RSI {th} 이하 — 사건의 첫날만"]["산 뒤 60일 안 최대 하락(가운데값·최악)"] = [round(stt.median(dd) * 100, 1), round(min(dd) * 100, 1)] if dd else None
+        res["120일선 아래 + RSI 30 초과인 날(비교)"] = agg([k for k in below if rsi[k] > 30])
+        res["지금"] = {"date": d[-1], "close": c[-1], "ma120": round(ma120[d[-1]], 1), "rsi14": round(rsi[-1], 1)}
+        p2[nm] = res
+    out["part2_rsi_below_ma120"] = p2
+    # ③ 사건 불타기
+    okk = IDX["코스피"]["above"][120]
+    V = [("지금 규칙(불타기 없음)", {}), ("갭 사건에만 +30% (최대 2번) · 손절 그대로", {"events": ("gap",)}), ("거래량 실린 60일 고가 돌파에만 +30% · 손절 그대로", {"events": ("brk",)}),
+         ("갭 또는 돌파 +30% · 손절 그대로", {"events": ("gap", "brk")}), ("갭 또는 돌파 +30% · 전체 손실 −1R 안으로 손절 올림", {"events": ("gap", "brk"), "stop_mode": "risk1"}),
+         ("갭 또는 돌파 +50% · 손절 그대로", {"events": ("gap", "brk"), "add": 0.5}), ("갭 또는 돌파 +30% · 코스피 120일선 위일 때만", {"events": ("gap", "brk"), "ok_day": okk}),
+         ("갭 또는 돌파 +30% · 3R 익절 뒤에도 허용", {"events": ("gap", "brk"), "after_take": True}), ("갭 사건에만 +30% · 손절 올림", {"events": ("gap",), "stop_mode": "risk1"})]
+    p3 = {}
+    for nm, kw in V:
+        ts = trades(**kw)
+        o = summ(ts)
+        ad = [t for t in ts if t["adds"]]
+        if ad:
+            o["added_trades"] = {"n": len(ad), "avg_r": round(stt.mean(t["r"] for t in ad), 2), "took_pct": round(sum(t["took"] for t in ad) / len(ad) * 100, 1),
+                                 "stopped_pct": round(sum(1 for t in ad if t["how"] == "손절") / len(ad) * 100, 1), "first_add_day_median": stt.median(t["add_days"][0] for t in ad)}
+        p3[nm] = o
+    # 같은 거래를 불타기 없이 했을 때(사건이 나온 거래만) — 사건이 '좋은 거래'를 골라내는지
+    ad_keys = {(t["code"], t["date"]) for t in trades(events=("gap", "brk")) if t["adds"]}
+    g = [t for t in base if (t["code"], t["date"]) in ad_keys]; ng = [t for t in base if (t["code"], t["date"]) not in ad_keys]
+    p3["[참고] 사건이 나온 거래를 불타기 없이 했을 때"] = {"n": len(g), "avg_r": B.stats(g).get("avg_r"), "win_rate": B.stats(g).get("win_rate")}
+    p3["[참고] 사건이 안 나온 거래"] = {"n": len(ng), "avg_r": B.stats(ng).get("avg_r"), "win_rate": B.stats(ng).get("win_rate")}
+    out["part3_event_pyramid"] = p3
+    out["seconds"] = round(time.time() - t0)
+    (DATA / "backtest" / f"long_alba{_sfx(years)}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"selfcheck": out["selfcheck_same_as_simulate"], "seconds": out["seconds"]}
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="긴 기간 백테스트 (상장폐지 종목 포함 · 그날 시총) — 비교 자료")
     ap.add_argument("--years", type=float, default=5)
@@ -2236,7 +2431,8 @@ if __name__ == "__main__":
     ap.add_argument("--adr", action="store_true", help="ADR(등락비율) 장세별 돌파·포켓피봇 성적 → data/backtest/long_adr.json")
     ap.add_argument("--anatomy", action="store_true", help="실패한 돌파 해부: 신호일 특징별 성적 → data/backtest/long_anatomy.json")
     ap.add_argument("--pyramid", action="store_true", help="불타기(1R·2R에 추가 매수) 비교 → data/backtest/long_pyramid.json")
+    ap.add_argument("--alba", action="store_true", help="지수 120일선 필터 · 120일선 아래 RSI 매수 · 사건 불타기(블로그 방식 확인) → data/backtest/long_alba.json")
     ap.add_argument("--zone", action="store_true", help="기준가 돌파와 매물대 돌파 비교 → data/backtest/long_zone.json")
     a = ap.parse_args()
-    res = run_anatomy(a.years) if a.anatomy else run_pyramid(a.years) if a.pyramid else run_adr(a.years) if a.adr else run_kq(a.years) if a.kq else run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
+    res = run_alba(a.years) if a.alba else run_anatomy(a.years) if a.anatomy else run_pyramid(a.years) if a.pyramid else run_adr(a.years) if a.adr else run_kq(a.years) if a.kq else run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
     print(json.dumps(res, ensure_ascii=False, indent=1))
