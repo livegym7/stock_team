@@ -1929,6 +1929,92 @@ def run_kq(years=10):
     return {"signals": out["signals"], "selfcheck": out["selfcheck_same_as_simulate"], "lod": out["lod_stop_pct"], "seconds": out["seconds"]}
 
 
+def run_adr(years=10):
+    """ADR(등락비율)로 장세를 나눠 신호 성적 보기 (2026-12-09 사용자 요청, 비교 자료 — 매매 규칙을 바꾸지 않는다).
+    ADR = 최근 20일 동안 오른 종목 수 합 ÷ 내린 종목 수 합 × 100 (코스피·코스닥 개별 종목 전부, 상장폐지 포함). 방향 = 5일 전 ADR보다 높으면 '오르는 중'.
+    장세(사용자 정의를 숫자로 옮김): 순환매 = ADR 100↑ + 오르는 중 / 쏠림 = ADR 100↑ + 내리는 중 / 하락 = ADR 100 아래 + 내리는 중 / 반등 시도 = ADR 100 아래 + 오르는 중.
+    신호일 '전날'의 장세로 나눈다(당일 값은 장이 끝나야 알 수 있음). 정식 돌파 신호와 포켓피봇(참고 신호)의 지금 매도 규칙 성적(R, 비용 0.23%)."""
+    import statistics as stt
+    t0 = time.time()
+    data, shares, names = _load(years, None, True)
+    adv, dec = defaultdict(int), defaultdict(int)
+    for s_, rows in data:
+        for k in range(1, len(rows)):
+            a, b = rows[k - 1]["close"], rows[k]["close"]
+            if a and b:
+                if b > a:
+                    adv[rows[k]["date"]] += 1
+                elif b < a:
+                    dec[rows[k]["date"]] += 1
+    import sector_etf
+    bench = sector_etf.daily("KOSPI", "코스피", int(250 * (years + 1.3)))["rows"]
+    bd = [r["date"] for r in bench]; bc = [r["close"] for r in bench]
+    adr = {}
+    for i in range(20, len(bd)):
+        a = sum(adv[d] for d in bd[i - 19:i + 1]); b = sum(dec[d] for d in bd[i - 19:i + 1])
+        if b:
+            adr[bd[i]] = a / b * 100
+    reg, prev = {}, {}
+    for i in range(26, len(bd)):
+        d = bd[i]
+        if d not in adr or bd[i - 5] not in adr:
+            continue
+        up = adr[d] > adr[bd[i - 5]]
+        reg[d] = ("순환매(100↑·오르는 중)" if up else "쏠림(100↑·내리는 중)") if adr[d] >= 100 else ("반등 시도(100↓·오르는 중)" if up else "하락(100↓·내리는 중)")
+        prev[bd[i]] = reg.get(bd[i - 1])
+    ORDER = ["순환매(100↑·오르는 중)", "쏠림(100↑·내리는 중)", "반등 시도(100↓·오르는 중)", "하락(100↓·내리는 중)"]
+    cand = json.loads((CACHE / f"long_cand_port{_sfx(years)}.json").read_text())["cand"]
+    first = min(t["date"] for t in cand)
+    days = [d for d in bd if d >= first and d in reg]
+    split = days[len(days) // 2]
+    ix = {d: i for i, d in enumerate(bd)}
+    st = lambda ts: {k: B.stats([{**t, "took": bool(t["be"]), "days": 0} for t in ts]).get(k) for k in ("n", "win_rate", "avg_r", "profit_factor")} if ts else {"n": 0}  # noqa: E731
+
+    def table(ts):
+        o = {}
+        for r_ in ORDER:
+            g = [t for t in ts if prev.get(t["date"]) == r_]
+            o[r_] = {**st(g), "first_half": st([t for t in g if t["date"] < split]).get("avg_r"), "second_half": st([t for t in g if t["date"] >= split]).get("avg_r"),
+                     "업종 1~5위": st([t for t in g if (t["sec_rank"] or 99) <= 5]), "업종 6위 아래": st([t for t in g if (t["sec_rank"] or 99) > 5]),
+                     "시총 1조↑": st([t for t in g if (t["cap_eok"] or 0) >= 10000]), "시총 1조 미만": st([t for t in g if (t["cap_eok"] or 0) < 10000]),
+                     "RS 90↑": st([t for t in g if (t["rs"] or 0) >= 90]), "RS 90 미만": st([t for t in g if (t["rs"] or 0) < 90]),
+                     "코스피 20일선 위": st([t for t in g if t["market_ok"]]), "코스피 20일선 아래": st([t for t in g if not t["market_ok"]])}
+        return o
+    brk = [t for t in cand if t["kind"] == "돌파" and t["exit"]]
+    pp = [t for t in cand if t["kind"] == "포켓피봇" and t["exit"]]
+    # 장세별 날 수·이어진 길이·그 뒤 코스피
+    days_by = Counter(reg[d] for d in days)
+    runs_, cur, ln = defaultdict(list), None, 0
+    for d in days:
+        if reg[d] == cur:
+            ln += 1
+        else:
+            if cur:
+                runs_[cur].append(ln)
+            cur, ln = reg[d], 1
+    fwd = defaultdict(list)
+    for d in days:
+        i = ix[d]
+        if i + 20 < len(bc):
+            fwd[reg[d]].append((bc[i + 20] / bc[i] - 1) * 100)
+    bands = {}
+    for nm, f in (("ADR 80 미만", lambda x: x < 80), ("80~100", lambda x: 80 <= x < 100), ("100~120", lambda x: 100 <= x < 120), ("120↑", lambda x: x >= 120)):
+        g = [t for t in brk if t["date"] in ix and bd[ix[t["date"]] - 1] in adr and f(adr[bd[ix[t["date"]] - 1]])]
+        bands[nm] = {**st(g), "days": sum(1 for d in days if f(adr[d]))}
+    out = {"made_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "define": run_adr.__doc__.strip(), "period": [days[0], days[-1]], "split": split,
+           "adr_now": {"date": days[-1], "adr": round(adr[days[-1]], 1), "regime": reg[days[-1]], "adr_5d_ago": round(adr[bd[ix[days[-1]] - 5]], 1)},
+           "adr_dist": {"min": round(min(adr[d] for d in days), 1), "median": round(stt.median(adr[d] for d in days), 1), "max": round(max(adr[d] for d in days), 1)},
+           "regimes": {r_: {"days": days_by[r_], "share_pct": round(days_by[r_] / len(days) * 100, 1), "avg_run_days": round(stt.mean(runs_[r_]), 1) if runs_[r_] else None,
+                            "kospi_next20d_avg": round(stt.mean(fwd[r_]), 2) if fwd[r_] else None, "kospi_next20d_up_pct": round(sum(1 for x in fwd[r_] if x > 0) / len(fwd[r_]) * 100, 1) if fwd[r_] else None} for r_ in ORDER},
+           "breakout_by_regime": table(brk), "breakout_by_adr_band": bands, "pocket_pivot_by_regime": table(pp),
+           "limits": ["장세 정의(100 기준 · 5일 전 대비 방향)는 Claude가 숫자로 옮긴 것 — 기준을 바꾸면 결과가 달라질 수 있음", "ADR은 받아 둔 종목(지금 상장 + 상장폐지, ETF·우선주·스팩 제외)으로 계산해 증권사 화면 값과 조금 다를 수 있음",
+                      "신호 성적은 일봉 · 신호일 종가 진입 · 업종 분류와 주식 수는 지금 기준", "장세가 평균 며칠밖에 이어지지 않아 실제로는 장세 판정이 자주 바뀜"],
+           "adr_series": [[d, round(adr[d], 1)] for d in days][-260:]}
+    out["seconds"] = round(time.time() - t0)
+    (DATA / "backtest" / f"long_adr{_sfx(years)}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {k: out[k] for k in ("period", "adr_now", "adr_dist", "regimes", "breakout_by_adr_band", "seconds")}
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="긴 기간 백테스트 (상장폐지 종목 포함 · 그날 시총) — 비교 자료")
     ap.add_argument("--years", type=float, default=5)
@@ -1949,7 +2035,8 @@ if __name__ == "__main__":
     ap.add_argument("--gap", action="store_true", help="갭 종류·당일 모양별 그 뒤 흐름과 수익률 → data/backtest/long_gap.json")
     ap.add_argument("--atr", action="store_true", help="ATR 배수 손절 vs 지금 규칙(−8% 고정) → data/backtest/long_atr.json")
     ap.add_argument("--kq", action="store_true", help="쿨라매기식 손절(신호일 저가)·익절(3~5일 뒤 일부, 10일선)을 지금 돌파 신호에 응용 → data/backtest/long_kq.json")
+    ap.add_argument("--adr", action="store_true", help="ADR(등락비율) 장세별 돌파·포켓피봇 성적 → data/backtest/long_adr.json")
     ap.add_argument("--zone", action="store_true", help="기준가 돌파와 매물대 돌파 비교 → data/backtest/long_zone.json")
     a = ap.parse_args()
-    res = run_kq(a.years) if a.kq else run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
+    res = run_adr(a.years) if a.adr else run_kq(a.years) if a.kq else run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
     print(json.dumps(res, ensure_ascii=False, indent=1))
