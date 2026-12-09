@@ -1716,6 +1716,32 @@ def run_gap(years=10, with_delisted=True):
     return {"up_n": len(ups), "down_n": len(downs), "seconds": out["seconds"]}
 
 
+def _acct_by_stop(ts, risk=0.02, cr_max=0.06, seed=None):
+    """계좌 하나: 종목당 위험 2%(크기 = 2% ÷ 손절폭, 계좌의 100%를 넘지 않게), 본전으로 올리기 전 위험 합 ≤ 6%, 현금 한도. 같은 날은 RS 높은 순."""
+    by_day = defaultdict(list)
+    for t in ts:
+        by_day[t["date"]].append(t)
+    alld = sorted(set(by_day) | {t["exit"] for t in ts})
+    eq, peak, mdd, open_, taken, skipped = 1.0, 1.0, 0.0, [], 0, 0
+    rnd = __import__("random").Random(seed) if seed is not None else None
+    for d in alld:
+        for p_ in [p_ for p_ in open_ if p_["exit"] <= d]:
+            eq += p_["r"] * p_["amt"]; open_.remove(p_)
+        peak = max(peak, eq); mdd = min(mdd, eq / peak - 1)
+        for t in sorted(by_day.get(d, []), key=(lambda t: rnd.random()) if rnd else (lambda t: (-(t["rs"] or 0), t["code"]))):
+            if any(p_["code"] == t["code"] for p_ in open_):
+                continue
+            size = risk / t["stop"]
+            at_risk = sum(1 for p_ in open_ if not (p_["be"] and p_["be"] <= d))
+            used = sum(p_["size"] * (0.5 if p_["be"] and p_["be"] <= d else 1.0) for p_ in open_)
+            if (at_risk + 1) * risk > cr_max + 1e-9 or used + size > 1.0 + 1e-9:
+                skipped += 1
+                continue
+            open_.append({**t, "amt": risk * eq, "size": size}); taken += 1
+    yrs = max(0.5, (datetime.strptime(alld[-1], "%Y%m%d") - datetime.strptime(alld[0], "%Y%m%d")).days / 365)
+    return {"taken": taken, "skipped": skipped, "total_ret_pct": round((eq - 1) * 100, 1), "cagr_pct": round((eq ** (1 / yrs) - 1) * 100, 1), "max_dd_pct": round(mdd * 100, 1)}
+
+
 def run_atr(years=10):
     """ATR 배수 손절 vs 지금 규칙(−8% 고정) (2026-12-09 사용자 요청, 비교 자료 — 매매 규칙을 바꾸지 않는다. 책에는 ATR 손절이 없어 흔히 쓰는 방식으로 비교).
     같은 정식 돌파 신호(10년 · 기준가 돌파 + 거래량 1.5배 + 업종 동행)에 처음 손절폭만 바꾼다. 나머지는 지금 규칙 그대로:
@@ -1760,30 +1786,7 @@ def run_atr(years=10):
             out.append({**sim, "code": e["t"]["code"], "date": e["t"]["date"], "rs": e["t"]["rs"], "kind": "돌파", "stop": sp, "atr": e["atr20"], "pct": sim["r"] * sp * 100})
         return out
 
-    def acct(ts, risk=0.02, cr_max=0.06, seed=None):
-        """계좌 하나: 종목당 위험 2%(크기 = 2% ÷ 손절폭, 계좌의 100%를 넘지 않게), 본전으로 올리기 전 위험 합 ≤ 6%, 현금 한도. 같은 날은 RS 높은 순."""
-        by_day = defaultdict(list)
-        for t in ts:
-            by_day[t["date"]].append(t)
-        alld = sorted(set(by_day) | {t["exit"] for t in ts})
-        eq, peak, mdd, open_, taken, skipped = 1.0, 1.0, 0.0, [], 0, 0
-        rnd = random.Random(seed) if seed is not None else None
-        for d in alld:
-            for p_ in [p_ for p_ in open_ if p_["exit"] <= d]:
-                eq += p_["r"] * p_["amt"]; open_.remove(p_)
-            peak = max(peak, eq); mdd = min(mdd, eq / peak - 1)
-            for t in sorted(by_day.get(d, []), key=(lambda t: rnd.random()) if rnd else (lambda t: (-(t["rs"] or 0), t["code"]))):
-                if any(p_["code"] == t["code"] for p_ in open_):
-                    continue
-                size = risk / t["stop"]
-                at_risk = sum(1 for p_ in open_ if not (p_["be"] and p_["be"] <= d))
-                used = sum(p_["size"] * (0.5 if p_["be"] and p_["be"] <= d else 1.0) for p_ in open_)
-                if (at_risk + 1) * risk > cr_max + 1e-9 or used + size > 1.0 + 1e-9:
-                    skipped += 1
-                    continue
-                open_.append({**t, "amt": risk * eq, "size": size}); taken += 1
-        yrs = max(0.5, (datetime.strptime(alld[-1], "%Y%m%d") - datetime.strptime(alld[0], "%Y%m%d")).days / 365)
-        return {"taken": taken, "skipped": skipped, "total_ret_pct": round((eq - 1) * 100, 1), "cagr_pct": round((eq ** (1 / yrs) - 1) * 100, 1), "max_dd_pct": round(mdd * 100, 1)}
+    acct = _acct_by_stop
 
     def summ(ts):
         st = B.stats(ts)
@@ -1819,6 +1822,113 @@ def run_atr(years=10):
     return {"signals": out["signals"], "atr20_pct": out["atr20_pct"], "variants": [{k: v.get(k) for k in ("name", "n", "win_rate", "avg_r", "profit_factor", "stop_pct_median")} for v in out["variants"]]}
 
 
+def _sim_kq(rows, i, stop_pct, R, take=("r", 3.0), frac=0.5, ma=20):
+    """신호일 종가 진입 → 손절(stop_pct) · 첫 익절(take: ("r", n) = nR 닿으면 / ("day", n) = n일째 이후 종가가 매수가 위인 첫날) frac만큼 + 손절가 본전 → 그 뒤 ma일선 종가 이탈 시 나머지.
+    take=("r", 3), frac=0.5, ma=20, stop_pct=0.08이면 backtest.simulate(지금 규칙)와 같다."""
+    entry = rows[i]["close"]; unit = entry * stop_pct
+    stop = entry - unit
+    tgt = entry + take[1] * unit if take[0] == "r" else None
+    c = [r["close"] for r in rows]
+    took, real, left, be = False, 0.0, 1.0, None
+    fee = lambda f, px: f * px * R.get("cost", 0.0) / unit  # noqa: E731
+    for j in range(i + 1, len(rows)):
+        r = rows[j]
+        if r["low"] <= stop:
+            px = min(r["open"], stop)
+            return {"r": round(real + left * (px - entry) / unit - fee(left, px), 2), "exit": r["date"], "days": j - i, "how": "본전 청산" if took else "손절", "took": took, "be": be}
+        if not took:
+            if tgt is not None and r["high"] >= tgt:
+                px = max(r["open"], tgt)
+                real += frac * (px - entry) / unit - fee(frac, px); left -= frac; took, stop, be = True, entry, r["date"]
+            elif tgt is None and j - i >= take[1] and c[j] > entry:
+                real += frac * (c[j] - entry) / unit - fee(frac, c[j]); left -= frac; took, stop, be = True, entry, r["date"]
+        if took and j >= ma and c[j] < sum(c[j - ma + 1:j + 1]) / ma:
+            return {"r": round(real + left * (c[j] - entry) / unit - fee(left, c[j]), 2), "exit": r["date"], "days": j - i, "how": f"{ma}일선 이탈", "took": True, "be": be}
+    last = rows[-1]["close"]
+    return {"r": round(real + left * (last - entry) / unit - fee(left, last), 2), "exit": None, "days": len(rows) - 1 - i, "how": "보유 중(평가)", "took": took, "be": be}
+
+
+def run_kq(years=10):
+    """쿨라매기식 손절·익절을 지금 돌파 신호에 응용 (2026-12-09 사용자 요청, 비교 자료 — 매매 규칙을 바꾸지 않는다).
+    신호는 그대로(10년 정식 돌파: 기준가 종가 돌파 + 거래량 1.5배 + 업종 동행, 신호일 종가 매수). 바꾸는 것:
+      손절 = −8% 고정(지금) / 신호일 저가(쿨라매기 '그날 저가', 최소 2%) / 신호일 저가인데 20일 ATR보다 넓으면 안 삼
+      첫 익절 = 3R에 절반(지금) / 3일·5일째 이후 종가가 매수가 위인 첫날 절반 또는 1/3(쿨라매기 '3~5일 뒤 일부 매도') → 손절가 본전
+      나머지 = 20일선 종가 이탈(지금) / 10일선 종가 이탈(쿨라매기)
+    종목당 위험은 계좌의 2%(1R)로 같게. 쿨라매기의 '장중에 넘는 순간 매수'는 일봉으로 흉내 낼 수 없어 넣지 않았다(종가 매수 그대로). 비용 왕복 0.23%."""
+    import statistics as stt
+    t0 = time.time()
+    R = B.rules()
+    cand = json.loads((CACHE / f"long_cand_port{_sfx(years)}.json").read_text())["cand"] if (CACHE / f"long_cand_port{_sfx(years)}.json").exists() else run(years, None, True, portfolio=True)[0]
+    sig = sorted([t for t in cand if t["kind"] == "돌파"], key=lambda t: t["date"])
+    have = {x["code"] for x in load_universe()["stocks"]}
+    ev, same, n_chk = [], 0, 0
+    for t in sig:
+        rows = fetch(t["code"], years)
+        i = next((k for k, r in enumerate(rows) if r["date"] == t["date"]), None)
+        if i is None or i < 25:
+            continue
+        tr = [max(rows[k]["high"] - rows[k]["low"], abs(rows[k]["high"] - rows[k - 1]["close"]), abs(rows[k]["low"] - rows[k - 1]["close"])) for k in range(i - 19, i + 1)]
+        c = rows[i]["close"]
+        ev.append({"t": t, "rows": rows, "i": i, "atr": sum(tr) / 20 / c, "lod": max(0.02, (c - rows[i]["low"]) / c), "dead": t["code"] not in have})
+        if n_chk < 300:                                   # 점검: 지금 규칙을 넣으면 backtest.simulate와 같은 값이 나오는가
+            n_chk += 1
+            same += B.simulate(rows, i, R)["r"] == _sim_kq(rows, i, R["one_r"], R, ("r", R["take_r"]), R["take_pct"], R["trail_ma"])["r"]
+    split = ev[len(ev) // 2]["t"]["date"]
+    lods = sorted(e["lod"] for e in ev)
+
+    def trades(stop_of, take, frac, ma, keep=None):
+        out = []
+        for e in ev:
+            if keep and not keep(e):
+                continue
+            sp = stop_of(e)
+            sim = _sim_kq(e["rows"], e["i"], sp, R, take, frac, ma)
+            if e["dead"] and not sim["exit"]:
+                sim["exit"] = e["rows"][-1]["date"]
+            if sim["exit"]:
+                out.append({**sim, "code": e["t"]["code"], "date": e["t"]["date"], "rs": e["t"]["rs"], "kind": "돌파", "stop": sp, "pct": sim["r"] * sp * 100})
+        return out
+
+    def summ(ts):
+        st = B.stats(ts)
+        o = {k: st.get(k) for k in ("n", "win_rate", "avg_r", "profit_factor", "max_dd_r", "max_loss_streak", "avg_days", "avg_win", "avg_loss")}
+        o["took_pct"] = st.get("reach_3r_pct")                                                 # 첫 익절까지 간 비율
+        o["stop_pct_median"] = round(stt.median(t["stop"] for t in ts) * 100, 1)
+        o["avg_trade_pct"] = round(stt.mean(t["pct"] for t in ts), 2)
+        o["big_win_5r_pct"] = round(sum(1 for t in ts if t["r"] >= 5) / len(ts) * 100, 1)
+        o["stopped_first_3days_pct"] = round(sum(1 for t in ts if t["how"] == "손절" and t["days"] <= 3) / len(ts) * 100, 1)
+        o["first_half_avg_r"] = B.stats([t for t in ts if t["date"] < split]).get("avg_r")
+        o["second_half_avg_r"] = B.stats([t for t in ts if t["date"] >= split]).get("avg_r")
+        o["rs98_avg_r"] = B.stats([t for t in ts if (t["rs"] or 0) >= 98]).get("avg_r"); o["rs98_n"] = sum(1 for t in ts if (t["rs"] or 0) >= 98)
+        for nm, risk in (("account_risk2", 0.02), ("account_risk1", 0.01)):
+            rr = sorted((_acct_by_stop(ts, risk=risk, seed=k) for k in range(31)), key=lambda x: x["cagr_pct"])
+            o[nm] = {"cagr_min": rr[0]["cagr_pct"], "cagr_median": rr[15]["cagr_pct"], "cagr_max": rr[-1]["cagr_pct"],
+                     "max_dd_median": sorted(x["max_dd_pct"] for x in rr)[15], "taken_median": sorted(x["taken"] for x in rr)[15]}
+        return o
+    S8 = ("−8% 고정", lambda e: R["one_r"], None)
+    SL = ("신호일 저가", lambda e: e["lod"], None)
+    SA = ("신호일 저가(ATR보다 넓으면 안 삼)", lambda e: e["lod"], lambda e: e["lod"] <= e["atr"])
+    SM = ("신호일 저가와 −8% 중 좁은 쪽", lambda e: min(R["one_r"], e["lod"]), None)
+    X0 = ("3R에 절반 · 20일선", ("r", 3.0), 0.5, 20)
+    XS = [X0, ("3R에 절반 · 10일선", ("r", 3.0), 0.5, 10), ("3일 뒤 절반 · 10일선(쿨라매기)", ("day", 3), 0.5, 10), ("5일 뒤 절반 · 10일선", ("day", 5), 0.5, 10),
+          ("3일 뒤 1/3 · 10일선", ("day", 3), 1 / 3, 10), ("3일 뒤 절반 · 20일선", ("day", 3), 0.5, 20), ("5일 뒤 1/3 · 20일선", ("day", 5), 1 / 3, 20)]
+    out = {"made_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "define": run_kq.__doc__.strip(), "signals": len(ev), "period": [ev[0]["t"]["date"], ev[-1]["t"]["date"]], "split": split,
+           "selfcheck_same_as_simulate": f"{same}/{n_chk}",
+           "lod_stop_pct": {"q10": round(lods[len(lods) // 10] * 100, 1), "median": round(lods[len(lods) // 2] * 100, 1), "q90": round(lods[9 * len(lods) // 10] * 100, 1),
+                            "wider_than_8pct": round(sum(1 for x in lods if x > 0.08) / len(lods) * 100, 1), "kept_by_atr_rule": sum(1 for e in ev if e["lod"] <= e["atr"])},
+           "limits": ["일봉만 · 신호일 종가 매수(쿨라매기의 장중 돌파 매수·분봉 고가 진입은 못 넣음) · 같은 날 손절과 익절이 다 닿으면 손절",
+                      "손절이 좁으면 한 종목 크기가 커짐(−3% = 위험 2%일 때 계좌의 67%) → 계좌 계산은 현금 100% 안에서만 사고 못 사면 건너뜀. 위험 1% 줄도 함께",
+                      "정식 신호는 업종 분류가 있는 지금 상장 종목 위주 · 시총은 지금 주식 수로 어림", "조합을 여럿 비교했으므로 1등 값은 실제보다 좋게 보임 — 이웃 조합과 앞·뒤 절반을 함께 볼 것",
+                      "계좌 숫자는 같은 날 신호를 아무 순서로 고른 31번의 가운데값(무엇을 샀느냐에 따라 크게 흔들림)"],
+           "variants": []}
+    for sn, sf, keep in (S8, SL, SA, SM):
+        for xn, take, frac, ma in XS:
+            out["variants"].append({"stop": sn, "exit": xn, **summ(trades(sf, take, frac, ma, keep))})
+    out["seconds"] = round(time.time() - t0)
+    (DATA / "backtest" / f"long_kq{_sfx(years)}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"signals": out["signals"], "selfcheck": out["selfcheck_same_as_simulate"], "lod": out["lod_stop_pct"], "seconds": out["seconds"]}
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="긴 기간 백테스트 (상장폐지 종목 포함 · 그날 시총) — 비교 자료")
     ap.add_argument("--years", type=float, default=5)
@@ -1838,7 +1948,8 @@ if __name__ == "__main__":
     ap.add_argument("--flow", action="store_true", help="수급 오실레이터 빈집 진입·찬집 익절 검증 → data/backtest/long_flow.json")
     ap.add_argument("--gap", action="store_true", help="갭 종류·당일 모양별 그 뒤 흐름과 수익률 → data/backtest/long_gap.json")
     ap.add_argument("--atr", action="store_true", help="ATR 배수 손절 vs 지금 규칙(−8% 고정) → data/backtest/long_atr.json")
+    ap.add_argument("--kq", action="store_true", help="쿨라매기식 손절(신호일 저가)·익절(3~5일 뒤 일부, 10일선)을 지금 돌파 신호에 응용 → data/backtest/long_kq.json")
     ap.add_argument("--zone", action="store_true", help="기준가 돌파와 매물대 돌파 비교 → data/backtest/long_zone.json")
     a = ap.parse_args()
-    res = run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
+    res = run_kq(a.years) if a.kq else run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
     print(json.dumps(res, ensure_ascii=False, indent=1))
