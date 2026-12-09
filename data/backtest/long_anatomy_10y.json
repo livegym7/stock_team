@@ -1,0 +1,1597 @@
+{
+ "made_at": "2026-12-09 22:59",
+ "define": "실패한 돌파 해부 (2026-12-09 사용자 요청, 비교 자료 — 매매 규칙을 바꾸지 않는다).\n10년 정식 돌파 신호를 신호일에 알 수 있는 특징별로 5등분해, 지금 매도 규칙 성적(R) · 3일 안 손절 비율 · 3R 도달 비율이 어떻게 다른지 본다.\n특징: 그날 상승폭 · 시가 갭 · 종가 위치(하루 범위 안) · 윗꼬리 · 몸통÷ATR · 거래량 배수 · 거래대금 · 20일선/60일선과의 거리 · 직전 20일/60일 상승 · 60일 고가 대비 · 52주 고가 대비 ·\nATR(20일 평균 변동폭) · RS · 시총 · 업종 순위 · 전날 ADR · 코스피 20일선 대비. 앞·뒤 절반에서 방향이 같은지 함께 본다.",
+ "period": [
+  "20161212",
+  "20261127"
+ ],
+ "split": "20230728",
+ "base": {
+  "n": 2054,
+  "avg_r": 0.23,
+  "early_stop_pct": 27.1,
+  "took_pct": 31.0,
+  "big_win_pct": 11.8
+ },
+ "ranking_by_r_spread": [
+  {
+   "feature": "52주 고가 대비 종가(%)",
+   "top_minus_bottom_r": 0.68,
+   "first_half_diff": 1.03,
+   "second_half_diff": 0.31,
+   "same_direction": true,
+   "early_stop_top_minus_bottom": 7.5,
+   "best_quintile": 5,
+   "worst_quintile": 1,
+   "median_early_stopped": 2.47,
+   "median_big_winner": 2.64,
+   "median_all": 2.0
+  },
+  {
+   "feature": "거래대금(억)",
+   "top_minus_bottom_r": 0.44,
+   "first_half_diff": 0.82,
+   "second_half_diff": 0.07,
+   "same_direction": true,
+   "early_stop_top_minus_bottom": 8.4,
+   "best_quintile": 5,
+   "worst_quintile": 1,
+   "median_early_stopped": 1365.55,
+   "median_big_winner": 1156.64,
+   "median_all": 1137.37
+  },
+  {
+   "feature": "종가 위치(0=저가, 1=고가)",
+   "top_minus_bottom_r": 0.37,
+   "first_half_diff": 0.16,
+   "second_half_diff": 0.69,
+   "same_direction": true,
+   "early_stop_top_minus_bottom": 0.2,
+   "best_quintile": 5,
+   "worst_quintile": 4,
+   "median_early_stopped": 0.86,
+   "median_big_winner": 0.87,
+   "median_all": 0.86
+  },
+  {
+   "feature": "윗꼬리(하루 범위 대비)",
+   "top_minus_bottom_r": -0.37,
+   "first_half_diff": -0.15,
+   "second_half_diff": -0.69,
+   "same_direction": true,
+   "early_stop_top_minus_bottom": 0.0,
+   "best_quintile": 1,
+   "worst_quintile": 2,
+   "median_early_stopped": 0.14,
+   "median_big_winner": 0.13,
+   "median_all": 0.14
+  },
+  {
+   "feature": "20일선과의 거리(%)",
+   "top_minus_bottom_r": 0.3,
+   "first_half_diff": 0.5,
+   "second_half_diff": 0.02,
+   "same_direction": true,
+   "early_stop_top_minus_bottom": 29.4,
+   "best_quintile": 5,
+   "worst_quintile": 1,
+   "median_early_stopped": 23.33,
+   "median_big_winner": 17.92,
+   "median_all": 18.53
+  },
+  {
+   "feature": "60일 고가 대비 종가(%)",
+   "top_minus_bottom_r": 0.28,
+   "first_half_diff": 0.48,
+   "second_half_diff": 0.1,
+   "same_direction": true,
+   "early_stop_top_minus_bottom": 10.0,
+   "best_quintile": 5,
+   "worst_quintile": 2,
+   "median_early_stopped": 3.77,
+   "median_big_winner": 3.63,
+   "median_all": 3.09
+  },
+  {
+   "feature": "업종 순위",
+   "top_minus_bottom_r": -0.25,
+   "first_half_diff": -0.31,
+   "second_half_diff": -0.21,
+   "same_direction": true,
+   "early_stop_top_minus_bottom": -3.0,
+   "best_quintile": 1,
+   "worst_quintile": 3,
+   "median_early_stopped": 12,
+   "median_big_winner": 11,
+   "median_all": 12
+  },
+  {
+   "feature": "몸통 ÷ ATR",
+   "top_minus_bottom_r": 0.19,
+   "first_half_diff": 0.35,
+   "second_half_diff": 0.02,
+   "same_direction": true,
+   "early_stop_top_minus_bottom": 5.8,
+   "best_quintile": 5,
+   "worst_quintile": 2,
+   "median_early_stopped": 1.66,
+   "median_big_winner": 1.56,
+   "median_all": 1.56
+  },
+  {
+   "feature": "그날 상승폭(%)",
+   "top_minus_bottom_r": 0.18,
+   "first_half_diff": 0.33,
+   "second_half_diff": -0.03,
+   "same_direction": false,
+   "early_stop_top_minus_bottom": 25.7,
+   "best_quintile": 5,
+   "worst_quintile": 2,
+   "median_early_stopped": 14.59,
+   "median_big_winner": 10.74,
+   "median_all": 11.06
+  },
+  {
+   "feature": "ATR(주가 대비 %)",
+   "top_minus_bottom_r": -0.18,
+   "first_half_diff": -0.3,
+   "second_half_diff": -0.39,
+   "same_direction": true,
+   "early_stop_top_minus_bottom": 36.7,
+   "best_quintile": 4,
+   "worst_quintile": 5,
+   "median_early_stopped": 6.03,
+   "median_big_winner": 5.03,
+   "median_all": 5.16
+  },
+  {
+   "feature": "시총(억)",
+   "top_minus_bottom_r": 0.17,
+   "first_half_diff": 0.14,
+   "second_half_diff": 0.05,
+   "same_direction": true,
+   "early_stop_top_minus_bottom": -16.6,
+   "best_quintile": 5,
+   "worst_quintile": 2,
+   "median_early_stopped": 10922.0,
+   "median_big_winner": 18864,
+   "median_all": 15790.5
+  },
+  {
+   "feature": "60일선과의 거리(%)",
+   "top_minus_bottom_r": 0.14,
+   "first_half_diff": 0.3,
+   "second_half_diff": -0.05,
+   "same_direction": false,
+   "early_stop_top_minus_bottom": 29.9,
+   "best_quintile": 4,
+   "worst_quintile": 1,
+   "median_early_stopped": 38.88,
+   "median_big_winner": 30.08,
+   "median_all": 29.27
+  },
+  {
+   "feature": "직전 20일 상승(%, 전날까지)",
+   "top_minus_bottom_r": 0.12,
+   "first_half_diff": 0.26,
+   "second_half_diff": -0.03,
+   "same_direction": false,
+   "early_stop_top_minus_bottom": 14.5,
+   "best_quintile": 5,
+   "worst_quintile": 3,
+   "median_early_stopped": 16.64,
+   "median_big_winner": 14.64,
+   "median_all": 13.81
+  },
+  {
+   "feature": "코스피의 20일선 대비(%)",
+   "top_minus_bottom_r": 0.12,
+   "first_half_diff": 0.13,
+   "second_half_diff": 0.05,
+   "same_direction": true,
+   "early_stop_top_minus_bottom": 8.9,
+   "best_quintile": 4,
+   "worst_quintile": 2,
+   "median_early_stopped": 2.16,
+   "median_big_winner": 2.49,
+   "median_all": 1.91
+  },
+  {
+   "feature": "전날 ADR",
+   "top_minus_bottom_r": 0.11,
+   "first_half_diff": -0.08,
+   "second_half_diff": 0.27,
+   "same_direction": false,
+   "early_stop_top_minus_bottom": -2.7,
+   "best_quintile": 2,
+   "worst_quintile": 1,
+   "median_early_stopped": 92.19,
+   "median_big_winner": 89.39,
+   "median_all": 91.64
+  },
+  {
+   "feature": "RS",
+   "top_minus_bottom_r": 0.08,
+   "first_half_diff": 0.45,
+   "second_half_diff": -0.32,
+   "same_direction": false,
+   "early_stop_top_minus_bottom": 15.3,
+   "best_quintile": 4,
+   "worst_quintile": 3,
+   "median_early_stopped": 91.0,
+   "median_big_winner": 90,
+   "median_all": 90.0
+  },
+  {
+   "feature": "시가 갭(%)",
+   "top_minus_bottom_r": 0.05,
+   "first_half_diff": 0.28,
+   "second_half_diff": -0.16,
+   "same_direction": false,
+   "early_stop_top_minus_bottom": 14.5,
+   "best_quintile": 5,
+   "worst_quintile": 3,
+   "median_early_stopped": 1.91,
+   "median_big_winner": 1.48,
+   "median_all": 1.46
+  },
+  {
+   "feature": "거래량 배수(50일 평균 대비)",
+   "top_minus_bottom_r": -0.05,
+   "first_half_diff": -0.03,
+   "second_half_diff": -0.02,
+   "same_direction": true,
+   "early_stop_top_minus_bottom": 16.1,
+   "best_quintile": 1,
+   "worst_quintile": 3,
+   "median_early_stopped": 4.12,
+   "median_big_winner": 3.23,
+   "median_all": 3.38
+  },
+  {
+   "feature": "직전 60일 상승(%, 전날까지)",
+   "top_minus_bottom_r": 0.0,
+   "first_half_diff": 0.28,
+   "second_half_diff": -0.3,
+   "same_direction": false,
+   "early_stop_top_minus_bottom": 16.5,
+   "best_quintile": 2,
+   "worst_quintile": 1,
+   "median_early_stopped": 38.54,
+   "median_big_winner": 26.88,
+   "median_all": 29.09
+  }
+ ],
+ "features": {
+  "52주 고가 대비 종가(%)": [
+   {
+    "range": [
+     -56.63,
+     -6.87
+    ],
+    "n": 410,
+    "avg_r": -0.11,
+    "early_stop_pct": 23.9,
+    "took_pct": 22.9,
+    "first_half": -0.29,
+    "second_half": 0.1
+   },
+   {
+    "range": [
+     -6.86,
+     0.85
+    ],
+    "n": 411,
+    "avg_r": 0.24,
+    "early_stop_pct": 24.3,
+    "took_pct": 29.4,
+    "first_half": 0.12,
+    "second_half": 0.37
+   },
+   {
+    "range": [
+     0.86,
+     3.2
+    ],
+    "n": 411,
+    "avg_r": 0.18,
+    "early_stop_pct": 26.5,
+    "took_pct": 29.9,
+    "first_half": -0.06,
+    "second_half": 0.41
+   },
+   {
+    "range": [
+     3.21,
+     7.14
+    ],
+    "n": 411,
+    "avg_r": 0.29,
+    "early_stop_pct": 29.2,
+    "took_pct": 30.4,
+    "first_half": 0.29,
+    "second_half": 0.3
+   },
+   {
+    "range": [
+     7.19,
+     29.24
+    ],
+    "n": 411,
+    "avg_r": 0.57,
+    "early_stop_pct": 31.4,
+    "took_pct": 42.3,
+    "first_half": 0.74,
+    "second_half": 0.41
+   }
+  ],
+  "거래대금(억)": [
+   {
+    "range": [
+     123.79,
+     499.92
+    ],
+    "n": 410,
+    "avg_r": 0.01,
+    "early_stop_pct": 23.2,
+    "took_pct": 26.1,
+    "first_half": -0.11,
+    "second_half": 0.16
+   },
+   {
+    "range": [
+     500.69,
+     881.0
+    ],
+    "n": 411,
+    "avg_r": 0.31,
+    "early_stop_pct": 25.8,
+    "took_pct": 31.1,
+    "first_half": 0.11,
+    "second_half": 0.52
+   },
+   {
+    "range": [
+     881.02,
+     1546.42
+    ],
+    "n": 411,
+    "avg_r": 0.22,
+    "early_stop_pct": 25.3,
+    "took_pct": 31.4,
+    "first_half": 0.08,
+    "second_half": 0.36
+   },
+   {
+    "range": [
+     1549.15,
+     3150.71
+    ],
+    "n": 411,
+    "avg_r": 0.17,
+    "early_stop_pct": 29.4,
+    "took_pct": 29.4,
+    "first_half": -0.0,
+    "second_half": 0.32
+   },
+   {
+    "range": [
+     3151.44,
+     543620.24
+    ],
+    "n": 411,
+    "avg_r": 0.45,
+    "early_stop_pct": 31.6,
+    "took_pct": 37.0,
+    "first_half": 0.71,
+    "second_half": 0.23
+   }
+  ],
+  "종가 위치(0=저가, 1=고가)": [
+   {
+    "range": [
+     0.0,
+     0.69
+    ],
+    "n": 410,
+    "avg_r": 0.16,
+    "early_stop_pct": 27.1,
+    "took_pct": 28.0,
+    "first_half": 0.09,
+    "second_half": 0.22
+   },
+   {
+    "range": [
+     0.69,
+     0.81
+    ],
+    "n": 411,
+    "avg_r": 0.18,
+    "early_stop_pct": 25.8,
+    "took_pct": 29.4,
+    "first_half": 0.15,
+    "second_half": 0.22
+   },
+   {
+    "range": [
+     0.81,
+     0.9
+    ],
+    "n": 411,
+    "avg_r": 0.21,
+    "early_stop_pct": 26.5,
+    "took_pct": 28.5,
+    "first_half": 0.18,
+    "second_half": 0.23
+   },
+   {
+    "range": [
+     0.9,
+     0.97
+    ],
+    "n": 411,
+    "avg_r": 0.09,
+    "early_stop_pct": 28.7,
+    "took_pct": 27.3,
+    "first_half": 0.04,
+    "second_half": 0.13
+   },
+   {
+    "range": [
+     0.97,
+     1.0
+    ],
+    "n": 411,
+    "avg_r": 0.53,
+    "early_stop_pct": 27.3,
+    "took_pct": 41.8,
+    "first_half": 0.25,
+    "second_half": 0.91
+   }
+  ],
+  "윗꼬리(하루 범위 대비)": [
+   {
+    "range": [
+     -0.0,
+     0.03
+    ],
+    "n": 410,
+    "avg_r": 0.53,
+    "early_stop_pct": 27.3,
+    "took_pct": 41.7,
+    "first_half": 0.24,
+    "second_half": 0.91
+   },
+   {
+    "range": [
+     0.03,
+     0.1
+    ],
+    "n": 411,
+    "avg_r": 0.1,
+    "early_stop_pct": 28.7,
+    "took_pct": 27.5,
+    "first_half": 0.05,
+    "second_half": 0.13
+   },
+   {
+    "range": [
+     0.1,
+     0.19
+    ],
+    "n": 411,
+    "avg_r": 0.21,
+    "early_stop_pct": 26.5,
+    "took_pct": 28.5,
+    "first_half": 0.19,
+    "second_half": 0.22
+   },
+   {
+    "range": [
+     0.19,
+     0.31
+    ],
+    "n": 411,
+    "avg_r": 0.18,
+    "early_stop_pct": 25.5,
+    "took_pct": 29.4,
+    "first_half": 0.14,
+    "second_half": 0.23
+   },
+   {
+    "range": [
+     0.31,
+     1.0
+    ],
+    "n": 411,
+    "avg_r": 0.16,
+    "early_stop_pct": 27.3,
+    "took_pct": 28.0,
+    "first_half": 0.09,
+    "second_half": 0.22
+   }
+  ],
+  "20일선과의 거리(%)": [
+   {
+    "range": [
+     2.37,
+     10.87
+    ],
+    "n": 410,
+    "avg_r": 0.09,
+    "early_stop_pct": 12.4,
+    "took_pct": 26.6,
+    "first_half": -0.03,
+    "second_half": 0.3
+   },
+   {
+    "range": [
+     10.88,
+     15.54
+    ],
+    "n": 411,
+    "avg_r": 0.19,
+    "early_stop_pct": 17.8,
+    "took_pct": 28.2,
+    "first_half": -0.01,
+    "second_half": 0.39
+   },
+   {
+    "range": [
+     15.55,
+     21.64
+    ],
+    "n": 411,
+    "avg_r": 0.21,
+    "early_stop_pct": 28.0,
+    "took_pct": 30.2,
+    "first_half": 0.12,
+    "second_half": 0.28
+   },
+   {
+    "range": [
+     21.66,
+     30.33
+    ],
+    "n": 411,
+    "avg_r": 0.29,
+    "early_stop_pct": 35.3,
+    "took_pct": 32.1,
+    "first_half": 0.29,
+    "second_half": 0.3
+   },
+   {
+    "range": [
+     30.35,
+     95.34
+    ],
+    "n": 411,
+    "avg_r": 0.39,
+    "early_stop_pct": 41.8,
+    "took_pct": 38.0,
+    "first_half": 0.47,
+    "second_half": 0.32
+   }
+  ],
+  "60일 고가 대비 종가(%)": [
+   {
+    "range": [
+     -37.54,
+     0.46
+    ],
+    "n": 410,
+    "avg_r": 0.24,
+    "early_stop_pct": 22.4,
+    "took_pct": 29.3,
+    "first_half": 0.16,
+    "second_half": 0.31
+   },
+   {
+    "range": [
+     0.46,
+     2.12
+    ],
+    "n": 411,
+    "avg_r": 0.01,
+    "early_stop_pct": 24.3,
+    "took_pct": 26.5,
+    "first_half": -0.27,
+    "second_half": 0.37
+   },
+   {
+    "range": [
+     2.12,
+     4.34
+    ],
+    "n": 411,
+    "avg_r": 0.1,
+    "early_stop_pct": 25.5,
+    "took_pct": 27.7,
+    "first_half": 0.02,
+    "second_half": 0.18
+   },
+   {
+    "range": [
+     4.36,
+     8.46
+    ],
+    "n": 411,
+    "avg_r": 0.3,
+    "early_stop_pct": 30.7,
+    "took_pct": 30.4,
+    "first_half": 0.25,
+    "second_half": 0.33
+   },
+   {
+    "range": [
+     8.46,
+     29.67
+    ],
+    "n": 411,
+    "avg_r": 0.52,
+    "early_stop_pct": 32.4,
+    "took_pct": 41.1,
+    "first_half": 0.64,
+    "second_half": 0.41
+   }
+  ],
+  "업종 순위": [
+   {
+    "range": [
+     1,
+     4
+    ],
+    "n": 409,
+    "avg_r": 0.45,
+    "early_stop_pct": 25.9,
+    "took_pct": 34.0,
+    "first_half": 0.41,
+    "second_half": 0.51
+   },
+   {
+    "range": [
+     4,
+     9
+    ],
+    "n": 410,
+    "avg_r": 0.27,
+    "early_stop_pct": 29.8,
+    "took_pct": 32.0,
+    "first_half": -0.04,
+    "second_half": 0.55
+   },
+   {
+    "range": [
+     9,
+     16
+    ],
+    "n": 410,
+    "avg_r": 0.04,
+    "early_stop_pct": 26.8,
+    "took_pct": 28.5,
+    "first_half": 0.05,
+    "second_half": 0.03
+   },
+   {
+    "range": [
+     16,
+     29
+    ],
+    "n": 410,
+    "avg_r": 0.21,
+    "early_stop_pct": 29.5,
+    "took_pct": 30.0,
+    "first_half": 0.23,
+    "second_half": 0.2
+   },
+   {
+    "range": [
+     29,
+     54
+    ],
+    "n": 410,
+    "avg_r": 0.2,
+    "early_stop_pct": 22.9,
+    "took_pct": 30.7,
+    "first_half": 0.1,
+    "second_half": 0.3
+   }
+  ],
+  "몸통 ÷ ATR": [
+   {
+    "range": [
+     -1.49,
+     0.95
+    ],
+    "n": 410,
+    "avg_r": 0.3,
+    "early_stop_pct": 25.6,
+    "took_pct": 30.5,
+    "first_half": 0.22,
+    "second_half": 0.37
+   },
+   {
+    "range": [
+     0.95,
+     1.38
+    ],
+    "n": 411,
+    "avg_r": -0.15,
+    "early_stop_pct": 23.4,
+    "took_pct": 22.9,
+    "first_half": -0.35,
+    "second_half": 0.07
+   },
+   {
+    "range": [
+     1.38,
+     1.77
+    ],
+    "n": 411,
+    "avg_r": 0.3,
+    "early_stop_pct": 27.7,
+    "took_pct": 32.1,
+    "first_half": 0.26,
+    "second_half": 0.34
+   },
+   {
+    "range": [
+     1.77,
+     2.43
+    ],
+    "n": 411,
+    "avg_r": 0.23,
+    "early_stop_pct": 27.3,
+    "took_pct": 32.1,
+    "first_half": 0.03,
+    "second_half": 0.42
+   },
+   {
+    "range": [
+     2.43,
+     6.92
+    ],
+    "n": 411,
+    "avg_r": 0.49,
+    "early_stop_pct": 31.4,
+    "took_pct": 37.5,
+    "first_half": 0.57,
+    "second_half": 0.39
+   }
+  ],
+  "그날 상승폭(%)": [
+   {
+    "range": [
+     1.06,
+     6.15
+    ],
+    "n": 410,
+    "avg_r": 0.26,
+    "early_stop_pct": 14.4,
+    "took_pct": 29.0,
+    "first_half": 0.09,
+    "second_half": 0.49
+   },
+   {
+    "range": [
+     6.17,
+     8.99
+    ],
+    "n": 411,
+    "avg_r": 0.09,
+    "early_stop_pct": 18.5,
+    "took_pct": 28.2,
+    "first_half": -0.04,
+    "second_half": 0.24
+   },
+   {
+    "range": [
+     9.0,
+     13.29
+    ],
+    "n": 411,
+    "avg_r": 0.25,
+    "early_stop_pct": 24.3,
+    "took_pct": 29.0,
+    "first_half": 0.04,
+    "second_half": 0.44
+   },
+   {
+    "range": [
+     13.31,
+     20.71
+    ],
+    "n": 411,
+    "avg_r": 0.13,
+    "early_stop_pct": 38.0,
+    "took_pct": 28.7,
+    "first_half": 0.27,
+    "second_half": 0.02
+   },
+   {
+    "range": [
+     20.77,
+     30.01
+    ],
+    "n": 411,
+    "avg_r": 0.44,
+    "early_stop_pct": 40.1,
+    "took_pct": 40.1,
+    "first_half": 0.42,
+    "second_half": 0.46
+   }
+  ],
+  "ATR(주가 대비 %)": [
+   {
+    "range": [
+     1.23,
+     3.9
+    ],
+    "n": 410,
+    "avg_r": 0.28,
+    "early_stop_pct": 9.3,
+    "took_pct": 32.4,
+    "first_half": 0.05,
+    "second_half": 0.66
+   },
+   {
+    "range": [
+     3.9,
+     4.7
+    ],
+    "n": 411,
+    "avg_r": 0.16,
+    "early_stop_pct": 20.9,
+    "took_pct": 26.0,
+    "first_half": 0.14,
+    "second_half": 0.18
+   },
+   {
+    "range": [
+     4.7,
+     5.61
+    ],
+    "n": 411,
+    "avg_r": 0.28,
+    "early_stop_pct": 28.2,
+    "took_pct": 32.1,
+    "first_half": 0.37,
+    "second_half": 0.18
+   },
+   {
+    "range": [
+     5.61,
+     7.03
+    ],
+    "n": 411,
+    "avg_r": 0.34,
+    "early_stop_pct": 30.9,
+    "took_pct": 34.8,
+    "first_half": 0.3,
+    "second_half": 0.37
+   },
+   {
+    "range": [
+     7.03,
+     13.37
+    ],
+    "n": 411,
+    "avg_r": 0.1,
+    "early_stop_pct": 46.0,
+    "took_pct": 29.7,
+    "first_half": -0.25,
+    "second_half": 0.27
+   }
+  ],
+  "시총(억)": [
+   {
+    "range": [
+     2007,
+     5057
+    ],
+    "n": 410,
+    "avg_r": 0.16,
+    "early_stop_pct": 33.4,
+    "took_pct": 32.4,
+    "first_half": 0.03,
+    "second_half": 0.37
+   },
+   {
+    "range": [
+     5059,
+     10137
+    ],
+    "n": 411,
+    "avg_r": 0.15,
+    "early_stop_pct": 32.6,
+    "took_pct": 28.0,
+    "first_half": -0.11,
+    "second_half": 0.46
+   },
+   {
+    "range": [
+     10153,
+     23030
+    ],
+    "n": 411,
+    "avg_r": 0.21,
+    "early_stop_pct": 28.7,
+    "took_pct": 30.2,
+    "first_half": 0.3,
+    "second_half": 0.12
+   },
+   {
+    "range": [
+     23086,
+     63580
+    ],
+    "n": 411,
+    "avg_r": 0.32,
+    "early_stop_pct": 23.8,
+    "took_pct": 31.4,
+    "first_half": 0.44,
+    "second_half": 0.23
+   },
+   {
+    "range": [
+     63715,
+     6774199
+    ],
+    "n": 411,
+    "avg_r": 0.33,
+    "early_stop_pct": 16.8,
+    "took_pct": 33.1,
+    "first_half": 0.17,
+    "second_half": 0.42
+   }
+  ],
+  "60일선과의 거리(%)": [
+   {
+    "range": [
+     -5.53,
+     16.4
+    ],
+    "n": 410,
+    "avg_r": 0.08,
+    "early_stop_pct": 12.4,
+    "took_pct": 27.6,
+    "first_half": -0.04,
+    "second_half": 0.24
+   },
+   {
+    "range": [
+     16.41,
+     24.65
+    ],
+    "n": 411,
+    "avg_r": 0.26,
+    "early_stop_pct": 21.2,
+    "took_pct": 30.2,
+    "first_half": 0.02,
+    "second_half": 0.51
+   },
+   {
+    "range": [
+     24.67,
+     34.88
+    ],
+    "n": 411,
+    "avg_r": 0.13,
+    "early_stop_pct": 27.0,
+    "took_pct": 28.5,
+    "first_half": -0.01,
+    "second_half": 0.27
+   },
+   {
+    "range": [
+     34.96,
+     51.01
+    ],
+    "n": 411,
+    "avg_r": 0.47,
+    "early_stop_pct": 32.4,
+    "took_pct": 33.8,
+    "first_half": 0.6,
+    "second_half": 0.37
+   },
+   {
+    "range": [
+     51.08,
+     297.74
+    ],
+    "n": 411,
+    "avg_r": 0.22,
+    "early_stop_pct": 42.3,
+    "took_pct": 35.0,
+    "first_half": 0.26,
+    "second_half": 0.19
+   }
+  ],
+  "직전 20일 상승(%, 전날까지)": [
+   {
+    "range": [
+     -21.96,
+     3.96
+    ],
+    "n": 410,
+    "avg_r": 0.22,
+    "early_stop_pct": 22.2,
+    "took_pct": 30.7,
+    "first_half": -0.03,
+    "second_half": 0.46
+   },
+   {
+    "range": [
+     3.97,
+     10.19
+    ],
+    "n": 411,
+    "avg_r": 0.26,
+    "early_stop_pct": 23.8,
+    "took_pct": 29.2,
+    "first_half": 0.15,
+    "second_half": 0.36
+   },
+   {
+    "range": [
+     10.21,
+     17.4
+    ],
+    "n": 411,
+    "avg_r": 0.11,
+    "early_stop_pct": 23.6,
+    "took_pct": 29.4,
+    "first_half": 0.15,
+    "second_half": 0.07
+   },
+   {
+    "range": [
+     17.41,
+     29.97
+    ],
+    "n": 411,
+    "avg_r": 0.24,
+    "early_stop_pct": 29.0,
+    "took_pct": 31.4,
+    "first_half": 0.24,
+    "second_half": 0.24
+   },
+   {
+    "range": [
+     30.09,
+     556.37
+    ],
+    "n": 411,
+    "avg_r": 0.34,
+    "early_stop_pct": 36.7,
+    "took_pct": 34.3,
+    "first_half": 0.23,
+    "second_half": 0.43
+   }
+  ],
+  "코스피의 20일선 대비(%)": [
+   {
+    "range": [
+     -14.55,
+     -0.36
+    ],
+    "n": 410,
+    "avg_r": 0.07,
+    "early_stop_pct": 27.1,
+    "took_pct": 27.1,
+    "first_half": 0.0,
+    "second_half": 0.15
+   },
+   {
+    "range": [
+     -0.36,
+     1.14
+    ],
+    "n": 411,
+    "avg_r": 0.01,
+    "early_stop_pct": 23.1,
+    "took_pct": 25.3,
+    "first_half": 0.02,
+    "second_half": -0.02
+   },
+   {
+    "range": [
+     1.14,
+     2.75
+    ],
+    "n": 411,
+    "avg_r": 0.4,
+    "early_stop_pct": 24.8,
+    "took_pct": 35.3,
+    "first_half": 0.33,
+    "second_half": 0.52
+   },
+   {
+    "range": [
+     2.75,
+     6.32
+    ],
+    "n": 411,
+    "avg_r": 0.5,
+    "early_stop_pct": 24.3,
+    "took_pct": 34.5,
+    "first_half": 0.25,
+    "second_half": 0.74
+   },
+   {
+    "range": [
+     6.32,
+     18.7
+    ],
+    "n": 411,
+    "avg_r": 0.19,
+    "early_stop_pct": 36.0,
+    "took_pct": 32.8,
+    "first_half": 0.13,
+    "second_half": 0.2
+   }
+  ],
+  "전날 ADR": [
+   {
+    "range": [
+     44.69,
+     77.65
+    ],
+    "n": 410,
+    "avg_r": -0.1,
+    "early_stop_pct": 31.2,
+    "took_pct": 23.9,
+    "first_half": 0.04,
+    "second_half": -0.17
+   },
+   {
+    "range": [
+     77.65,
+     87.54
+    ],
+    "n": 411,
+    "avg_r": 0.65,
+    "early_stop_pct": 23.4,
+    "took_pct": 37.0,
+    "first_half": 0.54,
+    "second_half": 0.74
+   },
+   {
+    "range": [
+     87.65,
+     95.49
+    ],
+    "n": 411,
+    "avg_r": 0.38,
+    "early_stop_pct": 23.6,
+    "took_pct": 35.0,
+    "first_half": 0.25,
+    "second_half": 0.52
+   },
+   {
+    "range": [
+     95.49,
+     104.07
+    ],
+    "n": 411,
+    "avg_r": 0.23,
+    "early_stop_pct": 28.7,
+    "took_pct": 31.6,
+    "first_half": 0.02,
+    "second_half": 0.51
+   },
+   {
+    "range": [
+     104.18,
+     217.76
+    ],
+    "n": 411,
+    "avg_r": 0.01,
+    "early_stop_pct": 28.5,
+    "took_pct": 27.5,
+    "first_half": -0.04,
+    "second_half": 0.1
+   }
+  ],
+  "RS": [
+   {
+    "range": [
+     70,
+     80
+    ],
+    "n": 410,
+    "avg_r": 0.2,
+    "early_stop_pct": 19.5,
+    "took_pct": 29.3,
+    "first_half": -0.12,
+    "second_half": 0.56
+   },
+   {
+    "range": [
+     80,
+     87
+    ],
+    "n": 411,
+    "avg_r": 0.27,
+    "early_stop_pct": 25.1,
+    "took_pct": 31.4,
+    "first_half": 0.16,
+    "second_half": 0.36
+   },
+   {
+    "range": [
+     87,
+     92
+    ],
+    "n": 411,
+    "avg_r": 0.11,
+    "early_stop_pct": 27.5,
+    "took_pct": 28.0,
+    "first_half": 0.01,
+    "second_half": 0.2
+   },
+   {
+    "range": [
+     92,
+     96
+    ],
+    "n": 411,
+    "avg_r": 0.31,
+    "early_stop_pct": 28.5,
+    "took_pct": 32.8,
+    "first_half": 0.36,
+    "second_half": 0.25
+   },
+   {
+    "range": [
+     96,
+     99
+    ],
+    "n": 411,
+    "avg_r": 0.28,
+    "early_stop_pct": 34.8,
+    "took_pct": 33.6,
+    "first_half": 0.33,
+    "second_half": 0.24
+   }
+  ],
+  "시가 갭(%)": [
+   {
+    "range": [
+     -6.34,
+     0.19
+    ],
+    "n": 410,
+    "avg_r": 0.28,
+    "early_stop_pct": 26.6,
+    "took_pct": 30.2,
+    "first_half": 0.05,
+    "second_half": 0.49
+   },
+   {
+    "range": [
+     0.19,
+     0.99
+    ],
+    "n": 411,
+    "avg_r": 0.16,
+    "early_stop_pct": 20.7,
+    "took_pct": 28.0,
+    "first_half": 0.16,
+    "second_half": 0.17
+   },
+   {
+    "range": [
+     0.99,
+     1.96
+    ],
+    "n": 411,
+    "avg_r": 0.1,
+    "early_stop_pct": 21.7,
+    "took_pct": 31.1,
+    "first_half": -0.05,
+    "second_half": 0.29
+   },
+   {
+    "range": [
+     1.97,
+     3.79
+    ],
+    "n": 411,
+    "avg_r": 0.3,
+    "early_stop_pct": 25.3,
+    "took_pct": 32.1,
+    "first_half": 0.32,
+    "second_half": 0.28
+   },
+   {
+    "range": [
+     3.81,
+     30.0
+    ],
+    "n": 411,
+    "avg_r": 0.33,
+    "early_stop_pct": 41.1,
+    "took_pct": 33.6,
+    "first_half": 0.33,
+    "second_half": 0.33
+   }
+  ],
+  "거래량 배수(50일 평균 대비)": [
+   {
+    "range": [
+     1.5,
+     2.06
+    ],
+    "n": 410,
+    "avg_r": 0.34,
+    "early_stop_pct": 18.0,
+    "took_pct": 33.9,
+    "first_half": 0.21,
+    "second_half": 0.45
+   },
+   {
+    "range": [
+     2.06,
+     2.82
+    ],
+    "n": 411,
+    "avg_r": 0.17,
+    "early_stop_pct": 26.0,
+    "took_pct": 28.5,
+    "first_half": 0.09,
+    "second_half": 0.25
+   },
+   {
+    "range": [
+     2.83,
+     4.16
+    ],
+    "n": 411,
+    "avg_r": 0.09,
+    "early_stop_pct": 24.1,
+    "took_pct": 27.7,
+    "first_half": -0.13,
+    "second_half": 0.31
+   },
+   {
+    "range": [
+     4.17,
+     6.95
+    ],
+    "n": 411,
+    "avg_r": 0.28,
+    "early_stop_pct": 33.1,
+    "took_pct": 32.1,
+    "first_half": 0.41,
+    "second_half": 0.17
+   },
+   {
+    "range": [
+     6.95,
+     86.07
+    ],
+    "n": 411,
+    "avg_r": 0.29,
+    "early_stop_pct": 34.1,
+    "took_pct": 32.8,
+    "first_half": 0.18,
+    "second_half": 0.43
+   }
+  ],
+  "직전 60일 상승(%, 전날까지)": [
+   {
+    "range": [
+     -41.57,
+     10.61
+    ],
+    "n": 410,
+    "avg_r": 0.1,
+    "early_stop_pct": 22.2,
+    "took_pct": 28.8,
+    "first_half": -0.09,
+    "second_half": 0.34
+   },
+   {
+    "range": [
+     10.63,
+     22.39
+    ],
+    "n": 411,
+    "avg_r": 0.38,
+    "early_stop_pct": 20.2,
+    "took_pct": 33.8,
+    "first_half": 0.29,
+    "second_half": 0.47
+   },
+   {
+    "range": [
+     22.42,
+     38.44
+    ],
+    "n": 411,
+    "avg_r": 0.33,
+    "early_stop_pct": 25.1,
+    "took_pct": 31.4,
+    "first_half": 0.12,
+    "second_half": 0.53
+   },
+   {
+    "range": [
+     38.47,
+     64.71
+    ],
+    "n": 411,
+    "avg_r": 0.26,
+    "early_stop_pct": 29.2,
+    "took_pct": 30.4,
+    "first_half": 0.25,
+    "second_half": 0.26
+   },
+   {
+    "range": [
+     65.02,
+     990.72
+    ],
+    "n": 411,
+    "avg_r": 0.1,
+    "early_stop_pct": 38.7,
+    "took_pct": 30.7,
+    "first_half": 0.19,
+    "second_half": 0.04
+   }
+  ]
+ },
+ "checklist_one_by_one": {
+  "그날 상승폭 15% 미만": {
+   "kept": {
+    "n": 1363,
+    "avg_r": 0.2,
+    "early_stop_pct": 20.7,
+    "first_half": 0.06,
+    "second_half": 0.35
+   },
+   "dropped": {
+    "n": 691,
+    "avg_r": 0.3,
+    "early_stop_pct": 39.7,
+    "first_half": 0.34,
+    "second_half": 0.27
+   }
+  },
+  "20일선과의 거리 25% 미만": {
+   "kept": {
+    "n": 1426,
+    "avg_r": 0.16,
+    "early_stop_pct": 21.7,
+    "first_half": 0.0,
+    "second_half": 0.32
+   },
+   "dropped": {
+    "n": 628,
+    "avg_r": 0.41,
+    "early_stop_pct": 39.2,
+    "first_half": 0.52,
+    "second_half": 0.31
+   }
+  },
+  "직전 20일 상승 30% 미만": {
+   "kept": {
+    "n": 1643,
+    "avg_r": 0.21,
+    "early_stop_pct": 24.7,
+    "first_half": 0.13,
+    "second_half": 0.29
+   },
+   "dropped": {
+    "n": 411,
+    "avg_r": 0.34,
+    "early_stop_pct": 36.7,
+    "first_half": 0.23,
+    "second_half": 0.43
+   }
+  },
+  "ATR 7% 미만": {
+   "kept": {
+    "n": 1638,
+    "avg_r": 0.27,
+    "early_stop_pct": 22.2,
+    "first_half": 0.21,
+    "second_half": 0.33
+   },
+   "dropped": {
+    "n": 416,
+    "avg_r": 0.11,
+    "early_stop_pct": 46.2,
+    "first_half": -0.27,
+    "second_half": 0.29
+   }
+  },
+  "종가 위치 0.7 이상": {
+   "kept": {
+    "n": 1616,
+    "avg_r": 0.26,
+    "early_stop_pct": 27.2,
+    "first_half": 0.16,
+    "second_half": 0.36
+   },
+   "dropped": {
+    "n": 438,
+    "avg_r": 0.14,
+    "early_stop_pct": 26.5,
+    "first_half": 0.08,
+    "second_half": 0.19
+   }
+  },
+  "거래량 배수 5배 미만": {
+   "kept": {
+    "n": 1382,
+    "avg_r": 0.2,
+    "early_stop_pct": 24.3,
+    "first_half": 0.09,
+    "second_half": 0.3
+   },
+   "dropped": {
+    "n": 672,
+    "avg_r": 0.3,
+    "early_stop_pct": 32.7,
+    "first_half": 0.25,
+    "second_half": 0.35
+   }
+  },
+  "업종 1~5위": {
+   "kept": {
+    "n": 585,
+    "avg_r": 0.42,
+    "early_stop_pct": 27.0,
+    "first_half": 0.27,
+    "second_half": 0.56
+   },
+   "dropped": {
+    "n": 1469,
+    "avg_r": 0.16,
+    "early_stop_pct": 27.1,
+    "first_half": 0.1,
+    "second_half": 0.22
+   }
+  },
+  "전날 ADR 80 이상": {
+   "kept": {
+    "n": 1539,
+    "avg_r": 0.31,
+    "early_stop_pct": 26.3,
+    "first_half": 0.17,
+    "second_half": 0.5
+   },
+   "dropped": {
+    "n": 515,
+    "avg_r": -0.01,
+    "early_stop_pct": 29.5,
+    "first_half": 0.06,
+    "second_half": -0.05
+   }
+  },
+  "RS 90 이상": {
+   "kept": {
+    "n": 1031,
+    "avg_r": 0.29,
+    "early_stop_pct": 30.3,
+    "first_half": 0.29,
+    "second_half": 0.29
+   },
+   "dropped": {
+    "n": 1023,
+    "avg_r": 0.18,
+    "early_stop_pct": 23.9,
+    "first_half": -0.01,
+    "second_half": 0.35
+   }
+  }
+ },
+ "limits": [
+  "특징을 19가지 한꺼번에 봤으므로 우연히 크게 나온 차이가 섞여 있음 — 앞·뒤 절반 방향이 같은 것만 볼 것",
+  "5등분 경계와 점검표 기준은 결과를 본 뒤 정한 값(실제보다 좋게 보임)",
+  "일봉 · 신호일 종가 진입 · 업종 분류와 주식 수는 지금 기준 · 비용 0.23% 반영"
+ ],
+ "seconds": 53
+}
