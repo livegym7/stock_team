@@ -2228,11 +2228,11 @@ def _rsi(c, n=14):
     return out
 
 
-def _sim_ev(rows, i, R, bad=None, events=(), add=0.3, max_adds=2, stop_mode="keep", ok_day=None, after_take=False):
+def _sim_ev(rows, i, R, bad=None, events=(), add=0.3, max_adds=2, stop_mode="keep", ok_day=None, after_take=False, at=None):
     """지금 매도 규칙 + ① 지수 조건이 깨진 날(bad[날짜] = True) 종가에 전량 정리 ② 수익 중에 '사건'이 나오면 추가 매수.
     사건: gap = 시가가 전날 고가와 직전 60일 고가를 모두 넘고 전날 종가 대비 +2%↑(시가에 삼) / brk = 종가가 직전 60일 고가를 넘고 거래량이 50일 평균의 1.5배↑(종가에 삼).
     add = 처음 물량 대비 추가 비율. stop_mode: keep / risk1(전체 손실이 −1R 안에 들게 손절가를 올림, 다음 날부터). ok_day[날짜]가 거짓이면 그날은 추가 매수 안 함.
-    bad·events가 비면 backtest.simulate(지금 규칙)와 같다."""
+    at = 봉 번호 모음을 주면 그 날 종가에 추가 매수(계기를 밖에서 정할 때, run_pyr_trig). bad·events·at이 비면 backtest.simulate(지금 규칙)와 같다."""
     E = rows[i]["close"]; unit = E * R["one_r"]
     S = E - unit; tgt = E + R["take_r"] * unit
     c = [r["close"] for r in rows]
@@ -2263,6 +2263,10 @@ def _sim_ev(rows, i, R, bad=None, events=(), add=0.3, max_adds=2, stop_mode="kee
                 Q += add; C += add * c[j]; done += 1; add_days.append(j - i)
                 if stop_mode == "risk1":
                     newS = max(newS, (C - unit) / Q)
+        if at and j in at and done < max_adds:
+            Q += add; C += add * c[j]; done += 1; add_days.append(j - i)
+            if stop_mode == "risk1":
+                newS = max(newS, (C - unit) / Q)
         S = newS
         if bad and bad.get(r["date"]):
             return res(real + (Q * c[j] - C) / unit - fee(Q, c[j]), r["date"], j, "지수 이탈 정리")
@@ -2406,6 +2410,214 @@ def run_alba(years=10):
     out["seconds"] = round(time.time() - t0)
     (DATA / "backtest" / f"long_alba{_sfx(years)}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     return {"selfcheck": out["selfcheck_same_as_simulate"], "seconds": out["seconds"]}
+
+
+def _lot_tied(rows, j, end, end_px, R):
+    """더 산 물량만 따로: j일 종가에 사서 손절은 그 가격의 −8%, 처음 물량이 다 팔리는 날(end, 가격 end_px)에 함께 판다. R 단위 = 이 물량의 손절폭."""
+    P = rows[j]["close"]; u = P * R["one_r"]; st = P - u
+    for k in range(j + 1, len(rows) if end is None else end + 1):
+        r = rows[k]
+        if r["low"] <= st and not (k == end and end_px > st):
+            px = min(r["open"], st)
+            return round((px - P) / u - px * R.get("cost", 0.0) / u, 2), k
+        if k == end:
+            return round((end_px - P) / u - end_px * R.get("cost", 0.0) / u, 2), k
+    px = rows[-1]["close"]
+    return round((px - P) / u - px * R.get("cost", 0.0) / u, 2), None
+
+
+def run_pyr_trig(years=10):
+    """불타기 계기 견주기 (2026-12-10 사용자 요청 — '보유 종목에 더 살 조건이 채워지면 알림'을 만들기 전 시험, 비교 자료 — 매매 규칙을 바꾸지 않는다).
+    책 Ch.04가 든 여덟 계기를 지금 도구로 옮겨, 10년 정식 돌파 신호로 산 거래의 보유 기간에 그 계기가 뜬 날 종가에 '더 산 물량만' 따로 성적을 매긴다.
+    공통 조건: 수익 중(종가 > 처음 매수가) · 계기 사이 5거래일 이상 · 한 거래에 최대 3번. 더 산 물량의 1R = 그 매수가의 8%.
+    ind = 그 물량을 지금 규칙 그대로 따로 굴림(−8% · 3R 절반 · 20일선) / tied = 손절 −8%, 처음 물량이 다 팔릴 때 함께 팖. 비용 왕복 0.23%.
+    대조군 = 수익 중인 아무 보유일에 더 삼. 계좌 = 처음 물량의 30%씩 더 삼(종목당 위험 2% · 동시 위험 6% · 무작위 31번 가운데값)."""
+    import statistics as stt
+    import sector_etf
+    t0 = time.time()
+    R = B.rules()
+    cand = json.loads((CACHE / f"long_cand_port{_sfx(years)}.json").read_text())["cand"]
+    sig = sorted([t for t in cand if t["kind"] == "돌파"], key=lambda t: t["date"])
+    formal = {(t["code"], t["date"]) for t in sig}
+    have = {x["code"] for x in load_universe()["stocks"]}
+    kr = sector_etf.daily("KOSPI", "코스피", 250 * 12)["rows"]
+    kc = [r["close"] for r in kr]
+    k120 = {kr[k]["date"]: kc[k] > sum(kc[k - 119:k + 1]) / 120 for k in range(119, len(kr))}
+    NAMES = ["① 정식 신호 다시 뜸", "① 새 쉬는 구간 돌파(거래량·업종 조건 없음)", "② 52주 신고가(종가)", "② 60일 신고가(종가)", "③ 최대 매물대 돌파", "③ 최대 매물대 돌파 + 거래량 1.5배",
+             "④ 20일선 지지 뒤 양봉", "⑤ 양봉 + 거래량 1.5배", "⑤ 양봉 + 거래량 3배", "⑥ ATR 0.5배씩 오름", "⑦ ATR 1배씩 오름", "⑧ 1R씩 오름(1R·2R·3R)", "대조군: 수익 중 아무 날"]
+    lots = {n: [] for n in NAMES}      # 계기별 더 산 물량
+    alld = {n: 0 for n in NAMES}       # 간격 제한 없이 계기가 뜬 날 수(알림 빈도)
+    ev, hold_days = [], 0
+    for t in sig:
+        rows = fetch(t["code"], years)
+        i = next((k for k, r in enumerate(rows) if r["date"] == t["date"]), None)
+        if i is None or i < 260:
+            continue
+        base = B.simulate(rows, i, R)
+        if t["code"] not in have and not base["exit"]:
+            base["exit"] = rows[-1]["date"]
+        end = next((k for k, r in enumerate(rows) if r["date"] == base["exit"]), None) if base["exit"] else None
+        E = rows[i]["close"]; unit = E * R["one_r"]
+        if end is not None:
+            r = rows[end]
+            end_px = min(r["open"], E if base["took"] else E - unit) if base["how"] in ("손절", "본전 청산") else r["close"]
+        else:
+            end_px = rows[-1]["close"]
+        last = (end if end is not None else len(rows)) - 1          # 계기를 볼 마지막 날(파는 날은 뺌)
+        c = [r["close"] for r in rows]; h = [r["high"] for r in rows]; lo = [r["low"] for r in rows]; v = [r["volume"] for r in rows]; o = [r["open"] for r in rows]
+        atr = sum(max(h[k] - lo[k], abs(h[k] - c[k - 1]), abs(lo[k] - c[k - 1])) for k in range(i - 19, i + 1)) / 20
+        step = {"⑥ ATR 0.5배씩 오름": 0.5 * atr, "⑦ ATR 1배씩 오름": atr, "⑧ 1R씩 오름(1R·2R·3R)": unit}
+        nxt = {n: 1 for n in step}
+        took_i = next((k for k, r in enumerate(rows) if r["date"] == base["be"]), None) if base["be"] else None
+        mine = {n: [] for n in NAMES}
+        for j in range(i + 1, last + 1):
+            hold_days += 1
+            if c[j] <= E:
+                for n in step:      # 가격 계단은 닿은 날 종가가 본전 아래여도 '닿았다'로 치고 넘어감
+                    while h[j] >= E + nxt[n] * step[n]:
+                        nxt[n] += 1
+                continue
+            v50 = sum(v[j - 50:j]) / 50 or 1
+            up = c[j] > o[j] and c[j] > c[j - 1]
+            hit = {"대조군: 수익 중 아무 날": True}
+            hit["① 정식 신호 다시 뜸"] = (t["code"], rows[j]["date"]) in formal
+            if up and c[j] > max(h[j - 5:j]):
+                b_ = S.analyze(rows[max(0, j - 400):j])
+                bs = b_.get("base")
+                hit["① 새 쉬는 구간 돌파(거래량·업종 조건 없음)"] = bool(bs and b_.get("setups") and bs["base_start"] > t["date"] and c[j - 1] <= bs["pivot"] < c[j])
+            hit["② 52주 신고가(종가)"] = c[j] > max(h[j - 250:j])
+            hit["② 60일 신고가(종가)"] = c[j] > max(h[j - 60:j])
+            z = S.max_zone(rows[:j])
+            zc = bool(z and c[j - 1] <= z["top"] < c[j])
+            hit["③ 최대 매물대 돌파"] = zc
+            hit["③ 최대 매물대 돌파 + 거래량 1.5배"] = zc and v[j] >= 1.5 * v50
+            ma20 = sum(c[j - 19:j + 1]) / 20
+            hit["④ 20일선 지지 뒤 양봉"] = up and min(lo[j - 2:j + 1]) <= ma20 * 1.02 and c[j] > ma20 and c[j] > h[j - 1]
+            hit["⑤ 양봉 + 거래량 1.5배"] = up and v[j] >= 1.5 * v50
+            hit["⑤ 양봉 + 거래량 3배"] = up and v[j] >= 3 * v50
+            for n in step:
+                hit[n] = h[j] >= E + nxt[n] * step[n]
+                while h[j] >= E + nxt[n] * step[n]:
+                    nxt[n] += 1
+            for n in NAMES:
+                if not hit.get(n):
+                    continue
+                alld[n] += 1
+                if len(mine[n]) >= 3 or (mine[n] and j - mine[n][-1] < 5):
+                    continue
+                mine[n].append(j)
+                ind = B.simulate(rows, j, R)
+                tr, _ = _lot_tied(rows, j, end, end_px, R)
+                lots[n].append({"code": t["code"], "date": rows[j]["date"], "base_date": t["date"], "r": ind["r"], "tied": tr, "nth": len(mine[n]), "day": j - i,
+                                "after_take": bool(took_i is not None and j >= took_i), "k120": bool(k120.get(rows[j]["date"])), "lead": (t.get("sec_rank") or 99) <= 5,
+                                "gain_pct": round((c[j] / E - 1) * 100, 1)})
+        ev.append((t, rows, i, base, mine))
+    split = ev[len(ev) // 2][0]["date"]
+    months = hold_days / 21
+
+    def summ(ls, key="r"):
+        if not ls:
+            return {"n": 0}
+        st = B.stats([{"r": x[key], "exit": x["date"], "took": False, "days": 0} for x in ls])
+        return {"n": len(ls), "avg_r": st.get("avg_r"), "win_rate": st.get("win_rate"), "profit_factor": st.get("profit_factor")}
+
+    def row(n):
+        ls = lots[n]
+        o_ = {"name": n, **summ(ls), "tied": summ(ls, "tied"), "first_half": summ([x for x in ls if x["base_date"] < split]).get("avg_r"), "second_half": summ([x for x in ls if x["base_date"] >= split]).get("avg_r"),
+              "first_only": summ([x for x in ls if x["nth"] == 1]), "trades_with_trigger_pct": round(len({(x["code"], x["base_date"]) for x in ls}) / len(ev) * 100, 1),
+              "trigger_days_per_holding_month": round(alld[n] / months, 2), "lots_per_holding_month": round(len(ls) / months, 2),
+              "median_day_after_entry": stt.median(x["day"] for x in ls) if ls else None, "median_gain_pct_at_add": stt.median(x["gain_pct"] for x in ls) if ls else None,
+              "before_3r": summ([x for x in ls if not x["after_take"]]), "after_3r": summ([x for x in ls if x["after_take"]]),
+              "kospi_above_120": summ([x for x in ls if x["k120"]]), "kospi_below_120": summ([x for x in ls if not x["k120"]]),
+              "lead_sector": summ([x for x in ls if x["lead"]]), "other_sector": summ([x for x in ls if not x["lead"]]),
+              "k120_and_lead": summ([x for x in ls if x["k120"] and x["lead"]])}
+        return o_
+    table = [row(n) for n in NAMES]
+
+    # 계좌 전체: 처음 물량은 지금 규칙 그대로, 계기가 뜬 날 현금이 남아 있으면 처음 물량의 30%를 더 삼(그 물량 손절 −8%, 처음 물량이 다 팔릴 때 함께 팖).
+    def acct_once(parents, seed, risk=0.02, cr_max=0.06, add=0.3):
+        by_day, add_day = defaultdict(list), defaultdict(list)
+        for p_ in parents:
+            by_day[p_["date"]].append(p_)
+            for l_ in p_["lots"]:
+                add_day[l_["date"]].append((p_, l_))
+        alld = sorted(set(by_day) | set(add_day) | {p_["exit"] for p_ in parents} | {l_["exit"] for p_ in parents for l_ in p_["lots"]})
+        rnd = __import__("random").Random(seed)
+        eq, peak, mdd, open_, taken, added, add_skip = 1.0, 1.0, 0.0, [], 0, 0, 0
+        used = lambda d: sum(x["size"] * (0.5 if x.get("be") and x["be"] <= d else 1.0) for x in open_)  # noqa: E731
+        for d in alld:
+            for x in [x for x in open_ if x["exit"] <= d]:
+                eq += x["r"] * x["amt"]; open_.remove(x)
+            peak = max(peak, eq); mdd = min(mdd, eq / peak - 1)
+            for p_, l_ in add_day.get(d, []):
+                par = next((x for x in open_ if x.get("pid") == id(p_)), None)
+                if par is None:
+                    continue
+                size = add * par["size"] * l_["px"]
+                if used(d) + size > 1.0 + 1e-9:
+                    add_skip += 1
+                    continue
+                open_.append({"r": l_["r"], "exit": l_["exit"], "amt": add * par["amt"] * l_["px"], "size": size, "lot": True}); added += 1
+            for t in sorted(by_day.get(d, []), key=lambda t: rnd.random()):
+                if any(x.get("code") == t["code"] for x in open_ if not x.get("lot")):
+                    continue
+                size = risk / R["one_r"]
+                at_risk = sum(1 for x in open_ if not x.get("lot") and not (x["be"] and x["be"] <= d))
+                if (at_risk + 1) * risk > cr_max + 1e-9 or used(d) + size > 1.0 + 1e-9:
+                    continue
+                open_.append({"r": t["r"], "exit": t["exit"], "be": t["be"], "code": t["code"], "amt": risk * eq, "size": size, "pid": id(t)}); taken += 1
+        yrs = max(0.5, (datetime.strptime(alld[-1], "%Y%m%d") - datetime.strptime(alld[0], "%Y%m%d")).days / 365)
+        return {"taken": taken, "added": added, "add_skipped_no_cash": add_skip, "cagr_pct": round((eq ** (1 / yrs) - 1) * 100, 1), "max_dd_pct": round(mdd * 100, 1)}
+
+    def parents(n, only=None):
+        ps = []
+        for t, rows, i, base, mine in ev:
+            if not base["exit"]:
+                continue
+            E = rows[i]["close"]
+            end = next(k for k, r in enumerate(rows) if r["date"] == base["exit"])
+            r_ = rows[end]
+            end_px = min(r_["open"], E if base["took"] else E - E * R["one_r"]) if base["how"] in ("손절", "본전 청산") else r_["close"]
+            ls = []
+            for j in (mine[n] if n else []):
+                if only and not only(t, rows[j]["date"]):
+                    continue
+                lr, k = _lot_tied(rows, j, end, end_px, R)
+                ls.append({"date": rows[j]["date"], "r": lr, "exit": rows[k]["date"] if k is not None else rows[-1]["date"], "px": rows[j]["close"] / E, "j": j})
+            ps.append({"code": t["code"], "date": t["date"], "r": base["r"], "exit": base["exit"], "be": base["be"], "lots": ls, "rows": rows, "i": i})
+        return ps
+
+    def acct(n, only=None):
+        ps = parents(n, only)
+        rr = sorted((acct_once(ps, k) for k in range(31)), key=lambda x: x["cagr_pct"])
+        comb = [p_["r"] + sum(0.3 * l_["px"] * l_["r"] for l_ in p_["lots"]) for p_ in ps]       # 한 거래로 묶은 성적(처음 위험 단위)
+        gain, loss = sum(x for x in comb if x > 0), -sum(x for x in comb if x < 0)
+        return {"per_trade_avg_r": round(sum(comb) / len(comb), 2), "per_trade_pf": round(gain / loss, 2), "worst_r": round(min(comb), 2), "loss_over_1r_pct": round(sum(1 for x in comb if x < -1.1) / len(comb) * 100, 1),
+                "cagr_min": rr[0]["cagr_pct"], "cagr_median": rr[15]["cagr_pct"], "cagr_max": rr[-1]["cagr_pct"], "max_dd_median": sorted(x["max_dd_pct"] for x in rr)[15],
+                "added_median": sorted(x["added"] for x in rr)[15], "add_skipped_no_cash_median": sorted(x["add_skipped_no_cash"] for x in rr)[15], "taken_median": sorted(x["taken"] for x in rr)[15]}
+
+    def raise_stop(n):      # 책의 방식: 더 살 때마다 전체 손실이 처음 위험(−1R)을 넘지 않게 손절가를 올림 — 거래당 성적만
+        rs_ = []
+        for p_ in parents(n):
+            sim = _sim_ev(p_["rows"], p_["i"], R, at={l_["j"] for l_ in p_["lots"]}, max_adds=3, stop_mode="risk1", after_take=True)
+            rs_.append(sim["r"])
+        gain, loss = sum(x for x in rs_ if x > 0), -sum(x for x in rs_ if x < 0)
+        return {"per_trade_avg_r": round(sum(rs_) / len(rs_), 2), "per_trade_pf": round(gain / loss, 2), "worst_r": min(rs_), "loss_over_1r_pct": round(sum(1 for x in rs_ if x < -1.1) / len(rs_) * 100, 1),
+                "win_rate": round(sum(1 for x in rs_ if x > 0) / len(rs_) * 100, 1)}
+    both = lambda t, d: bool(k120.get(d)) and (t.get("sec_rank") or 99) <= 5  # noqa: E731
+    account = [{"name": "지금 규칙(더 사지 않음)", **acct(None)}]
+    for n in NAMES:
+        if lots[n]:
+            account.append({"name": n, "own_stop_8pct": acct(n), "own_stop_kospi120_only": acct(n, lambda t, d: bool(k120.get(d))), "own_stop_k120_and_lead_only": acct(n, both), "raise_stop_risk1_per_trade": raise_stop(n)})
+    out = {"made_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "define": run_pyr_trig.__doc__.strip(), "base_trades": len(ev), "period": [ev[0][0]["date"], ev[-1][0]["date"]], "split": split,
+           "holding_days": hold_days, "base_avg_r": B.stats([e[3] for e in ev]).get("avg_r"),
+           "limits": ["일봉만 — 실제 알림은 장중에 오지만 여기서는 계기가 뜬 날 종가에 산 것으로 봄(가격 계단 ⑥⑦⑧도 닿은 날 종가)", "같은 종목·겹치는 기간의 물량이 많아 건수만큼 독립적인 표본이 아님",
+                      "계기를 13개 견줘 우연히 좋아 보이는 것이 섞일 수 있음 — 앞·뒤 절반이 같은 방향인 것만 믿을 것", "계좌 계산: 더 산 물량은 그날 현금이 남을 때만 사고(새 종목보다 먼저), 그 위험은 동시 위험 6% 계산에 넣지 않음",
+                      "책의 '확실하게 추세가 강한 종목만'은 숫자로 옮기지 못해 코스피 120일선·주도 업종(신호일 업종 1~5위)으로 대신함"],
+           "triggers": table, "account": account}
+    out["seconds"] = round(time.time() - t0)
+    (DATA / "backtest" / f"long_pyr_trig{_sfx(years)}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"base_trades": len(ev), "base_avg_r": out["base_avg_r"], "triggers": [{k: x.get(k) for k in ("name", "n", "avg_r", "win_rate", "first_half", "second_half", "trades_with_trigger_pct")} for x in table]}
 
 
 def run_supply(years=10, flow_years=5):
@@ -2589,7 +2801,8 @@ if __name__ == "__main__":
     ap.add_argument("--pyramid", action="store_true", help="불타기(1R·2R에 추가 매수) 비교 → data/backtest/long_pyramid.json")
     ap.add_argument("--alba", action="store_true", help="지수 120일선 필터 · 120일선 아래 RSI 매수 · 사건 불타기(블로그 방식 확인) → data/backtest/long_alba.json")
     ap.add_argument("--supply", action="store_true", help="연속 수급(외국인·기관) × RS 교집합 시험 → data/backtest/long_supply.json")
+    ap.add_argument("--pyr-trig", action="store_true", help="불타기 계기 견주기(보유 중 추가 셋업·신고가·매물대·20일선·거래량·ATR·R에 더 산 물량의 성적) → data/backtest/long_pyr_trig.json")
     ap.add_argument("--zone", action="store_true", help="기준가 돌파와 매물대 돌파 비교 → data/backtest/long_zone.json")
     a = ap.parse_args()
-    res = run_supply(a.years) if a.supply else run_alba(a.years) if a.alba else run_anatomy(a.years) if a.anatomy else run_pyramid(a.years) if a.pyramid else run_adr(a.years) if a.adr else run_kq(a.years) if a.kq else run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
+    res = run_pyr_trig(a.years) if a.pyr_trig else run_supply(a.years) if a.supply else run_alba(a.years) if a.alba else run_anatomy(a.years) if a.anatomy else run_pyramid(a.years) if a.pyramid else run_adr(a.years) if a.adr else run_kq(a.years) if a.kq else run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
     print(json.dumps(res, ensure_ascii=False, indent=1))
