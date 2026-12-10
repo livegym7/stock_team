@@ -1575,7 +1575,7 @@ def write_html(data, only=None, light=False):
     data["stock_memos"] = safe(lambda: {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in (DATA / "stock_memos").glob("*.json")}, {})
     data["stock_checks"] = safe(lambda: json.loads((DATA / "stock_checks.json").read_text(encoding="utf-8")), {})   # 종목 점검표 (2026-11-23, tools/stock_check.py)
     data["tf"] = safe(lambda: review_features(), {})   # 매매 복기 재료: 거래 카드 · 기간 정산 (2026-12-02)
-    data["journal"] = safe(lambda: __import__("journal").load(), [])   # 생각 일지: 내 매매 › 일지 · 종목 페이지 · 거래 카드 (2026-12-10)
+    data["journal"] = safe(lambda: __import__("journal").web(), {})   # 생각 일지: 내 매매 › 일지 · 종목 페이지 · 거래 카드 (2026-12-10)
     data["brief_missed"] = safe(lambda: __import__("live_brief").missed(data), [])   # 놓친 것 점검 (2026-11-15, 토큰 0)
     WEB.mkdir(exist_ok=True)
     try:   # 조용한 실패 잡기 (2026-12-01): 삼킨 오류·빈 핵심 칸을 기록 (알림은 selfcheck.py build)

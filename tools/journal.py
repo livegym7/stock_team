@@ -7,6 +7,12 @@
   python3 tools/journal.py list [--code 064400] [--kind buy] [--days 30]
   python3 tools/journal.py fix --id j20261210-01 [--emotion "…" --basis "…" --strategy "…" --tags "…" --kind hold]   # 딱지만 고침(원문은 그대로)
 
+  python3 tools/journal.py threads                                   # 묶음(종목의 한 매매 = 코드|처음 산 날, 매매 없는 종목 글 = 코드, 시황 글 = m|글 번호)과 인사이트가 낡았는지
+  python3 tools/journal.py insight --key "064400|2026-12-10" --file x.json   # 그 묶음의 Claude 인사이트 저장(data/journal/insights.json)
+
+인사이트(2026-12-10 사용자 요청): 묶음마다 Claude가 글 원문과 그날 숫자(매매 복기 재료)를 보고 쓴다 — summary(한 줄) · stage(진입 직후/보유 중/끝남) ·
+  principles(드러난 원칙·기준) · strategy · emotion(감정 흐름) · good/bad([{tag, text}] — tag는 나중에 세려고 짧은 이름으로 통일) · check(다음에 확인할 것) · facts(근거 숫자).
+  글이 더해지거나 거래가 끝나면 다시 쓴다(threads의 stale). 평가가 아니라 기록을 비추는 용도이고 매수·매도 권유가 아니다.
 원칙: 원문(text)은 고치지 않는다. 딱지(종류·기준·전략·감정)는 Claude가 글에 드러난 것만 붙이고, 틀리면 fix로 고친다.
 자동으로 붙는 '그때 상황'(ctx): 그 종목 가격 · 보유 중이면 손익(R) · 코스피 20일선 대비 · 국면 신호등 (네이버 증권, 비공식).
 저장: data/journal/journal.jsonl (한 줄에 한 건). 화면은 web_build가 D.journal로 싣는다(내 매매 › 일지 · 종목 페이지 · 거래 카드).
@@ -30,6 +36,67 @@ def load():
     if not FILE.exists():
         return []
     return [json.loads(x) for x in FILE.read_text(encoding="utf-8").splitlines() if x.strip()]
+
+
+INS = DATA / "journal" / "insights.json"
+
+
+def episodes():
+    """매매 일지에서 종목별 매매 묶음: {코드: [(처음 산 날, 다 판 날 또는 None), …]}. 부록(지수 되돌림)은 뺀다."""
+    f = DATA / "trades" / "trades.jsonl"
+    out, qty, opened = {}, {}, {}
+    if not f.exists():
+        return out
+    L = [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines() if x.strip()]
+    for t in sorted((t for t in L if t.get("book") != "addon" and t["type"] in ("buy", "sell")), key=lambda t: (t["date"], t.get("at", ""))):
+        c = t["code"]
+        if t["type"] == "buy":
+            if qty.get(c, 0) <= 0:
+                opened[c] = t["date"]
+            qty[c] = qty.get(c, 0) + t["qty"]
+        else:
+            qty[c] = qty.get(c, 0) - t["qty"]
+            if qty[c] <= 0 and c in opened:
+                out.setdefault(c, []).append((opened.pop(c), t["date"]))
+    for c, d in opened.items():
+        out.setdefault(c, []).append((d, None))
+    return out
+
+
+def thread_key(r, eps):
+    if not r.get("code"):
+        return "m|" + r["id"]
+    for a, b in eps.get(r["code"], []):
+        if a <= r["date"] and (b is None or r["date"] <= b):
+            return f"{r['code']}|{a}"
+    return r["code"]
+
+
+def insights():
+    try:
+        return json.loads(INS.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def web():
+    """화면용: 글마다 묶음 열쇠(thread)를 붙이고 인사이트를 함께 싣는다."""
+    eps = episodes()
+    rows = load()
+    for r in rows:
+        r["thread"] = thread_key(r, eps)
+    return {"rows": rows, "insights": insights()}
+
+
+def threads():
+    W, out = web(), {}
+    for r in W["rows"]:
+        t = out.setdefault(r["thread"], {"key": r["thread"], "name": r.get("name") or "시황", "ids": []})
+        t["ids"].append(r["id"])
+    for k, t in out.items():
+        i = W["insights"].get(k)
+        t["insight"] = "없음" if not i else "낡음(글이 더해짐)" if i.get("based_on") != t["ids"] else "최신 " + i.get("made_at", "")
+    return list(out.values())
 
 
 def _save(rows):
@@ -105,12 +172,25 @@ def main():
     f = sub.add_parser("fix"); f.add_argument("--id", required=True); f.add_argument("--kind", choices=list(KINDS))
     for k in ("basis", "strategy", "emotion", "tags"):
         f.add_argument("--" + k)
+    sub.add_parser("threads")
+    i = sub.add_parser("insight"); i.add_argument("--key", required=True); i.add_argument("--file", required=True)
     ls = sub.add_parser("list"); ls.add_argument("--code"); ls.add_argument("--kind"); ls.add_argument("--days", type=int)
     a = ap.parse_args()
     if a.cmd == "add":
         out = add(a)
     elif a.cmd == "fix":
         out = fix(a)
+    elif a.cmd == "threads":
+        out = threads()
+    elif a.cmd == "insight":
+        t = next((x for x in threads() if x["key"] == a.key), None)
+        if not t:
+            raise SystemExit(f"묶음 {a.key} 없음 — journal.py threads로 확인")
+        d = json.loads(Path(a.file).read_text(encoding="utf-8"))
+        d.update(key=a.key, name=t["name"], based_on=t["ids"], made_at=datetime.now(KST).strftime("%Y-%m-%d %H:%M"))
+        allv = insights(); allv[a.key] = d
+        INS.write_text(json.dumps(allv, ensure_ascii=False, indent=1), encoding="utf-8")
+        out = d
     else:
         rows = load()
         if a.code:
