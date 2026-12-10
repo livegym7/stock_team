@@ -2,7 +2,7 @@
 """생각 일지 (토큰 0, 주문 기능 없음, 2026-12-10 사용자 요청): 사용자가 매수·매도·보유 중·시황에 대해 편하게 쓴 글을 한곳에 쌓는다.
 
   python3 tools/journal.py add --text "원문 그대로" --kind buy|sell|hold|stock|market [--code 064400 --name LG씨엔에스]
-        [--basis "매물대 위,테마 확산"] [--strategy "-1R·3R 원칙"] [--emotion "망설임,기대"] [--tags "소액 매수"]
+        [--basis "매물대 위,테마 확산"]   # 딱지는 쉼표로 나눔 — 딱지 안에 쉼표(113,000원 같은 숫자)를 쓰지 않는다 [--strategy "-1R·3R 원칙"] [--emotion "망설임,기대"] [--tags "소액 매수"]
         [--trade "buy 5주 @95,300"] [--at "2026-12-10T15:20"] [--ctx '{"price":319500,"r":1.49}']   # --at이 3시간 넘게 지난 글은 그때 상황을 --ctx로 직접
   python3 tools/journal.py list [--code 064400] [--kind buy] [--days 30]
   python3 tools/journal.py fix --id j20261210-01 [--emotion "…" --basis "…" --strategy "…" --tags "…" --kind hold]   # 딱지만 고침(원문은 그대로)

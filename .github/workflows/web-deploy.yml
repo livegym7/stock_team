@@ -11,6 +11,7 @@ on:
     paths:
       - "reports/**"              # 체크포인트·소식 정리·주간 리뷰·감시 목록
       - "data/stock_memos/**"     # 종목 메모
+      - "data/journal/**"         # 생각 일지 (2026-12-10)
       - "data/strategy/latest.json"
       - "data/strategy/tf/latest.json"
       - "config/watch_pool.toml"
