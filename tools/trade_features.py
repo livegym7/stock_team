@@ -24,7 +24,7 @@ import flow_osc as FO  # noqa: E402
 import naver_quote as NQ  # noqa: E402
 import screener as S  # noqa: E402
 import sector_radar as SR  # noqa: E402
-from common import DATA  # noqa: E402
+from common import DATA, load_toml, net_sell  # noqa: E402
 
 OUT = DATA / "trades" / "review_features.json"
 r1 = lambda x: None if x is None else round(x, 1)  # noqa: E731
@@ -102,7 +102,8 @@ def main():
     if "--if-stale" in sys.argv and not stale(OUT):
         print(json.dumps({"skip": "최신 — 다시 만들지 않음", "out": str(OUT)}, ensure_ascii=False))
         return
-    L = [json.loads(x) for x in (DATA / "trades" / "trades.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    rate = load_toml("account.toml").get("cost_rate", 0.0)
+    L = [net_sell(json.loads(x), rate) for x in (DATA / "trades" / "trades.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]   # 매도 손익 = 비용 뺀 값 (2026-12-10)
     buys = [b for b in L if b["type"] == "buy" and b.get("book") != "addon"]
     sells = defaultdict(list)
     for s in L:
@@ -225,7 +226,7 @@ def main():
             pe = lambda n: pct(c[xi + n], xp) if xi + n < len(c) else None  # noqa: E731
             post20 = rows[xi + 1:xi + 21]
             exitf = {"date": sold["date"], "price": xp, "reason": sold.get("reason") or sold.get("note"), "sells": [{"date": x["date"], "qty": x["qty"], "price": x["price"], "r": x.get("r"), "pnl_won": x.get("pnl_won"), "reason": x.get("reason") or x.get("note")} for x in acc],
-                     "pnl_won": sum((x.get("pnl_won") or 0) for x in acc), "ret_pct": pct(sum(x["price"] * x["qty"] for x in acc) / max(1, sum(x["qty"] for x in acc)), p),
+                     "pnl_won": sum((x.get("pnl_won") or 0) for x in acc), "ret_pct": round(sum((x.get("pnl_won") or 0) for x in acc) / max(1, p * sum(x["qty"] for x in acc)) * 100, 2),   # 비용 뺀 수익률 (2026-12-10)
                      "day_chg": pct(c[xi], c[xi - 1]), "x20": pct(xp, ma(c, 20, xi - 1)), "x60": pct(xp, ma(c, 60, xi - 1)), "vs_buy_pivot": pct(xp, base.get("pivot")),
                      "pivot_then": xb.get("pivot"), "vs_hi60": pct(xp, max(h[xi - 60:xi])), "vol_ratio": round(v[xi] / (sum(v[xi - 50:xi]) / 50), 2) if sum(v[xi - 50:xi]) else None,
                      "flow": flows(code, ds[xi], ds[xi]), "kospi": index_feat(kospi, ds[xi]),

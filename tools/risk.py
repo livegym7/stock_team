@@ -20,7 +20,7 @@ import argparse
 import json
 from datetime import datetime
 
-from common import load_toml, positions
+from common import cost_won, load_toml, positions
 from naver_quote import KST
 from report_digest import live_prices
 
@@ -65,7 +65,7 @@ def evaluate(pos=None, prices=None):
         row = {"name": p["name"], "code": p["code"], "qty": qty, "avg_price": avg, "price": cur,
                "price_at": prices.get(p["code"], {}).get("at"), "initial_stop": init_stop, "stop": stop,
                "one_r_won": round(unit * qty), "one_r_vs_account": round(unit * qty / one_r_acct, 2),
-               "r_multiple": r_mult, "pnl_won": round((cur - avg) * qty) if cur else None,
+               "r_multiple": r_mult, "pnl_won": round((cur - avg) * qty) - cost_won(avg, qty) if cur else None,   # 평가손익은 산 순간부터 비용(매수 금액 × 0.23%) 뺌 (2026-12-10 사용자 확정, MTS와 같게) · R은 가격 기준 그대로
                "breakeven_price_at_3r": round(target), "to_3r_pct": round((target / cur - 1) * 100, 1) if cur else None,
                "to_stop_pct": round((stop / cur - 1) * 100, 1) if cur else None,
                "cr_won": round(cr), "value_won": round(value)}
@@ -86,7 +86,7 @@ def evaluate(pos=None, prices=None):
                 row["alert"] = f"{r['trail_ma']}일선({m:,}원) 아래 → 종가로도 이탈하면 나머지 전략 매도"
         if addon:
             row.update(book="addon", bought=p.get("bought"), phase="🧩 부록 · 다음 날 종가 매도", alert=None, cr_won=0, one_r_won=0, one_r_vs_account=0,
-                       ret_pct=round((cur / avg - 1) * 100, 2) if cur else None)
+                       ret_pct=round(row["pnl_won"] / (avg * qty) * 100, 2) if cur else None)
             row.pop("note", None)
         rows.append(row)
         total_value += value

@@ -1012,15 +1012,14 @@ def equity(risk_now):
                 break
             c = e["code"]
             after = e["type"] in ("buy", "sell") and (e.get("at") or "") >= since
-            if after:   # 2026-11-18부터 거래 비용 0.23% 반영
-                ra -= e.get("fee_won") if e.get("fee_won") is not None else (e["qty"] * e["price"] * rate if e["type"] == "sell" else 0)   # 왕복 0.23%는 매도 때
             if e["type"] == "buy":
                 qty[c] += e["qty"]; cost[c] += e["qty"] * e["price"]
             elif e["type"] == "sell" and qty[c]:
                 avg = cost[c] / qty[c]
-                realized += (e["price"] - avg) * e["qty"]
+                fee = avg * e["qty"] * rate if after else 0   # 2026-11-18부터 비용 반영 · 12-10부터 매수 금액 × 0.23% (평가손익과 같은 계산)
+                realized += (e["price"] - avg) * e["qty"] - fee
                 if after:
-                    ra += (e["price"] - avg) * e["qty"]
+                    ra += (e["price"] - avg) * e["qty"] - fee
                 cost[c] -= avg * e["qty"]; qty[c] -= e["qty"]
         unreal = 0.0
         for c, q in qty.items():
@@ -1029,7 +1028,7 @@ def equity(risk_now):
                 if px is None:   # 거래 없는 날은 직전 종가
                     prev = [v for k, v in closes[c].items() if k <= d]
                     px = prev[-1] if prev else cost[c] / q
-                unreal += px * q - cost[c]
+                unreal += px * q - cost[c] - cost[c] * rate   # 들고 있는 동안에도 매수 금액 × 0.23%를 뺌 (2026-12-10)
         b0 = b0 or br["close"]
         pts.append({"date": f"{d[:4]}-{d[4:6]}-{d[6:]}", "ret": round((realized + unreal) / cap * 100, 3),
                     "bench": round((br["close"] / b0 - 1) * 100, 3), "realized": round(realized), "unreal": round(unreal), "ra": round(ra)})

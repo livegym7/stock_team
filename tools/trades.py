@@ -14,7 +14,7 @@ import re
 from collections import defaultdict
 from datetime import datetime
 
-from common import DATA, ROOT, load_toml
+from common import DATA, ROOT, cost_won, load_toml, net_sell
 from naver_quote import KST
 
 LOG = DATA / "trades" / "trades.jsonl"
@@ -40,7 +40,8 @@ def read_log(book="main"):
     """book = "main"(본 매매, 기본) · "addon"(부록 · 지수 되돌림, 2026-11-18) · "all"."""
     if not LOG.exists():
         return []
-    xs = [json.loads(l) for l in LOG.read_text(encoding="utf-8").splitlines() if l.strip()]
+    rate = rules()["cost_rate"]
+    xs = [net_sell(json.loads(l), rate) for l in LOG.read_text(encoding="utf-8").splitlines() if l.strip()]   # 매도는 비용 뺀 실현손익으로 (2026-12-10)
     return xs if book == "all" else [x for x in xs if (x.get("book") or "main") == book]
 
 
@@ -145,12 +146,12 @@ def sell(a):
     r_mult = round((a.price - p["avg_price"]) / risk_per_share, 2) if risk_per_share > 0 else None
     ev = {"type": "sell", "date": a.date, "name": p["name"], "code": code, "qty": a.qty, "price": a.price, "reason": a.reason,
           "avg_price": p["avg_price"], "initial_stop": p["initial_stop"], "stop_then": p["stop"], "r": r_mult,
-          "pnl_won": round((a.price - p["avg_price"]) * a.qty), "at": datetime.now(KST).isoformat(timespec="seconds"),
-          "fee_won": round(a.qty * a.price * rate)}   # 세금+수수료: 사고 파는 한 번에 0.23% → 매도 금액의 0.23% (2026-11-18), 계좌 금액에서 뺌
+          "pnl_won": round((a.price - p["avg_price"]) * a.qty), "at": datetime.now(KST).isoformat(timespec="seconds")}
+    ev = net_sell(ev, rate)   # 세금+수수료 = 매수 금액 × 0.23%, pnl_won = 비용 뺀 실현손익 = 판 순간 화면의 평가손익 (2026-12-10 사용자 확정)
     # 규칙 점검: 손절가 아래에서 늦게 판 것인지(−1R보다 더 잃음), 3R 전에 판 이유
     ev["checks"] = {"손절가 지킴(−1.1R보다 덜 잃음)": r_mult is None or r_mult >= -1.1}
     if p.get("book") == "addon":   # 부록: R·손절 점검 없음, 수익률만
-        ev.update(book="addon", r=None, checks={}, ret_pct=round((a.price / p["avg_price"] - 1) * 100, 2))
+        ev.update(book="addon", r=None, checks={}, ret_pct=round(ev["pnl_won"] / (p["avg_price"] * a.qty) * 100, 2))
     p["qty"] -= a.qty
     pos = [x for x in pos if x["qty"] > 0]
     write_positions(pos)
@@ -178,8 +179,8 @@ def addon_summary(prices=None):
     a = load_toml("account.toml")
     start, since = a.get("addon_capital", 3000000), a.get("addon_start_at") or ""
     ts = [e for e in read_log("addon") if e["type"] == "sell" and (e.get("at") or "") >= since]
-    rows = [{"name": e["name"], "date": e["date"], "qty": e["qty"], "buy": e["avg_price"], "sell": e["price"], "ret_pct": e.get("ret_pct"),
-             "pnl_won": e["pnl_won"], "fee_won": e.get("fee_won") or 0, "net_won": e["pnl_won"] - (e.get("fee_won") or 0)} for e in ts]
+    rows = [{"name": e["name"], "date": e["date"], "qty": e["qty"], "buy": e["avg_price"], "sell": e["price"], "ret_pct": round(e["pnl_won"] / (e["avg_price"] * e["qty"]) * 100, 2) if e.get("avg_price") else e.get("ret_pct"),
+             "pnl_won": e["pnl_won"], "fee_won": e.get("fee_won") or 0, "net_won": e["pnl_won"]} for e in ts]   # pnl_won은 이미 비용 뺀 값 (read_log·net_sell)
     w = [r for r in rows if r["net_won"] > 0]
     bal, curve = start, [{"date": since[:10], "bal": start}]
     for r in rows:
@@ -196,7 +197,8 @@ def addon_summary(prices=None):
             prices = {}
     for p in opn:
         cur = (prices or {}).get(p["code"], {}).get("price")
-        p.update(price=cur, pnl_won=round((cur - p["avg_price"]) * p["qty"]) if cur else None, ret_pct=round((cur / p["avg_price"] - 1) * 100, 2) if cur else None,
+        pn = round((cur - p["avg_price"]) * p["qty"]) - cost_won(p["avg_price"], p["qty"], a.get("cost_rate", 0.0)) if cur else None   # 산 순간부터 비용 뺌 (2026-12-10)
+        p.update(price=cur, pnl_won=pn, ret_pct=round(pn / (p["avg_price"] * p["qty"]) * 100, 2) if cur else None,
                  emergency_stop=round(p["avg_price"] * 0.92))
     return {"start_capital": start, "since": since, "capital": bal, "realized_won": sum(r["pnl_won"] for r in rows), "fees_won": sum(r["fee_won"] for r in rows),
             "n": len(rows), "win": len(w), "net_won": sum(r["net_won"] for r in rows), "mdd_pct": round(mdd * 100, 2),

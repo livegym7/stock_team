@@ -22,9 +22,27 @@ def load_toml(name):
         return tomllib.load(f)
 
 
+def cost_won(avg, qty, rate=None):
+    """거래 비용(세금+수수료, 왕복 0.23%) = 매수 금액 × cost_rate (2026-12-10 사용자 확정: MTS처럼 산 순간부터 평가손익에서 뺌,
+    판 뒤 실현손익은 판 순간의 평가손익과 같은 숫자). 전에는 매도 금액 × 0.23%를 팔 때 뺐음."""
+    if rate is None:
+        rate = load_toml("account.toml").get("cost_rate", 0.0)
+    return round((avg or 0) * (qty or 0) * rate)
+
+
+def net_sell(e, rate):
+    """매도 기록 한 줄을 비용 뺀 값으로 맞춘다(지난 기록도 같은 계산으로 다시 셈): gross_won = (매도가 − 평균가) × 수량,
+    fee_won = 매수 금액 × 0.23%, pnl_won = gross − fee. 저장된 pnl_won·fee_won(옛 방식)은 쓰지 않는다."""
+    if e.get("type") != "sell" or not e.get("avg_price"):
+        return e
+    g = round((e["price"] - e["avg_price"]) * e["qty"])
+    f = cost_won(e["avg_price"], e["qty"], rate)
+    return {**e, "gross_won": g, "fee_won": f, "pnl_won": g - f}
+
+
 def account_state():
-    """계좌 금액 (2026-11-18 사용자 확정): 시작 금액(account.toml capital) + capital_start_at 이후 거래의 실현 손익 − 비용.
-    비용 = 사고 파는 한 번(왕복)에 0.23% → 매도 금액 × cost_rate, 매수 때는 0. 평가 손익(아직 안 판 것)은 넣지 않음 → risk.py가 총자산에 따로 더함."""
+    """계좌 금액 (2026-11-18 사용자 확정 · 12-10 비용 방식 바꿈): 시작 금액(account.toml capital) + capital_start_at 이후 매도의 실현 손익(비용 뺀 값, `net_sell`).
+    평가 손익(아직 안 판 것)은 넣지 않음 → risk.py가 총자산에 따로 더함(그쪽도 매수 금액 × 0.23%를 뺀 값)."""
     a = load_toml("account.toml")
     start, since, rate = a["capital"], a.get("capital_start_at") or "", a.get("cost_rate", 0.0)
     log = ROOT / "data" / "trades" / "trades.jsonl"
@@ -37,13 +55,13 @@ def account_state():
             e = json.loads(line)
             if e.get("type") not in ("buy", "sell") or (e.get("at") or "") < since or e.get("book") == "addon":   # 부록 거래는 부록 계좌로 (2026-11-18)
                 continue
-            fee = e.get("fee_won")
-            fee = (round(e["qty"] * e["price"] * rate) if e["type"] == "sell" else 0) if fee is None else fee
-            fees += fee; n += 1
+            n += 1
             if e["type"] == "sell":
-                realized += e.get("pnl_won") or 0
+                e = net_sell(e, rate)
+                fees += e.get("fee_won") or 0
+                realized += e.get("pnl_won") or 0   # 이미 비용을 뺀 값
     return {"start_capital": start, "since": since, "cost_rate": rate, "realized_won": round(realized), "fees_won": round(fees),
-            "trades_counted": n, "capital": round(start + realized - fees)}
+            "trades_counted": n, "capital": round(start + realized)}
 
 
 def positions():

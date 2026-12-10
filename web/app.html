@@ -1119,7 +1119,7 @@ function xlData(){const C={},put=(r,c,v,cl,go)=>{if(v!=null&&v!=="")C[r+":"+c]=[
   put(0,3,"K1","l");put(0,4,P2(k1),c(k1));put(0,6,"K2","l");put(0,7,P2(k2),c(k2));put(0,11,"NQ","l");put(0,12,P2(nq),c(nq));
   ["항목","단가","증감","차액","지표"].forEach((t,i)=>put(1,i,t,"h"));
   [sigDayName()=="오늘 넘음"?"오늘 신규":md((D.watch||{}).as_of)+" 신규",md(ydDay())+" 신규"].forEach((t,j)=>[t,"구분","단가","증감"].forEach((x,i)=>put(1,6+j*5+i,x,"h")));
-  ps.forEach((x,i)=>{const r=2+i,tc=todayChg(x.code);put(r,0,esc(x.name),"l",x.code);put(r,1,w(x.price));put(r,2,P(tc),c(tc));put(r,3,N(x.pnl_won),c(x.pnl_won));const pp=x.avg_price&&x.price?(x.price/x.avg_price-1)*100:null;put(r,4,P(pp),c(pp))});
+  ps.forEach((x,i)=>{const r=2+i,tc=todayChg(x.code);put(r,0,esc(x.name),"l",x.code);put(r,1,w(x.price));put(r,2,P(tc),c(tc));put(r,3,N(x.pnl_won),c(x.pnl_won));const pp=x.avg_price&&x.price&&x.pnl_won!=null?x.pnl_won/(x.avg_price*x.qty)*100:null;put(r,4,P(pp),c(pp))});
   const tot=ps.reduce((a,x)=>a+(x.pnl_won||0),0),cost=ps.reduce((a,x)=>a+(x.avg_price||0)*(x.qty||0),0),sr=2+ps.length;
   put(sr,0,"합계","l b");put(sr,3,N(tot)||"0",c(tot)+" b");put(sr,4,P(cost?tot/cost*100:null),c(tot)+" b");
   [S,Y].forEach((L,j)=>L.forEach((r,i)=>{const q=nowPx(r.code),R=2+i,c0=6+j*5;put(R,c0,esc(r.name),"l",r.code);put(R,c0+1,ln(r),"l");put(R,c0+2,w(q.p));put(R,c0+3,P(q.chg),c(q.chg))}));
@@ -1281,6 +1281,8 @@ function riskKpis(r,slim){
    ${slim?"":acctMoney(r)}`;
 }
 /* 계좌 금액 (2026-11-18 사용자 확정): 시작 1,500만 원 + 이후 거래 실현 손익 − 세금·수수료(사고 파는 한 번에 0.23%, 매도 때) = 지금 계좌, + 평가 손익 = 총자산. 1R·CR·E는 지금 계좌 기준 */
+/* 거래 비용 (2026-12-10 사용자 확정, MTS처럼): 매수 금액 × 0.23%를 산 순간부터 평가손익에서 뺀다 — 판 뒤 실현손익과 같은 숫자 · R은 가격 기준 그대로. 원본 = account.toml cost_rate (tools/common.cost_won) */
+function costW(avg,qty){return Math.round((avg||0)*(qty||0)*((D.account||{}).cost_rate??0))}
 function totAsset(r){return (r.capital||0)+(r.positions||[]).reduce((a,p)=>a+(p.pnl_won||0),0)}   // 1분 시세로 평가 손익이 바뀌면 같이 바뀜
 /* 계좌 요약 (2026-11-18 사용자 요청): 전체 = 본 전략(돌파, 1,500만) + 부록(지수 되돌림, 300만, 별도 돈). 두 계좌는 섞지 않고 합계만 보여 줌
    기여도 %p = 전략 손익 ÷ 전체 시작 금액 · 그래프: 본 = 계좌 수익률 곡선(실현+평가), 부록 = 거래 마감 잔고(마지막 점만 평가 포함) */
@@ -2665,7 +2667,7 @@ function kospiNow(){const B=D.ibs_board||{},K=B.kospi||{},m=((D.live||{}).market
   const p=live?m.price:K.close,ma20=live?(K.sum19+p)/20:K.ma20;return {live,p,ma20,gap:p&&ma20?(p/ma20-1)*100:null,red:p<ma20,rev:p<ma20&&K.ma20<K.ma60&&K.ma60<K.ma120,ma60:K.ma60,ma120:K.ma120}}
 /* 부록 계좌 (2026-11-18 사용자 요청): 300만 원 시작 · 부록 거래 손익(세금·수수료 뺀 것)만큼 변동 · 본 계좌·본 매매 일지와 섞지 않음 */
 function addonBook(){const A=D.addon_trades;if(!A)return "";
-  const O=(A.open||[]).map(p=>{const q=liveQuote(p.code),px=(q&&q.price)||p.price;return {...p,px,pnl:px?(px-p.avg_price)*p.qty:null,ret:px?(px/p.avg_price-1)*100:null}});
+  const O=(A.open||[]).map(p=>{const q=liveQuote(p.code),px=(q&&q.price)||p.price;return {...p,px,pnl:px?(px-p.avg_price)*p.qty-costW(p.avg_price,p.qty):null,ret:px?((px-p.avg_price)*p.qty-costW(p.avg_price,p.qty))/(p.avg_price*p.qty)*100:null}});
   const unreal=O.reduce((a,p)=>a+(p.pnl||0),0),tot=A.capital+unreal,g=tot-A.start_capital;
   const C=A.curve||[],W=640,H=120,mn=Math.min(...C.map(c=>c.bal),A.start_capital),mx=Math.max(...C.map(c=>c.bal),A.start_capital),y=v=>(H-8-(v-mn)/((mx-mn)||1)*(H-16)).toFixed(1),x=i=>(8+i/Math.max(1,C.length-1)*(W-16)).toFixed(1);
   const curve=C.length>1?`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none" role="img" aria-label="부록 계좌 잔고 흐름"><line x1="8" x2="${W-8}" y1="${y(A.start_capital)}" y2="${y(A.start_capital)}" stroke="var(--muted)" stroke-dasharray="3 3" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="${C.map((c,i)=>(i?"L":"M")+x(i)+" "+y(c.bal)).join("")}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="ibsl num"><span>${esc(C[0].date.slice(5))} 시작 ${w(A.start_capital)}</span><span>${esc(C[C.length-1].date.slice(5))} ${w(C[C.length-1].bal)}</span></div>`:`<div class="muted" style="font-size:12.5px;padding:10px 0">거래가 끝나면 잔고 흐름 그래프가 그려집니다</div>`;
@@ -2866,7 +2868,7 @@ function viewTrade(){
   return bar+`${acctSummary("cards")}${alerts(r)}<div style="margin-top:10px">${riskKpis(r,true)}</div>
   ${ps.length?`<h2 style="margin-top:18px">보유 종목</h2>
   <div class="tw"><table><tr><th class="l">종목</th><th>수량</th><th>평균가</th><th>현재가</th><th>오늘</th><th>평가손익</th><th>평가금액·비중</th><th>손절가·거리</th><th>1R</th><th>진행 R</th><th>3R 가격</th><th>CR</th></tr>
-  ${ps.map(p=>{const pct=p.price?(p.price/p.avg_price-1)*100:null, bar=Math.max(0,Math.min(100,((p.r_multiple||0)+1)/4*100));
+  ${ps.map(p=>{const pct=p.price&&p.pnl_won!=null?p.pnl_won/(p.avg_price*p.qty)*100:null, bar=Math.max(0,Math.min(100,((p.r_multiple||0)+1)/4*100));
    return `<tr><td class="l"><b data-pop="${esc(p.name)}">${esc(p.name)}</b> ${flowTag(p.code)}<br><small class="muted">${esc(comp[p.code]?.detail||p.code)}</small></td><td class="num">${p.qty}</td><td class="num">${w(p.avg_price)}</td><td class="num"><b>${w(p.price)}</b></td><td class="num ${cls(todayChg(p.code))}">${todayChg(p.code)!=null?pc(todayChg(p.code),2):"-"}</td>
    <td class="num ${cls(p.pnl_won)}">${w(p.pnl_won)}<br><small>${pc(pct)}</small></td><td class="num">${w(p.value_won)}<br><small class="muted">${(p.value_won/r.capital*100).toFixed(1)}%</small></td>
    <td class="num">${w(p.stop)}<br><small class="muted">${pc(p.to_stop_pct)}</small></td><td class="num">${w(p.one_r_won)}<br><small class="muted">${p.one_r_vs_account}R</small></td>
@@ -3489,7 +3491,7 @@ function busy(){if(isMini())return !!XS.ed;   // 작은 창은 입력 상자(#xl
   const a=document.activeElement;return (a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))||popFor}
 function applyQuote(j){
   const pos=((D.risk||{}).positions||[]).map(p=>{const q=j.quotes[p.code];if(!q||!q.price)return {code:p.code};const risk=p.avg_price-(p.initial_stop??p.stop);
-    return {code:p.code,price:q.price,price_at:q.at,pnl_won:Math.round((q.price-p.avg_price)*p.qty),r_multiple:risk>0?Math.round((q.price-p.avg_price)/risk*100)/100:p.r_multiple,to_stop_pct:Math.round((p.stop/q.price-1)*1000)/10,value_won:Math.round(q.price*p.qty),
+    return {code:p.code,price:q.price,price_at:q.at,pnl_won:Math.round((q.price-p.avg_price)*p.qty)-costW(p.avg_price,p.qty),r_multiple:risk>0?Math.round((q.price-p.avg_price)/risk*100)/100:p.r_multiple,to_stop_pct:Math.round((p.stop/q.price-1)*1000)/10,value_won:Math.round(q.price*p.qty),
       ...(risk>0?{to_3r_pct:Math.round(((p.avg_price+3*risk)/q.price-1)*1000)/10}:{})}});
   /* 2026-11-16: 1분 시세를 보유 종목 칸(오늘·내 매매)에도 — 전에는 j.risk가 없어 20분 파일(live.json)만 반영됐음. 평가금액·E%만 다시 계산(CR은 매수가 기준이라 그대로) */
   const R0=D.risk||{},P0=R0.positions||[],inv=P0.reduce((a,p)=>{const x=pos.find(y=>y.code==p.code&&y.price);return a+(x?x.value_won:(p.value_won||0))},0);
