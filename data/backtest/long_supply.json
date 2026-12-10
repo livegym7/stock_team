@@ -1,0 +1,654 @@
+{
+ "made_at": "2026-12-10 11:26",
+ "define": "연속 수급 × RS 교집합 시험 (2026-12-10 사용자 요청, 비교 자료 — 매매 규칙을 바꾸지 않는다. 화면에 '외국인·기관 연속 순매수 + RS 상위' 목록을 만들기 전에 통하는지 확인).\n수급 = 네이버 투자자별 매매동향(외국인·기관 순매수 수량, 장 마감 확정치). 신호일 '전날'까지의 값만 쓴다(당일 수급은 장이 끝나야 나옴).\n① 정식 돌파 신호를 신호 전 수급으로 나눠 지금 매도 규칙 성적(R) 비교: 외+기 연속 순매수 일수 · 최근 5일 중 순매수 일수 · 10일 누적 순매수 ÷ 시총 · 누가 샀나(외국인/기관) · RS 90↑ · 코스피 120일선.\n② 목록 자체의 성적: 날마다 '연속 순매수 + RS 상위'에 든 종목의 그 뒤 5·20·60일 수익률을 같은 날 대상 평균과 비교(목록에 처음 든 날만 따로).\n대상 = 지금 시총 2천억↑ 종목(상장폐지·작아진 종목 없음 → 생존 편향). 비용은 ①에만 반영.",
+ "universe": 791,
+ "signals": 1248,
+ "period_signals": [
+  "20210607",
+  "20261127"
+ ],
+ "split": "20250411",
+ "part1_breakout_by_supply": {
+  "전체": {
+   "n": 1248,
+   "win_rate": 32.0,
+   "avg_r": 0.34,
+   "profit_factor": 1.47,
+   "first_half": 0.13,
+   "second_half": 0.54
+  },
+  "외+기 연속 순매수 일수": {
+   "0일(전날 순매도)": {
+    "n": 430,
+    "win_rate": 34.9,
+    "avg_r": 0.42,
+    "profit_factor": 1.62,
+    "first_half": 0.28,
+    "second_half": 0.56
+   },
+   "1~2일": {
+    "n": 518,
+    "win_rate": 30.5,
+    "avg_r": 0.3,
+    "profit_factor": 1.41,
+    "first_half": 0.11,
+    "second_half": 0.5
+   },
+   "3~4일": {
+    "n": 180,
+    "win_rate": 30.6,
+    "avg_r": 0.34,
+    "profit_factor": 1.46,
+    "first_half": 0.12,
+    "second_half": 0.54
+   },
+   "5일 이상": {
+    "n": 120,
+    "win_rate": 30.0,
+    "avg_r": 0.21,
+    "profit_factor": 1.28,
+    "first_half": -0.27,
+    "second_half": 0.58
+   }
+  },
+  "외국인 연속 순매수 일수": {
+   "0일": {
+    "n": 559,
+    "win_rate": 32.2,
+    "avg_r": 0.33,
+    "profit_factor": 1.47,
+    "first_half": 0.05,
+    "second_half": 0.59
+   },
+   "1~2일": {
+    "n": 443,
+    "win_rate": 33.6,
+    "avg_r": 0.47,
+    "profit_factor": 1.68,
+    "first_half": 0.38,
+    "second_half": 0.57
+   },
+   "3~4일": {
+    "n": 146,
+    "win_rate": 27.4,
+    "avg_r": 0.06,
+    "profit_factor": 1.08,
+    "first_half": 0.04,
+    "second_half": 0.09
+   },
+   "5일 이상": {
+    "n": 100,
+    "win_rate": 30.0,
+    "avg_r": 0.16,
+    "profit_factor": 1.22,
+    "first_half": -0.37,
+    "second_half": 0.69
+   }
+  },
+  "기관 연속 순매수 일수": {
+   "0일": {
+    "n": 387,
+    "win_rate": 35.4,
+    "avg_r": 0.48,
+    "profit_factor": 1.71,
+    "first_half": 0.36,
+    "second_half": 0.59
+   },
+   "1~2일": {
+    "n": 461,
+    "win_rate": 32.1,
+    "avg_r": 0.34,
+    "profit_factor": 1.47,
+    "first_half": 0.09,
+    "second_half": 0.59
+   },
+   "3~4일": {
+    "n": 225,
+    "win_rate": 28.4,
+    "avg_r": 0.12,
+    "profit_factor": 1.16,
+    "first_half": -0.02,
+    "second_half": 0.25
+   },
+   "5일 이상": {
+    "n": 175,
+    "win_rate": 28.6,
+    "avg_r": 0.29,
+    "profit_factor": 1.39,
+    "first_half": -0.07,
+    "second_half": 0.67
+   }
+  },
+  "최근 5일 중 외+기 순매수한 날": {
+   "0~1일": {
+    "n": 142,
+    "win_rate": 30.3,
+    "avg_r": 0.16,
+    "profit_factor": 1.22,
+    "first_half": 0.43,
+    "second_half": -0.01
+   },
+   "2~3일": {
+    "n": 707,
+    "win_rate": 33.1,
+    "avg_r": 0.4,
+    "profit_factor": 1.57,
+    "first_half": 0.14,
+    "second_half": 0.69
+   },
+   "4~5일": {
+    "n": 399,
+    "win_rate": 30.6,
+    "avg_r": 0.29,
+    "profit_factor": 1.4,
+    "first_half": 0.05,
+    "second_half": 0.52
+   }
+  },
+  "10일 누적 순매수 ÷ 시총 (5등분, 낮은 → 높은)": {
+   "1분위": {
+    "n": 249,
+    "win_rate": 36.5,
+    "avg_r": 0.5,
+    "profit_factor": 1.75,
+    "first_half": 0.34,
+    "second_half": 0.64,
+    "range_pct": [
+     -6.94,
+     -0.23
+    ]
+   },
+   "2분위": {
+    "n": 250,
+    "win_rate": 30.8,
+    "avg_r": 0.18,
+    "profit_factor": 1.25,
+    "first_half": -0.23,
+    "second_half": 0.64,
+    "range_pct": [
+     -0.23,
+     0.16
+    ]
+   },
+   "3분위": {
+    "n": 249,
+    "win_rate": 30.9,
+    "avg_r": 0.18,
+    "profit_factor": 1.24,
+    "first_half": 0.09,
+    "second_half": 0.27,
+    "range_pct": [
+     0.16,
+     0.54
+    ]
+   },
+   "4분위": {
+    "n": 250,
+    "win_rate": 28.0,
+    "avg_r": 0.35,
+    "profit_factor": 1.46,
+    "first_half": 0.08,
+    "second_half": 0.67,
+    "range_pct": [
+     0.55,
+     1.27
+    ]
+   },
+   "5분위": {
+    "n": 250,
+    "win_rate": 33.6,
+    "avg_r": 0.47,
+    "profit_factor": 1.68,
+    "first_half": 0.48,
+    "second_half": 0.46,
+    "range_pct": [
+     1.28,
+     8.59
+    ]
+   }
+  },
+  "10일 누적으로 본 매수 주체": {
+   "외국인·기관 둘 다 순매수": {
+    "n": 466,
+    "win_rate": 30.7,
+    "avg_r": 0.33,
+    "profit_factor": 1.46,
+    "first_half": 0.11,
+    "second_half": 0.59
+   },
+   "외국인만": {
+    "n": 276,
+    "win_rate": 32.6,
+    "avg_r": 0.31,
+    "profit_factor": 1.44,
+    "first_half": 0.14,
+    "second_half": 0.45
+   },
+   "기관만": {
+    "n": 368,
+    "win_rate": 30.7,
+    "avg_r": 0.33,
+    "profit_factor": 1.45,
+    "first_half": 0.07,
+    "second_half": 0.57
+   },
+   "둘 다 순매도": {
+    "n": 138,
+    "win_rate": 38.4,
+    "avg_r": 0.42,
+    "profit_factor": 1.65,
+    "first_half": 0.39,
+    "second_half": 0.45
+   }
+  },
+  "RS 90↑ × 수급(10일 누적 외+기)": {
+   "RS 90↑ + 순매수": {
+    "n": 406,
+    "win_rate": 31.3,
+    "avg_r": 0.29,
+    "profit_factor": 1.4,
+    "first_half": 0.46,
+    "second_half": 0.06
+   },
+   "RS 90↑ + 순매도": {
+    "n": 212,
+    "win_rate": 37.3,
+    "avg_r": 0.55,
+    "profit_factor": 1.83,
+    "first_half": 0.33,
+    "second_half": 0.76
+   },
+   "RS 90 미만 + 순매수": {
+    "n": 470,
+    "win_rate": 30.9,
+    "avg_r": 0.36,
+    "profit_factor": 1.49,
+    "first_half": -0.19,
+    "second_half": 0.8
+   },
+   "RS 90 미만 + 순매도": {
+    "n": 160,
+    "win_rate": 30.0,
+    "avg_r": 0.11,
+    "profit_factor": 1.15,
+    "first_half": -0.28,
+    "second_half": 0.42
+   }
+  },
+  "RS 90↑ × 연속 3일 이상": {
+   "RS 90↑ + 연속 3일↑": {
+    "n": 123,
+    "win_rate": 25.2,
+    "avg_r": 0.17,
+    "profit_factor": 1.22,
+    "first_half": 0.1,
+    "second_half": 0.26
+   },
+   "RS 90↑ + 그 밖": {
+    "n": 495,
+    "win_rate": 35.4,
+    "avg_r": 0.43,
+    "profit_factor": 1.63,
+    "first_half": 0.5,
+    "second_half": 0.35
+   },
+   "RS 90 미만 + 연속 3일↑": {
+    "n": 177,
+    "win_rate": 33.9,
+    "avg_r": 0.36,
+    "profit_factor": 1.53,
+    "first_half": -0.13,
+    "second_half": 0.72
+   },
+   "RS 90 미만 + 그 밖": {
+    "n": 453,
+    "win_rate": 29.4,
+    "avg_r": 0.27,
+    "profit_factor": 1.36,
+    "first_half": -0.24,
+    "second_half": 0.7
+   }
+  },
+  "코스피 120일선 × 수급(10일 누적)": {
+   "120일선 위 + 순매수": {
+    "n": 660,
+    "win_rate": 34.4,
+    "avg_r": 0.49,
+    "profit_factor": 1.72,
+    "first_half": 0.36,
+    "second_half": 0.58
+   },
+   "120일선 위 + 순매도": {
+    "n": 304,
+    "win_rate": 36.8,
+    "avg_r": 0.49,
+    "profit_factor": 1.75,
+    "first_half": 0.31,
+    "second_half": 0.6
+   },
+   "120일선 아래 + 순매수": {
+    "n": 216,
+    "win_rate": 20.8,
+    "avg_r": -0.18,
+    "profit_factor": 0.78,
+    "first_half": -0.13,
+    "second_half": -0.48
+   },
+   "120일선 아래 + 순매도": {
+    "n": 68,
+    "win_rate": 22.1,
+    "avg_r": -0.24,
+    "profit_factor": 0.7,
+    "first_half": -0.28,
+    "second_half": 0.98
+   }
+  }
+ },
+ "part2_list_forward": {
+  "연속 5일↑ + RS 90↑ (목록에 든 모든 날)": {
+   "n": 5684,
+   "5일": {
+    "excess_avg": -0.61,
+    "excess_median": -1.32,
+    "beat_pct": 42.8,
+    "first_half": -0.54,
+    "second_half": -0.68
+   },
+   "20일": {
+    "excess_avg": -0.73,
+    "excess_median": -3.74,
+    "beat_pct": 39.8,
+    "first_half": -0.46,
+    "second_half": -1.04
+   },
+   "60일": {
+    "excess_avg": 0.27,
+    "excess_median": -7.45,
+    "beat_pct": 39.0,
+    "first_half": 1.6,
+    "second_half": -1.38
+   }
+  },
+  "연속 5일↑ + RS 90↑ (목록에 처음 든 날만)": {
+   "n": 2180,
+   "5일": {
+    "excess_avg": -0.36,
+    "excess_median": -1.12,
+    "beat_pct": 43.7,
+    "first_half": -0.23,
+    "second_half": -0.5
+   },
+   "20일": {
+    "excess_avg": -0.51,
+    "excess_median": -3.61,
+    "beat_pct": 40.5,
+    "first_half": -0.06,
+    "second_half": -0.99
+   },
+   "60일": {
+    "excess_avg": 0.99,
+    "excess_median": -6.4,
+    "beat_pct": 40.7,
+    "first_half": 2.17,
+    "second_half": -0.37
+   }
+  },
+  "연속 5일↑만 (RS 90 미만)": {
+   "n": 48358,
+   "5일": {
+    "excess_avg": -0.21,
+    "excess_median": -0.73,
+    "beat_pct": 43.4,
+    "first_half": -0.17,
+    "second_half": -0.26
+   },
+   "20일": {
+    "excess_avg": -0.68,
+    "excess_median": -2.38,
+    "beat_pct": 40.2,
+    "first_half": -0.68,
+    "second_half": -0.68
+   },
+   "60일": {
+    "excess_avg": -2.1,
+    "excess_median": -5.5,
+    "beat_pct": 37.6,
+    "first_half": -1.46,
+    "second_half": -2.76
+   }
+  },
+  "RS 90↑만 (연속 5일 미만)": {
+   "n": 68809,
+   "5일": {
+    "excess_avg": 0.29,
+    "excess_median": -1.12,
+    "beat_pct": 44.6,
+    "first_half": 0.31,
+    "second_half": 0.27
+   },
+   "20일": {
+    "excess_avg": 1.04,
+    "excess_median": -3.16,
+    "beat_pct": 42.6,
+    "first_half": 1.42,
+    "second_half": 0.65
+   },
+   "60일": {
+    "excess_avg": 3.4,
+    "excess_median": -6.91,
+    "beat_pct": 40.9,
+    "first_half": 3.24,
+    "second_half": 3.59
+   }
+  },
+  "둘 다 아님": {
+   "n": 692341,
+   "5일": {
+    "excess_avg": -0.01,
+    "excess_median": -0.74,
+    "beat_pct": 42.8,
+    "first_half": -0.02,
+    "second_half": -0.0
+   },
+   "20일": {
+    "excess_avg": -0.05,
+    "excess_median": -2.11,
+    "beat_pct": 40.8,
+    "first_half": -0.1,
+    "second_half": -0.0
+   },
+   "60일": {
+    "excess_avg": -0.2,
+    "excess_median": -5.0,
+    "beat_pct": 38.5,
+    "first_half": -0.26,
+    "second_half": -0.13
+   }
+  },
+  "연속 3일↑ + RS 80↑": {
+   "n": 31926,
+   "5일": {
+    "excess_avg": -0.24,
+    "excess_median": -1.08,
+    "beat_pct": 43.3,
+    "first_half": -0.32,
+    "second_half": -0.16
+   },
+   "20일": {
+    "excess_avg": -0.34,
+    "excess_median": -3.16,
+    "beat_pct": 40.3,
+    "first_half": -0.34,
+    "second_half": -0.35
+   },
+   "60일": {
+    "excess_avg": 0.15,
+    "excess_median": -6.67,
+    "beat_pct": 39.0,
+    "first_half": 0.47,
+    "second_half": -0.23
+   }
+  },
+  "외국인·기관 둘 다 10일 순매수 + RS 90↑": {
+   "n": 21084,
+   "5일": {
+    "excess_avg": 0.03,
+    "excess_median": -1.23,
+    "beat_pct": 44.1,
+    "first_half": -0.01,
+    "second_half": 0.06
+   },
+   "20일": {
+    "excess_avg": 0.79,
+    "excess_median": -3.19,
+    "beat_pct": 42.3,
+    "first_half": 0.99,
+    "second_half": 0.56
+   },
+   "60일": {
+    "excess_avg": 2.19,
+    "excess_median": -6.97,
+    "beat_pct": 40.6,
+    "first_half": 3.37,
+    "second_half": 0.73
+   }
+  },
+  "RS 90↑ + 외국인·기관 둘 다 10일 순매도 아님이 아닌 경우(= 둘 다 순매수 아님)": {
+   "n": 53409,
+   "5일": {
+    "excess_avg": 0.3,
+    "excess_median": -1.11,
+    "beat_pct": 44.6,
+    "first_half": 0.35,
+    "second_half": 0.25
+   },
+   "20일": {
+    "excess_avg": 0.96,
+    "excess_median": -3.22,
+    "beat_pct": 42.4,
+    "first_half": 1.4,
+    "second_half": 0.52
+   },
+   "60일": {
+    "excess_avg": 3.56,
+    "excess_median": -6.96,
+    "beat_pct": 40.8,
+    "first_half": 3.0,
+    "second_half": 4.16
+   }
+  },
+  "연속 5일↑ + RS 90↑ · 코스피 120일선 위": {
+   "n": 3103,
+   "5일": {
+    "excess_avg": -0.5,
+    "excess_median": -1.38,
+    "beat_pct": 42.4,
+    "first_half": -0.35,
+    "second_half": -0.65
+   },
+   "20일": {
+    "excess_avg": -0.71,
+    "excess_median": -4.08,
+    "beat_pct": 39.9,
+    "first_half": -0.22,
+    "second_half": -1.18
+   },
+   "60일": {
+    "excess_avg": -0.09,
+    "excess_median": -8.76,
+    "beat_pct": 38.9,
+    "first_half": 2.15,
+    "second_half": -2.27
+   }
+  },
+  "연속 5일↑ + RS 90↑ · 코스피 120일선 아래": {
+   "n": 2581,
+   "5일": {
+    "excess_avg": -0.73,
+    "excess_median": -1.26,
+    "beat_pct": 43.2,
+    "first_half": -0.75,
+    "second_half": -0.71
+   },
+   "20일": {
+    "excess_avg": -0.76,
+    "excess_median": -3.35,
+    "beat_pct": 39.6,
+    "first_half": -0.72,
+    "second_half": -0.81
+   },
+   "60일": {
+    "excess_avg": 0.8,
+    "excess_median": -6.12,
+    "beat_pct": 39.2,
+    "first_half": 0.98,
+    "second_half": 0.47
+   }
+  },
+  "RS 90↑ 전부 · 코스피 120일선 위": {
+   "n": 45248,
+   "5일": {
+    "excess_avg": 0.46,
+    "excess_median": -1.26,
+    "beat_pct": 44.1,
+    "first_half": 0.69,
+    "second_half": 0.26
+   },
+   "20일": {
+    "excess_avg": 1.59,
+    "excess_median": -3.41,
+    "beat_pct": 42.4,
+    "first_half": 2.2,
+    "second_half": 1.04
+   },
+   "60일": {
+    "excess_avg": 4.0,
+    "excess_median": -8.01,
+    "beat_pct": 41.0,
+    "first_half": 4.6,
+    "second_half": 3.46
+   }
+  },
+  "RS 90↑ 전부 · 코스피 120일선 아래": {
+   "n": 29245,
+   "5일": {
+    "excess_avg": -0.15,
+    "excess_median": -0.99,
+    "beat_pct": 45.0,
+    "first_half": -0.35,
+    "second_half": 0.09
+   },
+   "20일": {
+    "excess_avg": -0.19,
+    "excess_median": -3.0,
+    "beat_pct": 42.2,
+    "first_half": 0.03,
+    "second_half": -0.48
+   },
+   "60일": {
+    "excess_avg": 1.69,
+    "excess_median": -5.78,
+    "beat_pct": 40.4,
+    "first_half": 1.11,
+    "second_half": 2.68
+   }
+  }
+ },
+ "list_size_per_day": {
+  "median": 5,
+  "max": 22,
+  "days": 1093
+ },
+ "period_list": [
+  "20220523",
+  "20261207"
+ ],
+ "limits": [
+  "지금 시총 2천억↑ 상장 종목만(생존 편향) · 과거 수급은 액면분할만 보정(유상증자는 못 맞춤)",
+  "①은 신호 전날까지의 수급 · ②는 그날 저녁 확정 수급까지 넣고 그날 종가 기준 수익률(실제로는 다음 날 아침에야 살 수 있어 조금 좋게 나옴)",
+  "②는 날마다 겹치는 사건이라 건수만큼 독립적이지 않음 · 초과 = 같은 날 대상 평균 대비",
+  "RS는 이 775종목 안에서의 순위(화면 RS와 조금 다를 수 있음)",
+  "기준 숫자(5일·3일·10일·RS 90)는 Claude가 정한 값"
+ ],
+ "seconds": 99
+}

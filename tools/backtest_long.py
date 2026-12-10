@@ -2408,6 +2408,162 @@ def run_alba(years=10):
     return {"selfcheck": out["selfcheck_same_as_simulate"], "seconds": out["seconds"]}
 
 
+def run_supply(years=10, flow_years=5):
+    """연속 수급 × RS 교집합 시험 (2026-12-10 사용자 요청, 비교 자료 — 매매 규칙을 바꾸지 않는다. 화면에 '외국인·기관 연속 순매수 + RS 상위' 목록을 만들기 전에 통하는지 확인).
+    수급 = 네이버 투자자별 매매동향(외국인·기관 순매수 수량, 장 마감 확정치). 신호일 '전날'까지의 값만 쓴다(당일 수급은 장이 끝나야 나옴).
+    ① 정식 돌파 신호를 신호 전 수급으로 나눠 지금 매도 규칙 성적(R) 비교: 외+기 연속 순매수 일수 · 최근 5일 중 순매수 일수 · 10일 누적 순매수 ÷ 시총 · 누가 샀나(외국인/기관) · RS 90↑ · 코스피 120일선.
+    ② 목록 자체의 성적: 날마다 '연속 순매수 + RS 상위'에 든 종목의 그 뒤 5·20·60일 수익률을 같은 날 대상 평균과 비교(목록에 처음 든 날만 따로).
+    대상 = 지금 시총 2천억↑ 종목(상장폐지·작아진 종목 없음 → 생존 편향). 비용은 ①에만 반영."""
+    import statistics as stt
+    import flow_osc as FO
+    import sector_etf
+    t0 = time.time()
+    uni = [s_ for s_ in load_universe()["stocks"] if not B.is_etf(s_["name"]) and s_.get("market") in ("KOSPI", "KOSDAQ") and s_["market_cap_eok"] >= S.RULES["min_mcap_eok"]]
+    days_need = int(250 * flow_years) + 120
+
+    def one(s_):
+        rows = fetch(s_["code"], years)
+        if len(rows) < 300:
+            return None
+        path = CACHE / "flows_long" / f"{s_['code']}.json"
+        fl = None
+        if path.exists():
+            d = json.loads(path.read_text())
+            if d.get("days", 0) >= days_need:
+                fl = d["rows"]
+        if fl is None:
+            fl = sorted(FO.fetch_trend(s_["code"], days_need), key=lambda r: r["d"])
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps({"day": datetime.now(KST).strftime("%Y%m%d"), "days": days_need, "rows": fl}))
+        sh = s_["market_cap_eok"] * 1e8 / rows[-1]["close"]
+        adj = {r["date"]: r["close"] for r in rows}
+        F = {}                                             # 날짜 → (외국인 순매수 ÷ 시총, 기관 순매수 ÷ 시총)  [액면분할 보정: 그때 수량 × 그때 종가 ÷ (지금 주식 수 × 수정 종가)]
+        for r in fl:
+            a = adj.get(r["d"])
+            if a and r["c"]:
+                k = (r["c"] / a) / sh
+                F[r["d"]] = (r["f"] * k, r["i"] * k)
+        return s_, rows, F
+    with ThreadPoolExecutor(6) as ex:
+        data = [x for x in ex.map(one, uni) if x and len(x[2]) > 300]
+    print(f"수급 있는 종목 {len(data)} · {round(time.time() - t0)}초", flush=True)
+    kb = sector_etf.daily("KOSPI", "코스피", 250 * 12)["rows"]
+    kd = [r["date"] for r in kb]; kc = [r["close"] for r in kb]
+    k120 = {kd[i]: kc[i] > sum(kc[i - 119:i + 1]) / 120 for i in range(119, len(kd))}
+
+    def feat(F, dates, j):
+        """dates[j] = 신호일. 전날(j-1)까지의 수급 특징."""
+        if j < 21 or any(dates[k] not in F for k in range(j - 20, j)):
+            return None
+        fi = [F[dates[k]] for k in range(j - 20, j)]            # 오래된 → 최근(전날)
+        tot = [a + b for a, b in fi]
+        run = lambda xs: next((n for n, x in enumerate(reversed(xs)) if x <= 0), len(xs))  # noqa: E731
+        return {"run": run(tot), "run_f": run([a for a, _ in fi]), "run_i": run([b for _, b in fi]), "pos5": sum(1 for x in tot[-5:] if x > 0),
+                "sum10": sum(tot[-10:]) * 100, "f10": sum(a for a, _ in fi[-10:]) * 100, "i10": sum(b for _, b in fi[-10:]) * 100, "sum20": sum(tot) * 100}
+    # ① 돌파 신호
+    cand = json.loads((CACHE / f"long_cand_port{_sfx(years)}.json").read_text())["cand"]
+    by_code = {s_["code"]: (rows, F) for s_, rows, F in data}
+    ev = []
+    for t in cand:
+        if t["kind"] != "돌파" or not t["exit"] or t["code"] not in by_code:
+            continue
+        rows, F = by_code[t["code"]]
+        dates = [r["date"] for r in rows]
+        j = next((k for k, d in enumerate(dates) if d == t["date"]), None)
+        f = feat(F, dates, j) if j else None
+        if f:
+            ev.append({**t, **f, "took": bool(t["be"]), "days": 0, "k120": k120.get(t["date"])})
+    ev.sort(key=lambda t: t["date"])
+    split = ev[len(ev) // 2]["date"]
+    st = lambda g: ({**{k: B.stats(g).get(k) for k in ("n", "win_rate", "avg_r", "profit_factor")}, "first_half": B.stats([t for t in g if t["date"] < split]).get("avg_r"),  # noqa: E731
+                     "second_half": B.stats([t for t in g if t["date"] >= split]).get("avg_r")} if g else {"n": 0})
+    q = sorted(t["sum10"] for t in ev)
+    cut = [q[len(q) * k // 5] for k in range(1, 5)]
+    qb = lambda x: sum(1 for c_ in cut if x >= c_)  # noqa: E731
+    G = {"전체": lambda t: True}
+    p1 = {"전체": st(ev),
+          "외+기 연속 순매수 일수": {nm: st([t for t in ev if f(t)]) for nm, f in (("0일(전날 순매도)", lambda t: t["run"] == 0), ("1~2일", lambda t: 1 <= t["run"] <= 2), ("3~4일", lambda t: 3 <= t["run"] <= 4), ("5일 이상", lambda t: t["run"] >= 5))},
+          "외국인 연속 순매수 일수": {nm: st([t for t in ev if f(t)]) for nm, f in (("0일", lambda t: t["run_f"] == 0), ("1~2일", lambda t: 1 <= t["run_f"] <= 2), ("3~4일", lambda t: 3 <= t["run_f"] <= 4), ("5일 이상", lambda t: t["run_f"] >= 5))},
+          "기관 연속 순매수 일수": {nm: st([t for t in ev if f(t)]) for nm, f in (("0일", lambda t: t["run_i"] == 0), ("1~2일", lambda t: 1 <= t["run_i"] <= 2), ("3~4일", lambda t: 3 <= t["run_i"] <= 4), ("5일 이상", lambda t: t["run_i"] >= 5))},
+          "최근 5일 중 외+기 순매수한 날": {nm: st([t for t in ev if f(t)]) for nm, f in (("0~1일", lambda t: t["pos5"] <= 1), ("2~3일", lambda t: 2 <= t["pos5"] <= 3), ("4~5일", lambda t: t["pos5"] >= 4))},
+          "10일 누적 순매수 ÷ 시총 (5등분, 낮은 → 높은)": {f"{k + 1}분위": {**st([t for t in ev if qb(t["sum10"]) == k]), "range_pct": [round(min(t["sum10"] for t in ev if qb(t["sum10"]) == k), 2), round(max(t["sum10"] for t in ev if qb(t["sum10"]) == k), 2)]} for k in range(5)},
+          "10일 누적으로 본 매수 주체": {nm: st([t for t in ev if f(t)]) for nm, f in (("외국인·기관 둘 다 순매수", lambda t: t["f10"] > 0 and t["i10"] > 0), ("외국인만", lambda t: t["f10"] > 0 and t["i10"] <= 0),
+                                                                                      ("기관만", lambda t: t["f10"] <= 0 and t["i10"] > 0), ("둘 다 순매도", lambda t: t["f10"] <= 0 and t["i10"] <= 0))},
+          "RS 90↑ × 수급(10일 누적 외+기)": {nm: st([t for t in ev if f(t)]) for nm, f in (("RS 90↑ + 순매수", lambda t: (t["rs"] or 0) >= 90 and t["sum10"] > 0), ("RS 90↑ + 순매도", lambda t: (t["rs"] or 0) >= 90 and t["sum10"] <= 0),
+                                                                                           ("RS 90 미만 + 순매수", lambda t: (t["rs"] or 0) < 90 and t["sum10"] > 0), ("RS 90 미만 + 순매도", lambda t: (t["rs"] or 0) < 90 and t["sum10"] <= 0))},
+          "RS 90↑ × 연속 3일 이상": {nm: st([t for t in ev if f(t)]) for nm, f in (("RS 90↑ + 연속 3일↑", lambda t: (t["rs"] or 0) >= 90 and t["run"] >= 3), ("RS 90↑ + 그 밖", lambda t: (t["rs"] or 0) >= 90 and t["run"] < 3),
+                                                                                    ("RS 90 미만 + 연속 3일↑", lambda t: (t["rs"] or 0) < 90 and t["run"] >= 3), ("RS 90 미만 + 그 밖", lambda t: (t["rs"] or 0) < 90 and t["run"] < 3))},
+          "코스피 120일선 × 수급(10일 누적)": {nm: st([t for t in ev if f(t)]) for nm, f in (("120일선 위 + 순매수", lambda t: t["k120"] and t["sum10"] > 0), ("120일선 위 + 순매도", lambda t: t["k120"] and t["sum10"] <= 0),
+                                                                                              ("120일선 아래 + 순매수", lambda t: t["k120"] is False and t["sum10"] > 0), ("120일선 아래 + 순매도", lambda t: t["k120"] is False and t["sum10"] <= 0))}}
+    # ② 목록 자체: 날마다 조건에 든 종목의 그 뒤 수익률
+    H = (5, 20, 60)
+    alld = sorted({d for _, rows, F in data for d in F})
+    first_day = alld[260] if len(alld) > 300 else alld[0]
+    rsraw = defaultdict(dict)
+    pos = {}
+    for s_, rows, F in data:
+        c = [r["close"] for r in rows]; dates = [r["date"] for r in rows]
+        pos[s_["code"]] = (dates, c)
+        for i in range(250, len(rows)):
+            if dates[i] >= first_day:
+                rsraw[dates[i]][s_["code"]] = 0.2 * (c[i] / c[i - 249] - 1) + 0.3 * (c[i] / c[i - 125] - 1) + 0.5 * (c[i] / c[i - 62] - 1)
+    rank = {}
+    for d, m in rsraw.items():
+        o = sorted(m.values())
+        rank[d] = {k: bisect.bisect_right(o, x) / len(o) * 99 for k, x in m.items()}
+    bsum = defaultdict(lambda: [0.0] * 3); bcnt = defaultdict(lambda: [0] * 3)
+    recs = []
+    for s_, rows, F in data:
+        dates, c = pos[s_["code"]]
+        prev_in = {}
+        for i in range(250, len(rows)):
+            d = dates[i]
+            if d < first_day or d not in rank or s_["code"] not in rank[d]:
+                continue
+            fw = [(c[i + h] / c[i] - 1) * 100 if i + h < len(c) else None for h in H]
+            for k, x in enumerate(fw):
+                if x is not None:
+                    bsum[d][k] += x; bcnt[d][k] += 1
+            f = feat(F, dates, i + 1) if i + 1 < len(dates) else None          # 그날까지의 수급(저녁에 목록을 만든다고 보고 그날 포함)
+            if not f:
+                continue
+            rs_ = rank[d][s_["code"]]
+            tags = {"run5": f["run"] >= 5, "run3": f["run"] >= 3, "rs90": rs_ >= 90, "rs80": rs_ >= 80, "both10": f["f10"] > 0 and f["i10"] > 0}
+            key = (tags["run5"] and tags["rs90"])
+            recs.append((d, fw, tags, key and not prev_in.get("k"), k120.get(d)))
+            prev_in["k"] = key
+    basef = {d: [bsum[d][k] / bcnt[d][k] if bcnt[d][k] else None for k in range(3)] for d in bsum}
+    split2 = sorted(r[0] for r in recs)[len(recs) // 2]
+
+    def ev2(items):
+        o = {"n": len(items)}
+        for k, h in enumerate(H):
+            ex = [it[1][k] - basef[it[0]][k] for it in items if it[1][k] is not None and basef[it[0]][k] is not None]
+            if ex:
+                e1 = [it[1][k] - basef[it[0]][k] for it in items if it[1][k] is not None and basef[it[0]][k] is not None and it[0] < split2]
+                e2 = [it[1][k] - basef[it[0]][k] for it in items if it[1][k] is not None and basef[it[0]][k] is not None and it[0] >= split2]
+                o[f"{h}일"] = {"excess_avg": round(stt.mean(ex), 2), "excess_median": round(stt.median(ex), 2), "beat_pct": round(sum(1 for x in ex if x > 0) / len(ex) * 100, 1),
+                              "first_half": round(stt.mean(e1), 2) if e1 else None, "second_half": round(stt.mean(e2), 2) if e2 else None}
+        return o
+    T = lambda r: r[2]  # noqa: E731
+    p2 = {"연속 5일↑ + RS 90↑ (목록에 든 모든 날)": ev2([r for r in recs if T(r)["run5"] and T(r)["rs90"]]), "연속 5일↑ + RS 90↑ (목록에 처음 든 날만)": ev2([r for r in recs if r[3]]),
+          "연속 5일↑만 (RS 90 미만)": ev2([r for r in recs if T(r)["run5"] and not T(r)["rs90"]]), "RS 90↑만 (연속 5일 미만)": ev2([r for r in recs if T(r)["rs90"] and not T(r)["run5"]]),
+          "둘 다 아님": ev2([r for r in recs if not T(r)["rs90"] and not T(r)["run5"]]),
+          "연속 3일↑ + RS 80↑": ev2([r for r in recs if T(r)["run3"] and T(r)["rs80"]]), "외국인·기관 둘 다 10일 순매수 + RS 90↑": ev2([r for r in recs if T(r)["both10"] and T(r)["rs90"]]),
+          "RS 90↑ + 외국인·기관 둘 다 10일 순매도 아님이 아닌 경우(= 둘 다 순매수 아님)": ev2([r for r in recs if T(r)["rs90"] and not T(r)["both10"]]),
+          "연속 5일↑ + RS 90↑ · 코스피 120일선 위": ev2([r for r in recs if T(r)["run5"] and T(r)["rs90"] and r[4]]), "연속 5일↑ + RS 90↑ · 코스피 120일선 아래": ev2([r for r in recs if T(r)["run5"] and T(r)["rs90"] and r[4] is False]),
+          "RS 90↑ 전부 · 코스피 120일선 위": ev2([r for r in recs if T(r)["rs90"] and r[4]]), "RS 90↑ 전부 · 코스피 120일선 아래": ev2([r for r in recs if T(r)["rs90"] and r[4] is False])}
+    per_day = Counter(r[0] for r in recs if T(r)["run5"] and T(r)["rs90"])
+    out = {"made_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "define": run_supply.__doc__.strip(), "universe": len(data), "signals": len(ev), "period_signals": [ev[0]["date"], ev[-1]["date"]], "split": split,
+           "part1_breakout_by_supply": p1, "part2_list_forward": p2, "list_size_per_day": {"median": stt.median(per_day.values()) if per_day else 0, "max": max(per_day.values()) if per_day else 0, "days": len(per_day)},
+           "period_list": [first_day, alld[-1]],
+           "limits": ["지금 시총 2천억↑ 상장 종목만(생존 편향) · 과거 수급은 액면분할만 보정(유상증자는 못 맞춤)", "①은 신호 전날까지의 수급 · ②는 그날 저녁 확정 수급까지 넣고 그날 종가 기준 수익률(실제로는 다음 날 아침에야 살 수 있어 조금 좋게 나옴)",
+                      "②는 날마다 겹치는 사건이라 건수만큼 독립적이지 않음 · 초과 = 같은 날 대상 평균 대비", "RS는 이 775종목 안에서의 순위(화면 RS와 조금 다를 수 있음)", "기준 숫자(5일·3일·10일·RS 90)는 Claude가 정한 값"]}
+    out["seconds"] = round(time.time() - t0)
+    (DATA / "backtest" / "long_supply.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"universe": out["universe"], "signals": out["signals"], "seconds": out["seconds"]}
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="긴 기간 백테스트 (상장폐지 종목 포함 · 그날 시총) — 비교 자료")
     ap.add_argument("--years", type=float, default=5)
@@ -2432,7 +2588,8 @@ if __name__ == "__main__":
     ap.add_argument("--anatomy", action="store_true", help="실패한 돌파 해부: 신호일 특징별 성적 → data/backtest/long_anatomy.json")
     ap.add_argument("--pyramid", action="store_true", help="불타기(1R·2R에 추가 매수) 비교 → data/backtest/long_pyramid.json")
     ap.add_argument("--alba", action="store_true", help="지수 120일선 필터 · 120일선 아래 RSI 매수 · 사건 불타기(블로그 방식 확인) → data/backtest/long_alba.json")
+    ap.add_argument("--supply", action="store_true", help="연속 수급(외국인·기관) × RS 교집합 시험 → data/backtest/long_supply.json")
     ap.add_argument("--zone", action="store_true", help="기준가 돌파와 매물대 돌파 비교 → data/backtest/long_zone.json")
     a = ap.parse_args()
-    res = run_alba(a.years) if a.alba else run_anatomy(a.years) if a.anatomy else run_pyramid(a.years) if a.pyramid else run_adr(a.years) if a.adr else run_kq(a.years) if a.kq else run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
+    res = run_supply(a.years) if a.supply else run_alba(a.years) if a.alba else run_anatomy(a.years) if a.anatomy else run_pyramid(a.years) if a.pyramid else run_adr(a.years) if a.adr else run_kq(a.years) if a.kq else run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
     print(json.dumps(res, ensure_ascii=False, indent=1))
