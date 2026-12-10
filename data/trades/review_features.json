@@ -8,11 +8,11 @@
    "bought": false,
    "held": false,
    "d5": 41.9,
-   "d20": null,
-   "now": 81.2,
-   "mfe": 97.7,
+   "d20": 161.6,
+   "now": 180.2,
+   "mfe": 196.9,
    "stopped": false,
-   "days": 16
+   "days": 22
   },
   {
    "date": "2026-11-10",
@@ -22,11 +22,11 @@
    "bought": false,
    "held": false,
    "d5": -3.2,
-   "d20": null,
-   "now": -6.5,
-   "mfe": 4.8,
+   "d20": 21.2,
+   "now": 26.6,
+   "mfe": 29.2,
    "stopped": true,
-   "days": 16
+   "days": 22
   },
   {
    "date": "2026-11-11",
@@ -36,11 +36,11 @@
    "bought": false,
    "held": false,
    "d5": 39.3,
-   "d20": null,
-   "now": 81.2,
-   "mfe": 97.7,
+   "d20": 155.8,
+   "now": 180.2,
+   "mfe": 196.9,
    "stopped": false,
-   "days": 15
+   "days": 21
   },
   {
    "date": "2026-11-11",
@@ -50,11 +50,11 @@
    "bought": false,
    "held": false,
    "d5": -16.3,
-   "d20": null,
-   "now": -19.9,
+   "d20": -23.3,
+   "now": -22.8,
    "mfe": 8.3,
    "stopped": true,
-   "days": 15
+   "days": 21
   },
   {
    "date": "2026-11-18",
@@ -65,10 +65,10 @@
    "held": false,
    "d5": 51.5,
    "d20": null,
-   "now": 58.9,
-   "mfe": 88.7,
+   "now": 104.9,
+   "mfe": 119.3,
    "stopped": false,
-   "days": 10
+   "days": 16
   },
   {
    "date": "2026-11-18",
@@ -79,10 +79,10 @@
    "held": false,
    "d5": -24.7,
    "d20": null,
-   "now": -10.2,
+   "now": -10.9,
    "mfe": 2.9,
    "stopped": true,
-   "days": 10
+   "days": 16
   },
   {
    "date": "2026-11-19",
@@ -93,10 +93,10 @@
    "held": false,
    "d5": -3.2,
    "d20": null,
-   "now": -0.4,
-   "mfe": 0.4,
+   "now": 1.3,
+   "mfe": 6.0,
    "stopped": true,
-   "days": 9
+   "days": 15
   },
   {
    "date": "2026-11-19",
@@ -107,10 +107,10 @@
    "held": false,
    "d5": 4.0,
    "d20": null,
-   "now": -0.1,
+   "now": 2.4,
    "mfe": 8.4,
    "stopped": false,
-   "days": 9
+   "days": 15
   },
   {
    "date": "2026-11-24",
@@ -121,10 +121,10 @@
    "held": false,
    "d5": 11.3,
    "d20": null,
-   "now": 16.9,
-   "mfe": 21.6,
+   "now": 19.6,
+   "mfe": 30.7,
    "stopped": true,
-   "days": 6
+   "days": 12
   },
   {
    "date": "2026-11-25",
@@ -133,12 +133,12 @@
    "close": 329500.0,
    "bought": false,
    "held": true,
-   "d5": 0.0,
+   "d5": 2.6,
    "d20": null,
-   "now": 0.0,
+   "now": 3.9,
    "mfe": 5.6,
    "stopped": false,
-   "days": 5
+   "days": 11
   },
   {
    "date": "2026-11-27",
@@ -147,12 +147,12 @@
    "close": 86600.0,
    "bought": false,
    "held": false,
-   "d5": null,
+   "d5": -12.4,
    "d20": null,
-   "now": -4.5,
-   "mfe": 5.9,
-   "stopped": false,
-   "days": 3
+   "now": 2.1,
+   "mfe": 8.0,
+   "stopped": true,
+   "days": 9
   },
   {
    "date": "2026-11-30",
@@ -161,15 +161,43 @@
    "close": 48400.0,
    "bought": false,
    "held": false,
+   "d5": 46.1,
+   "d20": null,
+   "now": 49.4,
+   "mfe": 58.3,
+   "stopped": false,
+   "days": 8
+  },
+  {
+   "date": "2026-12-07",
+   "name": "제주항공",
+   "code": "089590",
+   "close": 9550.0,
+   "bought": false,
+   "held": false,
    "d5": null,
    "d20": null,
-   "now": -3.4,
-   "mfe": 5.4,
-   "stopped": false,
-   "days": 2
+   "now": -8.0,
+   "mfe": 0.0,
+   "stopped": true,
+   "days": 3
+  },
+  {
+   "date": "2026-12-07",
+   "name": "진에어",
+   "code": "272450",
+   "close": 8670.0,
+   "bought": false,
+   "held": false,
+   "d5": null,
+   "d20": null,
+   "now": -5.1,
+   "mfe": 0.0,
+   "stopped": true,
+   "days": 3
   }
  ],
- "made_at": "2026-12-02 12:33",
+ "made_at": "2026-12-10 16:26",
  "source": "네이버 증권 일봉·투자자 동향(비공식) · 계산은 감시 목록과 같은 함수",
  "limits": [
   "일봉만 사용(산 시각의 장중 흐름 없음)",
@@ -177,7 +205,7 @@
   "수급은 장 마감 확정치",
   "표본이 적어 패턴은 가설일 뿐 — 매매 규칙 아님"
  ],
- "n": 18,
+ "n": 19,
  "rows": [
   {
    "decision": {},
@@ -233,11 +261,11 @@
     },
     "post": {
      "d5": 1.7,
-     "d20": null,
+     "d20": -1.5,
      "high20_vs_exit": 6.4,
      "low20_vs_exit": -18.2,
      "back_above_buy": false,
-     "days_seen": 19
+     "days_seen": 20
     }
    },
    "mfe_day": 2,
@@ -296,14 +324,14 @@
      "정배열(일봉)",
      "정배열(주봉)"
     ],
-    "rs": 87,
-    "zone_low": 253600,
-    "zone_top": 277780,
-    "buy_vs_zone_top": -20.4,
+    "rs": 86,
+    "zone_low": 262500,
+    "zone_top": 290500,
+    "buy_vs_zone_top": -23.9,
     "zone_pos": "아래",
     "buy_vs_hi60": -23.3,
     "close_over_hi60": false,
-    "buy_vs_hi200": -41.0,
+    "buy_vs_hi240": -41.0,
     "close_over_hi250": false,
     "signal": "없음",
     "events": []
@@ -320,9 +348,9 @@
     "osc_p_day": 93.3,
     "osc_rising": true,
     "f5_pct": -0.0,
-    "i5_pct": 0.079,
+    "i5_pct": 0.08,
     "p5_pct": -0.065,
-    "fi5_pct": 0.079,
+    "fi5_pct": 0.08,
     "fi_buy_days5": 3,
     "fi_streak": 1,
     "day_f_pct": 0.009,
@@ -358,7 +386,7 @@
      "after5": -13.0
     },
     "above20_pct": 18,
-    "new_high60_n": 12
+    "new_high60_n": 13
    },
    "sector": {
     "group": "반도체(메모리·대형)",
@@ -367,7 +395,7 @@
     "ia_median": 6.4,
     "radar_rank": 7,
     "radar_score": 69,
-    "radar_rank_5d_ago": 40,
+    "radar_rank_5d_ago": 41,
     "radar_n": 48
    },
    "fund": {
@@ -388,7 +416,7 @@
     "mae_all_pct": -24.9,
     "post_exit10_high_vs_buy": -2.3,
     "post_exit10_low_vs_exit": -11.7,
-    "now_vs_buy": -11.8
+    "now_vs_buy": -15.3
    },
    "record": {
     "qty": 13,
@@ -432,13 +460,13 @@
      "osc_p_day": 91.7,
      "osc_rising": true,
      "f5_pct": 0.26,
-     "i5_pct": 0.964,
-     "p5_pct": -1.185,
-     "fi5_pct": 1.224,
+     "i5_pct": 0.963,
+     "p5_pct": -1.183,
+     "fi5_pct": 1.223,
      "fi_buy_days5": 4,
      "fi_streak": 2,
-     "day_f_pct": 0.662,
-     "day_i_pct": -0.438
+     "day_f_pct": 0.661,
+     "day_i_pct": -0.437
     },
     "kospi": {
      "close": 5383.8,
@@ -456,11 +484,11 @@
     },
     "post": {
      "d5": 19.0,
-     "d20": null,
+     "d20": -15.3,
      "high20_vs_exit": 32.2,
      "low20_vs_exit": -28.4,
      "back_above_buy": true,
-     "days_seen": 19
+     "days_seen": 20
     }
    },
    "mfe_day": 2,
@@ -515,13 +543,13 @@
     "setups": [],
     "gate_miss": [],
     "rs": 98,
-    "zone_low": 57650,
-    "zone_top": 64480,
-    "buy_vs_zone_top": 18.3,
+    "zone_low": 37160,
+    "zone_top": 43990,
+    "buy_vs_zone_top": 73.4,
     "zone_pos": "위",
     "buy_vs_hi60": -16.9,
     "close_over_hi60": false,
-    "buy_vs_hi200": -16.9,
+    "buy_vs_hi240": -16.9,
     "close_over_hi250": false,
     "signal": "없음",
     "events": []
@@ -537,10 +565,10 @@
     "osc_p_prev": 100.0,
     "osc_p_day": 100.0,
     "osc_rising": true,
-    "f5_pct": -1.213,
-    "i5_pct": 3.277,
-    "p5_pct": -1.952,
-    "fi5_pct": 2.064,
+    "f5_pct": -1.211,
+    "i5_pct": 3.272,
+    "p5_pct": -1.949,
+    "fi5_pct": 2.061,
     "fi_buy_days5": 4,
     "fi_streak": 4,
     "day_f_pct": -0.03,
@@ -576,16 +604,16 @@
      "after5": -13.0
     },
     "above20_pct": 18,
-    "new_high60_n": 12
+    "new_high60_n": 13
    },
    "sector": {
     "group": "반도체 테스트·후공정",
     "ia": "동반 상승",
     "ia_up_share": 72,
     "ia_median": 3.2,
-    "radar_rank": 1,
+    "radar_rank": 2,
     "radar_score": 81,
-    "radar_rank_5d_ago": 29,
+    "radar_rank_5d_ago": 27,
     "radar_n": 48
    },
    "fund": {
@@ -603,10 +631,10 @@
     "mae_hold_pct": -10.9,
     "mfe_hold_r": 1.44,
     "mfe_all_pct": 21.5,
-    "mae_all_pct": -34.2,
+    "mae_all_pct": -36.8,
     "post_exit10_high_vs_buy": 21.5,
     "post_exit10_low_vs_exit": -17.0,
-    "now_vs_buy": -22.7
+    "now_vs_buy": -28.6
    },
    "record": {
     "qty": 39,
@@ -649,14 +677,14 @@
      "osc_p_prev": 6.7,
      "osc_p_day": 11.7,
      "osc_rising": true,
-     "f5_pct": -1.54,
+     "f5_pct": -1.536,
      "i5_pct": -0.012,
-     "p5_pct": 1.516,
-     "fi5_pct": -1.552,
+     "p5_pct": 1.513,
+     "fi5_pct": -1.548,
      "fi_buy_days5": 0,
      "fi_streak": 0,
-     "day_f_pct": -0.321,
-     "day_i_pct": 0.293
+     "day_f_pct": -0.32,
+     "day_i_pct": 0.292
     },
     "kospi": {
      "close": 5059.69,
@@ -674,11 +702,11 @@
     },
     "post": {
      "d5": -4.8,
-     "d20": null,
+     "d20": -3.4,
      "high20_vs_exit": 4.4,
      "low20_vs_exit": -26.8,
      "back_above_buy": false,
-     "days_seen": 18
+     "days_seen": 20
     }
    },
    "mfe_day": 1,
@@ -743,7 +771,7 @@
     "zone_pos": "아래",
     "buy_vs_hi60": -26.3,
     "close_over_hi60": false,
-    "buy_vs_hi200": -49.2,
+    "buy_vs_hi240": -49.2,
     "close_over_hi250": false,
     "signal": "없음",
     "events": [
@@ -807,8 +835,8 @@
     "ia": "동반 상승",
     "ia_up_share": 100,
     "ia_median": 5.7,
-    "radar_rank": 23,
-    "radar_score": 52,
+    "radar_rank": 14,
+    "radar_score": 65,
     "radar_rank_5d_ago": 47,
     "radar_n": 48
    },
@@ -830,7 +858,7 @@
     "mae_all_pct": -35.8,
     "post_exit10_high_vs_buy": -8.5,
     "post_exit10_low_vs_exit": -23.3,
-    "now_vs_buy": -18.8
+    "now_vs_buy": -17.6
    },
    "record": {
     "qty": 105,
@@ -873,14 +901,14 @@
      "osc_p_prev": 56.7,
      "osc_p_day": 43.3,
      "osc_rising": true,
-     "f5_pct": -0.874,
+     "f5_pct": -0.875,
      "i5_pct": -0.005,
-     "p5_pct": 0.86,
-     "fi5_pct": -0.879,
+     "p5_pct": 0.861,
+     "fi5_pct": -0.88,
      "fi_buy_days5": 1,
      "fi_streak": 0,
-     "day_f_pct": -0.467,
-     "day_i_pct": -0.589
+     "day_f_pct": -0.468,
+     "day_i_pct": -0.59
     },
     "kospi": {
      "close": 5383.8,
@@ -898,11 +926,11 @@
     },
     "post": {
      "d5": 6.2,
-     "d20": null,
+     "d20": 8.6,
      "high20_vs_exit": 15.3,
      "low20_vs_exit": -23.7,
      "back_above_buy": true,
-     "days_seen": 19
+     "days_seen": 20
     }
    },
    "mfe_day": 1,
@@ -962,13 +990,13 @@
      "정배열(주봉)"
     ],
     "rs": 94,
-    "zone_low": 98540,
-    "zone_top": 126560,
-    "buy_vs_zone_top": -1.6,
-    "zone_pos": "안",
+    "zone_low": 42500,
+    "zone_top": 56510,
+    "buy_vs_zone_top": 120.3,
+    "zone_pos": "위",
     "buy_vs_hi60": -31.8,
     "close_over_hi60": false,
-    "buy_vs_hi200": -31.8,
+    "buy_vs_hi240": -31.8,
     "close_over_hi250": false,
     "signal": "없음",
     "events": [
@@ -986,14 +1014,14 @@
     "osc_p_prev": 58.3,
     "osc_p_day": 56.7,
     "osc_rising": true,
-    "f5_pct": -0.922,
+    "f5_pct": -0.923,
     "i5_pct": -0.03,
-    "p5_pct": 0.93,
-    "fi5_pct": -0.952,
+    "p5_pct": 0.931,
+    "fi5_pct": -0.953,
     "fi_buy_days5": 1,
     "fi_streak": 0,
-    "day_f_pct": -0.661,
-    "day_i_pct": 0.597
+    "day_f_pct": -0.663,
+    "day_i_pct": 0.598
    },
    "market": {
     "kospi": {
@@ -1032,9 +1060,9 @@
     "ia": "동반 상승",
     "ia_up_share": 50,
     "ia_median": 1.7,
-    "radar_rank": 40,
-    "radar_score": 28,
-    "radar_rank_5d_ago": 13,
+    "radar_rank": 39,
+    "radar_score": 30,
+    "radar_rank_5d_ago": 16,
     "radar_n": 48
    },
    "fund": {
@@ -1055,7 +1083,7 @@
     "mae_all_pct": -29.8,
     "post_exit10_high_vs_buy": 6.0,
     "post_exit10_low_vs_exit": -23.7,
-    "now_vs_buy": -4.8
+    "now_vs_buy": -14.7
    },
    "record": {
     "qty": 24,
@@ -1098,10 +1126,10 @@
      "osc_p_prev": 41.7,
      "osc_p_day": 48.3,
      "osc_rising": false,
-     "f5_pct": -0.295,
+     "f5_pct": -0.296,
      "i5_pct": 0.147,
      "p5_pct": 0.177,
-     "fi5_pct": -0.148,
+     "fi5_pct": -0.149,
      "fi_buy_days5": 2,
      "fi_streak": 0,
      "day_f_pct": -0.066,
@@ -1123,11 +1151,11 @@
     },
     "post": {
      "d5": 3.6,
-     "d20": null,
+     "d20": -1.8,
      "high20_vs_exit": 10.5,
      "low20_vs_exit": -17.9,
      "back_above_buy": false,
-     "days_seen": 18
+     "days_seen": 20
     }
    },
    "mfe_day": 1,
@@ -1186,13 +1214,13 @@
      "정배열(주봉)"
     ],
     "rs": 89,
-    "zone_low": 355800,
-    "zone_top": 401700,
-    "buy_vs_zone_top": 35.9,
+    "zone_low": 351800,
+    "zone_top": 398200,
+    "buy_vs_zone_top": 37.1,
     "zone_pos": "위",
     "buy_vs_hi60": -9.0,
     "close_over_hi60": false,
-    "buy_vs_hi200": -24.5,
+    "buy_vs_hi240": -24.5,
     "close_over_hi250": false,
     "signal": "없음",
     "events": [
@@ -1256,9 +1284,9 @@
     "ia": "동반 상승",
     "ia_up_share": 96,
     "ia_median": 7.3,
-    "radar_rank": 13,
+    "radar_rank": 15,
     "radar_score": 64,
-    "radar_rank_5d_ago": 34,
+    "radar_rank_5d_ago": 31,
     "radar_n": 48
    },
    "fund": {
@@ -1279,7 +1307,7 @@
     "mae_all_pct": -30.3,
     "post_exit10_high_vs_buy": -6.2,
     "post_exit10_low_vs_exit": -14.2,
-    "now_vs_buy": -14.6
+    "now_vs_buy": -13.4
    },
    "record": {
     "qty": 5,
@@ -1322,13 +1350,13 @@
      "osc_p_prev": 15.0,
      "osc_p_day": 10.0,
      "osc_rising": false,
-     "f5_pct": 0.342,
+     "f5_pct": 0.341,
      "i5_pct": 0.033,
      "p5_pct": -0.424,
-     "fi5_pct": 0.375,
+     "fi5_pct": 0.374,
      "fi_buy_days5": 2,
      "fi_streak": 0,
-     "day_f_pct": -0.429,
+     "day_f_pct": -0.428,
      "day_i_pct": 0.406
     },
     "kospi": {
@@ -1349,9 +1377,9 @@
      "d5": -29.4,
      "d20": null,
      "high20_vs_exit": 5.5,
-     "low20_vs_exit": -30.7,
+     "low20_vs_exit": -33.4,
      "back_above_buy": false,
-     "days_seen": 10
+     "days_seen": 16
     }
    },
    "mfe_day": 2,
@@ -1408,13 +1436,13 @@
     ],
     "gate_miss": [],
     "rs": 98,
-    "zone_low": 57650,
-    "zone_top": 64480,
-    "buy_vs_zone_top": 22.1,
+    "zone_low": 37160,
+    "zone_top": 43990,
+    "buy_vs_zone_top": 78.9,
     "zone_pos": "위",
     "buy_vs_hi60": -14.3,
     "close_over_hi60": false,
-    "buy_vs_hi200": -14.3,
+    "buy_vs_hi240": -14.3,
     "close_over_hi250": false,
     "signal": "없음",
     "events": []
@@ -1431,13 +1459,13 @@
     "osc_p_day": 31.7,
     "osc_rising": false,
     "f5_pct": 0.229,
-    "i5_pct": 0.353,
-    "p5_pct": -0.517,
-    "fi5_pct": 0.582,
+    "i5_pct": 0.352,
+    "p5_pct": -0.516,
+    "fi5_pct": 0.581,
     "fi_buy_days5": 4,
     "fi_streak": 0,
     "day_f_pct": -0.161,
-    "day_i_pct": 0.15
+    "day_i_pct": 0.149
    },
    "market": {
     "kospi": {
@@ -1476,9 +1504,9 @@
     "ia": "동반 상승",
     "ia_up_share": 100,
     "ia_median": 17.5,
-    "radar_rank": 27,
+    "radar_rank": 28,
     "radar_score": 44,
-    "radar_rank_5d_ago": 25,
+    "radar_rank_5d_ago": 26,
     "radar_n": 48
    },
    "fund": {
@@ -1496,10 +1524,10 @@
     "mae_hold_pct": -8.4,
     "mfe_hold_r": 2.22,
     "mfe_all_pct": 17.8,
-    "mae_all_pct": -36.2,
+    "mae_all_pct": -38.8,
     "post_exit10_high_vs_buy": -2.9,
     "post_exit10_low_vs_exit": -30.7,
-    "now_vs_buy": -25.0
+    "now_vs_buy": -30.7
    },
    "record": {
     "qty": 19,
@@ -1543,9 +1571,9 @@
      "osc_p_day": 90.0,
      "osc_rising": true,
      "f5_pct": 0.251,
-     "i5_pct": 0.284,
-     "p5_pct": -0.52,
-     "fi5_pct": 0.535,
+     "i5_pct": 0.285,
+     "p5_pct": -0.521,
+     "fi5_pct": 0.536,
      "fi_buy_days5": 4,
      "fi_streak": 0,
      "day_f_pct": -0.037,
@@ -1571,7 +1599,7 @@
      "high20_vs_exit": 0.0,
      "low20_vs_exit": -18.7,
      "back_above_buy": false,
-     "days_seen": 13
+     "days_seen": 19
     }
    },
    "mfe_day": 1,
@@ -1632,12 +1660,12 @@
     ],
     "rs": 55,
     "zone_low": 193600,
-    "zone_top": 221200,
-    "buy_vs_zone_top": -12.3,
+    "zone_top": 235000,
+    "buy_vs_zone_top": -17.5,
     "zone_pos": "안",
     "buy_vs_hi60": -17.5,
     "close_over_hi60": false,
-    "buy_vs_hi200": -36.2,
+    "buy_vs_hi240": -36.2,
     "close_over_hi250": false,
     "signal": "없음",
     "events": []
@@ -1653,10 +1681,10 @@
     "osc_p_prev": 98.3,
     "osc_p_day": 100.0,
     "osc_rising": true,
-    "f5_pct": 0.566,
-    "i5_pct": 0.562,
-    "p5_pct": -1.1,
-    "fi5_pct": 1.128,
+    "f5_pct": 0.567,
+    "i5_pct": 0.563,
+    "p5_pct": -1.102,
+    "fi5_pct": 1.13,
     "fi_buy_days5": 4,
     "fi_streak": 4,
     "day_f_pct": 0.03,
@@ -1700,8 +1728,8 @@
     "ia_up_share": 52,
     "ia_median": 2.0,
     "radar_rank": 4,
-    "radar_score": 86,
-    "radar_rank_5d_ago": 6,
+    "radar_score": 87,
+    "radar_rank_5d_ago": 7,
     "radar_n": 48
    },
    "fund": {
@@ -1722,7 +1750,7 @@
     "mae_all_pct": -25.3,
     "post_exit10_high_vs_buy": -8.0,
     "post_exit10_low_vs_exit": -18.7,
-    "now_vs_buy": -14.5
+    "now_vs_buy": -15.2
    },
    "record": {
     "qty": 7,
@@ -1758,47 +1786,47 @@
     ],
     "pnl_won": 88000,
     "ret_pct": 8.9,
-    "day_chg": -0.1,
+    "day_chg": 1.4,
     "x20": 9.1,
     "x60": 20.5,
     "vs_buy_pivot": 11.5,
     "pivot_then": 54900,
     "vs_hi60": -10.7,
-    "vol_ratio": 0.35,
+    "vol_ratio": 0.72,
     "flow": {
      "osc_p_prev": 85.0,
-     "osc_p_day": 85.0,
+     "osc_p_day": 71.7,
      "osc_rising": true,
-     "f5_pct": -0.306,
-     "i5_pct": 1.362,
-     "p5_pct": -1.088,
+     "f5_pct": -0.305,
+     "i5_pct": 1.361,
+     "p5_pct": -1.087,
      "fi5_pct": 1.056,
      "fi_buy_days5": 4,
      "fi_streak": 0,
-     "day_f_pct": null,
-     "day_i_pct": null
+     "day_f_pct": 0.172,
+     "day_i_pct": -0.108
     },
     "kospi": {
-     "close": 5343.93,
-     "x20": 5.0,
+     "close": 5348.86,
+     "x20": 5.1,
      "x60": -10.1,
-     "x120": -19.0,
+     "x120": -18.9,
      "light": "yellow",
-     "day_chg": 1.1,
-     "ret5": 13.8,
-     "ret20": -6.0,
-     "off_60d_high": -25.5,
-     "after1": null,
-     "after3": null,
-     "after5": null
+     "day_chg": 1.2,
+     "ret5": 13.9,
+     "ret20": -5.9,
+     "off_60d_high": -25.4,
+     "after1": 3.2,
+     "after3": -2.3,
+     "after5": -1.6
     },
     "post": {
-     "d5": null,
+     "d5": -4.0,
      "d20": null,
-     "high20_vs_exit": null,
-     "low20_vs_exit": null,
-     "back_above_buy": null,
-     "days_seen": 0
+     "high20_vs_exit": 1.4,
+     "low20_vs_exit": -6.5,
+     "back_above_buy": true,
+     "days_seen": 6
     }
    },
    "mfe_day": 4,
@@ -1859,12 +1887,12 @@
     ],
     "rs": 47,
     "zone_low": 35850,
-    "zone_top": 39935,
-    "buy_vs_zone_top": 12.8,
+    "zone_top": 40245,
+    "buy_vs_zone_top": 11.9,
     "zone_pos": "위",
     "buy_vs_hi60": 0.7,
     "close_over_hi60": true,
-    "buy_vs_hi200": -41.3,
+    "buy_vs_hi240": -43.5,
     "close_over_hi250": false,
     "signal": "돌파(조건 미달)",
     "events": [
@@ -1921,8 +1949,8 @@
      "after3": -6.7,
      "after5": -1.7
     },
-    "above20_pct": 29,
-    "new_high60_n": 18
+    "above20_pct": 30,
+    "new_high60_n": 19
    },
    "sector": {
     "group": "K-엔터",
@@ -1931,7 +1959,7 @@
     "ia_median": 4.3,
     "radar_rank": 2,
     "radar_score": 92,
-    "radar_rank_5d_ago": 4,
+    "radar_rank_5d_ago": 7,
     "radar_n": 48
    },
    "fund": {
@@ -1950,9 +1978,9 @@
     "mfe_hold_r": 2.73,
     "mfe_all_pct": 21.9,
     "mae_all_pct": -5.9,
-    "post_exit10_high_vs_buy": null,
-    "post_exit10_low_vs_exit": null,
-    "now_vs_buy": 9.0
+    "post_exit10_high_vs_buy": 10.4,
+    "post_exit10_low_vs_exit": -6.5,
+    "now_vs_buy": 5.3
    },
    "record": {
     "qty": 22,
@@ -2003,9 +2031,9 @@
      "osc_p_day": 45.0,
      "osc_rising": true,
      "f5_pct": -0.626,
-     "i5_pct": 1.066,
-     "p5_pct": -0.483,
-     "fi5_pct": 0.44,
+     "i5_pct": 1.067,
+     "p5_pct": -0.484,
+     "fi5_pct": 0.441,
      "fi_buy_days5": 3,
      "fi_streak": 0,
      "day_f_pct": -0.174,
@@ -2031,7 +2059,7 @@
      "high20_vs_exit": 13.6,
      "low20_vs_exit": -17.9,
      "back_above_buy": false,
-     "days_seen": 8
+     "days_seen": 14
     }
    },
    "mfe_day": 1,
@@ -2088,13 +2116,13 @@
     ],
     "gate_miss": [],
     "rs": 95,
-    "zone_low": 25846,
-    "zone_top": 32164,
-    "buy_vs_zone_top": 9.8,
-    "zone_pos": "위",
+    "zone_low": 24427,
+    "zone_top": 35644,
+    "buy_vs_zone_top": -1.0,
+    "zone_pos": "안",
     "buy_vs_hi60": 2.3,
     "close_over_hi60": true,
-    "buy_vs_hi200": -21.2,
+    "buy_vs_hi240": -30.2,
     "close_over_hi250": false,
     "signal": "정식 돌파",
     "events": [
@@ -2114,13 +2142,13 @@
     "osc_p_day": 58.3,
     "osc_rising": true,
     "f5_pct": -0.32,
-    "i5_pct": 0.865,
-    "p5_pct": -0.527,
-    "fi5_pct": 0.545,
+    "i5_pct": 0.866,
+    "p5_pct": -0.528,
+    "fi5_pct": 0.546,
     "fi_buy_days5": 4,
     "fi_streak": 1,
     "day_f_pct": 0.451,
-    "day_i_pct": 0.393
+    "day_i_pct": 0.394
    },
    "market": {
     "kospi": {
@@ -2157,11 +2185,11 @@
    "sector": {
     "group": "반도체 장비",
     "ia": "동반 상승",
-    "ia_up_share": 86,
-    "ia_median": 4.8,
+    "ia_up_share": 87,
+    "ia_median": 4.4,
     "radar_rank": 31,
-    "radar_score": 42,
-    "radar_rank_5d_ago": 36,
+    "radar_score": 43,
+    "radar_rank_5d_ago": 32,
     "radar_n": 48
    },
    "fund": null,
@@ -2169,7 +2197,7 @@
     "d1": -1.0,
     "d3": -7.5,
     "d5": -23.7,
-    "d10": -8.9,
+    "d10": -14.4,
     "excess5_vs_kospi": -16.4,
     "mfe_hold_pct": 0.6,
     "mae_hold_pct": -14.3,
@@ -2178,7 +2206,7 @@
     "mae_all_pct": -24.5,
     "post_exit10_high_vs_buy": 4.4,
     "post_exit10_low_vs_exit": -17.9,
-    "now_vs_buy": -8.9
+    "now_vs_buy": -9.6
    },
    "record": {
     "qty": 28,
@@ -2248,15 +2276,15 @@
      "off_60d_high": -34.3,
      "after1": 4.3,
      "after3": 12.2,
-     "after5": null
+     "after5": 17.1
     },
     "post": {
-     "d5": null,
+     "d5": 14.0,
      "d20": null,
-     "high20_vs_exit": 10.1,
+     "high20_vs_exit": 16.3,
      "low20_vs_exit": 3.3,
      "back_above_buy": true,
-     "days_seen": 4
+     "days_seen": 10
     }
    },
    "mfe_day": 4,
@@ -2313,13 +2341,13 @@
     ],
     "gate_miss": [],
     "rs": 94,
-    "zone_low": 17939,
-    "zone_top": 19418,
-    "buy_vs_zone_top": 36.0,
+    "zone_low": 17759,
+    "zone_top": 19258,
+    "buy_vs_zone_top": 37.1,
     "zone_pos": "위",
     "buy_vs_hi60": 0.6,
     "close_over_hi60": true,
-    "buy_vs_hi200": -15.5,
+    "buy_vs_hi240": -15.5,
     "close_over_hi250": false,
     "signal": "정식 돌파",
     "events": [
@@ -2381,11 +2409,11 @@
    "sector": {
     "group": "바이오",
     "ia": "동반 상승",
-    "ia_up_share": 45,
-    "ia_median": 1.8,
-    "radar_rank": 21,
-    "radar_score": 53,
-    "radar_rank_5d_ago": 9,
+    "ia_up_share": 44,
+    "ia_median": 1.7,
+    "radar_rank": 19,
+    "radar_score": 54,
+    "radar_rank_5d_ago": 8,
     "radar_n": 48
    },
    "fund": {
@@ -2397,16 +2425,16 @@
     "d1": -4.7,
     "d3": -4.9,
     "d5": -2.5,
-    "d10": null,
+    "d10": 4.7,
     "excess5_vs_kospi": 5.8,
     "mfe_hold_pct": 0.9,
     "mae_hold_pct": -8.3,
     "mfe_hold_r": 0.12,
-    "mfe_all_pct": 1.1,
+    "mfe_all_pct": 6.8,
     "mae_all_pct": -8.3,
-    "post_exit10_high_vs_buy": 1.1,
+    "post_exit10_high_vs_buy": 6.8,
     "post_exit10_low_vs_exit": 3.3,
-    "now_vs_buy": 0.4
+    "now_vs_buy": 2.1
    },
    "record": {
     "qty": 37,
@@ -2439,10 +2467,10 @@
    "note": null,
    "result": {
     "status": "보유 중",
-    "r": 1.93,
+    "r": 2.5,
     "win": true,
     "exit_date": null,
-    "hold_days": 7
+    "hold_days": 13
    },
    "price": {
     "buy": 285500,
@@ -2491,7 +2519,7 @@
     "zone_pos": "위",
     "buy_vs_hi60": -10.8,
     "close_over_hi60": false,
-    "buy_vs_hi200": -10.8,
+    "buy_vs_hi240": -10.8,
     "close_over_hi250": false,
     "signal": "없음",
     "events": []
@@ -2555,7 +2583,7 @@
     "ia_median": -1.4,
     "radar_rank": 4,
     "radar_score": 85,
-    "radar_rank_5d_ago": 28,
+    "radar_rank_5d_ago": 26,
     "radar_n": 48
    },
    "fund": {
@@ -2567,7 +2595,7 @@
     "d1": 1.1,
     "d3": 20.3,
     "d5": 13.0,
-    "d10": null,
+    "d10": 15.4,
     "excess5_vs_kospi": 2.1,
     "mfe_hold_pct": 21.9,
     "mae_hold_pct": -4.2,
@@ -2576,7 +2604,7 @@
     "mae_all_pct": -4.2,
     "post_exit10_high_vs_buy": null,
     "post_exit10_low_vs_exit": null,
-    "now_vs_buy": 15.4
+    "now_vs_buy": 20.0
    },
    "record": {
     "qty": 3,
@@ -2632,7 +2660,7 @@
      "fi5_pct": -0.01,
      "fi_buy_days5": 3,
      "fi_streak": 2,
-     "day_f_pct": -0.098,
+     "day_f_pct": -0.099,
      "day_i_pct": -0.016
     },
     "kospi": {
@@ -2647,15 +2675,15 @@
      "off_60d_high": -34.5,
      "after1": 0.3,
      "after3": 11.1,
-     "after5": 13.8
+     "after5": 13.9
     },
     "post": {
-     "d5": 17.3,
+     "d5": 15.5,
      "d20": null,
-     "high20_vs_exit": 21.8,
+     "high20_vs_exit": 26.7,
      "low20_vs_exit": 1.7,
      "back_above_buy": true,
-     "days_seen": 5
+     "days_seen": 11
     }
    },
    "mfe_day": 1,
@@ -2717,13 +2745,13 @@
      "고점 위치"
     ],
     "rs": 64,
-    "zone_low": 261850,
-    "zone_top": 284380,
-    "buy_vs_zone_top": -36.5,
+    "zone_low": 182280,
+    "zone_top": 209740,
+    "buy_vs_zone_top": -13.8,
     "zone_pos": "아래",
     "buy_vs_hi60": -36.9,
     "close_over_hi60": false,
-    "buy_vs_hi200": -51.7,
+    "buy_vs_hi240": -51.7,
     "close_over_hi250": false,
     "signal": "없음",
     "events": []
@@ -2785,9 +2813,9 @@
     "ia": "나 홀로",
     "ia_up_share": 0,
     "ia_median": 0.5,
-    "radar_rank": 40,
-    "radar_score": 23,
-    "radar_rank_5d_ago": 48,
+    "radar_rank": 43,
+    "radar_score": 21,
+    "radar_rank_5d_ago": 47,
     "radar_n": 48
    },
    "fund": {
@@ -2799,16 +2827,16 @@
     "d1": 1.2,
     "d3": -5.1,
     "d5": 5.8,
-    "d10": null,
+    "d10": 3.0,
     "excess5_vs_kospi": -5.1,
     "mfe_hold_pct": 7.2,
     "mae_hold_pct": -8.1,
     "mfe_hold_r": 0.9,
-    "mfe_all_pct": 12.1,
+    "mfe_all_pct": 16.5,
     "mae_all_pct": -8.1,
-    "post_exit10_high_vs_buy": 12.1,
+    "post_exit10_high_vs_buy": 16.5,
     "post_exit10_low_vs_exit": 1.7,
-    "now_vs_buy": 7.9
+    "now_vs_buy": 3.5
    },
    "record": {
     "qty": 5,
@@ -2832,7 +2860,7 @@
     "invalid": null
    },
    "exit": null,
-   "mfe_day": 7,
+   "mfe_day": 9,
    "stops": [],
    "name": "심텍",
    "code": "222800",
@@ -2842,10 +2870,10 @@
    "note": null,
    "result": {
     "status": "보유 중",
-    "r": 1.66,
+    "r": 0.19,
     "win": true,
     "exit_date": null,
-    "hold_days": 7
+    "hold_days": 13
    },
    "price": {
     "buy": 104600,
@@ -2889,13 +2917,13 @@
      "정배열(주봉)"
     ],
     "rs": 91,
-    "zone_low": 98540,
-    "zone_top": 126560,
-    "buy_vs_zone_top": -17.4,
-    "zone_pos": "안",
+    "zone_low": 42500,
+    "zone_top": 56510,
+    "buy_vs_zone_top": 85.1,
+    "zone_pos": "위",
     "buy_vs_hi60": -42.7,
     "close_over_hi60": false,
-    "buy_vs_hi200": -42.7,
+    "buy_vs_hi240": -42.7,
     "close_over_hi250": false,
     "signal": "없음",
     "events": []
@@ -2911,14 +2939,14 @@
     "osc_p_prev": 25.0,
     "osc_p_day": 15.0,
     "osc_rising": false,
-    "f5_pct": -1.23,
-    "i5_pct": -1.142,
-    "p5_pct": 2.38,
-    "fi5_pct": -2.372,
+    "f5_pct": -1.236,
+    "i5_pct": -1.148,
+    "p5_pct": 2.392,
+    "fi5_pct": -2.384,
     "fi_buy_days5": 0,
     "fi_streak": 0,
     "day_f_pct": -0.03,
-    "day_i_pct": -0.324
+    "day_i_pct": -0.326
    },
    "market": {
     "kospi": {
@@ -2957,7 +2985,7 @@
     "ia": "동반 상승",
     "ia_up_share": 70,
     "ia_median": 3.6,
-    "radar_rank": 17,
+    "radar_rank": 18,
     "radar_score": 58,
     "radar_rank_5d_ago": 10,
     "radar_n": 48
@@ -2971,16 +2999,16 @@
     "d1": 0.4,
     "d3": -2.3,
     "d5": 7.3,
-    "d10": null,
+    "d10": 1.5,
     "excess5_vs_kospi": -3.6,
-    "mfe_hold_pct": 19.4,
+    "mfe_hold_pct": 22.3,
     "mae_hold_pct": -6.8,
-    "mfe_hold_r": 2.43,
-    "mfe_all_pct": 19.4,
+    "mfe_hold_r": 2.78,
+    "mfe_all_pct": 22.3,
     "mae_all_pct": -6.8,
     "post_exit10_high_vs_buy": null,
     "post_exit10_low_vs_exit": null,
-    "now_vs_buy": 13.3
+    "now_vs_buy": 1.5
    },
    "record": {
     "qty": 9,
@@ -3005,7 +3033,7 @@
     "invalid": "-1R(손절가 57,960원) 도달 시 깨짐 (3R 도달 시 익절 검토)"
    },
    "exit": null,
-   "mfe_day": 4,
+   "mfe_day": 12,
    "stops": [],
    "name": "삼현",
    "code": "437730",
@@ -3015,10 +3043,10 @@
    "note": null,
    "result": {
     "status": "보유 중",
-    "r": 0.97,
+    "r": 3.93,
     "win": true,
     "exit_date": null,
-    "hold_days": 6
+    "hold_days": 12
    },
    "price": {
     "buy": 63000,
@@ -3057,13 +3085,13 @@
     "setups": [],
     "gate_miss": [],
     "rs": 97,
-    "zone_low": 48300,
-    "zone_top": 57260,
-    "buy_vs_zone_top": 10.0,
+    "zone_low": 46300,
+    "zone_top": 56500,
+    "buy_vs_zone_top": 11.5,
     "zone_pos": "위",
     "buy_vs_hi60": 4.5,
     "close_over_hi60": false,
-    "buy_vs_hi200": -10.9,
+    "buy_vs_hi240": -18.1,
     "close_over_hi250": false,
     "signal": "매물대 돌파",
     "events": [
@@ -3081,14 +3109,14 @@
     "osc_p_prev": 96.7,
     "osc_p_day": 98.3,
     "osc_rising": true,
-    "f5_pct": -0.466,
-    "i5_pct": 1.868,
-    "p5_pct": -1.414,
-    "fi5_pct": 1.402,
+    "f5_pct": -0.469,
+    "i5_pct": 1.877,
+    "p5_pct": -1.421,
+    "fi5_pct": 1.408,
     "fi_buy_days5": 2,
     "fi_streak": 1,
-    "day_f_pct": 0.187,
-    "day_i_pct": 0.818
+    "day_f_pct": 0.188,
+    "day_i_pct": 0.823
    },
    "market": {
     "kospi": {
@@ -3128,8 +3156,8 @@
     "ia_up_share": 89,
     "ia_median": 8.2,
     "radar_rank": 5,
-    "radar_score": 82,
-    "radar_rank_5d_ago": 37,
+    "radar_score": 83,
+    "radar_rank_5d_ago": 35,
     "radar_n": 48
    },
    "fund": {
@@ -3141,16 +3169,16 @@
     "d1": -7.3,
     "d3": -3.8,
     "d5": 10.0,
-    "d10": null,
+    "d10": -3.7,
     "excess5_vs_kospi": 4.4,
-    "mfe_hold_pct": 18.7,
+    "mfe_hold_pct": 34.6,
     "mae_hold_pct": -7.8,
-    "mfe_hold_r": 2.34,
-    "mfe_all_pct": 18.7,
+    "mfe_hold_r": 4.33,
+    "mfe_all_pct": 34.6,
     "mae_all_pct": -7.8,
     "post_exit10_high_vs_buy": null,
     "post_exit10_low_vs_exit": null,
-    "now_vs_buy": 7.8
+    "now_vs_buy": 31.4
    },
    "record": {
     "qty": 15,
@@ -3183,10 +3211,10 @@
    "note": "기록일이 휴장일 — 직전 거래일 봉으로 계산",
    "result": {
     "status": "보유 중",
-    "r": 0.97,
+    "r": 0.54,
     "win": true,
     "exit_date": null,
-    "hold_days": 3
+    "hold_days": 9
    },
    "price": {
     "buy": 528000,
@@ -3228,13 +3256,13 @@
      "정배열(주봉)"
     ],
     "rs": 82,
-    "zone_low": 366100,
+    "zone_low": 434200,
     "zone_top": 502300,
     "buy_vs_zone_top": 5.1,
     "zone_pos": "위",
     "buy_vs_hi60": 6.5,
     "close_over_hi60": true,
-    "buy_vs_hi200": -46.1,
+    "buy_vs_hi240": -46.1,
     "close_over_hi250": false,
     "signal": "돌파(조건 미달)",
     "events": [
@@ -3253,14 +3281,14 @@
     "osc_p_prev": 100.0,
     "osc_p_day": 100.0,
     "osc_rising": true,
-    "f5_pct": -0.635,
-    "i5_pct": 1.128,
-    "p5_pct": -0.478,
-    "fi5_pct": 0.493,
+    "f5_pct": -0.638,
+    "i5_pct": 1.134,
+    "p5_pct": -0.48,
+    "fi5_pct": 0.496,
     "fi_buy_days5": 2,
     "fi_streak": 1,
     "day_f_pct": 0.054,
-    "day_i_pct": 0.341
+    "day_i_pct": 0.342
    },
    "market": {
     "kospi": {
@@ -3274,8 +3302,8 @@
      "ret20": -14.2,
      "off_60d_high": -31.5,
      "after1": 6.2,
-     "after3": 8.7,
-     "after5": null
+     "after3": 8.8,
+     "after5": 6.6
     },
     "kosdaq": {
      "close": 708.99,
@@ -3288,8 +3316,8 @@
      "ret20": -2.1,
      "off_60d_high": -23.1,
      "after1": 3.9,
-     "after3": 3.9,
-     "after5": null
+     "after3": 3.3,
+     "after5": 0.3
     },
     "above20_pct": 54,
     "new_high60_n": 30
@@ -3311,18 +3339,18 @@
    },
    "after": {
     "d1": 9.3,
-    "d3": 7.8,
-    "d5": null,
+    "d3": 5.7,
+    "d5": -2.8,
     "d10": null,
-    "excess5_vs_kospi": null,
+    "excess5_vs_kospi": -9.4,
     "mfe_hold_pct": 13.6,
-    "mae_hold_pct": 0.0,
+    "mae_hold_pct": -7.1,
     "mfe_hold_r": 1.7,
     "mfe_all_pct": 13.6,
-    "mae_all_pct": 0.0,
+    "mae_all_pct": -7.1,
     "post_exit10_high_vs_buy": null,
     "post_exit10_low_vs_exit": null,
-    "now_vs_buy": 7.8
+    "now_vs_buy": 4.4
    },
    "record": {
     "qty": 2,
@@ -3346,7 +3374,7 @@
     "invalid": null
    },
    "exit": null,
-   "mfe_day": 2,
+   "mfe_day": 4,
    "stops": [],
    "name": "셀트리온",
    "code": "068270",
@@ -3356,10 +3384,10 @@
    "note": "기록일이 휴장일 — 직전 거래일 봉으로 계산",
    "result": {
     "status": "보유 중",
-    "r": 0.03,
-    "win": true,
+    "r": 0.0,
+    "win": false,
     "exit_date": null,
-    "hold_days": 3
+    "hold_days": 9
    },
    "price": {
     "buy": 221000,
@@ -3408,7 +3436,7 @@
     "zone_pos": "위",
     "buy_vs_hi60": 0.5,
     "close_over_hi60": true,
-    "buy_vs_hi200": -7.6,
+    "buy_vs_hi240": -7.6,
     "close_over_hi250": false,
     "signal": "포켓피봇",
     "events": [
@@ -3447,8 +3475,8 @@
      "ret20": -14.2,
      "off_60d_high": -31.5,
      "after1": 6.2,
-     "after3": 8.7,
-     "after5": null
+     "after3": 8.8,
+     "after5": 6.6
     },
     "kosdaq": {
      "close": 708.99,
@@ -3461,8 +3489,8 @@
      "ret20": -2.1,
      "off_60d_high": -23.1,
      "after1": 3.9,
-     "after3": 3.9,
-     "after5": null
+     "after3": 3.3,
+     "after5": 0.3
     },
     "above20_pct": 54,
     "new_high60_n": 30
@@ -3470,11 +3498,11 @@
    "sector": {
     "group": "바이오",
     "ia": "동반 상승",
-    "ia_up_share": 88,
+    "ia_up_share": 86,
     "ia_median": 6.2,
     "radar_rank": 5,
     "radar_score": 84,
-    "radar_rank_5d_ago": 14,
+    "radar_rank_5d_ago": 12,
     "radar_n": 48
    },
    "fund": {
@@ -3484,18 +3512,18 @@
    },
    "after": {
     "d1": 0.5,
-    "d3": 0.2,
-    "d5": null,
+    "d3": 0.5,
+    "d5": -1.6,
     "d10": null,
-    "excess5_vs_kospi": null,
-    "mfe_hold_pct": 2.3,
-    "mae_hold_pct": -1.8,
-    "mfe_hold_r": 0.28,
-    "mfe_all_pct": 2.3,
-    "mae_all_pct": -1.8,
+    "excess5_vs_kospi": -8.2,
+    "mfe_hold_pct": 2.9,
+    "mae_hold_pct": -3.6,
+    "mfe_hold_r": 0.37,
+    "mfe_all_pct": 2.9,
+    "mae_all_pct": -3.6,
     "post_exit10_high_vs_buy": null,
     "post_exit10_low_vs_exit": null,
-    "now_vs_buy": 0.2
+    "now_vs_buy": 0.0
    },
    "record": {
     "qty": 4,
@@ -3518,7 +3546,65 @@
     "thesis": "블룸에너지 스페이스X 납품 계약으로 연료전지 대장주 동반 상승, 매물대 강한 돌파·전고점 터치·이평선 수렴. 시장 상승이 쉴 때 비반도체주 상승 가능성",
     "invalid": "-1R(손절가 111,780원) 도달 시 깨짐 (3R 도달 시 익절 검토)"
    },
-   "exit": null,
+   "exit": {
+    "date": "2026-12-04",
+    "price": 112200,
+    "reason": "오픈AI 매출 저조 뉴스로 시장 전반 하락, -1R 손절 (한때 20% 가까이 수익권)",
+    "sells": [
+     {
+      "date": "2026-12-04",
+      "qty": 8,
+      "price": 112200,
+      "r": -0.96,
+      "pnl_won": -74400,
+      "reason": "오픈AI 매출 저조 뉴스로 시장 전반 하락, -1R 손절 (한때 20% 가까이 수익권)"
+     }
+    ],
+    "pnl_won": -74400,
+    "ret_pct": -7.7,
+    "day_chg": -12.5,
+    "x20": 19.9,
+    "x60": 26.5,
+    "vs_buy_pivot": -7.7,
+    "pivot_then": 145000,
+    "vs_hi60": -17.9,
+    "vol_ratio": 1.57,
+    "flow": {
+     "osc_p_prev": 86.7,
+     "osc_p_day": 76.7,
+     "osc_rising": false,
+     "f5_pct": -1.148,
+     "i5_pct": 1.68,
+     "p5_pct": -0.604,
+     "fi5_pct": 0.532,
+     "fi_buy_days5": 2,
+     "fi_streak": 1,
+     "day_f_pct": 0.979,
+     "day_i_pct": -0.905
+    },
+    "kospi": {
+     "close": 5241.55,
+     "x20": 2.7,
+     "x60": -11.1,
+     "x120": -20.0,
+     "light": "yellow",
+     "day_chg": -5.0,
+     "ret5": 6.6,
+     "ret20": 3.6,
+     "off_60d_high": -26.9,
+     "after1": -0.3,
+     "after3": 0.4,
+     "after5": null
+    },
+    "post": {
+     "d5": null,
+     "d20": null,
+     "high20_vs_exit": 1.1,
+     "low20_vs_exit": -11.8,
+     "back_above_buy": false,
+     "days_seen": 4
+    }
+   },
    "mfe_day": 1,
    "stops": [],
    "name": "비나텍",
@@ -3528,11 +3614,11 @@
    "seed": false,
    "note": null,
    "result": {
-    "status": "보유 중",
-    "r": 0.32,
-    "win": true,
-    "exit_date": null,
-    "hold_days": 1
+    "status": "끝남",
+    "r": -0.96,
+    "win": false,
+    "exit_date": "2026-12-04",
+    "hold_days": 3
    },
    "price": {
     "buy": 121500,
@@ -3577,7 +3663,7 @@
     "zone_pos": "위",
     "buy_vs_hi60": 0.0,
     "close_over_hi60": true,
-    "buy_vs_hi200": -40.6,
+    "buy_vs_hi240": -40.6,
     "close_over_hi250": false,
     "signal": "돌파(조건 미달)",
     "events": [
@@ -3596,14 +3682,14 @@
     "osc_p_prev": 93.3,
     "osc_p_day": 90.0,
     "osc_rising": true,
-    "f5_pct": -1.248,
-    "i5_pct": 1.244,
+    "f5_pct": -1.251,
+    "i5_pct": 1.247,
     "p5_pct": -0.035,
     "fi5_pct": -0.004,
     "fi_buy_days5": 2,
     "fi_streak": 0,
     "day_f_pct": 0.07,
-    "day_i_pct": 0.576
+    "day_i_pct": 0.577
    },
    "market": {
     "kospi": {
@@ -3616,9 +3702,9 @@
      "ret5": 5.6,
      "ret20": -6.4,
      "off_60d_high": -26.3,
-     "after1": 1.1,
-     "after3": null,
-     "after5": null
+     "after1": 1.2,
+     "after3": -0.8,
+     "after5": 0.8
     },
     "kosdaq": {
      "close": 731.72,
@@ -3630,21 +3716,21 @@
      "ret5": 9.9,
      "ret20": 3.9,
      "off_60d_high": -20.6,
-     "after1": 0.6,
-     "after3": null,
-     "after5": null
+     "after1": 0.1,
+     "after3": -2.8,
+     "after5": -0.3
     },
-    "above20_pct": 73,
-    "new_high60_n": 40
+    "above20_pct": 74,
+    "new_high60_n": 38
    },
    "sector": {
     "group": "전력기기",
     "ia": "동반 상승",
-    "ia_up_share": 69,
-    "ia_median": 4.2,
+    "ia_up_share": 71,
+    "ia_median": 4.1,
     "radar_rank": 14,
-    "radar_score": 65,
-    "radar_rank_5d_ago": 35,
+    "radar_score": 64,
+    "radar_rank_5d_ago": 36,
     "radar_n": 48
    },
    "fund": {
@@ -3653,19 +3739,19 @@
     "eps_growth": null
    },
    "after": {
-    "d1": 2.6,
-    "d3": null,
-    "d5": null,
+    "d1": -0.8,
+    "d3": -7.1,
+    "d5": -12.8,
     "d10": null,
-    "excess5_vs_kospi": null,
+    "excess5_vs_kospi": -13.6,
     "mfe_hold_pct": 12.4,
-    "mae_hold_pct": 0.0,
+    "mae_hold_pct": -9.8,
     "mfe_hold_r": 1.55,
     "mfe_all_pct": 12.4,
-    "mae_all_pct": 0.0,
-    "post_exit10_high_vs_buy": null,
-    "post_exit10_low_vs_exit": null,
-    "now_vs_buy": 2.6
+    "mae_all_pct": -18.5,
+    "post_exit10_high_vs_buy": -6.7,
+    "post_exit10_low_vs_exit": -11.8,
+    "now_vs_buy": -15.6
    },
    "record": {
     "qty": 8,
@@ -3688,7 +3774,7 @@
     "invalid": "-1R(손절가 1,198,760원) 도달 시 깨짐 (3R 도달 시 익절 검토)"
    },
    "exit": null,
-   "mfe_day": null,
+   "mfe_day": 2,
    "stops": [],
    "name": "SK하이닉스",
    "code": "000660",
@@ -3698,18 +3784,18 @@
    "note": null,
    "result": {
     "status": "보유 중",
-    "r": -0.15,
+    "r": -0.35,
     "win": false,
     "exit_date": null,
-    "hold_days": 0
+    "hold_days": 6
    },
    "price": {
     "buy": 1303000,
-    "close": 1287000.0,
-    "day_chg": 0.1,
+    "close": 1265000.0,
+    "day_chg": -1.6,
     "gap": 1.4,
-    "buy_pos_in_range": 37,
-    "dcr": 2,
+    "buy_pos_in_range": 60,
+    "dcr": 7,
     "x5": 14.0,
     "x10": 14.5,
     "x20": 10.7,
@@ -3731,7 +3817,7 @@
    "levels": {
     "pivot": 1587000,
     "buy_vs_pivot": -17.9,
-    "close_vs_pivot": -18.9,
+    "close_vs_pivot": -20.3,
     "base_days": 23,
     "base_depth": 36.8,
     "giveback": 52,
@@ -3745,28 +3831,28 @@
      "정배열(주봉)",
      "고점 위치"
     ],
-    "rs": 75,
-    "zone_low": 1669400,
-    "zone_top": 1889000,
-    "buy_vs_zone_top": -31.0,
-    "zone_pos": "아래",
+    "rs": 72,
+    "zone_low": 771200,
+    "zone_top": 1017400,
+    "buy_vs_zone_top": 28.1,
+    "zone_pos": "위",
     "buy_vs_hi60": -32.7,
     "close_over_hi60": false,
-    "buy_vs_hi200": -56.4,
+    "buy_vs_hi240": -56.4,
     "close_over_hi250": false,
     "signal": "없음",
     "events": []
    },
    "volume": {
-    "ratio": 0.57,
-    "value_eok": 27462,
-    "value20_eok": 47423,
+    "ratio": 1.01,
+    "value_eok": 47486,
+    "value20_eok": 48424,
     "dryup": 1.07,
     "pre5_ratio": 1.22
    },
    "flow": {
     "osc_p_prev": 83.3,
-    "osc_p_day": 83.3,
+    "osc_p_day": 88.3,
     "osc_rising": true,
     "f5_pct": 0.209,
     "i5_pct": -0.215,
@@ -3774,55 +3860,223 @@
     "fi5_pct": -0.006,
     "fi_buy_days5": 3,
     "fi_streak": 0,
-    "day_f_pct": null,
-    "day_i_pct": null
+    "day_f_pct": 0.04,
+    "day_i_pct": -0.076
    },
    "market": {
     "kospi": {
-     "close": 5343.93,
-     "x20": 5.0,
+     "close": 5348.86,
+     "x20": 5.1,
      "x60": -10.1,
-     "x120": -19.0,
+     "x120": -18.9,
      "light": "yellow",
-     "day_chg": 1.1,
-     "ret5": 13.8,
-     "ret20": -6.0,
-     "off_60d_high": -25.5,
-     "after1": null,
-     "after3": null,
-     "after5": null
+     "day_chg": 1.2,
+     "ret5": 13.9,
+     "ret20": -5.9,
+     "off_60d_high": -25.4,
+     "after1": 3.2,
+     "after3": -2.3,
+     "after5": -1.6
     },
     "kosdaq": {
-     "close": 736.39,
-     "x20": 8.6,
-     "x60": -3.9,
-     "x120": -8.5,
+     "close": 732.2,
+     "x20": 8.0,
+     "x60": -4.5,
+     "x120": -9.0,
      "light": "yellow",
-     "day_chg": 0.6,
-     "ret5": 13.2,
-     "ret20": 3.0,
-     "off_60d_high": -20.1,
-     "after1": null,
-     "after3": null,
-     "after5": null
+     "day_chg": 0.1,
+     "ret5": 12.5,
+     "ret20": 2.4,
+     "off_60d_high": -20.6,
+     "after1": 3.3,
+     "after3": -3.4,
+     "after5": -1.0
     },
-    "above20_pct": 71,
-    "new_high60_n": 21
+    "above20_pct": 70,
+    "new_high60_n": 30
    },
    "sector": {
     "group": "반도체(메모리·대형)",
     "ia": "나 홀로",
-    "ia_up_share": 33,
-    "ia_median": 1.0,
-    "radar_rank": 25,
-    "radar_score": 43,
-    "radar_rank_5d_ago": 42,
+    "ia_up_share": 0,
+    "ia_median": -1.4,
+    "radar_rank": 35,
+    "radar_score": 35,
+    "radar_rank_5d_ago": 46,
     "radar_n": 48
    },
    "fund": {
     "op_m1": 0.9,
     "op_m3": 6.4,
     "eps_growth": 537.2
+   },
+   "after": {
+    "d1": 2.2,
+    "d3": -5.8,
+    "d5": -5.4,
+    "d10": null,
+    "excess5_vs_kospi": -3.8,
+    "mfe_hold_pct": 9.8,
+    "mae_hold_pct": -9.1,
+    "mfe_hold_r": 1.23,
+    "mfe_all_pct": 9.8,
+    "mae_all_pct": -9.1,
+    "post_exit10_high_vs_buy": null,
+    "post_exit10_low_vs_exit": null,
+    "now_vs_buy": -2.8
+   },
+   "record": {
+    "qty": 1,
+    "stop": 1198760,
+    "risk_won": 104240,
+    "risk_pct": 0.7,
+    "has_theme": true,
+    "has_thesis": true,
+    "has_invalid": true,
+    "same_day_buys": 1,
+    "tags": [
+     "🔴 국면 진입"
+    ]
+   }
+  },
+  {
+   "decision": {
+    "theme": "보안·소프트웨어 확산 (로봇 테마와도 엮임)",
+    "thesis": "보안주 강세가 안랩·지니언스에서 다른 소프트웨어 기업으로 확산 중, 매물대 위에서 돌파하려는 자리. 5월 급등 고점 113,000원까지 여지",
+    "invalid": "-1R(손절가 87,676원) 도달 시 깨짐. 3R 원칙 대응, 불타기보다 기회 왔을 때 익절"
+   },
+   "exit": null,
+   "mfe_day": null,
+   "stops": [],
+   "name": "LG씨엔에스",
+   "code": "064400",
+   "buy_date": "2026-12-10",
+   "bar_date": "20261210",
+   "seed": false,
+   "note": null,
+   "result": {
+    "status": "보유 중",
+    "r": -0.04,
+    "win": false,
+    "exit_date": null,
+    "hold_days": 0
+   },
+   "price": {
+    "buy": 95300,
+    "close": 95000.0,
+    "day_chg": 4.2,
+    "gap": 1.0,
+    "buy_pos_in_range": 93,
+    "dcr": 86,
+    "x5": 6.9,
+    "x10": 17.9,
+    "x20": 24.5,
+    "x60": 30.2,
+    "x120": 30.4,
+    "ma20_slope5": 4.3,
+    "ma60_slope10": 1.5,
+    "aligned_day": true,
+    "aligned_week": false,
+    "above_ma_n": 5,
+    "pre5": 22.7,
+    "pre20": 15.2,
+    "pre60": 26.1,
+    "off_52w_high": -37.8,
+    "from_52w_low": 72.0,
+    "atr14_pct": 8.0,
+    "stop_in_atr": 0.99
+   },
+   "levels": {
+    "pivot": 153300,
+    "buy_vs_pivot": -37.8,
+    "close_vs_pivot": -38.0,
+    "base_days": 129,
+    "base_depth": 62.4,
+    "giveback": 92,
+    "stage1": 209,
+    "no_base": false,
+    "setups": [],
+    "gate_miss": [
+     "정배열(주봉)"
+    ],
+    "rs": 88,
+    "zone_low": 65190,
+    "zone_top": 74980,
+    "buy_vs_zone_top": 27.1,
+    "zone_pos": "위",
+    "buy_vs_hi60": -3.4,
+    "close_over_hi60": false,
+    "buy_vs_hi240": -37.8,
+    "close_over_hi250": false,
+    "signal": "없음",
+    "events": []
+   },
+   "volume": {
+    "ratio": 2.22,
+    "value_eok": 2559,
+    "value20_eok": 1570,
+    "dryup": 2.1,
+    "pre5_ratio": 3.68
+   },
+   "flow": {
+    "osc_p_prev": 80.0,
+    "osc_p_day": 80.0,
+    "osc_rising": false,
+    "f5_pct": -0.238,
+    "i5_pct": 1.51,
+    "p5_pct": -1.329,
+    "fi5_pct": 1.272,
+    "fi_buy_days5": 4,
+    "fi_streak": 2,
+    "day_f_pct": null,
+    "day_i_pct": null
+   },
+   "market": {
+    "kospi": {
+     "close": 5351.09,
+     "x20": 4.7,
+     "x60": -7.5,
+     "x120": -17.0,
+     "light": "yellow",
+     "day_chg": 1.7,
+     "ret5": -3.0,
+     "ret20": 0.2,
+     "off_60d_high": -25.4,
+     "after1": null,
+     "after3": null,
+     "after5": null
+    },
+    "kosdaq": {
+     "close": 733.78,
+     "x20": 5.7,
+     "x60": -3.0,
+     "x120": -7.1,
+     "light": "yellow",
+     "day_chg": 1.3,
+     "ret5": -3.0,
+     "ret20": 5.3,
+     "off_60d_high": -20.4,
+     "after1": null,
+     "after3": null,
+     "after5": null
+    },
+    "above20_pct": 84,
+    "new_high60_n": 46
+   },
+   "sector": {
+    "group": "로봇",
+    "ia": "동반 상승",
+    "ia_up_share": 64,
+    "ia_median": 3.6,
+    "radar_rank": 2,
+    "radar_score": 90,
+    "radar_rank_5d_ago": 3,
+    "radar_n": 48
+   },
+   "fund": {
+    "op_m1": -0.5,
+    "op_m3": 1.3,
+    "eps_growth": 12.7
    },
    "after": {
     "d1": null,
@@ -3837,20 +4091,18 @@
     "mae_all_pct": 0.0,
     "post_exit10_high_vs_buy": null,
     "post_exit10_low_vs_exit": null,
-    "now_vs_buy": -1.2
+    "now_vs_buy": -0.3
    },
    "record": {
-    "qty": 1,
-    "stop": 1198760,
-    "risk_won": 104240,
-    "risk_pct": 0.7,
+    "qty": 5,
+    "stop": 87676,
+    "risk_won": 38120,
+    "risk_pct": 0.26,
     "has_theme": true,
     "has_thesis": true,
     "has_invalid": true,
     "same_day_buys": 1,
-    "tags": [
-     "🔴 국면 진입"
-    ]
+    "tags": []
    }
   }
  ]
