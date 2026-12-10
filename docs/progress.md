@@ -784,3 +784,4 @@
 - 2026-12-10 · 종목·시장 상담 대화 session_0122SASEdiX82JPeA78EsjTV 생성(저장소 연결, 시작 지시: 숫자 직접 조회·출처와 시각·단정 금지·규칙 고정·기본 읽기만)
 - 2026-12-10 생각 일지: `tools/journal.py`(add·fix·list) · web_build `D.journal` · app.html `jrView`·`jrStock`·`jrTrade` · web-deploy push 경로에 data/journal 추가. 확인: 로컬 전체 빌드 뒤 PC(1400)·휴대폰(390)에서 일지 탭·LG씨엔에스 종목 페이지를 찍어 봄(오류 0). 거래 카드(코스맥스)에서도 글이 뜨는 것 확인. 안 한 것: 차트 위 생각 번호 · 감정별 결과 · 시황 채점.
 - 2026-12-10 일지 2차: `journal.py threads|insight`·`web()`(묶음 열쇠 + 인사이트) · app.html `jrThreads`·`jrView`(목록 + 오른쪽 차트)·`jrDetail`·`jrInsight` · `candleChart` 글 번호(`nt`) · 인사이트 2건(LG씨엔에스·코스맥스) 작성. 확인: 로컬에서 PC 1500(목록·줄 고르기·상세·차트 끄기)과 휴대폰 390(목록·상세), 종목 페이지를 찍어 봄(오류 0). 전체 빌드 대신 지난 전체 데이터에 일지만 바꿔 넣어 확인함.
+- 2026-12-10 일지 상세 두 단(`.jrd2`): 로컬에서 PC 1500·휴대폰 390으로 찍어 확인(오류 0).
