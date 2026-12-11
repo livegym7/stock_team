@@ -1,0 +1,626 @@
+{
+ "at": "2026-12-11 11:52",
+ "opinion": {
+  "title": "코스피가 -4.5%까지 밀리며 외국인 순매도가 1조 5천억 원을 넘었습니다",
+  "lines": [
+   "핵심: 네이버 11:48 장중 잠정으로 코스피 5,111(-4.50%)이고 외국인 -1.5조를 개인 +1.5조가 받고 있습니다.",
+   "내 종목: 장중 잠정으로 SK하이닉스는 1,175,000원으로 손절가 아래이고 심텍은 손절가 바로 위(-0.7%)입니다.",
+   "반대 근거: 12/10 수출 잠정은 메모리·반도체장비가 역대 최고이고 샌디스크는 AI 수요 확신이 강해졌다고 밝혔습니다."
+  ],
+  "delta": "10시 이후 낙폭이 -3.2%에서 -4.5%로 커졌고 ERCOT 감사 결과와 12/10 수출 잠정이 새로 들어왔습니다."
+ },
+ "topics": [
+  {
+   "name": "미국 급락·AI 자금조달 우려",
+   "stance": "부정",
+   "scope": "시장 전체",
+   "mine": true,
+   "one": "AI 자금조달 우려로 국내 반도체가 -6%대로 밀렸지만 수출·AI 수요 지표는 견조하다는 반론이 맞섭니다.",
+   "pro": [
+    "12/10 잠정 수출에서 디램 +416%, 낸드 +326% 등 메모리·반도체장비·PCB가 역대 최고였습니다 (ked_epic_ai 11:39, TRASS-BF 인용).",
+    "샌디스크는 최근 6개월간 AI 수요 확신이 오히려 강해졌고 장기계약 고객 수요에 변화가 없다고 밝혔습니다 (bornlupin 11:10).",
+    "ERCOT 감사에서 텍사스 AI 프로젝트 344건은 통과했고 18건(11GW)만 탈락했으며 재신청이 가능합니다 (bornlupin 11:47)."
+   ],
+   "con": [
+    "코스피 외국인 -1.5조, 오른 종목 133개 대 내린 종목 746개이고 신저가가 115개입니다 (네이버 11:48 장중 잠정).",
+    "나스닥100 선물이 -4.18%로 더 내려 미국 후속 약세가 예고됩니다 (네이버 11:49).",
+    "Nscale 이사회가 핵심 데이터센터 매각을 검토 중입니다 (FastStockNews 07:53)."
+   ],
+   "so": "SK하이닉스는 손절가 아래, 심텍은 -0.7%입니다. 규칙은 종가 기준이라 15:30 가격을 확인합니다.",
+   "new": true,
+   "items": [
+    {
+     "t": "11:10",
+     "tone": "pos",
+     "text": "샌디스크, AI 수요 확신 강화·장기계약 고객 수요 변화 없음",
+     "src": "bornlupin",
+     "new": true,
+     "url": "https://x.com/DrNHJ/status/2131209839061954920?a=joC8An1IFqfOdolc8q8&s=20",
+     "via": "기사"
+    },
+    {
+     "t": "11:39",
+     "tone": "pos",
+     "text": "12/10 잠정 수출, 메모리·반도체장비·PCB 역대 최고치",
+     "src": "ked_epic_ai",
+     "new": true,
+     "url": "https://t.me/ked_epic_ai/40158",
+     "via": "채널"
+    },
+    {
+     "t": "11:47",
+     "tone": "neu",
+     "text": "ERCOT 감사 결과: 통과 344건, 탈락 18건(11GW, 재신청 가능)",
+     "src": "bornlupin",
+     "new": true,
+     "url": "https://t.me/bornlupin/21546",
+     "via": "채널"
+    },
+    {
+     "t": "07:30",
+     "tone": "neg",
+     "text": "뉴욕증시, 추가 긴축·AI 투자 불안에 일제히 급락 마감",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://n.news.naver.com/mnews/article/374/0000548768?sid=101",
+     "via": "기사"
+    },
+    {
+     "t": "07:43",
+     "tone": "pos",
+     "text": "하이닉스 자사주 매입, 이르면 다음 주 종료",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://n.news.naver.com/mnews/article/023/0004014699",
+     "via": "기사"
+    },
+    {
+     "t": "07:53",
+     "tone": "neg",
+     "text": "Nscale 이사회, 웨스트버지니아 핵심 데이터센터 매각 검토 (최후의 수단)",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://wallstreetcn.com/articles/3787842",
+     "via": "기사"
+    },
+    {
+     "t": "09:25",
+     "tone": "neg",
+     "text": "텍사스, AI 관련 개발 프로젝트 18건 연기 (약 11GW)",
+     "src": "TNBfolio",
+     "new": false,
+     "url": "https://t.me/TNBfolio/72340",
+     "via": "채널"
+    },
+    {
+     "t": "06:02",
+     "tone": "neg",
+     "text": "엔스케일 자금난으로 앤트로픽 데이터센터 사업 중단, 미국 11개 업종 모두 하락",
+     "src": "shmstory",
+     "new": false,
+     "url": "https://t.me/shmstory/9320",
+     "via": "채널"
+    },
+    {
+     "t": "19:41",
+     "tone": "neg",
+     "text": "블루아울, 아태 데이터센터 매각 보류 (인수 측 입찰가 인하 논의)",
+     "src": "TNBfolio",
+     "new": false,
+     "url": "https://t.me/TNBfolio/72332",
+     "via": "채널"
+    },
+    {
+     "t": "21:49",
+     "tone": "neg",
+     "text": "뉴올리언스 시의회, 대형 데이터센터 전면 금지 절차 착수",
+     "src": "TNBfolio",
+     "new": false,
+     "url": "https://t.me/TNBfolio/72335",
+     "via": "채널"
+    }
+   ],
+   "report_link": ""
+  },
+  {
+   "name": "피지컬 AI·로봇",
+   "stance": "긍정",
+   "scope": "서브 스트림 · 로봇 · 내 종목",
+   "mine": true,
+   "new": true,
+   "one": "한국피아이엠이 美 휴머노이드 양산 공급사로 선정되며 +21%대로 올랐고 로봇 테마가 이어집니다.",
+   "pro": [
+    "한국피아이엠이 美 휴머노이드 로봇 양산 공급업체로 선정됐습니다 (FastStockNews 09:37).",
+    "한국피아이엠 +22.5%, 인텔리빅스 +30.0%(상한가), 빅웨이브로보틱스 +13.9%입니다 (네이버 테마 11:50 장중 잠정).",
+    "빅웨이브로보틱스가 엔비디아 로봇 학습 기술을 생산설비에 연동해 휴머노이드 현장 적용을 넓힌다고 합니다 (TNBfolio 11:46)."
+   ],
+   "con": [
+    "삼현은 이번 테마 상위에 없고 82,700원으로 전일보다 낮습니다 (네이버 09:51).",
+    "코스피가 -3%대라 소형 로봇주 변동성이 커질 수 있습니다."
+   ],
+   "so": "삼현은 82,400원(3.85R)이며 남은 물량 손절가는 아직 57,960원입니다. 에스피지는 넘은 기준가 위입니다.",
+   "items": [
+    {
+     "t": "11:10",
+     "tone": "pos",
+     "text": "빅웨이브로보틱스, 엔비디아 AI 학습 기술로 휴머노이드 현장 적용 확대 (상승 이유)",
+     "src": "FastStockNews",
+     "new": true,
+     "url": "https://datatooza.com/article/202612111100271184afd33d0cda_80",
+     "via": "기사"
+    },
+    {
+     "t": "08:35",
+     "tone": "neu",
+     "text": "유진 데일리: 뉴로메카 로봇 파운드리 착공 추진, 티로보틱스 무인지게차 수주",
+     "src": "butler_works",
+     "new": false,
+     "url": "https://t.me/butler_works/34892",
+     "via": "채널"
+    },
+    {
+     "t": "09:37",
+     "tone": "pos",
+     "text": "한국피아이엠, 美 휴머노이드 로봇 양산 공급업체 선정",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://newspim.com/news/view/20261211000220",
+     "via": "기사"
+    },
+    {
+     "t": "21:03",
+     "tone": "pos",
+     "text": "삼성 휴머노이드 밸류체인과 국내 관련주 노출 히트맵 정리",
+     "src": "nje2e",
+     "new": false,
+     "url": "https://t.me/nje2e/46376",
+     "via": "채널"
+    },
+    {
+     "t": "13:25",
+     "tone": "neu",
+     "text": "미국, 중국산 로봇 규제를 휴머노이드 넘어 AMR·AGV까지 확대",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://irobotnews.com/news/articleView.html?idxno=50045",
+     "via": "기사"
+    },
+    {
+     "t": "13:29",
+     "tone": "pos",
+     "text": "티로보틱스, 美 포드에너지향 133억 무인지게차 추가 수주 (누적 360억)",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://etoday.co.kr/news/view/2659349",
+     "via": "기사"
+    },
+    {
+     "t": "08:45",
+     "tone": "pos",
+     "text": "iM증권, 삼성전자가 휴머노이드를 만드는 시대 — 빈 공급망과 부품 업체 기회",
+     "src": "butler_works",
+     "new": false,
+     "url": "https://t.me/butler_works/34799",
+     "via": "채널"
+    },
+    {
+     "t": "08:40",
+     "tone": "pos",
+     "text": "KB증권, CES는 시작일뿐 2027년 로봇 부품 업체에 주목",
+     "src": "butler_works",
+     "new": false,
+     "url": "https://t.me/butler_works/34793",
+     "via": "채널"
+    },
+    {
+     "t": "08:23",
+     "tone": "pos",
+     "text": "LG전자, 실리콘밸리에 해외 첫 로봇 전진기지",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://n.news.naver.com/article/020/0003768619",
+     "via": "기사"
+    },
+    {
+     "t": "07:37",
+     "tone": "pos",
+     "text": "레인보우로보틱스 목표가 650,000→680,000원 상향 (iM증권)",
+     "src": "ked_epic_ai",
+     "new": false,
+     "url": "https://t.me/ked_epic_ai/40119",
+     "via": "채널"
+    },
+    {
+     "t": "07:36",
+     "tone": "neu",
+     "text": "DS투자증권, 미 국방수권법 지상 로봇 조달 금지와 부품 공급망 확보로 초점 이동",
+     "src": "butler_works",
+     "new": false,
+     "url": "https://t.me/butler_works/34763",
+     "via": "채널"
+    }
+   ],
+   "report_link": "로봇 리포트 5건 — 레인보우로보틱스·에스피지 상향, 로보티즈 하향"
+  },
+  {
+   "name": "소프트웨어·AI 에이전트 급등",
+   "stance": "긍정",
+   "scope": "관심 주제",
+   "mine": false,
+   "new": true,
+   "one": "소프트웨어가 +9.1%로 하락장 속 유일하게 강하지만 직접 원인은 아직 확인 안 됨입니다.",
+   "pro": [
+    "앤트로픽이 AI 에이전트 Claude Duet를 정식 출시했습니다 (maddingStock 09:08).",
+    "KB증권은 AI 서비스가 업무 대행 에이전트로 진화해 B2C 시장이 개화한다고 봅니다 (butler_works 07:36, 개인 의견).",
+    "메타 뮤즈 한국 출시 뒤 유통가 합류 소식도 이어졌습니다 (FastStockNews)."
+   ],
+   "con": [
+    "하락장 속 쏠림이라 단기 과열 후 되돌림 위험이 있고 업종 급등의 직접 재료는 확인 안 됨입니다.",
+    "내 목록 종목은 없습니다."
+   ],
+   "so": "보유·관찰 풀 종목이 없어 관찰만 합니다.",
+   "items": [
+    {
+     "t": "09:08",
+     "tone": "pos",
+     "text": "앤트로픽, AI 에이전트 Claude Duet 정식 출시 (150개국)",
+     "src": "maddingStock",
+     "new": false,
+     "url": "https://claude.com/product/claude-duet",
+     "via": "기사"
+    },
+    {
+     "t": "07:36",
+     "tone": "pos",
+     "text": "KB증권, AI 에이전트 시장 개화와 선점 경쟁",
+     "src": "butler_works",
+     "new": false,
+     "url": "https://t.me/butler_works/34865",
+     "via": "채널"
+    }
+   ],
+   "report_link": ""
+  },
+  {
+   "name": "양자내성암호·사이버보안",
+   "stance": "긍정",
+   "scope": "서브 스트림 · AI 인프라",
+   "mine": false,
+   "one": "양자암호 전환 수요가 장비 교체 기대로 이어지며 보안주가 이어서 거론됩니다.",
+   "pro": [
+    "정부(과기정통부·KISA)가 민간 PQC 전환 가이드 초안을 배포했습니다 (TNBfolio 14:56).",
+    "빗썸이 양자내성 전자서명 체계를 개발하고 아이티센피엔에스는 금융·공공·국방 PQC 사업을 강화합니다 (FastStockNews 16:25·17:27).",
+    "IBM CEO는 양자컴퓨팅 매출이 2035년 300억~1,000억 달러에 이를 수 있다고 말했습니다 (TNBfolio 08:13).",
+    "우리넷이 양자내성암호 상용화 레퍼런스로 부각됩니다 (FastStockNews 09:13)."
+   ],
+   "con": [
+    "롯데온 회원 714만 명 개인정보 유출이 확인돼 보안 사고가 이어집니다 (FastStockNews 17:03).",
+    "업비트에서 1조 원대 비트코인이 사전 공지 없이 이동해 투자자 불안이 거론됩니다 (FastStockNews 16:49).",
+    "FBI에서 10만 명 넘는 데이터가 유출됐다는 보도가 있습니다 (TNBfolio 21:30)."
+   ],
+   "so": "내 목록에 해당 종목 없음 — 관찰만 합니다.",
+   "new": false,
+   "items": [
+    {
+     "t": "09:13",
+     "tone": "pos",
+     "text": "AI가 암호 뚫는다는 빅테크 경고, 상용화 레퍼런스 갖춘 우리넷 부각",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01918806645677536",
+     "via": "기사"
+    },
+    {
+     "t": "21:30",
+     "tone": "neg",
+     "text": "해킹 그룹 ShinyHunters, FBI 10만 명 넘는 인원 데이터 탈취",
+     "src": "TNBfolio",
+     "new": false,
+     "url": "https://t.me/TNBfolio/72334",
+     "via": "채널"
+    },
+    {
+     "t": "16:49",
+     "tone": "neg",
+     "text": "업비트서 1조 원대 비트코인 이동, 사전 공지 없어 투자자 불안",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://n.news.naver.com/mnews/article/030/0003495710?ntype=RANKING&rc=N&sid=001",
+     "via": "기사"
+    },
+    {
+     "t": "17:03",
+     "tone": "neg",
+     "text": "롯데온, 회원 714만 명 개인정보 유출 확인",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://n.news.naver.com/mnews/article/056/0012310756?sid=101",
+     "via": "기사"
+    },
+    {
+     "t": "13:52",
+     "tone": "pos",
+     "text": "포티넷·F5 '양자암호가 장비 교체 앞당겨', 오픈베이스 보안 3사 공급망 확보",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://datatooza.com/article/202612101346482303197fd7ab08_80",
+     "via": "기사"
+    },
+    {
+     "t": "14:35",
+     "tone": "pos",
+     "text": "드림시큐리티, 국가과학기술연구망 PQC 전환 시험 성공",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://n.news.naver.com/mnews/article/030/0003495587?ntype=RANKING&rc=N&sid=001",
+     "via": "기사"
+    },
+    {
+     "t": "23:09",
+     "tone": "pos",
+     "text": "구글 기업용 AI 에이전트, 오픈AI·앤트로픽 모델도 활용(단독)",
+     "src": "bornlupin",
+     "new": false,
+     "url": "https://axios.com/2026/12/09/google-gemini-agent-openai-anthropic",
+     "via": "기사"
+    },
+    {
+     "t": "19:19",
+     "tone": "pos",
+     "text": "오픈AI, 델·시스코·엔비디아와 GPT-6.2 Cyber 보안 서비스 출시 계획",
+     "src": "nje2e",
+     "new": false,
+     "url": "https://t.me/nje2e/46351",
+     "via": "채널"
+    },
+    {
+     "t": "20:41",
+     "tone": "neu",
+     "text": "MS, 직원 1명당 AI 에이전트 5개 배치",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://t.me/FastStockNews/129200",
+     "via": "채널"
+    }
+   ]
+  },
+  {
+   "name": "12/10 확정 신호·국내 일정",
+   "stance": "엇갈림",
+   "scope": "내 종목",
+   "mine": true,
+   "one": "12/10 확정 정식 돌파는 삼현·에스피지 2건이고 매물대 돌파는 KH바텍·한국정보통신·티엘비입니다.",
+   "pro": [
+    "삼현 83,000원·에스피지 110,400원이 정식 신호로 확정됐습니다 (감시 목록 12/10 확정본).",
+    "KH바텍·한국정보통신·티엘비가 매물대 돌파 참고 신호입니다 (감시 목록 12/10)."
+   ],
+   "con": [
+    "정식 신호 중 삼현은 이미 보유라 신규 정식 신호는 에스피지 1건이며 간밤 급락으로 내일 시초가 영향을 받을 수 있습니다.",
+    "대법원장 탄핵소추안 상정 일정은 정치 변수로 남아 있습니다 (FastStockNews 12/10 17:30)."
+   ],
+   "so": "에스피지는 장중 잠정 113,400원으로 넘은 기준가 107,000원 위를 지켰고 삼현은 보유 중입니다. 참고 신호는 매매 규칙이 아닙니다.",
+   "new": false,
+   "items": [
+    {
+     "t": "22:32",
+     "tone": "neu",
+     "text": "12/10 확정 목록: 정식 신호 2건, 매물대 돌파 3건",
+     "src": "감시 목록",
+     "new": false
+    },
+    {
+     "t": "17:30",
+     "tone": "neu",
+     "text": "헌정사상 첫 대법원장 탄핵 초읽기, 조희대 소추안 본회의 상정",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://n.news.naver.com/mnews/article/417/0001167512",
+     "via": "기사"
+    },
+    {
+     "t": "19:18",
+     "tone": "neu",
+     "text": "엔켐 디폴트 수혜 업체 거론: 동화기업 등 국내 전해액 업체",
+     "src": "nje2e",
+     "new": false,
+     "url": "https://t.me/nje2e/46348",
+     "via": "채널"
+    },
+    {
+     "t": "18:43",
+     "tone": "neg",
+     "text": "엔켐, 회생절차 개시 신청",
+     "src": "corevalue",
+     "new": false,
+     "url": "https://naver.me/GXF1IuOq",
+     "via": "기사"
+    },
+    {
+     "t": "18:03",
+     "tone": "neg",
+     "text": "조선 D-day 27.1.10: 선가 하락과 미 대중 제재 시행 변수 (메리츠)",
+     "src": "butler_works",
+     "new": false,
+     "url": "https://t.me/butler_works/34748",
+     "via": "채널"
+    }
+   ]
+  },
+  {
+   "name": "FOMC·CPI 뒤 금리",
+   "stance": "중립",
+   "scope": "시장 전체",
+   "mine": false,
+   "one": "CPI는 예상에 부합했지만 연준 매파 해석이 금리 부담으로 남았다는 시각입니다.",
+   "pro": [
+    "11월 CPI는 헤드라인 -0.1%·근원 +0.2%로 예상에 부합했습니다 (bornlupin 22:32).",
+    "일정 불확실성은 일단 통과했고 다음은 마이크론 실적이라는 시각입니다 (shmstory 06:02, 개인 의견).",
+    "RBC는 D램 사이클이 더 이어질 것으로 봅니다 (shmstory 06:02, 개인 의견)."
+   ],
+   "con": [
+    "골드만삭스는 점도표·CPI 전망이 예상보다 매파적이라고 봅니다 (shmstory 06:02, 개인 의견).",
+    "모건스탠리는 3회 인상 가능성도 있다고 봅니다 (shmstory 06:02, 개인 의견).",
+    "달러인덱스 105.7(+1.05%)이고 원/달러 1,330원대입니다 (shmstory 06:02)."
+   ],
+   "so": "원/달러와 금리 부담은 외국인 수급과 연결되므로 시초가 수급 방향을 봅니다.",
+   "new": false,
+   "items": [
+    {
+     "t": "09:40",
+     "tone": "neg",
+     "text": "트럼프, 연준이 시장을 죽이고 있다고 비판",
+     "src": "bornlupin",
+     "new": false,
+     "url": "https://t.me/bornlupin/21541",
+     "via": "채널"
+    },
+    {
+     "t": "22:32",
+     "tone": "neu",
+     "text": "미국 11월 CPI 예상 부합: 헤드라인 전월 -0.1%·전년 +3.7%, 근원 +0.2%·+2.9%",
+     "src": "bornlupin",
+     "new": false,
+     "url": "https://t.me/bornlupin/21530",
+     "via": "채널"
+    },
+    {
+     "t": "15:30",
+     "tone": "neu",
+     "text": "티미라오스, 11월 CPI는 휘발유 하락으로 헤드라인이 내릴 것으로 전망",
+     "src": "bornlupin",
+     "new": false,
+     "url": "https://t.me/bornlupin/21528",
+     "via": "채널"
+    },
+    {
+     "t": "05:56",
+     "tone": "pos",
+     "text": "연말 리밸런싱 약 1,000억 달러 주식 순매수 예상 (JPM)",
+     "src": "Jstockclass",
+     "new": false,
+     "url": "https://t.me/Jstockclass/15659",
+     "via": "채널"
+    }
+   ]
+  }
+ ],
+ "reports": {
+  "counts": {
+   "total": 66,
+   "up": 3,
+   "down": 8,
+   "new": 0,
+   "keep": 0
+  },
+  "one": "오늘 누적 리포트는 66건이고 목표가 상향 3건, 하향 8건입니다.",
+  "mine": "보유 종목 관련 목표가 변경 리포트는 없습니다.",
+  "note": "하향은 유틸리티·화장품·게임 쪽에 몰렸습니다.",
+  "new": false,
+  "sectors": [
+   {
+    "dir": "down",
+    "name": "유틸리티·소재",
+    "n": 3,
+    "text": "두산에너빌리티 85,000→74,000 · 한국전력 43,000→40,000 · 덕산네오룩스 51,000→31,000",
+    "new": false
+   },
+   {
+    "dir": "down",
+    "name": "화장품·바이오·금융",
+    "n": 3,
+    "text": "파마리서치 500,000→420,000 · 대웅제약 180,000→160,000 · 한국금융지주 312,000→257,000",
+    "new": false
+   },
+   {
+    "dir": "up",
+    "name": "지주·미디어·화장품",
+    "n": 3,
+    "text": "SK 710,000→790,000 · 스튜디오드래곤 32,000→34,000 · 달바글로벌 185,000→200,000",
+    "new": false
+   }
+  ],
+  "picks": [
+   {
+    "dir": "up",
+    "name": "SK",
+    "broker": "채널 요약",
+    "t": "",
+    "change": "710,000 → 790,000",
+    "why": "성장과 환원을 통한 할인율 축소를 근거로 듭니다.",
+    "url": "",
+    "new": false
+   },
+   {
+    "dir": "down",
+    "name": "두산에너빌리티",
+    "broker": "채널 요약",
+    "t": "",
+    "change": "85,000 → 74,000",
+    "why": "2027년 유틸리티 전망에서 목표가를 낮췄습니다.",
+    "url": "",
+    "new": false
+   },
+   {
+    "dir": "down",
+    "name": "덕산네오룩스",
+    "broker": "채널 요약",
+    "t": "",
+    "change": "51,000 → 31,000",
+    "why": "세트 수요 부진을 Prime 소재 확대가 상쇄한다고 봅니다.",
+    "url": "",
+    "new": false
+   },
+   {
+    "dir": "up",
+    "name": "달바글로벌",
+    "broker": "하나증권",
+    "t": "06:39",
+    "change": "185,000 → 200,000",
+    "why": "4분기 영업이익 442억 원으로 기대치 401억 원을 웃돌 것으로 봅니다.",
+    "url": "",
+    "new": false
+   }
+  ]
+ },
+ "others": [
+  {
+   "group": "계약·수주",
+   "items": [
+    {
+     "t": "11:42",
+     "tone": "pos",
+     "text": "S-Oil, 아람코와 2027~2031년 정유제품 공급계약 체결",
+     "src": "darthacking",
+     "new": true,
+     "url": "https://t.me/darthacking/160533",
+     "via": "채널"
+    },
+    {
+     "t": "11:01",
+     "tone": "pos",
+     "text": "디아이티, SK하이닉스 반도체 제조장비 479억 원 공급계약",
+     "src": "darthacking",
+     "new": true,
+     "url": "https://t.me/darthacking/160532",
+     "via": "채널"
+    }
+   ]
+  },
+  {
+   "group": "기업",
+   "items": [
+    {
+     "t": "10:59",
+     "tone": "pos",
+     "text": "한미반도체, 자기주식 취득 신탁계약 200억 원 체결 (주가안정 목적)",
+     "src": "darthacking",
+     "new": true,
+     "url": "https://t.me/darthacking/160531",
+     "via": "채널"
+    }
+   ]
+  }
+ ],
+ "views": [],
+ "sources": "텔레그램 채널 요약(2차 자료) · 시세 네이버 11:48~11:50 장중 잠정(비공식) · 견해는 개인 의견 · 판단은 본인"
+}
