@@ -391,6 +391,34 @@ def check_topics(d):
     return E
 
 
+def depth_check(d, at):
+    """깊이 최소 기준 (2026-12-14 사용자 확정 — 12/4 대화방을 옮긴 뒤 분량이 20~30% 줄었음: 주제 7 → 5장, 찬성·반대 45 → 32줄, 의견 300 → 200자).
+    형식 오류가 아니라 '보강하라'는 경고 목록을 돌려준다(저장은 된다 — 스킬 문서: 경고가 나오면 보강해서 한 번 다시 저장).
+    주말(토·일)·아침 7시 전 회차는 재료가 적어 검사하지 않는다."""
+    W = []
+    try:
+        dt = datetime.strptime(str(at)[:16], "%Y-%m-%d %H:%M")
+    except Exception:
+        return W
+    if dt.weekday() >= 5 or dt.hour < 7:
+        return W
+    T, op = d.get("topics") or [], d.get("opinion") or {}
+    if len(T) < 6:
+        W.append(f"평일 주제 카드는 6~7장이 기준입니다(지금 {len(T)}장) — 내 스트림 밖이라도 시장·급등 테마·몰리는 업종·실적·정책 가운데 중요한 것을 더 다루세요")
+    L = op.get("lines") or []
+    if len(L) < 4 or sum(len(str(x)) for x in L) < 260:
+        W.append(f"Claude 의견은 4줄 이상·근거 2개 이상이 기준입니다(지금 {len(L)}줄 {sum(len(str(x)) for x in L)}자) — 무엇이 왜 중요한지, 보유·스트림에 주는 뜻, 반대 근거까지")
+    n = sum(len(t.get("pro") or []) + len(t.get("con") or []) for t in T)
+    thin = [t.get("name") or "?" for t in T if len(t.get("pro") or []) + len(t.get("con") or []) < 5 and len(t.get("items") or []) >= 3]
+    if n < 36:
+        W.append(f"찬성·반대 합계가 {n}줄입니다(기준 36줄 이상) — 근거가 있으면 카드마다 찬성·반대를 3~4줄씩 채우세요")
+    if thin:
+        W.append(f"소식은 3건 이상인데 찬성·반대가 5줄 미만인 카드: {', '.join(thin)}")
+    if len(d.get("views") or []) < 2:
+        W.append("견해(views)가 2건 미만입니다 — 재료의 '전문가 견해 후보'에 근거 있는 전망이 있었다면 카드 찬성·반대와 views에 넣고, 시장 전체 견해가 3건 이상이면 '시장 전망·시각' 카드를 두세요")
+    return W
+
+
 def topics_to_text(d):
     """주제 카드 JSON → 옛 형식 글 두 개(채널 정리·리포트 정리). 주간 보고서 재료·다음 회차 기준 시각·텔레그램용으로 계속 남긴다."""
     op, hm = d.get("opinion") or {}, str(d.get("at") or "")[11:16]
@@ -519,8 +547,9 @@ def save(kind, file, at=None):
                 res["views"] = views.add(str(f))
             except SystemExit as e:
                 res["views_warn"] = str(e)[:160]
-        if not d.get("views"):
-            res["warn"] = "views(전문가 견해)가 비어 있습니다 — 중요한 견해 후보가 있었다면 넣어 다시 저장하세요 (건수는 정하지 않음, 2026-11-30)"
+        dw = depth_check(d, at)
+        if dw:
+            res["depth_warn"] = dw   # 깊이 최소 기준 미달 — 스킬 문서대로 보강해서 한 번 다시 저장 (2026-12-14)
         print(json.dumps(res, ensure_ascii=False)); return
     text = Path(file).read_text(encoding="utf-8").strip() + "\n"
     out = folder / f"{PREFIX[kind]}{hm}.md"
