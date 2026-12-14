@@ -1036,7 +1036,7 @@ body.mini > *:not(#xl){display:none!important}
    1줄 = (순위) 종목·현재가·오늘, 2줄 = 나머지 칸을 짧은 이름과 함께 이어서. 시총·52주 위치는 휴대폰에서 뺌 */
 @media(max-width:820px){html body .view table.slist.cmp tr:not(.mh){display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px;padding:7px 10px;margin:0 0 6px;border-radius:8px}
 html body .view table.slist.cmp tr:not(.mh)::after{content:"";flex-basis:100%;height:0;order:4}
-html body .view table.slist.cmp td{background:none!important;order:5;flex:0 0 auto;font-size:11px!important;color:var(--muted)}html body .view table.slist.cmp td::before{display:inline!important;content:attr(data-s) " ";font-size:11px;color:var(--faint)}html body .view table.slist.cmp td[data-s=""]::before{display:none!important}
+html body .view table.slist.cmp td{background:none!important;order:5;flex:0 0 auto;font-size:11px!important}html body .view table.slist.cmp td::before{display:inline!important;content:attr(data-s) " ";font-size:11px;color:var(--faint)}html body .view table.slist.cmp td[data-s=""]::before{display:none!important}
 html body .view table.slist.cmp td.k0{order:0;flex:0 0 16px;font-size:12px!important;color:var(--faint)}
 html body .view table.slist.cmp td.k1{order:1;flex:1 1 0;min-width:0;font-size:13px!important;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;grid-column:auto}html body .view table.slist.cmp td.k1 *{white-space:nowrap!important}html body .view table.slist.cmp td.k1 br{display:none}html body .view table.slist.cmp td.k1 small{margin-left:4px}
 html body .view table.slist.cmp td.k2{order:2;font-size:13px!important;color:var(--fg)}html body .view table.slist.cmp td.k3{order:3;flex:0 0 64px;font-size:13px!important;text-align:right!important;font-weight:600}
