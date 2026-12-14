@@ -3218,6 +3218,23 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-tt]"))JRD="";  
     ui.jsel=k;save();document.querySelectorAll(".jrit").forEach(n=>n.classList.toggle("on",n.dataset.jrsel==k));const t=jrThreads().find(z=>z.key==k),el=document.getElementById("jrdet");if(el&&t){const keep=el.querySelector(".jrside");el.innerHTML=jrSide(t)+(keep?keep.outerHTML:"")}}},true);
 function myTrades(code){const L=((D.trades||{}).log||[]).filter(t=>t.code==code&&(t.type=="buy"||t.type=="sell")).sort((a,b)=>(a.date||"").localeCompare(b.date||""));if(!L.length)return "";
   return `<div class="mytr"><b>내 매매</b> ${L.map(t=>`<span><i class="${t.type=="buy"?"up":"down"}">${t.type=="buy"?"▲":"▼"}</i> ${(t.date||"").slice(5).replace("-","/")} ${t.type=="buy"?"매수":"매도"} ${t.qty||""}주 @${w(t.price)}${t.r!=null?` <b class="${cls(t.r)}">${t.r>0?"+":""}${t.r}R</b>`:""}</span>`).join("")}</div>`}
+/* 차트 십자선 (2026-12-14 시안): 마우스를 올리면 가로·세로 점선 + 오른쪽 끝 가격 · 아래 끝 날짜 · 왼쪽 위 그날 시고저종·등락·거래대금이 커서를 따라 움직인다. 모든 candleChart 공통(넓은 화면, 마우스만) */
+const CCM=new Map();let CCN=0,XH=null,XHraf=0;
+function xhFmt(v){return v>=1000?w(Math.round(v)):v.toFixed(2)}
+function xhVal(v,vlab){return vlab=="거래량"?(v>=1e6?(v/1e6).toFixed(1)+"백만주":w(Math.round(v))+"주"):(v>=1e12?(v/1e12).toFixed(1)+"조":Math.round(v/1e8).toLocaleString()+"억")}
+function xhClear(){if(XH){XH.remove();XH=null}}
+function xhDraw(sv,cx,cy){const m=CCM.get(sv.dataset.cid);if(!m||!sv.isConnected)return xhClear();const P=sv.createSVGPoint();P.x=cx;P.y=cy;const q=P.matrixTransform(sv.getScreenCTM().inverse());
+  if(q.x<m.PL||q.x>m.PL+m.pw||q.y<m.PT||q.y>m.gb)return xhClear();
+  const i=Math.max(0,Math.min(m.R.length-1,Math.floor((q.x-m.PL)/m.step))),r=m.R[i],xx=m.PL+i*m.step+m.step/2,fs=m.fs,inP=q.y<=m.PT+m.ph,pv=m.hi-(q.y-m.PT)/m.ph*(m.hi-m.lo);
+  const pc0=i>0?m.R[i-1][4]:null,ch=pc0?(r[4]/pc0-1)*100:null,d=String(r[0]),ds=`${d.slice(0,4)}/${d.slice(4,6)}/${d.slice(6,8)}`;
+  const info=`${ds}  시 ${xhFmt(r[1])}  고 ${xhFmt(r[2])}  저 ${xhFmt(r[3])}  종 ${xhFmt(r[4])}${ch==null?"":`  ${ch>=0?"+":""}${ch.toFixed(2)}%`}${m.vol?`  ${m.vlab} ${xhVal(m.vlab=="거래량"?r[5]:r[4]*r[5],m.vlab)}`:""}`;
+  const tw=ds.length*fs*0.62+10,lw=xhFmt(pv).length*fs*0.62+8,bot=m.H-m.PB+1,lx=Math.max(m.PL,Math.min(m.PL+m.pw-tw,xx-tw/2)),ln=`stroke="var(--fg)" stroke-width=".7" stroke-dasharray="3 3" opacity=".55"`;
+  let h=`<line x1="${xx.toFixed(1)}" x2="${xx.toFixed(1)}" y1="${m.PT}" y2="${m.gb}" ${ln}/>`;
+  if(inP)h+=`<line x1="${m.PL}" x2="${m.PL+m.pw}" y1="${q.y.toFixed(1)}" y2="${q.y.toFixed(1)}" ${ln}/><rect x="${m.W-m.PR+1}" y="${(q.y-fs*0.8).toFixed(1)}" width="${Math.max(lw,m.PR-2).toFixed(1)}" height="${(fs*1.6).toFixed(1)}" rx="2" fill="var(--fg)"/><text x="${m.W-m.PR+4}" y="${(q.y+fs*0.36).toFixed(1)}" font-size="${fs}" fill="var(--panel)">${xhFmt(pv)}</text>`;
+  if(m.PB>6)h+=`<rect x="${lx.toFixed(1)}" y="${bot}" width="${tw.toFixed(1)}" height="${(fs*1.5).toFixed(1)}" rx="2" fill="var(--fg)"/><text x="${(lx+5).toFixed(1)}" y="${(bot+fs*1.1).toFixed(1)}" font-size="${fs}" fill="var(--panel)">${ds}</text>`;
+  h+=`<rect x="${m.PL}" y="${m.PT}" width="${Math.min(m.pw,info.length*fs*0.6+10).toFixed(1)}" height="${(fs*1.7).toFixed(1)}" rx="3" fill="var(--panel)" fill-opacity=".92" stroke="var(--line)"/><text x="${m.PL+5}" y="${(m.PT+fs*1.2).toFixed(1)}" font-size="${fs}" fill="var(--fg)">${info}</text>`;
+  if(!XH||XH.parentNode!==sv){xhClear();XH=document.createElementNS("http://www.w3.org/2000/svg","g");XH.setAttribute("pointer-events","none");sv.appendChild(XH)}XH.innerHTML=h}
+document.addEventListener("mousemove",e=>{const sv=e.target.closest&&e.target.closest("svg.cc[data-cid]");if(!sv){if(XH)xhClear();return}const cx=e.clientX,cy=e.clientY;cancelAnimationFrame(XHraf);XHraf=requestAnimationFrame(()=>xhDraw(sv,cx,cy))},{passive:true});
 function candleChart(all,o){
   o=Object.assign({w:640,h:220,n:240,ma:[20,60],vp:true,axis:true,dates:true,label:true,vol:true,vlab:"거래대금"},o||{});
   if(!all||all.length<5)return `<div class="empty" style="padding:10px">차트 데이터가 없습니다</div>`;
@@ -3300,7 +3317,8 @@ function candleChart(all,o){
     const fsz=o.fs||10,ms=[];R.forEach((r,i)=>{if(i>0&&r[0].slice(4,6)!=R[i-1][0].slice(4,6))ms.push(i)});
     const minGap=fsz*3.2;let lastX=-1e9;ms.forEach(i=>{const gx=x(i)-step/2;if(gx-lastX<minGap||gx>PL+pw-fsz*1.5)return;lastX=gx;const m=+R[i][0].slice(4,6);
       g+=`<text x="${(gx+2).toFixed(1)}" y="${H-4}" font-size="${fsz}" fill="var(--muted)">${m==1?"'"+R[i][0].slice(2,4)+" ":""}${m}월</text>`})}
-  return `<svg class="cc" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="캔들 차트">${g}</svg>`;
+  const cid="c"+(++CCN);CCM.set(cid,{R,PL,pw,PT,ph,hi,lo,W,H,PR,PB,step,gb:PT+ph+(VH?VH+4:0),fs:o.fs||10,vlab:o.vlab,vol:!!VH});if(CCM.size>300)CCM.delete(CCM.keys().next().value);
+  return `<svg class="cc" data-cid="${cid}" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="캔들 차트">${g}</svg>`;
 }
 const PV_COL="#c2255c";
 /* 기준가 (돌파할 가격): 셋업 보드(tf_core) 먼저, 없으면 감시 목록의 levels.breakout */
