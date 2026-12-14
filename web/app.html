@@ -993,7 +993,7 @@ html body .ifv{display:grid;grid-template-columns:1fr auto;gap:7px 6px;font-size
 html body .h3 .ifh{gap:22px!important}html body .h3 .ifh .ifc .bh{padding-top:10px!important;border-top:1px solid var(--line)!important}
 /* 저울 막대 */
 .bb u{position:absolute;top:3.5px;height:1px}.bb u.p{background:var(--up)}.bb u.m{background:var(--down)}.bb u:after{content:"";position:absolute;top:-2px;width:1px;height:5px;background:inherit}.bb u.p:after{right:0}.bb u.m:after{left:0}
-html body .view table.tbt{table-layout:fixed!important;width:100%}.tbbo{text-align:left!important}.tbbo>span{display:inline-block;min-width:58px;text-align:right}.tbbo .bb{margin-right:6px!important}
+html body .view table.tbt{table-layout:fixed!important;width:100%}.tbbo{text-align:right!important}.tbbo>span{display:inline-block;min-width:58px;text-align:right}   /* 2026-12-14 사용자 지적: 왼쪽 정렬이라 숫자가 칸 머리·'쉬는 구간 없음'·다른 칸과 오른쪽 끝이 안 맞았음 → 막대+숫자 묶음을 오른쪽 끝에 붙임 */.tbbo .bb{margin-right:6px!important}
 .bb{position:relative;height:8px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat;min-width:40px}.bb:before{content:"";position:absolute;left:var(--z,50%);top:-2px;bottom:-2px;width:1px;background:var(--fg)}
 .bb i{position:absolute;top:1px;bottom:1px;border-radius:1px}.bb i.p{left:var(--z,50%);background:var(--up)}.bb i.m{right:calc(100% - var(--z,50%));background:var(--down)}
 /* 시장 상태 8칸: 상자 대신 위 굵은 줄 + 아래 가는 줄 */
