@@ -1032,16 +1032,17 @@ body.mini > *:not(#xl){display:none!important}
 #xl .sh em{margin-left:auto;padding:3px 10px;color:#555;font-style:normal;white-space:nowrap}
 .tbtg{display:none}
 @media(min-width:1101px){.tbtg{display:flex;gap:6px;grid-column:1/-1;justify-self:end;margin:0 0 -6px}.tbtg .tbtog{margin:0}}
-/* 2026-12-14 시안: 휴대폰 거래대금 카드를 두 줄로 (1줄 = 순위·종목·현재가·오늘, 2줄 = 등락 막대·RS·대금·이평·고점·수급, 시총·52주 위치는 뺌) */
-@media(max-width:820px){html body .view table.slist.vtl tr:not(.mh){display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;padding:7px 10px;margin:0 0 6px;border-radius:8px}
-html body .view table.slist.vtl tr:not(.mh)::after{content:"";flex-basis:100%;height:0;order:4}html body .view table.slist.vtl td:nth-child(n+5){order:5}html body .view table.slist.vtl td.vbw{display:block!important}html body .view table.slist.vtl td{background:none!important}html body .view table.slist.vtl td::before{display:none}
-html body .view table.slist.vtl td:nth-child(1){flex:0 0 16px;font-size:12px;color:var(--faint)}
-html body .view table.slist.vtl td:nth-child(2){flex:1 1 0;grid-column:auto;font-size:13px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body .view table.slist.vtl td:nth-child(2) br{display:none}html body .view table.slist.vtl td:nth-child(2) *{white-space:nowrap!important}html body .view table.slist.vtl td:nth-child(2) small{margin-left:4px}
-html body .view table.slist.vtl td:nth-child(3){flex:0 0 auto;font-size:13px}html body .view table.slist.vtl td:nth-child(4){flex:0 0 62px;font-size:13px;text-align:right!important;font-weight:600}
-html body .view table.slist.vtl td:nth-child(5){flex:0 0 52px;margin-left:24px;align-self:center;padding-top:1px!important}html body .view table.slist.vtl td:nth-child(5) .bb{min-width:0;width:52px}
-html body .view table.slist.vtl td:nth-child(n+6){flex:0 0 auto;font-size:11px;color:var(--muted);margin-right:-2px}html body .view table.slist.vtl td:nth-child(n+6)::before{display:inline;content:attr(data-l) " ";font-size:11px;color:var(--faint)}
-html body .view table.slist.vtl td:nth-child(8),html body .view table.slist.vtl td:nth-child(10){display:none}
-html body .view table.slist.vtl td:nth-child(6)::before{content:"RS "}html body .view table.slist.vtl td:nth-child(7)::before{content:"대금 "}html body .view table.slist.vtl td:nth-child(9)::before{content:"20·60 "}html body .view table.slist.vtl td:nth-child(11)::before{content:"고점 "}html body .view table.slist.vtl td:nth-child(12)::before{display:none}html body .view table.slist.vtl td:has(>.vnone:only-child){display:none!important}html body .view table.slist.vtl td:nth-child(n+6){gap:0}html body .view table.slist.vtl td .pill{font-size:10.5px;padding:0 5px}}
+/* 2026-12-14 사용자 요청: 휴대폰 종목 목록 카드를 두 줄로 — 종목 › 매매 보드·주목·신고가·거래대금·ETF·전체 목록 등 "종목·현재가·오늘…"로 시작하는 표 모두(`cmpTable`이 cmp 딱지를 붙임).
+   1줄 = (순위) 종목·현재가·오늘, 2줄 = 나머지 칸을 짧은 이름과 함께 이어서. 시총·52주 위치는 휴대폰에서 뺌 */
+@media(max-width:820px){html body .view table.slist.cmp tr:not(.mh){display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px;padding:7px 10px;margin:0 0 6px;border-radius:8px}
+html body .view table.slist.cmp tr:not(.mh)::after{content:"";flex-basis:100%;height:0;order:4}
+html body .view table.slist.cmp td{background:none!important;order:5;flex:0 0 auto;font-size:11px!important;color:var(--muted)}html body .view table.slist.cmp td::before{display:inline!important;content:attr(data-s) " ";font-size:11px;color:var(--faint)}html body .view table.slist.cmp td[data-s=""]::before{display:none!important}
+html body .view table.slist.cmp td.k0{order:0;flex:0 0 16px;font-size:12px!important;color:var(--faint)}
+html body .view table.slist.cmp td.k1{order:1;flex:1 1 0;min-width:0;font-size:13px!important;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;grid-column:auto}html body .view table.slist.cmp td.k1 *{white-space:nowrap!important}html body .view table.slist.cmp td.k1 br{display:none}html body .view table.slist.cmp td.k1 small{margin-left:4px}
+html body .view table.slist.cmp td.k2{order:2;font-size:13px!important;color:var(--fg)}html body .view table.slist.cmp td.k3{order:3;flex:0 0 64px;font-size:13px!important;text-align:right!important;font-weight:600}
+html body .view table.slist.cmp td.k0::before,html body .view table.slist.cmp td.k1::before,html body .view table.slist.cmp td.k2::before,html body .view table.slist.cmp td.k3::before{display:none!important}
+html body .view table.slist.cmp td.kx{display:none!important}html body .view table.slist.cmp td.vbw{display:block!important;flex:0 0 52px;align-self:center;margin-left:24px}html body .view table.slist.cmp td.vbw .bb{min-width:0;width:52px}
+html body .view table.slist.cmp td .pvb,html body .view table.slist.cmp td .rngb{width:40px!important;margin-right:4px!important}html body .view table.slist.cmp td .pill{font-size:10.5px;padding:0 5px}html body .view table.slist.cmp td:has(>.vnone:only-child){display:none!important}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bl-icon" viewBox="0 0 1024 1024"><defs><linearGradient id="blbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52525b"/><stop offset="1" stop-color="#18181b"/></linearGradient><linearGradient id="blgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="1024" height="1024" rx="232" fill="url(#blbg)"/><rect width="1024" height="1024" rx="232" fill="url(#blgl)"/><path d="M352 262 V762 M352 262 H528 A122 122 0 0 1 528 506 H352 M352 506 H574 A128 128 0 0 1 574 762 H352" fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round" stroke-width="104"/><circle cx="742" cy="290" r="44" fill="#6d7dff"/></symbol></svg>
@@ -2556,7 +2557,7 @@ function vtopTab(){
   const bar=r=>r.rng==null?"-":`<span class="rngb" title="52주 범위에서 지금 위치 ${r.rng.toFixed(0)}% (저가 ${w(r.lo)} ~ 고가 ${w(r.hi)})"><i style="left:${r.rng.toFixed(0)}%"></i></span>`;
   return `<!--bar--><div class="chips">${F.map(([k,n])=>`<button class="chip ${f==k?"on":""}" data-vf="${k}">${n}</button>`).join("")}</div><!--/bar-->
   <div class="sub" style="margin-top:-4px">${live?`<b>장중 ${esc(String(L.made_at).slice(11))}</b> 1분마다 갱신`:`<b>${esc(B.made_at||"")}</b> 기준 (장중엔 웹이 1분마다 새로 받습니다)`} · ${esc(B.rule||"코스피·코스닥 합산 · ETF·ETN·스팩·우선주·리츠 제외")} · ${R.length}종목</div>
-  <div class="tw"><table class="slist vtl"><tr>${th("rank","#")}${th("name","종목",1)}${th("price","현재가")}${th("chg","오늘")}<th class="bw" title="0 가운데 · 오른쪽 빨강 오름 · 왼쪽 파랑 내림 · 끝 = ±30%(상·하한가) · 가는 선 = 오늘 움직인 범위">등락</th>${th("rs","RS")}${th("value_eok","거래대금(억)")}${th("cap_eok","시총(억)")}<th>20·60일선</th>${th("rng","52주 위치")}${th("off","고점 대비")}<th>수급</th></tr>
+  <div class="tw"><table class="slist"><tr>${th("rank","#")}${th("name","종목",1)}${th("price","현재가")}${th("chg","오늘")}<th class="bw" title="0 가운데 · 오른쪽 빨강 오름 · 왼쪽 파랑 내림 · 끝 = ±30%(상·하한가) · 가는 선 = 오늘 움직인 범위">등락</th>${th("rs","RS")}${th("value_eok","거래대금(억)")}${th("cap_eok","시총(억)")}<th>20·60일선</th>${th("rng","52주 위치")}${th("off","고점 대비")}<th>수급</th></tr>
   ${R.map(r=>`<tr class="click" data-go-s="${r.code}"><td class="num muted">${r.rank}</td><td class="l"><b class="stk">${esc(r.name)}</b> ${pos.has(r.code)?"⭐":""}${pool.has(r.code)?"🎯":""}${H.has(r.code)?"🏔":""}${(r.cap_eok!=null&&r.cap_eok<2000)||!r.grp?' <span class="pill sm" title="시총 2천억 미만이라 관리 대상(관문) 밖 — RS·이평선·수급 같은 계산값이 없고 매매 규칙상 진입 대상도 아님">소형</span>':""}<br><small class="muted">${esc(r.grp||((r.market||"")+(r.cap_eok?" · 시총 "+w(r.cap_eok)+"억":"")))}</small></td>
    <td class="num"><b>${w(r.price)}</b></td><td class="num ${cls(r.chg)}">${pc(r.chg,2)}</td><td class="bw vbw">${(dr=>bbar(r.chg||0,30,50,dr?{lo:dr.lo,hi:dr.hi,t:`오늘 저가 ${pc(dr.lo,2)} · 고가 ${pc(dr.hi,2)} · 지금 ${pc(r.chg,2)}`}:{}))(dayRange(r.code))}</td><td class="num">${r.rs??"-"}</td><td class="num"><b>${w(r.value_eok)}</b></td><td class="num">${w(r.cap_eok)}</td>
    <td>${ma(r.a20)} · ${ma(r.a60)}</td><td>${bar(r)}</td><td class="num">${pc(r.off)}</td><td>${flowTag(r.code)||'<span class="vnone">-</span>'}</td></tr>`).join("")}</table></div>
@@ -3497,6 +3498,10 @@ function quoteCodes(){const s=new Set(((D.risk||{}).positions||[]).map(p=>p.code
   ((D.tf_core||{}).items||[]).forEach(x=>(x.peers||[]).forEach(c=>s.add(c)));
   ((D.ibs_board||{}).etfs||[]).forEach(e=>s.add(e.code));   // 부록 · 지수 되돌림 ETF 4종 (2026-11-18)   // 장중 업종 동행 판정용 같은 업종 종목 (2026-11-18)
   return [...s].filter(Boolean).slice(0,400)}
+/* 휴대폰 종목 목록 두 줄 카드 (2026-12-14 사용자 요청): "종목·현재가·오늘"(또는 "#·종목·현재가·오늘")로 시작하는 표에 cmp를 붙이고 칸마다 자리(k0 순위·k1 종목·k2 현재가·k3 오늘·kx 숨김)를 정한다. 짧은 이름은 CMPS */
+const CMPS={"거래대금(억)":"대금","거래대금":"대금","고점 대비":"고점","52주 고점 대비":"52주 고점","20·60일선":"20·60","60일 신고가":"60일 고점","거래량 배수":"거래량","20일 내 횟수":"20일 횟수","검색 순위":"검색","내 목록":"","등락":"","강약":"","코스피 대비":"코스피比","PER(E)":"PER","수급":""};
+function cmpTable(t,L){if(!t.classList.contains("slist"))return null;const o=L[0]=="#"&&L[1]=="종목"?1:/^(종목|ETF)$/.test(L[0])?0:-1;if(o<0||!/^(현재가|종가)$/.test(L[o+1]||"")||!/^(오늘|등락률)$/.test(L[o+2]||""))return null;
+  t.classList.add("cmp");const K=L.map(x=>/^(시총\(억\)|52주 위치)$/.test(x)?"kx":"");if(o)K[0]="k0";K[o]="k1";K[o+1]="k2";K[o+2]="k3";return K}
 function busy(){if(isMini())return !!XS.ed;   // 작은 창은 입력 상자(#xled)에 늘 초점이 있어 '입력 중'으로 잘못 보고 1분 시세를 다시 그리지 않았음(2026-12-04 사용자 지적: 15분 전 값) — 작은 창은 실제로 글을 쓰는 중일 때만
   const a=document.activeElement;return (a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))||popFor}
 function applyQuote(j){
@@ -3580,8 +3585,8 @@ function render(){
 function slistCards(){
   document.querySelectorAll(".view table.slist").forEach(t=>{   // 휴대폰 카드 표 (2026-11-14 2차): 머리글 이름을 칸마다 붙여 600px 아래에서 카드로
     const hr=t.querySelector("tr");if(!hr||!hr.querySelector("th"))return;hr.classList.add("mh");
-    const L=[...hr.children].map(x=>x.textContent.replace(/[↕▲▼]/g,"").trim());
-    t.querySelectorAll("tr").forEach(r2=>{if(r2!==hr)[...r2.children].forEach((td,i)=>{if(!td.dataset.l)td.dataset.l=L[i]||"";if(!td.textContent.trim()&&!td.querySelector("svg"))td.classList.add("emp")})})});
+    const L=[...hr.children].map(x=>x.textContent.replace(/[↕▲▼]/g,"").trim()),K=cmpTable(t,L);
+    t.querySelectorAll("tr").forEach(r2=>{if(r2!==hr)[...r2.children].forEach((td,i)=>{if(!td.dataset.l)td.dataset.l=L[i]||"";if(K){td.dataset.s=CMPS[L[i]]??L[i]??"";if(K[i])td.classList.add(K[i])}if(!td.textContent.trim()&&!td.querySelector("svg"))td.classList.add("emp")})})});
 }
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-theme-t]")){toggleTheme();return}
