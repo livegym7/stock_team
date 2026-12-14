@@ -2,6 +2,7 @@
 """전략 찾기 실험실 (2026-12-14 사용자 요청 — 지금 매매 규칙과 별개로, 모으고 있는 지표를 조합해 전략 후보를 넓게 견줌. 비교 자료 — 매매 규칙을 바꾸지 않는다).
 
   python3 tools/backtest_lab.py --stage 1                 # 최근 3년으로 후보 12개 × 파는 법 4가지 → data/backtest/lab_stage1.json
+  python3 tools/backtest_lab.py --stage 2                 # 살아남은 후보(1·6·8번)에 디테일을 붙이고 옛 7년으로 확인 → data/backtest/lab_stage2.json
   python3 tools/backtest_lab.py --from 20161201 --to 20231213 --out lab_oos.json    # 다른 기간(검증용)
 
 자료: 네이버 일봉 10년(상장폐지 종목 포함, backtest_long._load) · 그날 시총 2천억↑ · 20일 평균 거래대금 30억↑ · 비용 왕복 0.23%.
@@ -508,6 +509,134 @@ def run(first, last, out_name, years=10):
     return out
 
 
+# ---------- 2·3단계: 살아남은 후보에 디테일을 붙이고, 손대지 않은 옛 기간으로 확인 ----------
+EXITS2 = {**EXITS, "−5% · 20일선 이탈": {"stop": 0.05, "trail": "ma20"}, "−8% · 10일선 이탈": {"stop": 0.08, "trail": "ma10"},
+          "−8% · 3R 절반 · 10일선": {"stop": 0.08, "take_r": 3, "trail": "ma10", "trail_after_take": True}}
+
+
+def cands(ctx, first, last):
+    """돌파 계열(B: 20일 고가를 종가로 넘은 날)과 늦게 가는 종목 계열(L)의 후보를 특징과 함께 모은다. 조건은 나중에 걸러 본다."""
+    ST, K, IA = ctx["ST"], ctx["K"], ctx["IA"]
+    out = []
+    for code, st in ST.items():
+        d, h, lo, c, v = st["d"], st["h"], st["l"], st["c"], st["v"]
+        g = st["group"]
+        a = bisect.bisect_left(d, first); b = bisect.bisect_right(d, last)
+        for i in range(max(260, a), b):
+            if not _ok(st, i) or c[i] <= c[i - 1] or st["rs"][i] < 60:
+                continue
+            day = d[i]; rng = h[i] - lo[i]
+            ia = IA.get(day, {}).get(g) if g else None
+            f = {"code": code, "i": i, "date": day, "rs": st["rs"][i], "sec": st["sec"][i] or 99, "k120": bool(K["a120"].get(day)), "k60": bool(K["a60"].get(day)), "k20": bool(K["a20"].get(day)),
+                 "dcr": (c[i] - lo[i]) / rng if rng else 1.0, "vr": v[i] / st["v50"][i], "near": c[i] / st["hh250"][i], "ia": bool(ia and ia[0]), "ext": c[i] / st["ma20"][i] - 1,
+                 "atrp": st["atr"][i - 1] / c[i - 1], "cap": (st["sh"] or 0) * c[i] / 1e8, "chg": c[i] / c[i - 1] - 1}
+            if c[i] > st["hh20"][i]:
+                out.append({**f, "kind": "B"})
+            elif ia and ia[0] and c[i] >= 0.90 * st["hh20"][i] and c[i] > st["ma20"][i]:
+                out.append({**f, "kind": "L", "lag": f["chg"] * 100 < ia[1], "gap": c[i] / st["hh20"][i]})
+    return out
+
+
+B_BASE = {"sec": 5, "rs": 80, "reg": "k120", "near": 0.95, "dcr": 0.7, "vr": 1.5}
+B_VARS = [("기본(1번)", {}), ("업종 1~3위만", {"sec": 3}), ("업종 1~10위", {"sec": 10}), ("업종 조건 없음", {"sec": 99}), ("RS 70↑", {"rs": 70}), ("RS 90↑", {"rs": 90}),
+          ("장세 조건 없음", {"reg": None}), ("코스피 60일선 위", {"reg": "k60"}), ("코스피 20일선 위", {"reg": "k20"}), ("52주 고가 조건 없음", {"near": 0}), ("52주 신고가일 때만", {"near": 1.0}),
+          ("종가 위치 조건 없음", {"dcr": 0}), ("종가가 고가에 더 붙음(85%↑)", {"dcr": 0.85}), ("거래량 조건 없음", {"vr": 0}), ("거래량 3배↑", {"vr": 3}),
+          ("업종 동행 필수", {"ia": True}), ("20일선에서 25% 넘게 뜬 것 제외", {"ext": 0.25}), ("변동폭 큰 종목(ATR 6%↑) 제외", {"atrp": 0.06}), ("시총 1조↑", {"cap": 10000})]
+L_BASE = {"sec": 3, "rs": 70, "lag": True, "gap": 0.93}
+L_VARS = [("기본(6번)", {}), ("업종 1~5위", {"sec": 5}), ("업종 1~10위", {"sec": 10}), ("RS 80↑", {"rs": 80}), ("코스피 120일선 위만", {"reg": "k120"}), ("덜 오른 종목 조건 없음", {"lag": False}), ("20일 고가에 더 가까이(97%↑)", {"gap": 0.97})]
+
+
+def _pass(x, P):
+    if x["sec"] > P["sec"] or x["rs"] < P["rs"] or (P.get("reg") and not x[P["reg"]]) or (P.get("ia") and not x["ia"]) or (P.get("ext") and x["ext"] > P["ext"]) \
+            or (P.get("atrp") and x["atrp"] > P["atrp"]) or (P.get("cap") and x["cap"] < P["cap"]):
+        return False
+    if x["kind"] == "B":
+        return x["near"] >= P["near"] and x["dcr"] >= P["dcr"] and x["vr"] >= P["vr"]
+    return (x["lag"] or not P["lag"]) and x["gap"] >= P["gap"]
+
+
+def run2(split="20231214", start="20161215", years=10):
+    """최근 3년(split~)에서 디테일을 하나씩 바꿔 보고, 도움이 된 것만 모은 '다듬은 전략'을 손대지 않은 옛 기간(start~split 전날)에 그대로 돌린다."""
+    t0 = time.time()
+    ctx = prepare(years); K = ctx["K"]
+    allc = cands(ctx, start, ctx["last"])
+    print(f"후보 {len(allc)}건 · {round(time.time() - t0)}초", flush=True)
+    W = {"recent": [x for x in K["d"] if split <= x <= ctx["last"]], "old": [x for x in K["d"] if start <= x < split]}
+    kospi = {w: _curve_stats(ds, [K["c"][K["idx"][x]] for x in ds]) for w, ds in W.items()}
+
+    def ev(kind, P, w, ex, acct=True):
+        ds = W[w]
+        sel = [(x["code"], x["i"]) for x in allc if x["kind"] == kind and ds[0] <= x["date"] <= ds[-1] and _pass(x, P)]
+        ts = trades_of(ctx, sel, **ex)
+        o = tstats(ts)
+        if acct and ts:
+            o["account_10slots"] = account_med(ctx, ts, ds, 10, n=9)
+        return o
+    X0 = "지금 규칙(−8% · 3R 절반 · 20일선)"
+    out = {"made_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "define": run2.__doc__.strip(), "windows": {w: [ds[0], ds[-1]] for w, ds in W.items()}, "kospi": kospi, "families": {}}
+    for kind, base, variants, label in (("B", B_BASE, B_VARS, "돌파(1번 계열)"), ("L", L_BASE, L_VARS, "주도 업종 안 늦게 가는 종목(6번 계열)")):
+        fam = {"base": base, "one_at_a_time": [], "exits": []}
+        b0 = ev(kind, base, "recent", EXITS2[X0], acct=False)
+        adopt = {}
+        for nm, ch in variants:
+            r = ev(kind, {**base, **ch}, "recent", EXITS2[X0])
+            better = bool(ch) and r.get("n", 0) >= 0.3 * b0["n"] and all((r.get(k) or -9) > (b0.get(k) or 9) for k in ("first_half_avg_pct", "second_half_avg_pct"))
+            fam["one_at_a_time"].append({"name": nm, "change": ch, "better_in_both_halves": better, **r})
+            if better:
+                key = next(iter(ch))
+                if key not in adopt or r["avg_pct"] > adopt[key][1]:
+                    adopt[key] = (ch[key], r["avg_pct"], nm)
+        tuned = {**base, **{k: v[0] for k, v in adopt.items()}}
+        fam["adopted"] = [v[2] for v in adopt.values()]; fam["tuned"] = tuned
+        for xn, ex in EXITS2.items():
+            fam["exits"].append({"exit": xn, "base_recent": ev(kind, base, "recent", ex), "tuned_recent": ev(kind, tuned, "recent", ex)})
+        # 최근 3년에서 계좌 '수익률 ÷ 낙폭'이 가장 좋은 파는 법을 고름(다듬은 조건 기준) → 옛 기간에 그대로
+        best = max(fam["exits"], key=lambda r: (r["tuned_recent"].get("account_10slots") or {}).get("cagr_over_mdd") or -9)["exit"]
+        fam["best_exit_recent"] = best
+        fam["old_period"] = {"기본 조건 · 지금 규칙으로 팖": ev(kind, base, "old", EXITS2[X0]), "다듬은 조건 · 지금 규칙으로 팖": ev(kind, tuned, "old", EXITS2[X0]),
+                             f"기본 조건 · {best}": ev(kind, base, "old", EXITS2[best]), f"다듬은 조건 · {best}": ev(kind, tuned, "old", EXITS2[best])}
+        fam["old_period_all_exits_tuned"] = {xn: ev(kind, tuned, "old", ex) for xn, ex in EXITS2.items()}
+        out["families"][label] = fam
+        print(label, "채택:", fam["adopted"], "파는 법:", best, round(time.time() - t0), flush=True)
+    # 기준: 지금 정식 신호를 같은 틀로 두 기간에
+    out["formal"] = {}
+    for w, ds in W.items():
+        sel = sig_formal(ctx, ds[0], ds[-1]).get("0 지금 정식 신호(기준)", [])
+        out["formal"][w] = {}
+        for xn, ex in EXITS2.items():
+            ts = trades_of(ctx, sel, **ex)
+            out["formal"][w][xn] = {**tstats(ts), "account_10slots": account_med(ctx, ts, ds, 10, n=9) if ts else None}
+    # 8번(주도 업종 대표주 돌려 담기): 조합을 모두 두 기간에
+    ST = ctx["ST"]
+
+    def lead(dd, top, per, min_rs=0):
+        by, xs = defaultdict(list), []
+        for code, st in ST.items():
+            i = st["idx"].get(dd)
+            if i is not None and i >= 260 and _ok(st, i) and st["sec"][i] and st["sec"][i] <= top and st["rs"][i] >= min_rs:
+                xs.append((st["rsraw"][i], code, st["group"]))
+        for _, code, g in sorted(xs, reverse=True):
+            if len(by[g]) < per:
+                by[g].append(code)
+        return [c_ for g in by for c_ in by[g]]
+    rot = []
+    for top in (3, 5, 8):
+        for per in (1, 2, 3):
+            for every in ("week", "month"):
+                for rn, rg in (("없음", None), ("코스피 120일선 위만", "a120"), ("코스피 60일선 위만", "a60")):
+                    row = {"name": f"업종 1~{top}위 · 업종마다 {per}종목 · {'매주' if every == 'week' else '매달'} · 장세 조건 {rn}", "top": top, "per": per, "every": every, "regime": rn}
+                    for w, ds in W.items():
+                        r = rotate(ctx, ds, pick=lambda dd, top=top, per=per: lead(dd, top, per), every=every, n=top * per, regime=(lambda dd, rg=rg: bool(K[rg].get(dd))) if rg else None)
+                        r.pop("curve"); row[w] = r
+                    rot.append(row)
+    out["rotation_8"] = sorted(rot, key=lambda r: -(r["recent"]["cagr_over_mdd"] or -9))
+    out["limits"] = ["'다듬은 조건'과 '가장 좋은 파는 법'은 최근 3년만 보고 골랐고, 옛 기간(약 7년)은 고른 뒤에 처음 돌린 것", "일봉 · 신호일 종가 진입 · 비용 왕복 0.23% · 업종 분류는 지금 기준(상장폐지 종목은 업종 조건에서 빠짐)",
+                     "계좌 = 종목당 계좌의 10%(최대 10종목) · 같은 날 신호 무작위 9번 가운데값 · 날마다 평가", "디테일은 하나씩만 바꿔 봄(서로 겹쳐 생기는 효과는 '다듬은 조건'에서만 확인)"]
+    out["seconds"] = round(time.time() - t0)
+    (DATA / "backtest" / "lab_stage2.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return out
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--stage", type=int, default=1, help="1 = 최근 3년 넓게")
@@ -517,6 +646,10 @@ if __name__ == "__main__":
     a = ap.parse_args()
     today = datetime.now(KST)
     first = a.first or today.replace(year=today.year - 3).strftime("%Y%m%d")
+    if a.stage == 2:
+        r2 = run2()
+        print(json.dumps({k: r2[k] for k in ("windows", "kospi", "seconds")}, ensure_ascii=False))
+        sys.exit(0)
     res = run(first, a.last or today.strftime("%Y%m%d"), a.out or f"lab_stage{a.stage}.json")
     brief = [{"strategy": r["strategy"], "exit": r["exit"], "n": r["n"], "avg_pct": r.get("avg_pct"), "win": r.get("win_rate"), "pf": r.get("profit_factor"),
               "cagr10": (r.get("account_10slots") or {}).get("cagr_pct"), "mdd10": (r.get("account_10slots") or {}).get("mdd_pct")} for r in res["signals"]]
