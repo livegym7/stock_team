@@ -102,8 +102,30 @@ def market(live):
     usr = [got[s] for s in want if s in got]
     syms = ["^KS11", "^KQ11"] + want
     return {"kr": kr.get("results", []) if isinstance(kr, dict) else [], "us": usr,
-            "spark": {s: v for s in syms if (v := safe(lambda s=s: spark(s), {})) and v.get("c")},
+            "spark": {s: v for s in syms if (v := safe(lambda s=s: spark(nq_contract() if s == "NQ=F" else s), {})) and v.get("c")},
             "source": "코스피·코스닥 네이버, 해외 Yahoo Finance (비공식) · 미니 차트 Yahoo 5분봉(전일+당일)"}
+
+
+def nq_contract():
+    """나스닥 100 선물 작은 차트용 야후 월물 (2026-12-16 — 만기 주간엔 야후 NQ=F는 다음 월물, 네이버는 만기 월물이라 값이 수백 포인트 달랐음):
+    이번·다음 분기 월물 가운데 네이버 가격과 가장 가까운 것. 못 고르면 NQ=F."""
+    try:
+        px = (__import__("hot_now").night().get("nq") or {}).get("price")
+        now = datetime.now(timezone.utc)
+        cand = []
+        for k in range(2):
+            m = ((now.month - 1) // 3 + 1 + k) * 3
+            y = now.year + (m - 1) // 12
+            m = (m - 1) % 12 + 1
+            cand.append(f"NQ{'HMUZ'[m // 3 - 1]}{y % 100:02d}.CME")
+        got = []
+        for c in cand:
+            meta = json.loads(http_get("https://query1.finance.yahoo.com/v8/finance/chart/" + c, {"range": "1d", "interval": "1d"}))["chart"]["result"][0]["meta"]
+            if meta.get("regularMarketPrice"):
+                got.append((abs(meta["regularMarketPrice"] - px), c))
+        return min(got)[1] if px and got else "NQ=F"
+    except Exception:
+        return "NQ=F"
 
 
 def spark(symbol, keep=80):
@@ -114,9 +136,10 @@ def spark(symbol, keep=80):
     pts = [(t, c) for t, c in zip(r.get("timestamp", []), r["indicators"]["quote"][0]["close"]) if c is not None]
     if not pts:
         return {}
-    day = lambda t: datetime.fromtimestamp(t + off, timezone.utc).strftime("%Y-%m-%d")
+    sh = 6 * 3600 if symbol.endswith(("=F", ".CME")) else 0   # 선물은 저녁 6시(뉴욕)에 새 거래일이 시작 — 자정으로 자르면 기준선이 정산가가 아니었음(2026-12-16)
+    day = lambda t: datetime.fromtimestamp(t + off + sh, timezone.utc).strftime("%Y-%m-%d")
     days = sorted({day(t) for t, _ in pts})
-    prev = [p for p in pts if day(p[0]) == days[0]] if len(days) > 1 else []
+    prev = [p for p in pts if day(p[0]) == days[-2]] if len(days) > 1 else []
     cur = [p for p in pts if day(p[0]) == days[-1]]
     step = max(1, (len(prev) + len(cur)) // keep)
     thin = lambda xs: xs[::step] + ([xs[-1]] if xs and (len(xs) - 1) % step else [])

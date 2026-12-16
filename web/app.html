@@ -2025,14 +2025,18 @@ function h3Todo(){const T=todoItems(),all=calEvents().filter(e=>e.days>=0&&e.day
    ${top.map(e=>`<tr title="${esc(e.detail||"")}"><td class="l num muted">${e.days?"내일 ":""}${esc(e.time||"종일")}</td><td class="l">${e.mine=="held"?"⭐":e.mine=="watch"?"☆":""}${esc(e.name)}</td><td>${evTag(e)}</td></tr>`).join("")}</table><a class="h3more" href="#more">달력에서 전체 보기 ›</a>`)}
 /* 지수 작은 차트 (2026-12-04 고침): 배포 때 받은 5분봉이 어제까지뿐이면(아침 배포) 어제를 '오늘'로 그려 화면 시세와 안 맞았음
    → 마지막 날이 오늘이 아니면 그 날 전체를 어제(회색)로 두고, 지금 가격(1분 시세)을 오늘 점으로 이어 붙인다 */
-function sparkLive(d,x){if(!d||!d.c)return d;const k=kstNow().toISOString().slice(0,10),px=x&&x.price;
-  if(d.day&&d.day<k&&px){const y=d.c.slice(d.split>1?d.split:0);return {c:[...y,px],split:y.length,base:y[y.length-1]}}
-  return d}
+/* 지수 작은 차트 (2026-12-16 사용자 지적 — 숫자와 차트가 안 맞았음): 기준선 = 공식 전일 종가(지금 가격 ÷ (1 + 등락률)), 어제 = 야후 5분봉,
+   오늘 = 다음 금융 1분 지수(수급 흐름과 같은 재료, 화면이 열려 있으면 1분마다) + 지금 가격 — 야후 5분봉은 늦고 마지막 동시호가가 빠져 끝값이 달랐음 */
+function sparkLive(d,x,f){if(!d||!d.c)return d;const px=x&&x.price,ch=x&&x.change_pct,sp=d.split>1?d.split:0;
+  const fx=f&&f.date&&(f.x||[]).filter(v=>v!=null).length>1?f.x.filter(v=>v!=null):null,cur=[d.day||"",fx?f.date:""].sort().pop();
+  const prev=d.day&&d.day<cur?d.c.slice(sp):d.c.slice(0,sp),base=px&&ch!=null?px/(1+ch/100):d.base;
+  let today=fx&&f.date==cur?fx:d.day==cur?d.c.slice(sp):[];if(px)today=[...today,px];if(!prev.length||!today.length)return d;
+  return {c:[...prev,base,...today],split:prev.length+1,base}}
 function h3Index(){const P=D.pulse,m=D.market||{},sp=m.spark||{},mk=(P&&P.markets)||(m.kr||[]).map(r=>({market:r.code,name:r.index,price:r.price,change_pct:r.change_pct})),N=D.night||{},F=(iflowNow().markets||{}).FUT;
   const row=(n,price,chg,chart,ttl)=>`<tr class="click" data-go="flow" title="${esc(ttl||"")}"><td class="l"><b>${n}</b></td><td class="num">${price}</td><td class="num ${cls(chg)}"><b>${chg!=null?pc(chg,2):"-"}</b></td><td class="spc">${chart||""}</td></tr>`;
-  let h=mk.map(x=>row(esc(x.name),fp(x.price),x.change_pct,spark(sparkLive(sp[KSYM[x.market]],x),120,24))).join("");
+  let h=mk.map(x=>row(esc(x.name),fp(x.price),x.change_pct,spark(sparkLive(sp[KSYM[x.market]],x,(iflowNow().markets||{})[x.market]),120,24))).join("");
   if(F&&F.t&&F.t.length){const xs=F.x.filter(v=>v!=null),last=xs[xs.length-1];if(last!=null)h+=row("코스피200 선물",fp(last),F.chg,xs.length>2?spark({c:xs,split:1,base:F.chg!=null?last/(1+F.chg/100):xs[0]},120,24):"",`${F.t[F.t.length-1]} · 네이버(비공식) · 작은 차트 = 오늘 받은 점`)}
-  if(N.nq&&N.nq.price)h+=row("나스닥 100 선물",w(N.nq.price),N.nq.change_pct,spark(nqSpark(sp["NQ=F"]),120,24),`${String(N.nq.at||"").slice(5)} · 네이버 ${N.nq.delay??10}분 지연 · 작은 차트 = 직전 거래일(회색) + 최근 거래일 5분봉(야후, 배포 때 값) 뒤로 1분마다 받은 가격을 이어 그림`);
+  if(N.nq&&N.nq.price)h+=row("나스닥 100 선물",w(N.nq.price),N.nq.change_pct,spark(nqSpark(sp["NQ=F"]),120,24),`${String(N.nq.at||"").slice(5)} · 네이버 ${N.nq.delay??10}분 지연 · 작은 차트 = 직전 거래일(회색) + 최근 거래일 5분봉(야후 같은 월물, 배포 때 값) 뒤로 1분마다 받은 가격을 이어 그림 · 점선 = 직전 정산가`);
   if(!h)return "";
   return h3sec("지수",`${P?ageTag(P.at,"지수"):""} · 작은 차트 = 어제(회색) + 오늘`,`<table><tr><th class="l">지수</th><th>현재</th><th>등락</th><th class="spc">어제 → 오늘</th></tr>${h}</table>`)}
 /* 오른·내린 종목 (2026-12-04 사용자 확정 — 투자자 수급 카드에서 따로 뺌): 코스피·코스닥 한 줄씩 + 카드 폭 끝까지 이어지는 비율 막대 */
@@ -2976,8 +2980,12 @@ function nightLine(){const N=D.night||{},a=N.nq,b=N.ewy;if(!(a&&a.price)&&!(b&&b
   const one=(x,n,t)=>x&&x.price?`<span>${n} <b class="num">${x.price.toLocaleString("en-US",{maximumFractionDigits:2})}</b> <b class="num ${cls(x.change_pct)}">${pc(x.change_pct,2)}</b> <small class="muted">${esc(t)}</small></span>`:"";
   return `<div class="mvl ngl"><span class="muted">지금</span>${one(a,"나스닥 선물",String(a&&a.at||"").slice(11)+" · 10분 지연")}${one(b,"EWY",b?(b.session=="정규장"?"정규장 ":"시간외 ")+String(b.at||"").slice(11):"")}</div>`}
 /* 나스닥 100 선물 작은 차트를 실시간으로 (2026-12-04 사용자 요청): 배포 때 받은 5분봉 끝 뒤로, 화면이 열려 있는 동안 1분마다 받는 가격(네이버 10분 지연)을 이어 그린다 */
+/* 나스닥 100 선물 작은 차트 (2026-12-16 바로잡음): 야후 월물은 배포 때 네이버와 같은 월물로 고르고(web_build.nq_contract — 만기 주간엔 NQ=F가 다음 월물이라 값이 수백 포인트 달랐음),
+   기준선 = 네이버 직전 정산가(지금 가격 ÷ (1 + 등락률)) → 차트 끝과 표의 등락률이 맞음 */
 const NQP=[];function nqPush(q){if(q&&q.price&&q.at&&!NQP.some(x=>x.at==q.at))NQP.push({at:String(q.at),p:q.price})}
-function nqSpark(d){nqPush((D.night||{}).nq);if(!d||!d.c)return d;const last=String(d.last_kst||"").replace("/","-"),add=NQP.filter(x=>x.at.slice(5,16)>last).sort((a,b)=>a.at<b.at?-1:1).map(x=>x.p);return add.length?{...d,c:[...d.c,...add]}:d}
+function nqSpark(d){const q=(D.night||{}).nq;nqPush(q);if(!d||!d.c)return d;const last=String(d.last_kst||"").replace("/","-"),
+  add=NQP.filter(x=>x.at.slice(5,16)>last).sort((a,b)=>a.at<b.at?-1:1).map(x=>x.p);
+  return {...d,c:[...d.c,...add],base:q&&q.price&&q.change_pct!=null?q.price/(1+q.change_pct/100):d.base}}
 function pollNight(){
   if(!/^https?:/.test(location.protocol)||document.hidden)return;
   const hot=isMini()||route()=="stock"&&ui.kt=="hot"&&!ui.sc;   // 작은 창의 주도 업종도 1분마다 (2026-12-07)
