@@ -1,0 +1,736 @@
+{
+ "at": "2026-12-17 14:50",
+ "opinion": {
+  "title": "코스피가 5,100선을 지키고 보안·소프트웨어가 급등했지만 하이닉스는 손절가 위 1.7%입니다",
+  "lines": [
+   "핵심: 네이버 14:49 장중 잠정으로 코스피 5,129.21(+1.78%), 코스닥 739.24(+0.92%)이고 소프트웨어 +12.01%, 손해보험 +7.33%가 강합니다.",
+   "내 종목: 같은 시각 SK하이닉스 1,219,000원은 손절가 위 1.7%이고 코스맥스는 2.89R, LG씨엔에스는 0.36R입니다.",
+   "근거: 기관 코스피 +7,975억이 외국인 -5,428억을 받치고 보안주 10종목 급등, 클로드 한국 협력사 보도, 대만 증시 +4%가 장을 이끕니다.",
+   "반대 근거: 외국인은 10거래일째 순매도이고 소프트웨어 급등의 직접 원인은 확인 안 됨이며 Meta 데이터센터 지연 같은 AI 인프라 리스크가 남아 있습니다."
+  ],
+  "delta": "12시 정리 이후 보안주가 10종목으로 늘었고 우리은행 해킹, 클로드 한국 협력사, Meta 데이터센터 40% 지연, 손해보험 배당 재개 기대가 새로 들어왔습니다."
+ },
+ "topics": [
+  {
+   "name": "간밤 미국 반도체 급등",
+   "stance": "긍정",
+   "scope": "시장 전체",
+   "mine": true,
+   "one": "간밤 미국 반도체 급등의 여진으로 아시아 증시가 오르고 있고 마이크론 실적을 기다립니다.",
+   "new": true,
+   "pro": [
+    "나스닥100 선물이 +4.08%까지 올랐습니다 (네이버 11:49, 장중 잠정).",
+    "S&P500 +1.17%, 나스닥 +1.48%, 필라델피아 반도체 +5.99%로 올랐고 VIX는 23.77(-6.4%)입니다 (야후 12/17 06:48).",
+    "트럼프의 중국 반도체 수출 열림 발언과 베선트의 H200급 이하 판매 허용 지지가 반응을 키웠습니다 (shmstory 06:04, bornlupin 06:35)."
+   ],
+   "con": [
+    "미 10년물은 4.895%(+1.16%)이고 원/달러는 1,354원으로 부담입니다 (야후 12/17 06:48, 네이버 09:50).",
+    "JPM은 주식·비철금속이 반영한 미국 침체확률이 40~45%로 이코노미스트 컨센서스 26%와 큰 괴리라고 봅니다 (Jstockclass 07:32, 개인 의견).",
+    "마이클 버리가 엔비디아 풋을 하루 만에 청산하고 콜옵션으로 전환해 반등 대비 포지션을 잡았다는 소개가 있습니다 (bornlupin 08:43)."
+   ],
+   "so": "오늘 시초가에서 반도체 보유 종목의 손절가 거리를 가늠하는 첫 변수입니다. 금리·환율 부담은 그대로입니다.",
+   "items": [
+    {
+     "t": "14:29",
+     "tone": "pos",
+     "text": "대만 증시, 광범위한 시장 상승세 속에 4% 이상 급등",
+     "src": "nje2e",
+     "new": true,
+     "url": "https://t.me/nje2e/46569",
+     "via": "채널"
+    },
+    {
+     "t": "12:03",
+     "tone": "neu",
+     "text": "one_going: 하닉·소부장 이틀 연속 반등, 마이크론 기다리는 시장",
+     "src": "one_going",
+     "new": true,
+     "url": "https://t.me/one_going/4744",
+     "via": "채널"
+    },
+    {
+     "t": "10:48",
+     "tone": "pos",
+     "text": "빌 애크먼: 내가 아는 모든 주식은 말도 안 되게 싸다 (개인 의견)",
+     "src": "nje2e",
+     "new": false,
+     "url": "https://t.me/nje2e/46556",
+     "via": "채널"
+    },
+    {
+     "t": "08:43",
+     "tone": "neu",
+     "text": "마이클 버리, 엔비디아 풋 청산 뒤 장기 콜옵션(LEAPS)으로 전환",
+     "src": "bornlupin",
+     "new": false,
+     "url": "https://benzinga.com/trading-ideas/movers/26/12/64226041/michael-burry-finds-a-contrarian-value-play-in-cheap-nvidia-calls?utm",
+     "via": "기사"
+    },
+    {
+     "t": "07:32",
+     "tone": "neu",
+     "text": "JPM: 경기민감주가 반영한 침체확률 40~45% vs 컨센서스 26%",
+     "src": "Jstockclass",
+     "new": false,
+     "url": "https://t.me/Jstockclass/15704",
+     "via": "채널"
+    },
+    {
+     "t": "07:28",
+     "tone": "pos",
+     "text": "12월 말 리밸런싱으로 약 1,000억 달러 주식 순매수 예상",
+     "src": "Jstockclass",
+     "new": false,
+     "url": "https://t.me/Jstockclass/15703",
+     "via": "채널"
+    },
+    {
+     "t": "06:04",
+     "tone": "pos",
+     "text": "shmstory: 반도체의 날, 3대 지수 상승·테크 +2.5%↑, SOX +5.99%",
+     "src": "shmstory",
+     "new": false,
+     "url": "https://t.me/shmstory/9339",
+     "via": "채널"
+    }
+   ],
+   "report_link": ""
+  },
+  {
+   "name": "반도체·메모리 호재와 가격 경계",
+   "stance": "엇갈림",
+   "scope": "메인 스트림 · AI 인프라",
+   "mine": true,
+   "one": "마이크론-애플 계약과 삼성전자 미국 투자 확대가 나왔지만 현물가 하락 보도가 이어집니다.",
+   "new": true,
+   "pro": [
+    "마이크론과 애플이 약 85억 달러 규모 미국산 메모리 공급 파트너십을 발표했고 LPDDR5X를 미국에서 처음 생산합니다 (bornlupin 23:24).",
+    "삼성전자가 미국 반도체 투자 계획을 1,330억 달러로 상향했고 신규 팹 3곳에 약 750억 달러를 씁니다 (TNBfolio 06:36).",
+    "메모리 기업의 비즈니스가 수동적 저장에서 능동적 지능을 담는 쪽으로 달라졌다는 의견이 있습니다 (nje2e 12:06, 개인 의견)."
+   ],
+   "con": [
+    "Meta의 올해 2.1GW 확장 목표가 한때 847MW(약 40%) 뒤처졌다는 번스타인 분석이 AI 인프라 구조적 리스크로 소개됐습니다 (nje2e 12:11).",
+    "DDR5 16Gb 현물가가 12/9~12/15 사이 5.28% 내려 56.17달러에서 53.20달러가 됐습니다 (TNBfolio 00:22).",
+    "한은 금통위가 AI 투자 속도 조절에 따른 반도체 사이클 조정 우려를 언급했다는 저녁 뉴스 요약이 있습니다 (TNBfolio 23:19, 채널 요약)."
+   ],
+   "so": "SK하이닉스는 손절가 아래라 오늘 시초가 반응이 핵심이고 마이크론 실적(12/18)이 다음 확인입니다.",
+   "items": [
+    {
+     "t": "12:11",
+     "tone": "neg",
+     "text": "Meta 데이터센터 건설 40% 지연, AI 인프라 구조적 리스크 (번스타인)",
+     "src": "nje2e",
+     "new": true,
+     "url": "https://t.me/nje2e/46563",
+     "via": "채널"
+    },
+    {
+     "t": "12:06",
+     "tone": "neu",
+     "text": "메모리 비즈니스가 본질적으로 달라졌다는 개인 의견",
+     "src": "nje2e",
+     "new": true,
+     "url": "https://t.me/nje2e/46562",
+     "via": "채널"
+    },
+    {
+     "t": "11:38",
+     "tone": "neu",
+     "text": "머스크, 스페이스X-브로드컴 자체 AI 반도체 개발 보도 부인",
+     "src": "bornlupin",
+     "new": false,
+     "url": "https://t.me/bornlupin/21652",
+     "via": "채널"
+    },
+    {
+     "t": "10:49",
+     "tone": "pos",
+     "text": "엑시콘 +15.09% 52주 신고가 재돌파, 거래대금 119억 (09:04 기준)",
+     "src": "nje2e",
+     "new": false,
+     "url": "https://t.me/nje2e/46558",
+     "via": "채널"
+    },
+    {
+     "t": "10:02",
+     "tone": "pos",
+     "text": "제이엔비, 반도체 스태커 장비 특허 10건 확보",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://etoday.co.kr/news/view/2662076?trc=main_list_news",
+     "via": "기사"
+    },
+    {
+     "t": "08:30",
+     "tone": "pos",
+     "text": "미 상무부: 삼성전자 텍사스 투자 370억→1,330억 달러, 첨단 팹 5개",
+     "src": "bornlupin",
+     "new": false,
+     "url": "https://t.me/bornlupin/21642",
+     "via": "채널"
+    },
+    {
+     "t": "08:22",
+     "tone": "pos",
+     "text": "삼성전자 2030년 DDR6 시대 전망, LPDDR의 AI 서버 진출 가속 (digitimes)",
+     "src": "bornlupin",
+     "new": false,
+     "url": "https://digitimes.com.tw/tech/dt/n/shwnws.asp?cf=A21&id=0000778458_72752A0Y4ADP6V93MJOAG",
+     "via": "기사"
+    }
+   ],
+   "report_link": ""
+  },
+  {
+   "name": "국내 5,100선 유지·외국인 매도 10일째",
+   "stance": "엇갈림",
+   "scope": "시장 전체",
+   "mine": true,
+   "one": "코스피는 +1.78%로 5,100선을 지키고 기관 +7,975억이 받치지만 외국인은 10일째 순매도입니다.",
+   "new": true,
+   "pro": [
+    "코스피 5,129.21(+1.78%), 코스닥 739.24(+0.92%)이고 기관이 코스피 +7,975억을 받칩니다 (네이버 14:49, 장중 잠정).",
+    "소프트웨어 +12.01%, 전자제품 +7.4%, 손해보험 +7.33%가 강하고 코스닥 외국인은 +302억입니다 (네이버 14:49, 장중 잠정).",
+    "한화투자증권은 해약환급금준비금 완화 시 미배당 보험사의 결산 배당 재개 기대가 주가에 반영 중이라고 봅니다 (butler_works 14:33, 개인 의견)."
+   ],
+   "con": [
+    "외국인은 코스피 -5,428억으로 10거래일째 순매도입니다 (네이버 14:49, 장중 잠정).",
+    "우주항공·방산 -2.73%, 방송·엔터 -2.68%, 건강관리장비 -2.17%가 약합니다 (네이버 14:49, 장중 잠정).",
+    "신호등은 빨강(20일선 -1.3%, 분산일 6개)입니다 (네이버 12/16 종가, regime_light)."
+   ],
+   "so": "외국인 순매도 10일째 여부와 5,000선 유지가 보유 종목 위험의 기준입니다.",
+   "items": [
+    {
+     "t": "14:43",
+     "tone": "neu",
+     "text": "알래스카 LNG 밀어붙이는 트럼프, 득실 따지는 韓 산업계",
+     "src": "FastStockNews",
+     "new": true,
+     "url": "https://n.news.naver.com/mnews/article/018/0006427026",
+     "via": "기사"
+    },
+    {
+     "t": "14:23",
+     "tone": "neu",
+     "text": "북미대화 물꼬 트려는 李, 알래스카 LNG 꺼낸 트럼프…마러라고 회담 주목",
+     "src": "FastStockNews",
+     "new": true,
+     "url": "https://newsworks.co.kr/news/articleView.html?idxno=907149",
+     "via": "기사"
+    },
+    {
+     "t": "14:04",
+     "tone": "neu",
+     "text": "one_going: 정배열 초입 선별·역배열보다 정배열 우선 매매 관찰 (개인 의견)",
+     "src": "one_going",
+     "new": true,
+     "url": "https://t.me/one_going/4746",
+     "via": "채널"
+    },
+    {
+     "t": "11:24",
+     "tone": "neu",
+     "text": "현대중공업파워시스템, 상장 모회사 미코 흡수합병 추진(중복상장 포기, 단독)",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://biz.chosun.com/stock/market_trend/2026/12/17/O3BH2MZRWJEDNH6OQTJWNRGYHM",
+     "via": "기사"
+    },
+    {
+     "t": "11:28",
+     "tone": "neu",
+     "text": "해킹 사고 후폭풍, 은행권 화이트해커 쟁탈전",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://asiatime.co.kr/article/20261216500384",
+     "via": "기사"
+    },
+    {
+     "t": "11:02",
+     "tone": "pos",
+     "text": "서연이화, 美 상원 2042년 중국차 금지법 수혜 기대",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://m.ls-sec.co.kr/invest/news/view/202612171100003300047150",
+     "via": "기사"
+    },
+    {
+     "t": "09:47",
+     "tone": "neg",
+     "text": "중국, 삼성 출신 한국인 반도체 엔지니어에 징역 8년 선고(CXMT 정보 제공 혐의)",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://alphabiz.co.kr/news/articleView.html?idxno=204154",
+     "via": "기사"
+    }
+   ],
+   "report_link": ""
+  },
+  {
+   "name": "내 종목 점검",
+   "stance": "엇갈림",
+   "scope": "내 종목",
+   "mine": true,
+   "one": "SK하이닉스는 손절가 위 1.7%이고 코스맥스는 2.89R입니다.",
+   "new": true,
+   "pro": [
+    "SK하이닉스 1,219,000원은 손절가 위 1.7%(-0.81R)로 손절가 위를 유지합니다 (네이버 14:49, 장중 잠정).",
+    "LG씨엔에스 98,050원은 0.36R이고 클로드의 한국 협력사에 포함됐다는 보도가 나왔습니다 (네이버 14:49, FastStockNews 14:45).",
+    "코스맥스 351,500원은 2.89R로 3R 아래입니다 (네이버 14:49, 장중 잠정)."
+   ],
+   "con": [
+    "하이닉스는 손절가와의 거리가 가장 가까워 오후 하락 시 확정 종가 확인이 필요합니다 (네이버 14:49).",
+    "레인보우로보틱스 545,000원은 0.4R, 셀트리온 212,500원은 손절가 위 4.3%입니다 (네이버 14:49, 장중 잠정).",
+    "외국인 순매도 10일째가 메모리 업종 부담입니다 (네이버 14:49, 장중 잠정)."
+   ],
+   "so": "규칙 사실로 하이닉스는 손절가 아래에 있으며 판단은 본인이 합니다. CR 2.29%, 투자 비중 28.8%입니다.",
+   "items": [
+    {
+     "t": "14:49",
+     "tone": "neu",
+     "text": "SK하이닉스 1,219,000원 손절가 위 1.7%, 코스맥스 2.89R (장중 잠정)",
+     "src": "네이버",
+     "new": true
+    },
+    {
+     "t": "14:45",
+     "tone": "pos",
+     "text": "클로드, 韓 협력사 확보전…삼성SDS·LG CNS·링크드 등 파트너",
+     "src": "FastStockNews",
+     "new": true,
+     "url": "https://n.news.naver.com/article/015/0005366875",
+     "via": "기사"
+    },
+    {
+     "t": "11:49",
+     "tone": "neu",
+     "text": "SK하이닉스 1,225,000원 손절가 위 2.2%, 코스맥스 2.8R (장중 잠정)",
+     "src": "네이버",
+     "new": false
+    },
+    {
+     "t": "10:00",
+     "tone": "pos",
+     "text": "보스턴다이내믹스 아틀라스, 현대차 HMGMA 실전 테스트 정확도 98%",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://theguru.co.kr/mobile/article.html?no=111164",
+     "via": "기사"
+    },
+    {
+     "t": "21:14",
+     "tone": "pos",
+     "text": "12/16 확정 목록: 정식 신호 SFA반도체, 매물대 돌파 와이씨 (보유 종목 아님)",
+     "src": "확정 감시 목록",
+     "new": false
+    }
+   ],
+   "report_link": ""
+  },
+  {
+   "name": "급등 테마: 보안주·AI 사이버 수요",
+   "stance": "긍정",
+   "scope": "서브 스트림 · 보안",
+   "mine": false,
+   "one": "보안주가 +10% 이상 10종목으로 늘고 양자암호 테마가 더해졌지만 지속성은 확인되지 않았습니다.",
+   "new": true,
+   "pro": [
+    "보안주(정보) +10%↑ 10종목(윈스테크넷 +27.7%, 엔키화이트햇 +27.8%, 안랩 +23.3%)이고 양자암호/양자컴퓨팅도 4종목입니다 (네이버 테마 14:51, 장중 잠정).",
+    "우리은행 직원 정보 유출과 은행권 화이트해커 쟁탈전이 보안 수요 논리를 키웁니다 (bornlupin 13:06, FastStockNews 11:28).",
+    "마이클 델 CEO도 양자내성암호(PQC) 전환을 언급했고 AWS는 연방 PQC 표준 배포를 발표했습니다 (bornlupin 12:46, FastStockNews 11:07)."
+   ],
+   "con": [
+    "어제 국내 보안 섹터는 첫 강한 조정이 있었고 오늘은 반등입니다 (one_going 12:03).",
+    "상한가가 없는 +10%대 급등이 이어져 단기 과열 가능성이 있습니다 (네이버 테마 14:51).",
+    "AI 해킹 발전 속도가 방어 발전 속도보다 빨라 방어 기술의 가치가 할인된다는 의견도 있습니다 (nje2e 12:37, 개인 의견)."
+   ],
+   "so": "보유 종목에는 직접 영향이 작지만 LG씨엔에스 보안·소프트웨어 논리와 관찰 풀 보안주의 지속성 판단 재료입니다.",
+   "items": [
+    {
+     "t": "13:40",
+     "tone": "neg",
+     "text": "뉴질랜드, 대규모 사이버 공격 대비 현금·식수 비축 권고",
+     "src": "FastStockNews",
+     "new": true,
+     "url": "https://x.com/WatcherGuru/status/2133421897865969905",
+     "via": "기사"
+    },
+    {
+     "t": "13:06",
+     "tone": "neg",
+     "text": "우리은행도 뚫렸다…직원 이름·행번·연락처 유출 (단독)",
+     "src": "bornlupin",
+     "new": true,
+     "url": "https://sedaily.com/article/20127900",
+     "via": "기사"
+    },
+    {
+     "t": "12:46",
+     "tone": "pos",
+     "text": "마이클 델: PQC가 뉴스에서 자주 다뤄지는 이유(전환 필요성)",
+     "src": "bornlupin",
+     "new": true,
+     "url": "https://t.me/bornlupin/21653",
+     "via": "채널"
+    },
+    {
+     "t": "11:25",
+     "tone": "pos",
+     "text": "NSA, PQC 도입 가속 촉구…반도체·네트워크 기업 수혜 (트렌드포스)",
+     "src": "bornlupin",
+     "new": false,
+     "url": "https://trendforce.com/news/2026/12/17/insights-nsa-ramps-up-post-quantum-cryptography-push-setting-the-stage-for-chip-and-networking-vendors",
+     "via": "기사"
+    },
+    {
+     "t": "10:58",
+     "tone": "pos",
+     "text": "윈스테크넷·딥포인트, 앤트로픽 CVP 심사 통과",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://v.daum.net/v/20261217105734358",
+     "via": "기사"
+    },
+    {
+     "t": "11:07",
+     "tone": "pos",
+     "text": "AWS, 연방 양자 후 암호화 표준 배포 발표",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://x.com/FirstSquawk/status/2133383206745653337",
+     "via": "기사"
+    },
+    {
+     "t": "08:56",
+     "tone": "neg",
+     "text": "미 법무부 긴급 경보 시스템 해킹, 전화번호·문자 탈취 (Gambit Security)",
+     "src": "TNBfolio",
+     "new": false,
+     "url": "https://t.me/TNBfolio/72407",
+     "via": "채널"
+    }
+   ],
+   "report_link": ""
+  },
+  {
+   "name": "AI 인프라·컴퓨팅 수요",
+   "stance": "긍정",
+   "scope": "관심 주제",
+   "mine": false,
+   "one": "추론 수요 확대와 대형 계약 협상이 이어지지만 컴퓨팅 부족 보도 해석은 엇갈립니다.",
+   "new": true,
+   "pro": [
+    "스페이스X가 브로드컴과 자체 AI 반도체를 공동 개발하고 TSMC에 위탁할 계획이라고 로이터가 전했습니다 (bornlupin 07:05).",
+    "아마존 CEO는 AWS가 2027·2028년 각 40% 매출 성장을 예상한다고 밝혔습니다 (bornlupin 09:18, 인터뷰 요약).",
+    "미국 데이터센터 전용 가스발전은 7개월 만에 143GW에서 191GW로 늘었습니다 (corevalue 08:38, 환경단체 보고서)."
+   ],
+   "con": [
+    "앤트로픽 데이터센터 파트너 TeraWulf가 52억 5,000만 달러 채권을 11%에 육박하는 수익률로 발행했습니다 (TNBfolio 09:33).",
+    "브로드컴에 따르면 2028년 데이터센터 부지 40곳 중 그해 완전 배치는 약 60%입니다 (TNBfolio 08:17).",
+    "메타 인프라 부사장은 올해 컴퓨팅 수요를 이미 충족했다고 밝혔습니다 (bornlupin 12/16 22:47)."
+   ],
+   "so": "보유 종목 밖 테마이며 전력·기자재 후보는 관찰 풀에서 기준가 근접 여부로 봅니다.",
+   "items": [
+    {
+     "t": "14:37",
+     "tone": "pos",
+     "text": "피클 최초 투자는 크래프톤·쏘카·인텔리안테크 창업자 출자 VC",
+     "src": "FastStockNews",
+     "new": true,
+     "url": "https://datatooza.com/article/202612171428467169afd33d0cda_80",
+     "via": "기사"
+    },
+    {
+     "t": "13:44",
+     "tone": "pos",
+     "text": "GPT-6.3 Astra로 로봇 지능 본격 향상 (피지컬 AI 분석)",
+     "src": "bornlupin",
+     "new": true,
+     "url": "https://t.me/bornlupin/21656",
+     "via": "채널"
+    },
+    {
+     "t": "13:14",
+     "tone": "neu",
+     "text": "루이지애나, 메타 데이터센터용 가스발전소 7기 승인",
+     "src": "FastStockNews",
+     "new": true,
+     "url": "https://cp.news.search.daum.net/p/185720194",
+     "via": "기사"
+    },
+    {
+     "t": "11:03",
+     "tone": "pos",
+     "text": "솔트룩스, 오픈AI·엔비디아 AI 표준 협력체 참여",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://datatooza.com/article/202612170951136912afd33d0cda_80",
+     "via": "기사"
+    },
+    {
+     "t": "10:33",
+     "tone": "pos",
+     "text": "다올: AI 에이전트 춘추전국시대, 네이버·카카오·빅테크 출시 이어져",
+     "src": "butler_works",
+     "new": false,
+     "url": "https://t.me/butler_works/35249",
+     "via": "채널"
+    },
+    {
+     "t": "11:38",
+     "tone": "neu",
+     "text": "머스크, 스페이스X-브로드컴 AI 반도체 보도 부인",
+     "src": "bornlupin",
+     "new": false,
+     "url": "https://t.me/bornlupin/21652",
+     "via": "채널"
+    },
+    {
+     "t": "09:33",
+     "tone": "neg",
+     "text": "TeraWulf 52.5억 달러 프로젝트 채권 11% 수익률 발행",
+     "src": "TNBfolio",
+     "new": false,
+     "url": "https://t.me/TNBfolio/72408",
+     "via": "채널"
+    }
+   ],
+   "report_link": ""
+  },
+  {
+   "name": "시장 전망·시각",
+   "stance": "엇갈림",
+   "scope": "시장 전체",
+   "mine": true,
+   "one": "견해는 AI 생산성·보안 수요 낙관과 AI 투자 속도 조절·방어주 과열 경계로 나뉩니다.",
+   "new": true,
+   "pro": [
+    "빌 애크먼 — 내가 알고 있는 모든 주식은 말도 안 되게 싸다 (단기 강한 낙관, 개인 의견).",
+    "보우먼 연준 이사 — AI 도입이 생산성을 높이고 인플레이션 압력을 낮출 것으로 기대 (중기, 개인 의견).",
+    "최태원 SK 회장 — AI 네이티브 전환을 강조하며 AI 고점론을 일축 (장기, 개인 의견)."
+   ],
+   "con": [
+    "JPM — 경기민감주가 반영한 침체확률 40~45%는 컨센서스 26%와 괴리가 크다 (단기, 개인 의견).",
+    "한국은행 금통위 — AI 투자 속도 조절에 따른 반도체 사이클 조정을 우려한다는 요약 (단기, 개인 의견).",
+    "하나증권 — 네이버 목표가를 340,000원에서 260,000원으로 낮춤 (12개월, 개인 의견)."
+   ],
+   "so": "견해가 갈려 방향 판단 근거로는 약합니다. 마이크론 실적과 정상회담 결과가 확인 지점입니다.",
+   "items": [
+    {
+     "t": "14:33",
+     "tone": "pos",
+     "text": "한화투자증권 김도하: 손해보험 배당 재개 가능성 높아져, 업종 긍정 (개인 의견)",
+     "src": "butler_works",
+     "new": true,
+     "url": "https://t.me/butler_works/35250",
+     "via": "채널"
+    },
+    {
+     "t": "10:48",
+     "tone": "pos",
+     "text": "빌 애크먼: 내가 아는 모든 주식은 정말로 싸다 (개인 의견)",
+     "src": "nje2e",
+     "new": false,
+     "url": "https://t.me/nje2e/46556",
+     "via": "채널"
+    },
+    {
+     "t": "09:18",
+     "tone": "pos",
+     "text": "앤디 재시: AWS 2027·2028 각 40% 성장 (개인 의견)",
+     "src": "bornlupin",
+     "new": false,
+     "url": "https://x.com/DrNHJ/status/2133356137860973023?a=Bw0BjtxP3jdHJNiS18w&s=20",
+     "via": "기사"
+    },
+    {
+     "t": "07:32",
+     "tone": "neu",
+     "text": "JPM: 침체확률 40~45% vs 컨센서스 26% (개인 의견)",
+     "src": "Jstockclass",
+     "new": false,
+     "url": "https://t.me/Jstockclass/15704",
+     "via": "채널"
+    },
+    {
+     "t": "23:15",
+     "tone": "pos",
+     "text": "보우먼 연준 이사: AI가 생산성 높이고 인플레 압력 낮출 것 (개인 의견)",
+     "src": "nje2e",
+     "new": false,
+     "url": "https://t.me/nje2e/46544",
+     "via": "채널"
+    }
+   ],
+   "report_link": ""
+  }
+ ],
+ "others": [
+  {
+   "group": "기업",
+   "items": [
+    {
+     "t": "09:35",
+     "tone": "pos",
+     "text": "금양그린파워, 강동그린에너지 5.4% 참여로 국내 최대 연료전지 건설 참여",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://n.news.naver.com/article/003/0014388175?sid=101",
+     "via": "기사"
+    },
+    {
+     "t": "09:11",
+     "tone": "pos",
+     "text": "교보증권: 자화전자 글로벌 휴머노이드 3사 공급망 진입 기대",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "http://popcornnews.net/news/articleView.html?idxno=144460",
+     "via": "기사"
+    },
+    {
+     "t": "08:13",
+     "tone": "pos",
+     "text": "HL만도, 美에 휴머노이드 로봇 부품공장 건설 (단독)",
+     "src": "FastStockNews",
+     "new": false,
+     "url": "https://newsverse.kr/news/articleView.html?idxno=12281",
+     "via": "기사"
+    },
+    {
+     "t": "08:07",
+     "tone": "pos",
+     "text": "삼성SDI, 삼성전자 휴머노이드에 배터리 셀 두 모델 공급",
+     "src": "corevalue",
+     "new": false,
+     "url": "https://thelec.kr/news/articleView.html?idxno=66958",
+     "via": "기사"
+    }
+   ]
+  },
+  {
+   "group": "정책",
+   "items": [
+    {
+     "t": "08:02",
+     "tone": "neu",
+     "text": "OpenAI, 내년 2월 말 IPO 신청 준비 (시장 안정에 따라 변경 가능)",
+     "src": "TNBfolio",
+     "new": false,
+     "url": "https://t.me/TNBfolio/72404",
+     "via": "채널"
+    }
+   ]
+  }
+ ],
+ "reports": {
+  "counts": {
+   "total": 74,
+   "up": 4,
+   "down": 4,
+   "new": false,
+   "keep": 1
+  },
+  "one": "오늘 누적 리포트는 74건이고 확인된 상향 4건, 하향 4건입니다.",
+  "mine": "보유 종목 관련 새 목표가 변경은 없습니다.",
+  "note": "한화는 미래에셋 하향과 흥국 상향이 엇갈렸고 사이버보안·SoCAMM·AI 에이전트 업종 리포트가 이어졌습니다.",
+  "new": true,
+  "sectors": [
+   {
+    "dir": "up",
+    "name": "제약",
+    "n": 1,
+    "text": "HK이노엔 56,000→60,000 (삼성증권)",
+    "new": true
+   },
+   {
+    "dir": "up",
+    "name": "지주·음식료·항공",
+    "n": 3,
+    "text": "한화 120,000 (흥국) · 하이트진로 22,000 (현대차증권) · 제주항공 13,000 (하나)",
+    "new": false
+   },
+   {
+    "dir": "down",
+    "name": "인터넷·바이오·에너지·지주",
+    "n": 4,
+    "text": "NAVER 260,000 (하나) · LS에코에너지 77,000 · 리가켐바이오 180,000 (다올) · 한화 127,000 (미래에셋)",
+    "new": false
+   }
+  ],
+  "picks": [
+   {
+    "dir": "up",
+    "name": "HK이노엔",
+    "broker": "삼성",
+    "t": "14:43",
+    "change": "56,000 → 60,000",
+    "why": "일본 후지파마와 공동 개발·독점 라이선스 계약을 반영했습니다.",
+    "url": "",
+    "new": true
+   },
+   {
+    "dir": "down",
+    "name": "리가켐바이오",
+    "broker": "다올",
+    "t": "08:52",
+    "change": "→ 180,000 (하향)",
+    "why": "주요 파이프라인 경쟁 심화와 신규 플랫폼 기술이전 지연을 반영했습니다.",
+    "url": "",
+    "new": false
+   },
+   {
+    "dir": "down",
+    "name": "한화",
+    "broker": "미래에셋",
+    "t": "08:36",
+    "change": "→ 127,000 (하향)",
+    "why": "자회사 주가 변동을 반영했고 분할이 제도 변경 호재로 이어진다고 봅니다.",
+    "url": "",
+    "new": false
+   },
+   {
+    "dir": "note",
+    "name": "JB금융지주",
+    "broker": "하나",
+    "t": "09:31",
+    "change": "37,000 유지",
+    "why": "고점 대비 42% 하락했고 4분기는 컨센서스를 웃돌 것으로 봅니다.",
+    "url": "",
+    "new": false
+   },
+   {
+    "dir": "down",
+    "name": "NAVER",
+    "broker": "하나",
+    "t": "19:49",
+    "change": "340,000 → 260,000",
+    "why": "네이버파이낸셜-두나무 합병과 디지털 자산법 지연으로 목표 배수를 낮췄습니다.",
+    "url": "",
+    "new": false
+   }
+  ]
+ },
+ "views": [
+  {
+   "channel": "butler_works",
+   "id": 481,
+   "who": "한화투자증권 김도하 (butler_works 요약)",
+   "topic": "손해보험",
+   "stance": "긍정",
+   "view": "해약환급금준비금 완화 방안이 나오면 미배당 보험사의 2026년 결산 배당 재개 가능성이 높아진다고 봅니다.",
+   "reason": "제도 완화 가능성",
+   "horizon": "단기"
+  },
+  {
+   "channel": "nje2e",
+   "id": 482,
+   "who": "nje2e 운영자 (채널 운영자 의견)",
+   "topic": "AI 보안 방어",
+   "stance": "경계",
+   "view": "AI 해킹 발전 속도가 방어 발전 속도보다 빨라 방어 기술의 가치가 할인될 수 있다고 봅니다.",
+   "reason": "공격 속도",
+   "horizon": "중기"
+  }
+ ],
+ "sources": "텔레그램 채널 요약(2차 자료) · 시세 네이버 14:49(장중 잠정, 비공식)·야후 12/17 06:48 · 견해는 개인 의견 · 판단은 본인"
+}
