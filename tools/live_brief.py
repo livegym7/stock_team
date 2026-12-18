@@ -254,7 +254,20 @@ JSON 형식 (키 이름 그대로):
    "picks": [{{"dir": "down|up|new|note", "name": "한전기술", "broker": "한화", "t": "14:45", "change": "210,000 → 93,000 (−56%)", "why": "근거 한두 문장 …입니다.", "url": "그 리포트 글의 링크(재료에 있으면, 없으면 빈칸)", "new": true}}]}},   // 눈여겨볼 5~8건: 보유·관찰 풀 > 같은 종목 여러 증권사 > 변화율 큰 것 > 업종 코멘트(dir note)
  "others": [{{"group": "계약·수주", "items": [{{"t": "09:21", "tone": "pos", "text": "…", "new": false}}]}}],
  "views": [{{"channel": "Jstockclass", "id": 123, "who": "JPM (Jstockclass 요약)", "topic": "시장 국면", "stance": "긍정|부정|중립|경계", "view": "…입니다.", "reason": "…", "horizon": "단기|중기|장기"}}],
+ "buzz": {{"items": [  // 오늘의 화제 · 해석 1~4건 (아래 '[🗣 오늘의 화제 후보]'에서 고름, 없으면 "buzz" 자체를 뺌)
+    {{"title": "누가·무엇 — 채널들이 어떻게 읽었나 한 줄", "quote": {{"text": "“원래 발언·공시 핵심 문장”", "who": "누가, 어디서 · 날짜 · 전한 채널 시각 (개인 의견)"}},
+     "chs": 4, "n": 7, "vr": 2.5,   // 후보의 채널 수·글 수·조회 최대 배수 그대로
+     "readings": [{{"t": "14:04", "src": "채널 이름", "text": "그 글이 이 이야기를 어떻게 읽었나 한 줄", "url": "https://t.me/…", "views": "18.1K", "vr": 1.4}}],   // 시각순, 전달만 한 글은 '첫 전달'·'○○도 전달'로 짧게
+     "check": {{"title": "무엇을 숫자로 확인했나", "cols": ["발언일", "60일 고점 대비", "20일 뒤"], "rows": [{{"v": ["20/03/18", "−29.2%", "+16.7%"]}}, {{"v": ["26/12/16 이번", "−10.8%", "-"], "now": true}}], "note": "출처 · 기준 시각 · 계산은 토큰 0"}},   // 계산할 수 있는 주장만, 아니면 뺌
+     "take": {{"pro": ["이 해석을 받치는 근거 …입니다."], "con": ["반대 근거 …입니다."]}},
+     "so": "내 스트림·보유에 주는 뜻 한 문장 …입니다."}}],
+   "more": [{{"name": "그 밖에 많이 돈 이야기", "chs": 9, "vr": 2.2, "go": "tc5"}}]}},   // go = 그 이야기를 다룬 주제 카드 순번(tc0부터), 없으면 빼기
  "sources": "텔레그램 채널 요약(2차 자료) · 시세 네이버·Yahoo(비공식) HH:MM · 견해는 개인 의견 · 판단은 본인"}}
+- **오늘의 화제 · 해석**(2026-12-18 사용자 확정 — 채널에서 많이 회자된 글·해석·분석이 견해 한 줄로 납작해지거나 빠졌음, 예: 12/17 빌 애크먼 '모든 주식이 싸다' 4개 채널 7건, HK이노엔 케이캡 5개 채널은 카드에 없었음): 아래 '[🗣 오늘의 화제 후보]'(채널 수 + 조회가 평소 몇 배인지로 뽑은 묶음, 토큰 0)에서 **많이 회자된 것을 1~4건** 골라 "buzz"에 쓴다. 해석·전망·분석이 붙은 이야기(누가 무슨 말을 했고 채널들이 어떻게 읽었나)를 먼저, 그다음 여러 채널이 함께 다룬 큰 소식. 공시 기계 요약만 여러 번 돈 것·홍보는 고르지 않는다. 후보에 없어도 읽은 글 가운데 여러 채널이 함께 다룬 해석이 있으면 넣는다(chs·n은 직접 센다).
+  · readings = 채널들이 이 이야기를 **어떻게 읽었나**를 시각순으로(전달만 한 글은 짧게). 글에 없는 말은 보태지 않는다.
+  · check = **숫자로 확인할 수 있는 주장이면 계산해 붙인다**(토큰 0): 지수·종목의 과거 날짜 뒤 움직임은 `python3 tools/buzz.py after --sym ^GSPC --dates 2020-03-18,… --ref 오늘발언일`(국내는 6자리 코드), 그날 반응은 일봉. 계산할 수 없으면 check를 뺀다. 출처·기준 시각을 note에.
+  · take = 이 해석을 받치는 근거(pro)와 **반대 근거(con)를 반드시 함께** — 맞힌 사례만 모은 것인지, 말한 사람의 이해관계, 숫자와 엇갈리는 점. 매수·매도 권유 문장은 쓰지 않는다. so = 내 스트림·보유에 주는 뜻.
+  · 같은 이야기가 주제 카드에도 있으면 카드에는 한 줄만 남기고 해석은 화제에 쓴다. 화제에 못 넣은 많이 돈 이야기는 "more"(이름·채널 수·배수·주제 카드 순번)로.
 - 기호는 세 가지로만 씁니다: 오름·긍정 🔴 / 내림·부정 🔵 / 중립 ⚪ (🔺🔽➖👍👎는 쓰지 않습니다). 새로 나온 것은 🆕.
 - reports의 숫자는 아래 '[리포트 대조]'와 리포트·실적 글에서 센다. '유지' 리포트는 보유·관심 종목이거나 같은 종목 3건↑일 때만 picks에 쓴다.
 
@@ -301,11 +314,18 @@ JSON 형식 (키 이름 그대로):
     view_part = ("[(A) 🗣 전문가 견해 후보 — 글쓴이의 해석·전망이 담긴 글(규칙 점수, voice = 본인/하우스 뷰·후기/해설). 사실만 나열한 글은 견해로 올리지 않음]\n"
                  + "\n".join(f"[{v['time'][5:]}|{v['channel']}|{v['voice']}] {v['text'][:1200]}" for v in VW)
                  + ("\n[오늘 이미 저장한 견해 — 다시 저장하지 말고, 정리 글의 견해 칸에는 살려 둠]\n" + "\n".join(f"- {v.get('who')} · {v.get('topic')} · {v.get('stance')}: {v.get('view')}" for v in VR) if VR else "") + "\n") if VW or VR else ""
+    try:   # 오늘의 화제 후보 (2026-12-18, tools/buzz.py — 토큰 0)
+        import buzz
+        buzz_part = f"[🗣 오늘의 화제 후보 — 최근 18시간 · 채널 수 + 조회가 채널 평소(30일 중앙값)의 몇 배인지 · 점수 높은 순. 여기서 1~4건을 골라 buzz로]\n{buzz.block()}\n"
+    except Exception as e:
+        buzz_part = f"[🗣 오늘의 화제 후보] 집계 실패({type(e).__name__})\n"
     text = f"""{rules}
 
 {common}
 
 {ch_part}
+
+{buzz_part}
 
 {miss_part}
 {view_part}
@@ -381,6 +401,30 @@ def check_topics(d):
         for x in (R.get("sectors") or []) + (R.get("picks") or []):
             if x.get("dir") not in DIRS:
                 E.append(f"reports: dir는 {tuple(DIRS)} 중 하나 → {str(x)[:50]}"); break
+    B = d.get("buzz")   # 오늘의 화제 · 해석 (2026-12-18 사용자 확정, 선택 — 없으면 화면에 안 보임)
+    if B:
+        it = B.get("items") if isinstance(B, dict) else None
+        if not isinstance(it, list) or not 1 <= len(it) <= 4:
+            E.append("buzz.items는 1~4건 (없으면 buzz를 빼세요)")
+            it = []
+        for b in it:
+            nm = str(b.get("title") or "?")[:20]
+            if not b.get("title") or not isinstance(b.get("readings"), list) or not b["readings"]:
+                E.append(f"buzz {nm}: title과 readings(채널들의 해석, 1줄↑)가 필요합니다")
+            if not isinstance(b.get("chs"), int) or not isinstance(b.get("n"), int):
+                E.append(f"buzz {nm}: chs(채널 수)·n(글 수)는 정수 — buzz.py 후보의 숫자를 그대로 씁니다")
+            tk = b.get("take") or {}
+            if not tk.get("pro") or not tk.get("con"):
+                E.append(f"buzz {nm}: take.pro와 take.con(반대 근거)을 함께 씁니다")
+            for x in (tk.get("pro") or []) + (tk.get("con") or []) + ([b["so"]] if b.get("so") else []):
+                if not ends(re.sub(r"\s*\([^()]*\)[\s.]*$", "", str(x))):   # 끝의 (출처·개인 의견) 괄호는 빼고 봄
+                    E.append(f"buzz {nm}: 어투는 '~입니다' → {str(x)[:40]}"); break
+            for r in b.get("readings") or []:
+                if not re.fullmatch(r"\d{2}:\d{2}", str(r.get("t") or "")) or not r.get("src") or not r.get("text"):
+                    E.append(f"buzz {nm}: reading에는 t(HH:MM)·src·text가 필요합니다 → {str(r)[:60]}"); break
+            ck = b.get("check")
+            if ck and (not ck.get("cols") or not ck.get("rows") or not ck.get("note")):
+                E.append(f"buzz {nm}: check에는 cols·rows·note(출처·기준 시각)가 필요합니다")
     for ln in (op.get("lines") or []) + [op.get("delta") or "입니다"]:
         if not ends(ln):
             E.append(f"어투는 '~입니다': {str(ln)[:40]}")
@@ -435,6 +479,10 @@ def topics_to_text(d):
         A += [f"- {TONE.get(x.get('tone'), '⚪')} {x.get('text', '')} ({x.get('t', '')}{', ' + x['src'] if x.get('src') else ''})" for x in t.get("items") or []] + [""]
     for g in d.get("others") or []:
         A += [f"▫️ {g.get('group', '그 밖')}"] + [f"- {TONE.get(x.get('tone'), '⚪')} {x.get('text', '')} ({x.get('t', '')})" for x in g.get("items") or []] + [""]
+    for b in ((d.get("buzz") or {}).get("items") or []):
+        A += [f"🗣 화제 · {b.get('title', '')} ({b.get('chs', '')}개 채널 · {b.get('n', '')}건)"]
+        A += [f"- {r.get('t', '')} {r.get('src', '')}: {r.get('text', '')}" for r in b.get("readings") or []]
+        A += [f"- 🔴 {x}" for x in (b.get("take") or {}).get("pro") or []] + [f"- 🔵 {x}" for x in (b.get("take") or {}).get("con") or []] + [""]
     if d.get("views"):
         A += ["🗣 전문가 견해 (출처: 채널 요약(2차 자료) · 개인 의견)"] + [f"• {v.get('who', '')} · {v.get('topic', '')} — {v.get('view', '')}" for v in d["views"]] + [""]
     A += ["※ 판단은 본인이 합니다."]
