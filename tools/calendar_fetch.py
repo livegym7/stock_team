@@ -52,8 +52,23 @@ def ko_title(t):
 UA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
 
 
-def get_json(url, params=None):
-    return json.loads(http_get(url, params, headers=UA))
+def get_json(url, params=None, limit=15):
+    """응답을 최대 limit초만 기다린다 (2026-12-21: api.nasdaq.com이 응답을 조금씩 흘리며 멈춰 urllib 시간 제한이 안 걸렸고,
+    웹 배포의 데이터 만들기가 25분 제한에 잘려 12/20 오후부터 배포가 모두 취소됐음). 받는 일은 뒤 스레드가 하고, 늦으면 버린다."""
+    import threading
+    box = {}
+
+    def run():
+        try:
+            box["v"] = json.loads(http_get(url, params, timeout=10, headers=UA, retries=0))
+        except Exception as e:  # noqa: BLE001
+            box["e"] = e
+    t = threading.Thread(target=run, daemon=True)
+    t.start()
+    t.join(limit)
+    if "v" in box:
+        return box["v"]
+    raise box.get("e") or TimeoutError(f"{limit}초 안에 응답 없음")
 
 
 def macro(now):
@@ -82,14 +97,18 @@ def us_earnings(now, days=21):
     except Exception:
         pass
     want.discard(None)
-    out, err = [], None
+    out, err, fails = [], None, 0
     for i in range(days):
         d = now.date() + timedelta(days=i)
         if d.weekday() >= 5:
             continue
+        if fails >= 2:      # 두 번 연속 실패하면 그날은 그만 (서버가 막힌 날 15일 치를 다 기다리지 않게)
+            err = "미국 실적: 연속 실패로 중단"; break
         try:
             rows = (get_json("https://api.nasdaq.com/api/calendar/earnings", {"date": d.isoformat()}).get("data") or {}).get("rows") or []
+            fails = 0
         except Exception as e:
+            fails += 1
             err = f"미국 실적 일부 실패: {type(e).__name__}"; continue
         for r in rows:
             if r.get("symbol") in want:
@@ -166,8 +185,19 @@ def build(force=False):
     keep_from = (now - timedelta(days=40)).strftime("%Y-%m-%d")
     # 지난 경제지표·실적도 한 달은 남긴다 (달력에서 지난 날짜도 보도록). 이번에 다시 받은 것이 우선
     ev = {e["id"]: e for e in old.get("events", []) if e.get("date", "") >= keep_from and not e["id"].startswith("m:")}
-    for fn in (macro, us_earnings, kr_ir):
-        rows, err = fn(now)
+    import threading
+    for fn, limit in ((macro, 30), (us_earnings, 90), (kr_ir, 120)):   # 칸마다 전체 시간 상한 (2026-12-21 — 한 곳이 멈춰 웹 배포 전체가 25분 제한에 잘렸음)
+        box = {}
+
+        def run(fn=fn, box=box):
+            try:
+                box["r"] = fn(now)
+            except Exception as e:  # noqa: BLE001
+                box["r"] = ([], f"{fn.__name__} 실패: {type(e).__name__}")
+        t = threading.Thread(target=run, daemon=True)
+        t.start()
+        t.join(limit)
+        rows, err = box.get("r") or ([], f"{fn.__name__}: {limit}초 넘어 건너뜀(지난 값 유지)")
         if err:
             errs.append(err)
         for r in rows:

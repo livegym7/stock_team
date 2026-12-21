@@ -48,6 +48,8 @@ def safe(fn, default=None):
     finally:
         if _t.time() - t0 >= 3:
             BUILD_LOG["slow"].append([label, round(_t.time() - t0)])
+        if _t.time() - t0 >= 20:   # 배포 기록에 남김 (2026-12-21 — 25분 제한에 잘릴 때 어느 칸이 느린지 안 보였음)
+            print(f"[느린 칸] {label} {round(_t.time() - t0)}초", file=sys.stderr, flush=True)
 
 
 CORE_PARTS = {"market": "국내 지수", "risk": "보유 종목·계좌", "watch": "감시 목록", "channels": "채널 글"}   # 비면 바로 알릴 핵심 칸
