@@ -33,9 +33,9 @@ BAD = ("매수하세요", "매도하세요", "사야 합니다", "팔아야 합�
 def targets():
     out, seen = [], set()
 
-    def add(code, name, why):
+    def add(code, name, why, action=""):
         if code and code not in seen:
-            seen.add(code); out.append({"code": code, "name": name, "why": why})
+            seen.add(code); out.append({"code": code, "name": name, "why": why, "action": action})
     try:
         pos = tomllib.loads((ROOT / "config" / "positions.toml").read_text(encoding="utf-8")).get("positions", [])
     except Exception:
@@ -49,7 +49,7 @@ def targets():
         pool = []
     for th in pool:
         for s in th.get("stocks", []):
-            add(str(s.get("code", "")), s.get("name", ""), f"관찰 풀 {th.get('id', '')}")
+            add(str(s.get("code", "")), s.get("name", ""), f"관찰 풀 {th.get('id', '')}", s.get("action", ""))
     return out
 
 
@@ -58,7 +58,7 @@ def load(code):
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
 
 
-def queue(top):
+def queue(top, weekly=False):
     T = targets()
     for i, t in enumerate(T):
         m = load(t["code"])
@@ -66,6 +66,10 @@ def queue(top):
         t["_k"] = (0 if t["why"] == "보유" else 1 if t["why"].endswith("C1") else 2, t["memo_updated"], i)
     # 메모 없는 것 먼저(보유 → 핵심 후보 → 나머지), 그다음 오래된 메모 순
     T.sort(key=lambda t: (bool(t["memo_updated"]), t["memo_updated"], t["_k"][0], t["_k"][2]))
+    if weekly:   # 주 1회(2026-12-21 사용자 확정 — 사용량 줄이기): 보유 종목 + 전략 보고서 '준비' 종목은 매주, 남은 칸은 오래된 메모 순
+        must = [t for t in T if t["why"] == "보유" or t.get("action") == "준비"]
+        must.sort(key=lambda t: (t["why"] != "보유", t["memo_updated"]))
+        T = must + [t for t in T if t not in must]
     pick = T[:top]
     for t in pick:
         t.pop("_k", None); c, n = t["code"], t["name"]
@@ -119,14 +123,14 @@ def save(path):
 
 def main():
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
-    p = sp.add_parser("queue"); p.add_argument("--top", type=int)
+    p = sp.add_parser("queue"); p.add_argument("--top", type=int); p.add_argument("--weekly", action="store_true", help="주 1회 모드: 보유 + '준비' 종목 먼저 (기본 8종목)")
     p = sp.add_parser("save"); p.add_argument("--file", required=True)
     p = sp.add_parser("show"); p.add_argument("--code", required=True)
     sp.add_parser("list")
     a = ap.parse_args()
     if a.cmd == "queue":
         import depth
-        o = queue(a.top or depth.get("stock_memo_n", 4) or 4)
+        o = queue(a.top or (8 if a.weekly else depth.get("stock_memo_n", 4) or 4), a.weekly)
     elif a.cmd == "save":
         o = save(a.file)
     elif a.cmd == "show":

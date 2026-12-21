@@ -39,4 +39,5 @@ strategy_midweek = true
 # 예약 (모드를 바꿀 때 켜고 끌 것 — docs/plan-modes.md 와 같이 고친다)
 [triggers]
 lean_only = ["trig_01F4qx3sY6TzX49zg7Ymc8rt", "trig_019WGuzpWfSxAzx2WRMV687t"]   # 리포트 카드(Haiku 18:40) · 자료실 3건(Sonnet 19:13)
-deep_only = ["trig_01SyTzZhjexQDZtgVmNdWqdY", "trig_01ULkuLHg9SUR2JhZbjmUkj5", "trig_013NCFDLkSCtA5xBaYaWQK5E", "trig_01EjMSNH8wAxH29g4uzuNWcR"]   # 리포트 카드 깊이(Sonnet 리서치 데스크 18:40) · 깊이 읽기 8건(20:15) · 종목 메모(Opus 20:10) · 전략 중간 점검(Opus 수 21:40)
+# 2026-12-21 사용자 확정(사용량 줄이기): deep_only 네 예약은 깊이 모드 그대로인데도 모두 꺼 둠, 종목 메모는 금요일 1회 trig_01W8SJiB7fzk9EuzJxpv4cMP(Sonnet 리서치 데스크)로 대신
+deep_only = ["trig_01SyTzZhjexQDZtgVmNdWqdY", "trig_01ULkuLHg9SUR2JhZbjmUkj5", "trig_013NCFDLkSCtA5xBaYaWQK5E", "trig_01EjMSNH8wAxH29g4uzuNWcR"]   # 지금 모두 꺼짐   # 리포트 카드 깊이(Sonnet 리서치 데스크 18:40) · 깊이 읽기 8건(20:15) · 종목 메모(Opus 20:10) · 전략 중간 점검(Opus 수 21:40)

@@ -5,6 +5,9 @@ description: 주간 전략 보고서 (토요일 09:07 예약, Opus 전략 데스
 
 # /strategy-report — 주간 전략 보고서 (전문 애널리스트 양식)
 
+> **2026-12-21 사용자 확정 (사용량 줄이기)**: 네이버 리포트 카드(평일 18:40)·자료실 깊이 읽기(평일 20:15) 예약을 껐고, 수요일 중간 점검도 껐습니다. 그래서 `research_cards.py weekly`·`answers`·깊이 읽기 문서(`research.py context`)는 **비어 있거나 낡았을 수 있습니다 — 있으면 쓰고 없으면 건너뜁니다**(빈 재료를 찾느라 시간을 쓰지 않습니다). 스트림 근거는 원래대로 이익 추정(컨센서스 추이 `consensus_hist.py`·`fundamentals.py`)·실적·채널의 리포트 요약·전문가 견해(`views.py weekly`)로 세웁니다. **업종 노트(`data/research/notes/`)는 이제 이 보고서 때만 고칩니다**(아래 업종 노트 단계). 종목 메모는 금요일 저녁에 보유·'준비' 종목만 새로 씁니다.
+
+
 > **⚠ 우선순위 (2026-11-14):** 예약 작업 지시문(옛 문구: "v3 양식", "strategy_tg.md를 직접 써서 보냄")과 이 문서가 다르면 **이 문서가 우선**입니다. ① 5단계 테크노펀더 지면(prep → narr → render → pool)은 절대 빠뜨리지 않습니다. ② 텔레그램은 6단계 `strategy_tf.py tg`가 만든 요약 한 번만 보내고, 직접 쓴 v3 요약은 보내지 않습니다. ③ 관찰 풀의 최종본은 `strategy_tf.py pool`이 씁니다.
 
 ## ★ 보고서의 목적: 큰 스트림 (2026-11-20 사용자 확정 — 아래 다른 절보다 우선)
@@ -58,7 +61,7 @@ python3 tools/naver_research.py candidates --top 15   # 이번 주 읽을 만한
 ```
 **필수 재료 (2026-11-15 사용자 확정 — 양보다 연결):**
 ```bash
-python3 tools/research_cards.py answers --days 7     # 한 주 깊이 읽기에서 '이번 주 질문'에 답이 나온 것 — 스트림·핵심 후보 근거로 먼저 쓴다
+python3 tools/research_cards.py answers --days 7     # (2026-12-21부터 리포트 읽기 예약을 꺼서 보통 비어 있음 — 있으면 쓴다) 한 주 깊이 읽기에서 '이번 주 질문'에 답이 나온 것
 ls data/research/notes/                               # 리더 업종(관찰 풀 C1·C4 그룹)의 업종 지식 노트는 반드시 Read
 ```
 - 원문 확인 3건은 **핵심 후보 종목과 리더 업종 숫자 확인에만** 씁니다(핵심 후보 국내종목 리포트 우선: `naver_research.py pdf --cat company --nid …`).
