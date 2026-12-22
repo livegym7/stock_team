@@ -1,0 +1,771 @@
+{
+ "made_at": "2026-12-22 09:45",
+ "define": "1월 말 규칙 재검토 자료 (2026-12-22 사용자 요청, 비교 자료 — 매매 규칙은 2027-01-31까지 고정, 이 결과로 바로 바꾸지 않는다).",
+ "period": [
+  "20170125",
+  "20261221"
+ ],
+ "split": "20230804",
+ "signals": 2055,
+ "verdict_rule": "두 기간 모두 좋아짐 = 앞·뒤 절반 모두 평균 R +0.05↑ · 두 기간 계좌 연수익(가운데값) 지금 규칙 이상 · 전체 최대 낙폭이 5%p 넘게 나빠지지 않음",
+ "limits": [
+  "일봉 · 신호일 종가 진입 · 하루 안 순서 모름",
+  "업종 분류는 지금 기준 · 상장폐지 종목은 업종 동행 확인 불가로 정식 신호에서 빠짐",
+  "여러 후보를 견주면 1등은 실제보다 좋게 보임 — 두 기간 모두 좋은 것만 후보로",
+  "계좌 = 같은 날 신호 무작위 31번의 가운데값"
+ ],
+ "rows": [
+  {
+   "name": "지금 규칙",
+   "kind": "base",
+   "n": 2047,
+   "win_rate": 30.8,
+   "avg_r": 0.23,
+   "profit_factor": 1.31,
+   "max_dd_r": -104.3,
+   "avg_days": 17.4,
+   "avg_r_se": 0.05,
+   "old": {
+    "n": 1027,
+    "avg_r": 0.13,
+    "avg_r_se": 0.067,
+    "account": {
+     "cagr_median": 5.7,
+     "cagr_min": -0.1,
+     "cagr_max": 12.8,
+     "max_dd_median": -44.0,
+     "taken_median": 220
+    }
+   },
+   "recent": {
+    "n": 1020,
+    "avg_r": 0.32,
+    "avg_r_se": 0.075,
+    "account": {
+     "cagr_median": 14.3,
+     "cagr_min": -6.0,
+     "cagr_max": 35.6,
+     "max_dd_median": -36.4,
+     "taken_median": 190
+    }
+   },
+   "account": {
+    "cagr_median": 9.7,
+    "cagr_min": 1.8,
+    "cagr_max": 17.4,
+    "max_dd_median": -45.2,
+    "taken_median": 400
+   },
+   "verdict": "기준"
+  },
+  {
+   "name": "[진입] 코스피 20일선 위일 때만",
+   "kind": "entry",
+   "n": 1561,
+   "win_rate": 32.0,
+   "avg_r": 0.28,
+   "profit_factor": 1.39,
+   "max_dd_r": -69.0,
+   "avg_days": 17.6,
+   "avg_r_se": 0.059,
+   "old": {
+    "n": 740,
+    "avg_r": 0.17,
+    "avg_r_se": 0.081,
+    "account": {
+     "cagr_median": 6.8,
+     "cagr_min": 0.5,
+     "cagr_max": 13.1,
+     "max_dd_median": -44.5,
+     "taken_median": 168
+    }
+   },
+   "recent": {
+    "n": 821,
+    "avg_r": 0.38,
+    "avg_r_se": 0.085,
+    "account": {
+     "cagr_median": 11.4,
+     "cagr_min": -3.5,
+     "cagr_max": 28.2,
+     "max_dd_median": -32.4,
+     "taken_median": 147
+    }
+   },
+   "account": {
+    "cagr_median": 9.0,
+    "cagr_min": 2.5,
+    "cagr_max": 15.9,
+    "max_dd_median": -44.5,
+    "taken_median": 305
+   },
+   "dropped": {
+    "n": 486,
+    "avg_r": 0.07,
+    "avg_r_se": 0.094,
+    "old_avg_r": 0.05,
+    "recent_avg_r": 0.09
+   },
+   "verdict": "한쪽 기간만 좋아짐"
+  },
+  {
+   "name": "[진입] 코스피 120일선 위일 때만",
+   "kind": "entry",
+   "n": 1597,
+   "win_rate": 33.3,
+   "avg_r": 0.35,
+   "profit_factor": 1.5,
+   "max_dd_r": -42.6,
+   "avg_days": 17.1,
+   "avg_r_se": 0.059,
+   "old": {
+    "n": 739,
+    "avg_r": 0.28,
+    "avg_r_se": 0.084,
+    "account": {
+     "cagr_median": 11.8,
+     "cagr_min": 5.4,
+     "cagr_max": 19.3,
+     "max_dd_median": -27.7,
+     "taken_median": 140
+    }
+   },
+   "recent": {
+    "n": 858,
+    "avg_r": 0.41,
+    "avg_r_se": 0.083,
+    "account": {
+     "cagr_median": 26.9,
+     "cagr_min": 7.8,
+     "cagr_max": 62.7,
+     "max_dd_median": -19.4,
+     "taken_median": 137
+    }
+   },
+   "account": {
+    "cagr_median": 16.4,
+    "cagr_min": 7.5,
+    "cagr_max": 27.1,
+    "max_dd_median": -28.1,
+    "taken_median": 263
+   },
+   "dropped": {
+    "n": 450,
+    "avg_r": -0.2,
+    "avg_r_se": 0.086,
+    "old_avg_r": -0.24,
+    "recent_avg_r": -0.12
+   },
+   "verdict": "두 기간 모두 좋아짐"
+  },
+  {
+   "name": "[진입] 업종 순위 1~5위만",
+   "kind": "entry",
+   "n": 541,
+   "win_rate": 32.9,
+   "avg_r": 0.37,
+   "profit_factor": 1.53,
+   "max_dd_r": -42.4,
+   "avg_days": 18.3,
+   "avg_r_se": 0.102,
+   "old": {
+    "n": 262,
+    "avg_r": 0.03,
+    "avg_r_se": 0.116,
+    "account": {
+     "cagr_median": 0.9,
+     "cagr_min": -3.6,
+     "cagr_max": 4.5,
+     "max_dd_median": -36.5,
+     "taken_median": 138
+    }
+   },
+   "recent": {
+    "n": 279,
+    "avg_r": 0.69,
+    "avg_r_se": 0.163,
+    "account": {
+     "cagr_median": 60.8,
+     "cagr_min": 37.4,
+     "cagr_max": 85.0,
+     "max_dd_median": -19.4,
+     "taken_median": 112
+    }
+   },
+   "account": {
+    "cagr_median": 17.5,
+    "cagr_min": 12.3,
+    "cagr_max": 21.6,
+    "max_dd_median": -36.5,
+    "taken_median": 253
+   },
+   "dropped": {
+    "n": 1506,
+    "avg_r": 0.18,
+    "avg_r_se": 0.058,
+    "old_avg_r": 0.17,
+    "recent_avg_r": 0.18
+   },
+   "verdict": "한쪽 기간만 좋아짐"
+  },
+  {
+   "name": "[진입] 업종 순위 1~10위만",
+   "kind": "entry",
+   "n": 911,
+   "win_rate": 33.3,
+   "avg_r": 0.36,
+   "profit_factor": 1.52,
+   "max_dd_r": -43.9,
+   "avg_days": 17.4,
+   "avg_r_se": 0.079,
+   "old": {
+    "n": 443,
+    "avg_r": 0.14,
+    "avg_r_se": 0.106,
+    "account": {
+     "cagr_median": 3.3,
+     "cagr_min": -1.7,
+     "cagr_max": 7.8,
+     "max_dd_median": -44.5,
+     "taken_median": 180
+    }
+   },
+   "recent": {
+    "n": 468,
+    "avg_r": 0.57,
+    "avg_r_se": 0.115,
+    "account": {
+     "cagr_median": 55.5,
+     "cagr_min": 32.0,
+     "cagr_max": 73.4,
+     "max_dd_median": -24.1,
+     "taken_median": 157
+    }
+   },
+   "account": {
+    "cagr_median": 18.7,
+    "cagr_min": 11.6,
+    "cagr_max": 24.3,
+    "max_dd_median": -44.5,
+    "taken_median": 331
+   },
+   "dropped": {
+    "n": 1136,
+    "avg_r": 0.12,
+    "avg_r_se": 0.065,
+    "old_avg_r": 0.13,
+    "recent_avg_r": 0.11
+   },
+   "verdict": "한쪽 기간만 좋아짐"
+  },
+  {
+   "name": "[진입] 시총 1조↑만",
+   "kind": "entry",
+   "n": 1249,
+   "win_rate": 31.2,
+   "avg_r": 0.27,
+   "profit_factor": 1.37,
+   "max_dd_r": -64.9,
+   "avg_days": 20.9,
+   "avg_r_se": 0.065,
+   "old": {
+    "n": 559,
+    "avg_r": 0.28,
+    "avg_r_se": 0.094,
+    "account": {
+     "cagr_median": 4.2,
+     "cagr_min": -0.5,
+     "cagr_max": 7.6,
+     "max_dd_median": -46.5,
+     "taken_median": 154
+    }
+   },
+   "recent": {
+    "n": 690,
+    "avg_r": 0.26,
+    "avg_r_se": 0.09,
+    "account": {
+     "cagr_median": 10.9,
+     "cagr_min": -3.3,
+     "cagr_max": 29.5,
+     "max_dd_median": -36.3,
+     "taken_median": 153
+    }
+   },
+   "account": {
+    "cagr_median": 7.2,
+    "cagr_min": -0.8,
+    "cagr_max": 12.2,
+    "max_dd_median": -48.4,
+    "taken_median": 297
+   },
+   "dropped": {
+    "n": 798,
+    "avg_r": 0.16,
+    "avg_r_se": 0.079,
+    "old_avg_r": -0.04,
+    "recent_avg_r": 0.45
+   },
+   "verdict": "한쪽 기간만 좋아짐"
+  },
+  {
+   "name": "[진입] RS 90↑만",
+   "kind": "entry",
+   "n": 1021,
+   "win_rate": 32.4,
+   "avg_r": 0.27,
+   "profit_factor": 1.38,
+   "max_dd_r": -53.0,
+   "avg_days": 14.3,
+   "avg_r_se": 0.072,
+   "old": {
+    "n": 526,
+    "avg_r": 0.27,
+    "avg_r_se": 0.102,
+    "account": {
+     "cagr_median": 13.2,
+     "cagr_min": 6.1,
+     "cagr_max": 23.8,
+     "max_dd_median": -38.2,
+     "taken_median": 245
+    }
+   },
+   "recent": {
+    "n": 495,
+    "avg_r": 0.27,
+    "avg_r_se": 0.102,
+    "account": {
+     "cagr_median": 16.2,
+     "cagr_min": 5.9,
+     "cagr_max": 29.4,
+     "max_dd_median": -32.2,
+     "taken_median": 190
+    }
+   },
+   "account": {
+    "cagr_median": 13.4,
+    "cagr_min": 5.7,
+    "cagr_max": 24.4,
+    "max_dd_median": -38.2,
+    "taken_median": 438
+   },
+   "dropped": {
+    "n": 1026,
+    "avg_r": 0.18,
+    "avg_r_se": 0.07,
+    "old_avg_r": -0.01,
+    "recent_avg_r": 0.37
+   },
+   "verdict": "한쪽 기간만 좋아짐"
+  },
+  {
+   "name": "[진입] 거래량 2배↑만",
+   "kind": "entry",
+   "n": 1673,
+   "win_rate": 30.1,
+   "avg_r": 0.21,
+   "profit_factor": 1.28,
+   "max_dd_r": -92.8,
+   "avg_days": 15.5,
+   "avg_r_se": 0.056,
+   "old": {
+    "n": 855,
+    "avg_r": 0.13,
+    "avg_r_se": 0.072,
+    "account": {
+     "cagr_median": 2.2,
+     "cagr_min": -1.5,
+     "cagr_max": 10.6,
+     "max_dd_median": -42.4,
+     "taken_median": 214
+    }
+   },
+   "recent": {
+    "n": 818,
+    "avg_r": 0.29,
+    "avg_r_se": 0.086,
+    "account": {
+     "cagr_median": 21.2,
+     "cagr_min": 2.3,
+     "cagr_max": 44.4,
+     "max_dd_median": -41.3,
+     "taken_median": 199
+    }
+   },
+   "account": {
+    "cagr_median": 12.5,
+    "cagr_min": 3.0,
+    "cagr_max": 19.0,
+    "max_dd_median": -45.1,
+    "taken_median": 412
+   },
+   "dropped": {
+    "n": 374,
+    "avg_r": 0.33,
+    "avg_r_se": 0.113,
+    "old_avg_r": 0.17,
+    "recent_avg_r": 0.46
+   },
+   "verdict": "차이 작음"
+  },
+  {
+   "name": "[진입] 코스피 120일선 위 + 업종 1~10위",
+   "kind": "entry",
+   "n": 708,
+   "win_rate": 36.2,
+   "avg_r": 0.53,
+   "profit_factor": 1.79,
+   "max_dd_r": -29.8,
+   "avg_days": 17.9,
+   "avg_r_se": 0.095,
+   "old": {
+    "n": 310,
+    "avg_r": 0.34,
+    "avg_r_se": 0.14,
+    "account": {
+     "cagr_median": 8.9,
+     "cagr_min": 5.5,
+     "cagr_max": 15.1,
+     "max_dd_median": -31.3,
+     "taken_median": 111
+    }
+   },
+   "recent": {
+    "n": 398,
+    "avg_r": 0.67,
+    "avg_r_se": 0.128,
+    "account": {
+     "cagr_median": 67.3,
+     "cagr_min": 48.3,
+     "cagr_max": 80.6,
+     "max_dd_median": -15.1,
+     "taken_median": 114
+    }
+   },
+   "account": {
+    "cagr_median": 26.5,
+    "cagr_min": 22.6,
+    "cagr_max": 33.9,
+    "max_dd_median": -31.3,
+    "taken_median": 225
+   },
+   "dropped": {
+    "n": 1339,
+    "avg_r": 0.07,
+    "avg_r_se": 0.058,
+    "old_avg_r": 0.04,
+    "recent_avg_r": 0.1
+   },
+   "verdict": "두 기간 모두 좋아짐"
+  },
+  {
+   "name": "[진입] 코스피 120일선 위 + 시총 1조↑",
+   "kind": "entry",
+   "n": 981,
+   "win_rate": 33.7,
+   "avg_r": 0.4,
+   "profit_factor": 1.57,
+   "max_dd_r": -38.0,
+   "avg_days": 20.3,
+   "avg_r_se": 0.078,
+   "old": {
+    "n": 401,
+    "avg_r": 0.46,
+    "avg_r_se": 0.119,
+    "account": {
+     "cagr_median": 7.5,
+     "cagr_min": 4.8,
+     "cagr_max": 12.1,
+     "max_dd_median": -33.3,
+     "taken_median": 96
+    }
+   },
+   "recent": {
+    "n": 580,
+    "avg_r": 0.35,
+    "avg_r_se": 0.102,
+    "account": {
+     "cagr_median": 16.8,
+     "cagr_min": -0.4,
+     "cagr_max": 42.6,
+     "max_dd_median": -22.0,
+     "taken_median": 109
+    }
+   },
+   "account": {
+    "cagr_median": 12.7,
+    "cagr_min": 7.5,
+    "cagr_max": 17.8,
+    "max_dd_median": -33.3,
+    "taken_median": 193
+   },
+   "dropped": {
+    "n": 1066,
+    "avg_r": 0.07,
+    "avg_r_se": 0.065,
+    "old_avg_r": -0.07,
+    "recent_avg_r": 0.28
+   },
+   "verdict": "차이 작음"
+  },
+  {
+   "name": "[손절] −5% 고정",
+   "kind": "exit",
+   "n": 2053,
+   "win_rate": 29.6,
+   "avg_r": 0.22,
+   "profit_factor": 1.29,
+   "max_dd_r": -81.1,
+   "avg_days": 9.4,
+   "avg_r_se": 0.06,
+   "old": {
+    "n": 1027,
+    "avg_r": 0.21,
+    "avg_r_se": 0.079,
+    "account": {
+     "cagr_median": 16.4,
+     "cagr_min": 5.9,
+     "cagr_max": 30.4,
+     "max_dd_median": -43.0,
+     "taken_median": 255
+    }
+   },
+   "recent": {
+    "n": 1026,
+    "avg_r": 0.23,
+    "avg_r_se": 0.09,
+    "account": {
+     "cagr_median": 11.2,
+     "cagr_min": -5.4,
+     "cagr_max": 27.3,
+     "max_dd_median": -47.8,
+     "taken_median": 221
+    }
+   },
+   "account": {
+    "cagr_median": 14.6,
+    "cagr_min": 3.5,
+    "cagr_max": 28.8,
+    "max_dd_median": -52.4,
+    "taken_median": 476
+   },
+   "verdict": "한쪽 기간만 좋아짐"
+  },
+  {
+   "name": "[손절] −6% 고정",
+   "kind": "exit",
+   "n": 2052,
+   "win_rate": 29.7,
+   "avg_r": 0.21,
+   "profit_factor": 1.28,
+   "max_dd_r": -91.9,
+   "avg_days": 11.8,
+   "avg_r_se": 0.055,
+   "old": {
+    "n": 1027,
+    "avg_r": 0.18,
+    "avg_r_se": 0.073,
+    "account": {
+     "cagr_median": 10.1,
+     "cagr_min": 3.6,
+     "cagr_max": 22.3,
+     "max_dd_median": -42.9,
+     "taken_median": 263
+    }
+   },
+   "recent": {
+    "n": 1025,
+    "avg_r": 0.23,
+    "avg_r_se": 0.083,
+    "account": {
+     "cagr_median": 12.9,
+     "cagr_min": -7.1,
+     "cagr_max": 43.4,
+     "max_dd_median": -41.5,
+     "taken_median": 218
+    }
+   },
+   "account": {
+    "cagr_median": 10.6,
+    "cagr_min": 3.6,
+    "cagr_max": 24.3,
+    "max_dd_median": -52.6,
+    "taken_median": 475
+   },
+   "verdict": "차이 작음"
+  },
+  {
+   "name": "[청산] −8% · 3R 익절 없이 20일선 이탈까지",
+   "kind": "exit",
+   "n": 2047,
+   "win_rate": 29.3,
+   "avg_r": 0.23,
+   "profit_factor": 1.36,
+   "max_dd_r": -72.6,
+   "avg_days": 11.9,
+   "avg_r_se": 0.066,
+   "old": {
+    "n": 1027,
+    "avg_r": 0.17,
+    "avg_r_se": 0.083,
+    "account": {
+     "cagr_median": 8.8,
+     "cagr_min": -0.6,
+     "cagr_max": 18.8,
+     "max_dd_median": -39.3,
+     "taken_median": 253
+    }
+   },
+   "recent": {
+    "n": 1020,
+    "avg_r": 0.3,
+    "avg_r_se": 0.104,
+    "account": {
+     "cagr_median": 4.8,
+     "cagr_min": -6.9,
+     "cagr_max": 43.7,
+     "max_dd_median": -38.3,
+     "taken_median": 192
+    }
+   },
+   "account": {
+    "cagr_median": 8.9,
+    "cagr_min": -0.3,
+    "cagr_max": 21.8,
+    "max_dd_median": -40.6,
+    "taken_median": 443
+   },
+   "verdict": "차이 작음"
+  },
+  {
+   "name": "[청산] −5% · 3R 익절 없이 20일선 이탈까지",
+   "kind": "exit",
+   "n": 2053,
+   "win_rate": 22.9,
+   "avg_r": 0.31,
+   "profit_factor": 1.39,
+   "max_dd_r": -103.3,
+   "avg_days": 8.8,
+   "avg_r_se": 0.094,
+   "old": {
+    "n": 1027,
+    "avg_r": 0.28,
+    "avg_r_se": 0.121,
+    "account": {
+     "cagr_median": 37.0,
+     "cagr_min": 22.1,
+     "cagr_max": 61.3,
+     "max_dd_median": -35.4,
+     "taken_median": 205
+    }
+   },
+   "recent": {
+    "n": 1026,
+    "avg_r": 0.34,
+    "avg_r_se": 0.145,
+    "account": {
+     "cagr_median": 18.9,
+     "cagr_min": -12.7,
+     "cagr_max": 80.0,
+     "max_dd_median": -45.3,
+     "taken_median": 168
+    }
+   },
+   "account": {
+    "cagr_median": 30.7,
+    "cagr_min": 17.6,
+    "cagr_max": 53.1,
+    "max_dd_median": -42.9,
+    "taken_median": 372
+   },
+   "verdict": "차이 작음"
+  },
+  {
+   "name": "[청산] 코스피 120일선 깨지면 전량 정리",
+   "kind": "exit",
+   "n": 2055,
+   "win_rate": 37.0,
+   "avg_r": 0.27,
+   "profit_factor": 1.48,
+   "max_dd_r": -42.6,
+   "avg_days": 12.2,
+   "avg_r_se": 0.045,
+   "old": {
+    "n": 1027,
+    "avg_r": 0.18,
+    "avg_r_se": 0.056,
+    "account": {
+     "cagr_median": 9.2,
+     "cagr_min": 3.4,
+     "cagr_max": 17.2,
+     "max_dd_median": -29.0,
+     "taken_median": 418
+    }
+   },
+   "recent": {
+    "n": 1028,
+    "avg_r": 0.36,
+    "avg_r_se": 0.07,
+    "account": {
+     "cagr_median": 28.6,
+     "cagr_min": 1.4,
+     "cagr_max": 52.0,
+     "max_dd_median": -24.0,
+     "taken_median": 310
+    }
+   },
+   "account": {
+    "cagr_median": 14.3,
+    "cagr_min": 8.0,
+    "cagr_max": 27.5,
+    "max_dd_median": -29.2,
+    "taken_median": 724
+   },
+   "verdict": "차이 작음"
+  },
+  {
+   "name": "[묶음] 120일선 위에서만 사고 깨지면 정리",
+   "kind": "exit",
+   "n": 1597,
+   "win_rate": 34.9,
+   "avg_r": 0.35,
+   "profit_factor": 1.54,
+   "max_dd_r": -42.6,
+   "avg_days": 15.4,
+   "avg_r_se": 0.057,
+   "old": {
+    "n": 739,
+    "avg_r": 0.25,
+    "avg_r_se": 0.076,
+    "account": {
+     "cagr_median": 11.6,
+     "cagr_min": 6.5,
+     "cagr_max": 20.1,
+     "max_dd_median": -22.9,
+     "taken_median": 150
+    }
+   },
+   "recent": {
+    "n": 858,
+    "avg_r": 0.43,
+    "avg_r_se": 0.083,
+    "account": {
+     "cagr_median": 30.3,
+     "cagr_min": 7.3,
+     "cagr_max": 61.9,
+     "max_dd_median": -18.9,
+     "taken_median": 152
+    }
+   },
+   "account": {
+    "cagr_median": 18.0,
+    "cagr_min": 11.3,
+    "cagr_max": 26.1,
+    "max_dd_median": -23.6,
+    "taken_median": 293
+   },
+   "verdict": "두 기간 모두 좋아짐"
+  }
+ ],
+ "seconds": 23
+}
