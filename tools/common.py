@@ -97,15 +97,27 @@ def require_env(*names):
     return [os.environ[n] for n in names]
 
 
-def http_get(url, params=None, timeout=20, headers=None, retries=2):
-    """연결이 잠깐 끊기면(서버 오류·네트워크 끊김) 2초, 4초 쉬고 다시 시도한다. 4xx 오류는 바로 넘긴다."""
+def http_get(url, params=None, timeout=20, headers=None, retries=2, total=None):
+    """연결이 잠깐 끊기면(서버 오류·네트워크 끊김) 2초, 4초 쉬고 다시 시도한다. 4xx 오류는 바로 넘긴다.
+    timeout = 응답이 멈춘 채 기다리는 한도(한 번 읽을 때마다), total = 한 번 시도의 전체 한도(기본 timeout × 3).
+    2026-12-22 도구 점검: urlopen의 timeout은 '조금씩이라도 오면' 걸리지 않아, DART 코드표(3.6MB)를 받던
+    점검표 계산이 25분 넘게 멈췄음 → 조각으로 읽으며 전체 시간을 재고, 넘으면 TimeoutError로 다시 시도·포기한다."""
     if params:
         url = url + "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
+    limit = total or timeout * 3
     for attempt in range(retries + 1):
         try:
+            t0 = time.monotonic()
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return resp.read()
+                parts = []
+                while True:
+                    chunk = resp.read1(65536) if hasattr(resp, "read1") else resp.read(65536)   # read1 = 받은 만큼 바로 돌아옴(아주 느린 전송도 시간을 잼)
+                    if not chunk:
+                        return b"".join(parts)
+                    parts.append(chunk)
+                    if time.monotonic() - t0 > limit:
+                        raise TimeoutError(f"전체 {limit}초 넘음: {url[:80]}")
         except urllib.error.HTTPError as e:
             if e.code < 500 or attempt == retries:
                 raise

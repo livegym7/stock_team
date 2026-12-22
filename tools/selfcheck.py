@@ -7,6 +7,7 @@
   python3 tools/selfcheck.py daily [--send]   # 마지막 확정 목록을 '백테스트와 같은 계산'으로 다시 세어 감시 목록·보드와 비교
   python3 tools/selfcheck.py fixtures         # 고정 시험 문제(지난 오류 사례) — 코드를 고칠 때 돌린다
   python3 tools/selfcheck.py build [--send]   # 화면 자료 만들기가 조용히 실패한 칸이 있나 (web_build가 남긴 기록을 읽음)
+  python3 tools/selfcheck.py sources [--send]  # 바깥 자료원 13곳을 하나씩 짧게 불러 걸린 시간·실패를 봄(2026-12-22 도구 점검)
   python3 tools/selfcheck.py add-fixture --code 068270 --asof 20261126 --name 셀트리온_꼬리   # 시험 문제 추가(일봉 저장)
 
 daily (웹 배포 회차마다 부르지만 같은 목록은 한 번만 본다 — data/selfcheck/latest.json):
@@ -208,9 +209,81 @@ def build(send=False):
     return rep
 
 
+def sources(send=False, limit=40):
+    """바깥 자료원 점검 (2026-12-22 도구 점검 — DART 코드표·나스닥 실적 일정처럼 한 출처가 느려지면 배포·점검표가 통째로 멈췄음).
+    출처마다 도구의 실제 함수를 한 번 부르고, limit초 안에 안 끝나면 '멈춤'으로 적고 넘어간다(뒤에 남은 요청은 버림).
+    결과: data/selfcheck/sources.json · 15초 넘으면 '느림'. --send면 실패·멈춤이 있을 때만 🛠 텔레그램."""
+    import threading
+    from datetime import timedelta
+    import naver_quote as NQ
+
+    def _dart():
+        import os
+        if not os.environ.get("DART_API_KEY"):
+            return "건너뜀(DART_API_KEY 없음)"
+        import dart
+        d = datetime.now(KST).strftime("%Y%m%d")
+        return dart.api_json("list.json", bgn_de=d, end_de=d, page_count=1)
+
+    def _cons():
+        import consensus_hist as CH
+        n = datetime.now(KST)
+        return CH._one("005930", n.year, 12, n.strftime("%Y%m%d"))
+
+    probes = [
+        ("네이버 현재가", lambda: NQ.price_all([("005930", "삼성전자")])),
+        ("네이버 일봉", lambda: NQ.daily("005930", "삼성전자", 5)["rows"]),
+        ("네이버 지수", NQ.index_all),
+        ("네이버 재무", lambda: __import__("fundamentals").fetch("005930")),
+        ("컨센서스 추이(와이즈리포트)", _cons),
+        ("DART 공시", _dart),
+        ("장중 수급(다음 금융)", lambda: __import__("intraday_flow").market("KOSPI")["t"] or "장 밖(빈 값)"),
+        ("선물 수급(네이버)", lambda: __import__("intraday_flow").fut_now()),
+        ("해외 일봉(야후)", lambda: __import__("us_quote").daily("^GSPC", 5)),
+        ("거래대금 상위", lambda: __import__("value_top").fetch(10)),
+        ("검색 상위(네이버)", lambda: __import__("hot_now").hot()),
+        ("뉴스 검색(구글 RSS)", lambda: __import__("news").search_news("코스피", datetime.now(KST) - timedelta(hours=24), 3)),
+        ("텔레그램 채널 페이지", lambda: __import__("tg_channel").fetch_page("maddingStock")),
+        ("유동성(금융투자협회)", lambda: __import__("macro_extra").liquidity()),
+    ]
+    rows = []
+    for name, fn in probes:
+        box = {}
+
+        def run(fn=fn, box=box):
+            try:
+                box["v"] = fn()
+            except BaseException as e:      # SystemExit(DART 오류)도 잡음
+                box["e"] = f"{type(e).__name__}: {str(e)[:120]}"
+        t0 = time.time()
+        th = threading.Thread(target=run, daemon=True)
+        th.start(); th.join(limit)
+        sec = round(time.time() - t0, 1)
+        if th.is_alive():
+            st, note = "멈춤", f"{limit}초 안에 안 끝남"
+        elif "e" in box:
+            st, note = "실패", box["e"]
+        elif not box.get("v"):
+            st, note = "빈 값", ""
+        elif isinstance(box["v"], str) and box["v"].startswith(("건너뜀", "장 밖")):
+            st, note = "참고", box["v"]
+        else:
+            st, note = ("느림" if sec > 15 else "정상"), ""
+        rows.append({"source": name, "status": st, "sec": sec, "note": note})
+        print(f"{st:3} {sec:5.1f}초  {name} {note}", file=sys.stderr, flush=True)
+    bad = [r for r in rows if r["status"] in ("실패", "멈춤", "빈 값")]
+    res = {"at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "ok": not bad, "rows": rows}
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "sources.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    if send and bad:
+        from telegram_send import send
+        send("🛠 [점검 알림] 자료 출처\n" + "\n".join(f"· {r['source']}: {r['status']} ({r['sec']}초) {r['note']}" for r in bad))
+    return res
+
+
 def main():
     p = argparse.ArgumentParser(description="매일 값 점검 (토큰 0)")
-    p.add_argument("cmd", choices=["daily", "fixtures", "add-fixture", "build"])
+    p.add_argument("cmd", choices=["daily", "fixtures", "add-fixture", "build", "sources"])
     p.add_argument("--send", action="store_true")
     p.add_argument("--force", action="store_true")
     p.add_argument("--code"); p.add_argument("--asof"); p.add_argument("--name"); p.add_argument("--note", default="")
@@ -220,6 +293,8 @@ def main():
         r = daily(a.send, a.force)
     elif a.cmd == "build":
         r = build(a.send)
+    elif a.cmd == "sources":
+        r = sources(a.send)
     elif a.cmd == "fixtures":
         r = fixtures()
         print(json.dumps(r, ensure_ascii=False, indent=1))

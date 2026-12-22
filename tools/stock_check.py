@@ -165,7 +165,11 @@ def check(code, name=""):
         out["note"] = "DART_API_KEY가 없어 희석·이익의 질은 건너뜀"
         return out
     import dart
-    corp = dart.corp_codes().get(code)
+    try:
+        corp = dart.corp_codes().get(code)
+    except Exception as e:      # 2026-12-22 도구 점검: 코드표를 못 받으면 한 종목이 아니라 전체가 멈췄음 → 이 종목만 건너뜀
+        out["note"] = f"DART 코드표를 받지 못해 희석·이익의 질은 건너뜀({type(e).__name__})"
+        return out
     if not corp:
         out["note"] = "DART 고유번호 없음"
         return out

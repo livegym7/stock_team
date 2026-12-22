@@ -37,9 +37,14 @@ def load_data(source="daily"):
     cmap = custom_map()
     uni = [s for s in load()["stocks"] if (s.get("market_cap_eok") or 0) >= 2000 and not B.is_etf(s["name"])
            and s.get("market") not in ("KONEX", "2")]
+    # 2026-12-22 도구 점검: 한 종목씩 받아서 캐시가 없는 새 컨테이너에서는 약 800종목에 30~40분(매매 복기 재료) → 6개씩 동시에.
+    # 캐시가 있으면(깃허브 배포) 파일만 읽으므로 전과 같다.
+    from concurrent.futures import ThreadPoolExecutor
+    get = (lambda c: B.fetch_long(c)) if source == "long" else (lambda c: S.fetch_daily(c))
+    with ThreadPoolExecutor(6) as ex:
+        got = list(ex.map(lambda s: get(s["code"]), uni))
     data = {}
-    for s in uni:
-        rows = B.fetch_long(s["code"]) if source == "long" else S.fetch_daily(s["code"])
+    for s, rows in zip(uni, got):
         if len(rows) >= 80:
             data[s["code"]] = {"name": s["name"], "group": cmap.get(s["code"]) or "네이버:" + s["industry"],
                                "rows": rows, "idx": {r["date"]: i for i, r in enumerate(rows)}}

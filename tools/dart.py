@@ -37,30 +37,48 @@ def api_json(path, **params):
     return res
 
 
-def corp_codes():
-    """종목코드(6자리) -> DART 고유번호(8자리) 표. 파일이 커서(약 3.6MB, 클라우드에서 수 분) 7일에 한 번만 내려받는다."""
-    path = CACHE / "dart_corp_codes.json"
-    if path.exists() and datetime.now().timestamp() - path.stat().st_mtime < 7 * 86400:
-        return json.loads(path.read_text(encoding="utf-8"))
+def _corp_download():
+    """DART 회사 코드표(corpCode.xml, 약 3.6MB)를 한 번 받아 두 표를 함께 저장한다 (2026-12-22 도구 점검 — 전에는 이 파일과
+    backtest_long.corp_names가 따로 받았음): dart_corp_codes.json {종목코드: 고유번호} · dart_corp_names.json {종목코드: {corp, name, mod}}(상장폐지 포함)."""
     (key,) = require_env("DART_API_KEY")
-    print("DART 회사 코드표를 내려받는 중입니다 (몇 분 걸릴 수 있음)...", file=sys.stderr)
+    print("DART 회사 코드표를 내려받는 중입니다 (한 번에 최대 5분 반, 한 번 더 시도)...", file=sys.stderr)
+    raw = http_get(f"{API}/corpCode.xml", {"crtfc_key": key}, timeout=60, total=330, retries=1)
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        root = ET.fromstring(z.read(z.namelist()[0]))
+    codes, names = {}, {}
+    for c in root.iter("list"):
+        stock = (c.findtext("stock_code") or "").strip()
+        if stock:
+            corp = c.findtext("corp_code").strip()
+            codes[stock] = corp
+            names[stock] = {"corp": corp, "name": (c.findtext("corp_name") or "").strip(), "mod": (c.findtext("modify_date") or "").strip()}
+    CACHE.mkdir(parents=True, exist_ok=True)
+    (CACHE / "dart_corp_codes.json").write_text(json.dumps(codes), encoding="utf-8")
+    (CACHE / "dart_corp_names.json").write_text(json.dumps(names, ensure_ascii=False), encoding="utf-8")
+    return codes, names
+
+
+def _corp_cached(path, max_age=7 * 86400):
+    if path.exists() and datetime.now().timestamp() - path.stat().st_mtime < max_age:
+        return json.loads(path.read_text(encoding="utf-8"))
     try:
-        raw = http_get(f"{API}/corpCode.xml", {"crtfc_key": key}, timeout=60)
+        codes, names = _corp_download()
+        return codes if path.name == "dart_corp_codes.json" else names
     except OSError as e:
         if path.exists():  # 새로 못 받으면 예전 표라도 쓴다
             print(f"코드표 갱신 실패({e}), 저장된 표를 사용합니다.", file=sys.stderr)
             return json.loads(path.read_text(encoding="utf-8"))
         raise
-    with zipfile.ZipFile(io.BytesIO(raw)) as z:
-        root = ET.fromstring(z.read(z.namelist()[0]))
-    table = {}
-    for c in root.iter("list"):
-        stock = (c.findtext("stock_code") or "").strip()
-        if stock:
-            table[stock] = c.findtext("corp_code").strip()
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(table), encoding="utf-8")
-    return table
+
+
+def corp_codes():
+    """종목코드(6자리) -> DART 고유번호(8자리) 표. 7일에 한 번만 내려받는다."""
+    return _corp_cached(CACHE / "dart_corp_codes.json")
+
+
+def corp_names():
+    """종목코드 -> {corp, name, mod} (상장폐지 포함, 백테스트의 생존 편향 방지용). 있으면 오래돼도 그대로 쓴다(상장폐지 목록은 과거라 안 변함)."""
+    return _corp_cached(CACHE / "dart_corp_names.json", max_age=10 ** 9)
 
 
 def disclosures(stock, name, days):

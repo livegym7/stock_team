@@ -97,24 +97,10 @@ def delisted_shares(codes_rows, names):
 
 
 def corp_names():
-    """DART 회사 코드표(corpCode.xml)에서 종목코드가 있는 회사 전부(상장폐지 포함) → {종목코드: {corp, name, mod}}.
-    2026-12-22: 이 파일이 없는 컨테이너에서는 상장폐지 종목이 조용히 빠져 '살아남은 종목만'으로 계산됐음 → 없으면 여기서 만든다."""
-    if NAMES.exists():
-        return json.loads(NAMES.read_text())
-    import io, zipfile, xml.etree.ElementTree as ET
-    from common import require_env
-    (key,) = require_env("DART_API_KEY")
-    raw = http_get("https://opendart.fss.or.kr/api/corpCode.xml", {"crtfc_key": key}, timeout=120)
-    with zipfile.ZipFile(io.BytesIO(raw)) as z:
-        root = ET.fromstring(z.read(z.namelist()[0]))
-    out = {}
-    for c in root.iter("list"):
-        sc = (c.findtext("stock_code") or "").strip()
-        if sc:
-            out[sc] = {"corp": c.findtext("corp_code").strip(), "name": (c.findtext("corp_name") or "").strip(), "mod": (c.findtext("modify_date") or "").strip()}
-    NAMES.parent.mkdir(parents=True, exist_ok=True)
-    NAMES.write_text(json.dumps(out, ensure_ascii=False))
-    return out
+    """상장폐지 포함 종목 이름표 — 받는 일은 dart.corp_names 한 곳(2026-12-22: 이 파일이 없는 컨테이너에서는 상장폐지 종목이
+    조용히 빠져 '살아남은 종목만'으로 계산됐음 → 없으면 DART에서 만든다)."""
+    import dart
+    return dart.corp_names()
 
 
 def _load(years, limit=None, with_delisted=True, workers=6):
