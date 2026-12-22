@@ -254,7 +254,7 @@ JSON 형식 (키 이름 그대로):
    "picks": [{{"dir": "down|up|new|note", "name": "한전기술", "broker": "한화", "t": "14:45", "change": "210,000 → 93,000 (−56%)", "why": "근거 한두 문장 …입니다.", "url": "그 리포트 글의 링크(재료에 있으면, 없으면 빈칸)", "new": true}}]}},   // 눈여겨볼 5~8건: 보유·관찰 풀 > 같은 종목 여러 증권사 > 변화율 큰 것 > 업종 코멘트(dir note)
  "others": [{{"group": "계약·수주", "items": [{{"t": "09:21", "tone": "pos", "text": "…", "new": false}}]}}],
  "views": [{{"channel": "Jstockclass", "id": 123, "who": "JPM (Jstockclass 요약)", "topic": "시장 국면", "stance": "긍정|부정|중립|경계", "view": "…입니다.", "reason": "…", "horizon": "단기|중기|장기"}}],
- "buzz": {{"items": [  // 오늘의 화제 · 해석 1~4건 (아래 '[🗣 오늘의 화제 후보]'에서 고름, 없으면 "buzz" 자체를 뺌)
+ "buzz": {{"items": [  // 오늘의 화제 · 해석 1~4건 — 아래 '[🗣 오늘의 화제 후보]'에 후보가 있으면 반드시 1건 이상(2026-12-22: 선택이라 12/22 네 회차 모두 빠졌음). 후보가 아예 없을 때만 "buzz"를 뺌
     {{"title": "누가·무엇 — 채널들이 어떻게 읽었나 한 줄", "quote": {{"text": "“원래 발언·공시 핵심 문장”", "who": "누가, 어디서 · 날짜 · 전한 채널 시각 (개인 의견)"}},
      "chs": 4, "n": 7, "vr": 2.5,   // 후보의 채널 수·글 수·조회 최대 배수 그대로
      "readings": [{{"t": "14:04", "src": "채널 이름", "text": "그 글이 이 이야기를 어떻게 읽었나 한 줄", "url": "https://t.me/…", "views": "18.1K", "vr": 1.4}}],   // 시각순, 전달만 한 글은 '첫 전달'·'○○도 전달'로 짧게
@@ -471,6 +471,22 @@ def depth_check(d, at):
     return W
 
 
+def buzz_check(d):
+    """화제 칸 점검 (2026-12-22 사용자 지적 — 'buzz'가 선택 사항이라 12/22 네 회차 모두 빠졌음, 같은 날 후보는 3개 채널짜리가 있었음).
+    화제 후보(buzz.py)에 2개 채널 이상 묶음이 있는데 buzz가 비었으면 '보강하라' 경고. 주말·아침도 본다. 후보 계산이 실패하면 조용히 넘김."""
+    if (d.get("buzz") or {}).get("items"):
+        return []
+    try:
+        import buzz
+        S = [x for x in buzz.stories(top=6)["stories"] if len(x.get("channels") or []) >= 2]
+    except Exception:
+        return []
+    if not S:
+        return []
+    top = ", ".join("·".join(x.get("words", [])[:3]) + f"({len(x['channels'])}개 채널)" for x in S[:3])
+    return [f"화제 후보가 {len(S)}묶음 있는데 buzz가 비었습니다(예: {top}) — 많이 회자된 것을 1~4건 골라 buzz로 쓰세요"]
+
+
 def topics_to_text(d):
     """주제 카드 JSON → 옛 형식 글 두 개(채널 정리·리포트 정리). 주간 보고서 재료·다음 회차 기준 시각·텔레그램용으로 계속 남긴다."""
     op, hm = d.get("opinion") or {}, str(d.get("at") or "")[11:16]
@@ -603,7 +619,7 @@ def save(kind, file, at=None):
                 res["views"] = views.add(str(f))
             except SystemExit as e:
                 res["views_warn"] = str(e)[:160]
-        dw = depth_check(d, at)
+        dw = depth_check(d, at) + buzz_check(d)
         if dw:
             res["depth_warn"] = dw   # 깊이 최소 기준 미달 — 스킬 문서대로 보강해서 한 번 다시 저장 (2026-12-14)
         print(json.dumps(res, ensure_ascii=False)); return
