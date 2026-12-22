@@ -3181,7 +3181,7 @@ function todoItems(){
 /* ---------- 차트 공통: 캔들 + 매물대 + 이동평균선 (2026-11-13 사용자 확정) ----------
    rows = [[날짜,시가,고가,저가,종가,거래량],...]. 매물대 = 거래대금(종가×거래량)을 그날 저가~고가 구간에 나눠 쌓은 가로 막대(캔들 뒤에 연하게) */
 const MA_COL={5:"#e8a33d",10:"#e8a33d",20:"#2f9e6e",60:"#7c6cf0",120:"#9a9aa6"};
-const NH_STYLE={A:{60:{c:"#1f5fd6",w:1.6},240:{c:"#2b3140",w:1.4,dash:"5 3"}},B:{60:{c:"#1f5fd6",w:1.6},240:{c:"#e8590c",w:1.5,dash:"5 3"}}};   // 신고가 선 시안 A·B
+const NH_STYLE={A:{60:{c:"#1f5fd6",w:1.1},240:{c:"#2b3140",w:1.1,dash:"4 3"}},B:{60:{c:"#1f5fd6",w:1.1},240:{c:"#e8590c",w:1.1,dash:"4 3"}}};   // 신고가 선 시안 A·B
 function maArr(rows,n){const o=[];let s=0;rows.forEach((r,i)=>{s+=r[4];if(i>=n)s-=rows[i-n][4];o.push(i>=n-1?s/n:null)});return o}
 function weekly(rows){const o=[];let cur=null,key="";rows.forEach(r=>{const d=new Date(Date.UTC(+r[0].slice(0,4),+r[0].slice(4,6)-1,+r[0].slice(6)));const wk=new Date(d-((d.getUTCDay()+6)%7)*864e5).toISOString().slice(0,10);
   if(wk!=key){if(cur)o.push(cur);key=wk;cur=[r[0],r[1],r[2],r[3],r[4],r[5]]}else{cur[2]=Math.max(cur[2],r[2]);cur[3]=Math.min(cur[3],r[3]);cur[4]=r[4];cur[5]+=r[5]}});if(cur)o.push(cur);return o}
