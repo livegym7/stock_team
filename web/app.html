@@ -3282,7 +3282,7 @@ function candleChart(all,o){
   mas.forEach(([n,a])=>a.slice(st).forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}}));
   /* 신고가 계단선 (시안 2026-12-22): 봉마다 '어제까지 N일 고가' — 60일 = 파란 실선, 240일 = 점선. 꽉 찬 N일이 있는 봉부터만 그린다(일봉 파일 400봉 → 240일선은 뒤쪽 약 160봉).
      가격 범위는 캔들 고가의 15% 위까지만 넓히고, 그보다 높은 구간은 그리지 않고 오른쪽 위 글자로 값만 */
-  const NHS=NH_STYLE[window.NHV||"A"],nhA=N=>{const a=new Array(all.length).fill(null);if(all.length<=N)return a;let dq=[];for(let i=0;i<all.length;i++){if(i>=N){while(dq.length&&dq[0]<i-N)dq.shift();a[i]=all[dq[0]][2]}while(dq.length&&all[dq[dq.length-1]][2]<=all[i][2])dq.pop();dq.push(i)}return a};
+  const NHS=NH_STYLE[window.NHV||"A"],nhA=N=>{const a=new Array(all.length).fill(null),L=all.length-1;if(L<N)return a;let k=L-N;for(let i=L-N;i<L;i++)if(all[i][2]>=all[k][2])k=i;for(let i=k;i<=L;i++)a[i]=all[k][2];return a};   /* 지금의 n일 신고가 선만: 그 고점을 만든 봉부터 오늘까지 (2026-12-22 사용자 요청 — 지난 구간 선은 차트 읽기를 방해) */
   const NH=o.nh===false?[]:[[60,nhA(60)],[240,nhA(240)]],hiC=hi;
   NH.forEach(([n,a])=>a.slice(st).forEach(v=>{if(v!=null&&v<=hiC*1.15)hi=Math.max(hi,v)}));
   /* 리포트 목표가 점 (2026-11-13 캔들 차트로 옮김): 날짜가 속한 봉 위치에. 가격 범위는 목표가 때문에 넓히지 않는다 — 주가 범위 밖의 목표가는 맨 위 ▲(아래면 ▼)로만 표시하고 값은 오른쪽 위 글자로 (2026-11-25 사용자 지적: 목표가 점 때문에 캔들이 눌려 보임, 전에는 1.35배까지 넓혔음) */
