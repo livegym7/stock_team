@@ -3181,6 +3181,7 @@ function todoItems(){
 /* ---------- 차트 공통: 캔들 + 매물대 + 이동평균선 (2026-11-13 사용자 확정) ----------
    rows = [[날짜,시가,고가,저가,종가,거래량],...]. 매물대 = 거래대금(종가×거래량)을 그날 저가~고가 구간에 나눠 쌓은 가로 막대(캔들 뒤에 연하게) */
 const MA_COL={5:"#e8a33d",10:"#e8a33d",20:"#2f9e6e",60:"#7c6cf0",120:"#9a9aa6"};
+const NH_STYLE={A:{60:{c:"#1f5fd6",w:1.6},240:{c:"#2b3140",w:1.4,dash:"5 3"}},B:{60:{c:"#1f5fd6",w:1.6},240:{c:"#e8590c",w:1.5,dash:"5 3"}}};   // 신고가 선 시안 A·B
 function maArr(rows,n){const o=[];let s=0;rows.forEach((r,i)=>{s+=r[4];if(i>=n)s-=rows[i-n][4];o.push(i>=n-1?s/n:null)});return o}
 function weekly(rows){const o=[];let cur=null,key="";rows.forEach(r=>{const d=new Date(Date.UTC(+r[0].slice(0,4),+r[0].slice(4,6)-1,+r[0].slice(6)));const wk=new Date(d-((d.getUTCDay()+6)%7)*864e5).toISOString().slice(0,10);
   if(wk!=key){if(cur)o.push(cur);key=wk;cur=[r[0],r[1],r[2],r[3],r[4],r[5]]}else{cur[2]=Math.max(cur[2],r[2]);cur[3]=Math.min(cur[3],r[3]);cur[4]=r[4];cur[5]+=r[5]}});if(cur)o.push(cur);return o}
@@ -3279,6 +3280,11 @@ function candleChart(all,o){
   const PL=4,PR=o.axis?Math.max(40,10+(o.fs||10)*0.64*fax(hi*1.05).length):6,PT=6,PB=o.dates?18:4,W=o.w,H=o.h,pw=W-PL-PR,
     VH=o.vol?Math.round((H-PT-PB)*0.2):0, RH=o.rs?Math.round((H-PT-PB)*0.2):0, ph=H-PT-PB-(VH?VH+4:0)-(RH?RH+8:0);   // 아래 20%는 거래대금 막대 (2026-11-13) · RS선 칸 20% (3차 2026-11-14)
   mas.forEach(([n,a])=>a.slice(st).forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}}));
+  /* 신고가 계단선 (시안 2026-12-22): 봉마다 '어제까지 N일 고가' — 60일 = 파란 실선, 240일 = 점선. 꽉 찬 N일이 있는 봉부터만 그린다(일봉 파일 400봉 → 240일선은 뒤쪽 약 160봉).
+     가격 범위는 캔들 고가의 15% 위까지만 넓히고, 그보다 높은 구간은 그리지 않고 오른쪽 위 글자로 값만 */
+  const NHS=NH_STYLE[window.NHV||"A"],nhA=N=>{const a=new Array(all.length).fill(null);if(all.length<=N)return a;let dq=[];for(let i=0;i<all.length;i++){if(i>=N){while(dq.length&&dq[0]<i-N)dq.shift();a[i]=all[dq[0]][2]}while(dq.length&&all[dq[dq.length-1]][2]<=all[i][2])dq.pop();dq.push(i)}return a};
+  const NH=o.nh===false?[]:[[60,nhA(60)],[240,nhA(240)]],hiC=hi;
+  NH.forEach(([n,a])=>a.slice(st).forEach(v=>{if(v!=null&&v<=hiC*1.15)hi=Math.max(hi,v)}));
   /* 리포트 목표가 점 (2026-11-13 캔들 차트로 옮김): 날짜가 속한 봉 위치에. 가격 범위는 목표가 때문에 넓히지 않는다 — 주가 범위 밖의 목표가는 맨 위 ▲(아래면 ▼)로만 표시하고 값은 오른쪽 위 글자로 (2026-11-25 사용자 지적: 목표가 점 때문에 캔들이 눌려 보임, 전에는 1.35배까지 넓혔음) */
   const d0=R[0][0],TG=(o.tg||[]).map(t=>{const d=(t.t||"").replace(/-/g,"");if(!d||d<d0||!t.after)return null;let i=R.length-1;while(i>0&&R[i][0]>d)i--;return{...t,i}}).filter(Boolean);
   const pv=o.pv>0?o.pv:null,pvIn=pv&&pv<=hi*1.25&&pv>=lo*0.8;if(pvIn){hi=Math.max(hi,pv);lo=Math.min(lo,pv)}
@@ -3320,6 +3326,22 @@ function candleChart(all,o){
     if(o.dd&&i>0&&i>=R.length-25&&r[4]<R[i-1][4]*0.998&&r[5]>R[i-1][5])g+=`<circle cx="${x(i).toFixed(1)}" cy="${(y(r[2])-6).toFixed(1)}" r="2.6" fill="var(--down)"><title>분산일 ${r[0]}</title></circle>`;   // 분산일 = 최근 25거래일 중 −0.2%↓ + 거래량 증가 (strategy_tf.regime_block과 같은 정의)
     g+=`<line x1="${x(i).toFixed(1)}" x2="${x(i).toFixed(1)}" y1="${y(r[2]).toFixed(1)}" y2="${y(r[3]).toFixed(1)}" stroke="${c}" stroke-width="${WK}"/><rect x="${(x(i)-cw/2).toFixed(1)}" y="${Math.min(yo,yc).toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(1,Math.abs(yc-yo)).toFixed(1)}" fill="${c}"/>`});
   mas.forEach(([n,a])=>{const pts=a.slice(st).map((v,i)=>v==null?null:`${x(i).toFixed(1)},${y(v).toFixed(1)}`);let d="",pen=false;pts.forEach(p=>{if(!p){pen=false;return}d+=(pen?"L":"M")+p;pen=true});if(d)g+=`<path d="${d}" fill="none" stroke="${MA_COL[n]||"var(--muted)"}" stroke-width="1.3"/>`});
+  {const small=W<460,nfs=Math.max(8.5,(o.fs||10)*(small?0.85:0.9)),over=[],tags=[];
+   NH.forEach(([n,a])=>{const S=NHS[n],v=a.slice(st);let d="",pen=false,last=null;
+     v.forEach((q,i)=>{if(q==null||q>hi){pen=false;return}const x1=(x(i)-step/2).toFixed(1),x2=(x(i)+step/2).toFixed(1),yy=y(q).toFixed(1);d+=(pen?`L${x1},${yy}`:`M${x1},${yy}`)+`L${x2},${yy}`;pen=true;last=q});
+     if(d)g+=`<path d="${d}" fill="none" stroke="${S.c}" stroke-width="${small?S.w+0.2:S.w}" ${S.dash?`stroke-dasharray="${S.dash}"`:""} stroke-linejoin="round"><title>${n}일 신고가 선 (어제까지 ${n}일 고가)</title></path>`;
+     const lv=v[v.length-1];
+     if(lv!=null&&lv<=hi){if(o.axis&&!small)tags.push({n,c:S.c,v:lv,y:y(lv)});
+       else g+=`<text x="${(PL+pw-2).toFixed(1)}" y="${(y(lv)-2.5).toFixed(1)}" text-anchor="end" font-size="${nfs}" font-weight="700" fill="${S.c}" stroke="var(--panel)" stroke-width="3" paint-order="stroke">${n}</text>`}
+     else if(lv!=null)over.push(`${n}일 신고가 ${fax(lv)} ↑`)});
+   /* 오른쪽 눈금의 가격 딱지: 서로·현재가 딱지와 겹치지 않게 위아래로 비킴 */
+   if(tags.length){const th=nfs+5,cy=o.label?y(R[R.length-1][4]):null;if(tags.length==2&&tags[0].v==tags[1].v){tags[1].n="60·240";tags.shift()}
+     tags.forEach(t=>{t.ty=t.y;if(cy!=null&&Math.abs(t.y-cy)<th/2+9)t.ty=t.y<=cy?cy-th/2-9:cy+th/2+9});
+     if(tags.length==2){tags.sort((a,b)=>a.ty-b.ty);const[a,b]=tags;if(b.ty-a.ty<th+1){if(cy!=null&&b.ty<cy)a.ty=b.ty-th-1;else b.ty=a.ty+th+1}}
+     tags.forEach(t=>{g+=`<rect x="${(W-PR+1).toFixed(1)}" y="${(t.ty-th/2).toFixed(1)}" width="${PR-2}" height="${th}" rx="3" fill="${t.c}"><title>${t.n}일 신고가 ${fax(t.v)}</title></rect><text x="${(W-PR+4).toFixed(1)}" y="${(t.ty+nfs/2-1).toFixed(1)}" font-size="${nfs}" font-weight="700" fill="#fff" pointer-events="none">${fax(t.v)}</text>`});
+     /* 범례: 차트 왼쪽 위 */
+     let lx=PL+4;const ly=PT+nfs+2;[60,240].forEach(n=>{const S=NHS[n];g+=`<line x1="${lx}" x2="${lx+18}" y1="${ly-nfs/3}" y2="${ly-nfs/3}" stroke="${S.c}" stroke-width="${S.w+0.4}" ${S.dash?`stroke-dasharray="${S.dash}"`:""}/><text x="${lx+22}" y="${ly}" font-size="${nfs}" font-weight="600" fill="${S.c}" stroke="var(--panel)" stroke-width="3" paint-order="stroke">${n}일 신고가</text>`;lx+=22+nfs*5.2+10})}
+   over.forEach((t,k)=>{g+=`<text x="${(PL+pw-2).toFixed(1)}" y="${(PT+nfs+1+k*(nfs+3)).toFixed(1)}" text-anchor="end" font-size="${nfs}" fill="var(--muted)" stroke="var(--panel)" stroke-width="3" paint-order="stroke">${t}</text>`})}
   TG.forEach(t=>{const col=t.dir=="상향"?"var(--up)":t.dir=="하향"?"var(--down)":"var(--muted)",tip=`<title>${esc(t.t+" "+(t.broker||"")+" 목표가 "+w(t.after)+(t.dir?" ("+t.dir+")":""))}</title>`;
     if(t.after>hi)g+=`<path d="M${(x(t.i)-4).toFixed(1)} ${PT+7} L${x(t.i).toFixed(1)} ${PT} L${(x(t.i)+4).toFixed(1)} ${PT+7}Z" fill="${col}" fill-opacity=".85">${tip}</path>`;
     else if(t.after<lo)g+=`<path d="M${(x(t.i)-4).toFixed(1)} ${PT+ph-7} L${x(t.i).toFixed(1)} ${PT+ph} L${(x(t.i)+4).toFixed(1)} ${PT+ph-7}Z" fill="${col}" fill-opacity=".85">${tip}</path>`;
