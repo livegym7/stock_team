@@ -2589,6 +2589,192 @@ def run_review(years=10):
     return res
 
 
+def _path(rows, i, R, stop, trend=False, bad=None, ma=20):
+    """신호일 종가 진입 한 거래의 날마다 가치(진입 금액 = 1, 판 돈 + 남은 물량 평가, 비용 반영)와 청산일, 본전 날.
+    trend = 3R 절반 익절 없이 처음 손절 아니면 ma일선 종가 이탈. bad = {날짜: True}면 그날 종가에 전량 정리(지수 120일선 이탈)."""
+    E = rows[i]["close"]; S = E * (1 - stop); T = E * (1 + R["take_r"] * stop)
+    c = [r["close"] for r in rows]; cost = R.get("cost", 0.0)
+    left, cash, took, be, val = 1.0, 0.0, False, None, {}
+    for j in range(i + 1, len(rows)):
+        r = rows[j]; d = r["date"]
+        if r["low"] <= S:
+            px = min(r["open"], S); cash += left * px / E * (1 - cost)
+            val[d] = cash; return val, d, be
+        if not trend and not took and r["high"] >= T:
+            px = max(r["open"], T); cash += R["take_pct"] * px / E * (1 - cost); left -= R["take_pct"]
+            took, S, be = True, E, d
+        below = j >= ma and c[j] < sum(c[j - ma + 1:j + 1]) / ma
+        if (below and (took or trend)) or (bad and bad.get(d)):
+            cash += left * c[j] / E * (1 - cost); val[d] = cash; return val, d, be
+        val[d] = cash + left * c[j] / E
+    return val, None, be
+
+
+def run_edge(years=10):
+    """코스피보다 나은 전략 찾기 (2026-12-22 사용자 요청 — 깡토·찐쌤(채널 강의 노트)·알바트로스(블로그) 뷰를 숫자로 옮김, 비교 자료 — 매매 규칙은 고정, 바로 바꾸지 않는다).
+    지금 계좌 비교(_acct_by_stop)는 판 날에만 손익을 셈해서 '쉬는 현금'이나 시장 대비를 못 본다. 여기서는 날마다 계좌 가치를 따라간다:
+    계좌 = 현금 + (지수에 둔 돈) + 보유 종목 평가. 같은 10년 정식 돌파 신호, 신호일 종가 진입, 같은 날 신호는 무작위 순서 31번의 가운데값.
+    종목당 크기 = 계좌 × 위험 ÷ 손절폭(한 종목 계좌의 30%까지 — 알바트로스 '확신이 있어도 30% 안팎'), 본전 전 위험 합 ≤ 한도.
+    견줄 것: 코스피 들고 있기(배당 빼고 가격 지수) · 지금 규칙 · 120일선 묶음(알바트로스) · 신호등에 따라 노출 바꾸기(깡토 '권장 노출') ·
+    3R 익절 없이 20일선까지(찐쌤 '맞은 걸 끝까지') · 트리거가 모이면 크게(깡토 '베이지안': 업종 1~5위 + 120일선 위면 위험 1.5배) ·
+    쉬는 현금을 지수에 두기(코스피가 120일선 위일 때만) · 그 조합."""
+    import random
+    import statistics as stt
+    import sector_etf
+    from common import regime_light
+    t0 = time.time()
+    R = B.rules()
+    cand = json.loads((CACHE / f"long_cand_port{_sfx(years)}.json").read_text())["cand"]
+    sig = sorted([t for t in cand if t["kind"] == "돌파"], key=lambda t: t["date"])
+    have = {x["code"] for x in load_universe()["stocks"]}
+    kr = sector_etf.daily("KOSPI", "코스피", 250 * 30)["rows"]
+    kd = [r["date"] for r in kr]; kc = [r["close"] for r in kr]
+    ma = lambda n, k: sum(kc[k - n + 1:k + 1]) / n  # noqa: E731
+    above120, light = {}, {}
+    for k in range(125, len(kr)):
+        above120[kd[k]] = kc[k] > ma(120, k)
+        light[kd[k]] = regime_light(kc[k] > ma(20, k), ma(20, k) > ma(60, k) > ma(120, k), ma(20, k) / ma(20, k - 5) - 1)
+    bad120 = {d: not v for d, v in above120.items()}
+    ev = []
+    for t in sig:
+        rr = fetch(t["code"], years)
+        i = next((k for k, r in enumerate(rr) if r["date"] == t["date"]), None)
+        if i is not None and i >= 60:
+            ev.append((t, rr, i))
+    start, split = ev[0][0]["date"], ev[len(ev) // 2][0]["date"]
+    days = [d for d in kd if d >= start]
+    kpx = dict(zip(kd, kc))
+    paths = {}
+
+    def trades(trend=False, bad=None, stop=None):
+        key = (trend, bad is not None, stop)
+        if key not in paths:
+            out = []
+            for t, rr, i in ev:
+                val, ex, be = _path(rr, i, R, stop or R["one_r"], trend, bad)
+                if ex is None and t["code"] not in have and val:   # 상장폐지 — 마지막 값에 정리
+                    ex = max(val)
+                out.append({"t": t, "val": val, "exit": ex, "be": be, "stop": stop or R["one_r"]})
+            paths[key] = out
+        return paths[key]
+
+    def account(ts, seed, keep=None, risk_of=None, park=None):
+        rnd = random.Random(seed)
+        by_day = defaultdict(list)
+        for x in ts:
+            if keep is None or keep(x["t"]):
+                by_day[x["t"]["date"]].append(x)
+        cash, idx, open_, curve, expo = 1.0, 0.0, [], [], []
+        last = {}
+        for n, d in enumerate(days):
+            if n and idx:
+                idx *= kpx[d] / kpx[days[n - 1]]
+            for p in [p for p in open_ if p["x"]["exit"] == d]:
+                cash += p["amt"] * p["x"]["val"][d]; open_.remove(p)
+            for p in open_:
+                if d in p["x"]["val"]:
+                    last[id(p)] = p["x"]["val"][d]
+            held = sum(p["amt"] * last.get(id(p), 1.0) for p in open_)
+            eq = cash + idx + held
+            risk, cr = risk_of(d) if risk_of else (0.02, 0.06)
+            for x in sorted(by_day.get(d, []), key=lambda _: rnd.random()):
+                if risk <= 0 or any(p["x"]["t"]["code"] == x["t"]["code"] for p in open_):
+                    continue
+                rk = risk * (x.get("mult") or 1.0)
+                at_risk = sum(p["risk"] for p in open_ if not (p["x"]["be"] and p["x"]["be"] <= d))
+                amt = min(eq * rk / x["stop"], eq * 0.30)
+                if at_risk + rk > cr + 1e-9 or amt > cash + idx + 1e-9:
+                    continue
+                if amt > cash:
+                    idx -= amt - cash; cash = 0.0
+                else:
+                    cash -= amt
+                p = {"x": x, "amt": amt, "risk": rk}; open_.append(p); last[id(p)] = 1.0
+            if park and park(d):
+                idx += cash; cash = 0.0
+            elif idx:
+                cash += idx; idx = 0.0
+            held = sum(p["amt"] * last.get(id(p), 1.0) for p in open_)
+            eq = cash + idx + held
+            curve.append(eq); expo.append((held + idx) / eq)
+        return curve, expo
+
+    def stats(curve, lo=None, hi=None):
+        ix = [k for k, d in enumerate(days) if (lo is None or d >= lo) and (hi is None or d < hi)]
+        seg = [curve[k] for k in ix]
+        yrs = (datetime.strptime(days[ix[-1]], "%Y%m%d") - datetime.strptime(days[ix[0]], "%Y%m%d")).days / 365.25
+        pk, mdd = seg[0], 0.0
+        for v in seg:
+            pk = max(pk, v); mdd = min(mdd, v / pk - 1)
+        return round(((seg[-1] / seg[0]) ** (1 / yrs) - 1) * 100, 1), round(mdd * 100, 1)
+
+    def yearly(curve):
+        out, prev = {}, None
+        for k, d in enumerate(days):
+            y = d[:4]
+            if prev and prev[0] != y:
+                out[prev[0]] = prev[1]
+            prev = (y, curve[k])
+        out[prev[0]] = curve[-1]
+        ys = sorted(out); res = {}; base = curve[0]
+        for y in ys:
+            res[y] = round((out[y] / base - 1) * 100, 1); base = out[y]
+        return res
+
+    kos = [kpx[d] / kpx[days[0]] for d in days]
+    kos120 = [1.0]
+    for n in range(1, len(days)):
+        kos120.append(kos120[-1] * (kpx[days[n]] / kpx[days[n - 1]] if above120.get(days[n - 1]) else 1.0))
+    k120 = lambda t: above120.get(t["date"], False)  # noqa: E731
+    expo_k = {"green": (0.025, 0.12), "yellow": (0.02, 0.06), "red": (0.0, 0.0)}
+    expo_k1 = {"green": (0.025, 0.12), "yellow": (0.02, 0.06), "red": (0.01, 0.02)}
+    kexpo = lambda tbl: (lambda d: tbl[light.get(d, "red")])  # noqa: E731
+    park120 = lambda d: above120.get(d, False)  # noqa: E731
+
+    def mult(ts):       # 트리거가 모이면 위험 1.5배 (업종 1~5위 + 코스피 120일선 위)
+        return [{**x, "mult": 1.5 if (x["t"].get("sec_rank") or 99) <= 5 and k120(x["t"]) else 1.0} for x in ts]
+    cands = [
+        ("지금 규칙", lambda: trades(), {}),
+        ("① 120일선 묶음(위에서만 사고 깨지면 정리) — 알바트로스", lambda: trades(bad=bad120), {"keep": k120}),
+        ("② 신호등 노출(초록 2.5%·12% / 노랑 지금 / 빨강 쉼) — 깡토", lambda: trades(), {"risk_of": kexpo(expo_k)}),
+        ("②' 신호등 노출(빨강 1%·2%)", lambda: trades(), {"risk_of": kexpo(expo_k1)}),
+        ("③ 3R 익절 없이 20일선까지 — 찐쌤", lambda: trades(trend=True), {}),
+        ("④ 쉬는 현금을 지수에(120일선 위일 때만)", lambda: trades(), {"park": park120}),
+        ("①+③ 120일선 묶음 + 20일선까지", lambda: trades(trend=True, bad=bad120), {"keep": k120}),
+        ("①+④ 120일선 묶음 + 현금 지수", lambda: trades(bad=bad120), {"keep": k120, "park": park120}),
+        ("①+②+④", lambda: trades(bad=bad120), {"keep": k120, "risk_of": kexpo(expo_k), "park": park120}),
+        ("①+③+④", lambda: trades(trend=True, bad=bad120), {"keep": k120, "park": park120}),
+        ("①+②+③+④", lambda: trades(trend=True, bad=bad120), {"keep": k120, "risk_of": kexpo(expo_k), "park": park120}),
+        ("①+④ + 트리거 모이면 1.5배 — 깡토 '베이지안'", lambda: mult(trades(bad=bad120)), {"keep": k120, "park": park120}),
+        ("① 크기 1.5배(위험 3% · 한도 9% — 한 종목 30% 상한에 걸려 2배도 같음)", lambda: trades(bad=bad120), {"keep": k120, "risk_of": lambda d: (0.03, 0.09)}),
+    ]
+    rows_out = [{"name": "코스피 들고 있기(가격 지수)", "cagr": stats(kos)[0], "mdd": stats(kos)[1], "old": stats(kos, None, split), "recent": stats(kos, split),
+                 "yearly": yearly(kos), "expo": 100.0},
+                {"name": "코스피를 120일선 위에서만 들기", "cagr": stats(kos120)[0], "mdd": stats(kos120)[1], "old": stats(kos120, None, split), "recent": stats(kos120, split),
+                 "yearly": yearly(kos120), "expo": round(100 * sum(1 for d in days if above120.get(d)) / len(days), 1)}]
+    for nm, mk, kw in cands:
+        ts = mk()
+        runs = []
+        for s in range(31):
+            cv, ex = account(ts, s, **kw)
+            runs.append((stats(cv)[0], cv, ex))
+        runs.sort(key=lambda x: x[0])
+        cagr, cv, ex = runs[15]
+        o = {"name": nm, "cagr": cagr, "cagr_range": [runs[0][0], runs[-1][0]], "mdd": stats(cv)[1], "old": stats(cv, None, split), "recent": stats(cv, split),
+             "yearly": yearly(cv), "expo": round(100 * stt.mean(ex), 1)}
+        ky = rows_out[0]["yearly"]
+        o["beat_years"] = f"{sum(1 for y in o['yearly'] if o['yearly'][y] > ky.get(y, 0))}/{len(o['yearly'])}"
+        rows_out.append(o)
+        print(f"{nm}: 연 {cagr}% ({runs[0][0]}~{runs[-1][0]}) · 낙폭 {o['mdd']}% · 옛 {o['old']} · 최근 {o['recent']} · 노출 {o['expo']}% · 코스피보다 나은 해 {o['beat_years']} · {round(time.time() - t0)}초", flush=True)
+    res = {"made_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "define": run_edge.__doc__.strip(), "period": [days[0], days[-1]], "split": split, "signals": len(ev),
+           "limits": ["코스피는 가격 지수(배당 약 연 1.5~2% 빠짐) — 지수에 둔 돈도 같은 값이라 서로는 공정, 실제 ETF는 배당만큼 더 좋음", "현금 이자 0 · 체결 미끄러짐 0 · 지수 사고팔기 비용 0",
+                      "일봉 · 신호일 종가 진입 · 업종 분류는 지금 기준", "여러 조합을 견주면 1등은 실제보다 좋게 보임 — 옛·최근 두 기간을 함께 볼 것",
+                      "깡토·찐쌤 뷰는 채널에 올라온 강의 노트(2차 자료), 알바트로스는 블로그(2차 자료) — 숫자(위험 2.5%, 1.5배 등)는 Claude가 정한 가정"],
+           "rows": rows_out, "seconds": round(time.time() - t0)}
+    (DATA / "backtest" / f"long_edge{_sfx(years)}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    return res
+
+
 def run_pyr_trig(years=10):
     """불타기 계기 견주기 (2026-12-10 사용자 요청 — '보유 종목에 더 살 조건이 채워지면 알림'을 만들기 전 시험, 비교 자료 — 매매 규칙을 바꾸지 않는다).
     책 Ch.04가 든 여덟 계기를 지금 도구로 옮겨, 10년 정식 돌파 신호로 산 거래의 보유 기간에 그 계기가 뜬 날 종가에 '더 산 물량만' 따로 성적을 매긴다.
@@ -2962,11 +3148,12 @@ if __name__ == "__main__":
     ap.add_argument("--adr", action="store_true", help="ADR(등락비율) 장세별 돌파·포켓피봇 성적 → data/backtest/long_adr.json")
     ap.add_argument("--anatomy", action="store_true", help="실패한 돌파 해부: 신호일 특징별 성적 → data/backtest/long_anatomy.json")
     ap.add_argument("--pyramid", action="store_true", help="불타기(1R·2R에 추가 매수) 비교 → data/backtest/long_pyramid.json")
+    ap.add_argument("--edge", action="store_true", help="코스피보다 나은 전략 찾기(날마다 계좌 가치 · 현금 지수 · 신호등 노출) → data/backtest/long_edge.json")
     ap.add_argument("--alba", action="store_true", help="지수 120일선 필터 · 120일선 아래 RSI 매수 · 사건 불타기(블로그 방식 확인) → data/backtest/long_alba.json")
     ap.add_argument("--supply", action="store_true", help="연속 수급(외국인·기관) × RS 교집합 시험 → data/backtest/long_supply.json")
     ap.add_argument("--pyr-trig", action="store_true", help="불타기 계기 견주기(보유 중 추가 셋업·신고가·매물대·20일선·거래량·ATR·R에 더 산 물량의 성적) → data/backtest/long_pyr_trig.json")
     ap.add_argument("--zone", action="store_true", help="기준가 돌파와 매물대 돌파 비교 → data/backtest/long_zone.json")
     ap.add_argument("--review", action="store_true", help="1월 말 규칙 재검토: 바꿀 후보를 앞·뒤 절반으로 나눠 지금 규칙과 견줌 → data/backtest/review.json")
     a = ap.parse_args()
-    res = run_review(a.years) if a.review else run_pyr_trig(a.years) if a.pyr_trig else run_supply(a.years) if a.supply else run_alba(a.years) if a.alba else run_anatomy(a.years) if a.anatomy else run_pyramid(a.years) if a.pyramid else run_adr(a.years) if a.adr else run_kq(a.years) if a.kq else run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
+    res = run_edge(a.years) if a.edge else run_review(a.years) if a.review else run_pyr_trig(a.years) if a.pyr_trig else run_supply(a.years) if a.supply else run_alba(a.years) if a.alba else run_anatomy(a.years) if a.anatomy else run_pyramid(a.years) if a.pyramid else run_adr(a.years) if a.adr else run_kq(a.years) if a.kq else run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
     print(json.dumps(res, ensure_ascii=False, indent=1))
