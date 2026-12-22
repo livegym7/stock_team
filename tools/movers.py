@@ -8,6 +8,7 @@
 두 칸 (시총이 크다고 늘 들어가지 않게 둘 다 '평소보다 크게'를 요구):
   A. 지수를 움직인 종목: 지수 등락 중 그 종목 몫(어제 시총 × 등락률 ÷ 시장 전체 시총 변화) ≥ 10% 이고
      등락률 ≥ 최근 20일 하루 변동폭 평균 × 1.5 (코스피·코스닥 각각, 기여 큰 순 5개까지)
+     단, 지수가 1%↑ 움직인 날 그 움직임의 30%↑를 만든 종목(등락 2%↑)은 변동폭과 상관없이 넣는다(2026-12-22)
   B. 평소보다 크게 움직인 종목: 시총 2조↑ · 거래대금 500억↑ · 등락 5%↑ · 등락 ≥ 평소 변동폭 × 2.0 (A에 든 것 빼고 6개까지 — 11/24~12/21 자료로 하루 평균 약 5종목, 2.5배는 12/21 현대모비스 +8.9%(2.4배)를 놓쳤음)
      중소형 급등은 '급등 테마' 칸(hot_now)이 다룬다.
 
@@ -28,6 +29,9 @@ from common import CACHE, ROOT  # noqa: E402
 
 KST = timezone(timedelta(hours=9))
 SHARE_MIN, VOLX_A = 0.10, 1.5
+# 보완(2026-12-22 사용자 지적 — 하이닉스 −5.2%·삼성 −3.6%가 코스피 하락의 81%였는데 요즘 평소 변동폭이 3~4%라 '1.5배'에 걸려 A에서 빠졌음):
+# 지수가 1%↑ 움직인 날 그 움직임의 30%↑를 만든 종목(자기 등락 2%↑)은 평소 변동폭과 상관없이 넣는다. 조용한 날은 전과 같다.
+BIG_IDX, SHARE_BIG, CHG_BIG = 1.0, 0.30, 2.0
 CAP_B, VAL_B, CHG_B, VOLX_B = 20000, 500, 5.0, 2.0     # 억 원 · 억 원 · % · 배
 
 
@@ -97,7 +101,9 @@ def compute():
         r["name"] = r.pop("name2") or r["name"]
     A = []
     for mk in ("KOSPI", "KOSDAQ"):
-        a = [r for r in rows if r["market"] == mk and r["share"] is not None and abs(r["share"]) >= SHARE_MIN and (r["volx"] or 99) >= VOLX_A]
+        big_day = abs((idx.get(mk) or {}).get("change_pct") or 0) >= BIG_IDX
+        a = [r for r in rows if r["market"] == mk and r["share"] is not None and abs(r["share"]) >= SHARE_MIN
+             and ((r["volx"] or 99) >= VOLX_A or (big_day and abs(r["share"]) >= SHARE_BIG and abs(r["chg"]) >= CHG_BIG))]
         A += sorted(a, key=lambda r: -abs(r["contrib_jo"]))[:5]
     inA = {r["code"] for r in A}
     B = [r for r in rows if r["code"] not in inA and r["cap_jo"] * 1e4 >= CAP_B and r["value_eok"] >= VAL_B
@@ -105,7 +111,7 @@ def compute():
     B = sorted(B, key=lambda r: -(r["volx"] or 0))[:6]
     return {"at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "index": {k: v.get("change_pct") for k, v in idx.items()},
             "A": A, "B": B, "n_checked": len(rows),
-            "rule": f"A = 지수 등락 중 몫 {SHARE_MIN:.0%}↑ + 등락 ≥ 20일 평소 변동폭 × {VOLX_A} · B = 시총 2조↑ · 거래대금 {VAL_B}억↑ · 등락 {CHG_B}%↑ · 평소 × {VOLX_B}↑",
+            "rule": f"A = 지수 등락 중 몫 {SHARE_MIN:.0%}↑ + 등락 ≥ 20일 평소 변동폭 × {VOLX_A} (지수 ±{BIG_IDX}%↑ 날은 몫 {SHARE_BIG:.0%}↑·등락 {CHG_BIG}%↑면 변동폭 무관) · B = 시총 2조↑ · 거래대금 {VAL_B}억↑ · 등락 {CHG_B}%↑ · 평소 × {VOLX_B}↑",
             "source": "네이버 시세(비공식) · 시총 × 등락률로 근사 · 평소 변동폭 = 감시 목록 일봉 캐시"}
 
 
