@@ -2166,6 +2166,185 @@ def run_stage(years=10):
             "filters": [{k: f.get(k) for k in ("name", "n", "avg_r", "old", "recent", "account", "account_old", "account_recent", "dropped")} for f in main["filters"]], "seconds": out["seconds"]}
 
 
+def run_focus(years=10):
+    """전황식 '종목 압축' 시험 (2026-12-22 사용자 요청, 비교 자료 — 매매 규칙은 2027-01-31까지 고정, 이 결과로 바꾸지 않는다).
+    사용자 설명: 대장 테마 2~3개 × 테마마다 3~4종목 = 관심 종목 10개 이내, 그 가운데 거래대금 상위 5~10위 안에 든 것만 매매. 숫자는 Claude가 정한 가정:
+    관심 종목 = 5거래일마다 다시 고름. 시총 3조↑(또는 1조↑) · 20일 수익률이 코스피보다 높음 · 종가 > 60일선 > 120일선인 종목을 20일 평균 거래대금 큰 순 30개로 추린 뒤,
+      업종(sector_map → 네이버 업종)별 거래대금 합이 큰 업종 3개에서 업종마다 거래대금 큰 순 4종목씩, 모두 10종목까지.
+    매매 대상 = 관심 종목 가운데 그날 전 종목 거래대금(종가 × 거래량) 5위/10위 안.
+    (가) 타점 있음: 그 종목이 그날 정식 돌파 신호를 냈을 때만(지금 매도 규칙의 R). (나) 타점 없음: 매매 대상인 동안 같은 비중으로 들고 감(그날 종가 → 다음 날 종가, 비용 한쪽 0.115%).
+    베타 가르기 = 날마다 수익률을 코스피 수익률에 견줘(회귀) 민감도(베타)와 나머지(알파, 연율)로 나눔. 지수 구간(전황 1·2·3번)과 ADR 단계(_adr_stage)별 하루 평균 수익도 함께."""
+    import heapq
+    import statistics as stt
+    import sector_etf
+    from sector_map import custom_map
+    t0 = time.time()
+    data, shares, names = _load(years, None, True)
+    rows_of = {s["code"]: rows for s, rows in data}
+    name_of = {s["code"]: s["name"] for s, _ in data}
+    dead = {s["code"] for s, _ in data if s.get("delisted")}
+    cmap = custom_map()
+    ind_of = {s["code"]: (cmap.get(s["code"]) or "네이버:" + s["industry"]) for s, _ in data if s["code"] not in dead}
+    idx = {c: {r["date"]: i for i, r in enumerate(rows)} for c, rows in rows_of.items()}
+    pc, pt = {}, {}      # 종가·거래대금 누적합(이동평균용)
+    for c, rows in rows_of.items():
+        a, b, sa, sb = [0.0], [0.0], 0.0, 0.0
+        for r in rows:
+            sa += r["close"]; sb += r["close"] * r["volume"]; a.append(sa); b.append(sb)
+        pc[c], pt[c] = a, b
+    bench = sector_etf.daily("KOSPI", "코스피", 250 * 30)["rows"]
+    bd = [r["date"] for r in bench]; bc = [r["close"] for r in bench]; bix = {d: i for i, d in enumerate(bd)}
+    cand = json.loads((CACHE / f"long_cand_port{_sfx(years)}.json").read_text())["cand"]
+    brk = sorted([{**t, "took": bool(t["be"]), "days": 0} for t in cand if t["kind"] == "돌파" and t["exit"]], key=lambda t: t["date"])
+    days = [d for d in bd if d >= brk[0]["date"]]
+    split = days[len(days) // 2]
+    bma = lambda i, n: sum(bc[i - n + 1:i + 1]) / n  # noqa: E731
+    zone, above120 = {}, {}
+    for d in days:
+        i = bix[d]
+        zone[d] = "3번(20일선 아래)" if bc[i] < bma(i, 20) else "2번(20일선 위·5일선 아래)" if bc[i] < bma(i, 5) else "1번(20일선·5일선 위)"
+        above120[d] = bc[i] > bma(i, 120)
+    adr = _adr_series(data, bd)
+    stage = _adr_stage(adr, [d for d in bd if d in adr])
+    # 날마다 전 종목 거래대금 순위(상위 10)
+    by_day = defaultdict(list)
+    for c, rows in rows_of.items():
+        for r in rows:
+            if r["date"] >= days[0] and r["volume"]:
+                by_day[r["date"]].append((r["close"] * r["volume"], c))
+    top = {d: [c for _, c in heapq.nlargest(10, by_day[d])] for d in days}
+
+    def watch(d, min_cap):
+        i0 = bix[d]; k20 = bc[i0] / bc[i0 - 20] - 1
+        pool = []
+        for c, ix in idx.items():
+            i = ix.get(d)
+            if c in dead or i is None or i < 120 or not shares.get(c):
+                continue
+            rows = rows_of[c]; cl = rows[i]["close"]
+            if shares[c] * cl / 1e8 < min_cap or cl / rows[i - 20]["close"] - 1 <= k20:
+                continue
+            m60 = (pc[c][i + 1] - pc[c][i - 59]) / 60; m120 = (pc[c][i + 1] - pc[c][i - 119]) / 120
+            if not cl > m60 > m120:
+                continue
+            pool.append(((pt[c][i + 1] - pt[c][i - 19]) / 20, c))
+        pool = heapq.nlargest(30, pool)
+        sec = defaultdict(list)
+        for tv, c in pool:
+            sec[ind_of[c]].append((tv, c))
+        best = sorted(sec, key=lambda g: -sum(tv for tv, _ in sec[g]))[:3]
+        out = [c for g in best for _, c in sec[g][:4]][:10]
+        return out, best
+
+    wl = {}
+    for min_cap in (30000, 10000):
+        cur, m = ([], []), {}
+        for k, d in enumerate(days):
+            if k % 5 == 0:
+                cur = watch(d, min_cap)
+            m[d] = cur
+        wl[min_cap] = m
+
+    def curve(pick, ok=None):
+        """pick(d) = 그날 종가에 들고 갈 종목 목록. 같은 비중 · 날마다 맞춤 · 비용 = 바뀐 비중 × 0.115%."""
+        eq, peak, mdd, w, out = 1.0, 1.0, 0.0, {}, []
+        for k, d in enumerate(days[:-1]):
+            hold = pick(d) if (ok is None or ok(d)) else []
+            nw = {c: 1 / len(hold) for c in hold}
+            cost = sum(abs(nw.get(c, 0) - w.get(c, 0)) for c in set(nw) | set(w)) * 0.00115
+            nd, ret = days[k + 1], 0.0
+            for c in hold:
+                i, j = idx[c].get(d), idx[c].get(nd)
+                if i is not None and j is not None:
+                    ret += (rows_of[c][j]["close"] / rows_of[c][i]["close"] - 1) / len(hold)
+            r_ = ret - cost
+            eq *= 1 + r_; peak = max(peak, eq); mdd = min(mdd, eq / peak - 1); w = nw
+            out.append((nd, r_, bc[bix[nd]] / bc[bix[d]] - 1, len(hold), cost, d))
+        return out, mdd
+
+    def cagr(rs):
+        e = 1.0
+        for x in rs:
+            e *= 1 + x
+        return round((e ** (250 / max(1, len(rs))) - 1) * 100, 1)
+
+    def beta(xs):
+        if len(xs) < 60:
+            return None
+        s_ = [x[1] for x in xs]; b_ = [x[2] for x in xs]
+        ms, mb = stt.mean(s_), stt.mean(b_)
+        vb = sum((y - mb) ** 2 for y in b_); cv = sum((x - ms) * (y - mb) for x, y in zip(s_, b_)); vs = sum((x - ms) ** 2 for x in s_)
+        be = cv / vb if vb else 0
+        return {"beta": round(be, 2), "alpha_pct_per_year": round((ms - be * mb) * 250 * 100, 1), "r2": round(cv * cv / (vb * vs), 2) if vb and vs else None}
+
+    def summ(name, pick, ok=None):
+        xs, mdd = curve(pick, ok)
+        a, b = [x for x in xs if x[0] < split], [x for x in xs if x[0] >= split]
+        yrs = {}
+        for y in sorted({x[0][:4] for x in xs}):
+            g = [x for x in xs if x[0][:4] == y]
+            e1 = e2 = 1.0
+            for x in g:
+                e1 *= 1 + x[1]; e2 *= 1 + x[2]
+            yrs[y] = [round((e1 - 1) * 100, 1), round((e2 - 1) * 100, 1)]
+        inv = [x for x in xs if x[3]]
+        byz = {}
+        for nm, key in (("zone", zone), ("stage", stage)):
+            byz[nm] = {}
+            for z in sorted({key.get(x[5]) for x in xs if key.get(x[5])}):
+                g = [x for x in xs if key.get(x[5]) == z]
+                byz[nm][z] = {"days": len(g), "invested_days": sum(1 for x in g if x[3]), "strategy_pct_per_day": round(stt.mean(x[1] for x in g) * 100, 3),
+                              "kospi_pct_per_day": round(stt.mean(x[2] for x in g) * 100, 3),
+                              "old_new": [round(stt.mean(x[1] for x in h) * 100, 3) if h else None for h in ([x for x in g if x[0] < split], [x for x in g if x[0] >= split])]}
+        o = {"name": name, "cagr_pct": cagr([x[1] for x in xs]), "max_dd_pct": round(mdd * 100, 1), "old_cagr": cagr([x[1] for x in a]), "recent_cagr": cagr([x[1] for x in b]),
+             "invested_days_pct": round(len(inv) / len(xs) * 100, 1), "avg_holdings": round(stt.mean(x[3] for x in inv), 1) if inv else 0,
+             "cost_pct_per_year": round(sum(x[4] for x in xs) / len(xs) * 250 * 100, 1), "beta_all": beta(xs), "beta_old": beta(a), "beta_recent": beta(b),
+             "beta_invested_days": beta(inv), "by_year_strategy_vs_kospi": yrs, "by_zone": byz["zone"], "by_adr_stage": byz["stage"],
+             "years_beating_kospi": sum(1 for v in yrs.values() if v[0] > v[1])}
+        print(f"{name} · 연 {o['cagr_pct']}% · 낙폭 {o['max_dd_pct']}% · 옛 {o['old_cagr']} 최근 {o['recent_cagr']} · 베타 {(o['beta_all'] or {}).get('beta')} · {round(time.time() - t0)}초", flush=True)
+        return o
+
+    def big10(d):       # 견줄 대상: 관심 종목 없이 그날 거래대금 상위 10 가운데 시총 3조↑
+        return [c for c in top[d] if c not in dead and shares.get(c) and idx[c].get(d) is not None and shares[c] * rows_of[c][idx[c][d]]["close"] / 1e8 >= 30000]
+
+    P = lambda cap_, n: (lambda d: [c for c in wl[cap_][d][0] if n is None or c in top[d][:n]])  # noqa: E731
+    kospi_xs = [(days[k + 1], bc[bix[days[k + 1]]] / bc[bix[d]] - 1) for k, d in enumerate(days[:-1])]
+    hold = [summ("관심 10종목 ∩ 거래대금 10위 (시총 3조↑)", P(30000, 10)), summ("관심 10종목 ∩ 거래대금 5위 (시총 3조↑)", P(30000, 5)),
+            summ("관심 10종목 모두 (시총 3조↑, 거래대금 순위 조건 없음)", P(30000, None)),
+            summ("관심 10종목 ∩ 거래대금 10위 (시총 1조↑)", P(10000, 10)), summ("관심 10종목 모두 (시총 1조↑)", P(10000, None)),
+            summ("견줄 대상: 거래대금 10위 안 시총 3조↑ 그냥 보유(압축 없음)", big10),
+            summ("관심 ∩ 10위 + 코스피 20일선 위에서만", P(30000, 10), lambda d: not zone[d].startswith("3")),
+            summ("관심 ∩ 10위 + 코스피 120일선 위에서만", P(30000, 10), lambda d: above120[d]),
+            summ("관심 ∩ 10위 + ADR 2단계·3단계 초입에서만", P(30000, 10), lambda d: (stage.get(d) or "").startswith(("2", "3단계 초입")))]
+
+    def st(ts):
+        if not ts:
+            return {"n": 0}
+        o = {k: B.stats(ts).get(k) for k in ("n", "win_rate", "avg_r", "profit_factor")}
+        a, b = [t for t in ts if t["date"] < split], [t for t in ts if t["date"] >= split]
+        o["old"] = {"n": len(a), "avg_r": B.stats(a).get("avg_r") if a else None}; o["recent"] = {"n": len(b), "avg_r": B.stats(b).get("avg_r") if b else None}
+        return o
+    inwl = lambda t, cap_: t["date"] in wl[cap_] and t["code"] in wl[cap_][t["date"]][0]  # noqa: E731
+    intop = lambda t, n: t["code"] in top.get(t["date"], [])[:n]  # noqa: E731
+    sig = {"정식 돌파 신호 모두": st(brk), "시총 3조↑ 신호(압축 없음)": st([t for t in brk if (t["cap_eok"] or 0) >= 30000]),
+           "그날 거래대금 10위 안(관심 종목 무관)": st([t for t in brk if intop(t, 10)]),
+           "관심 10종목(시총 3조↑)에서 나온 신호": st([t for t in brk if inwl(t, 30000)]), "관심 10종목(3조↑) ∩ 거래대금 10위": st([t for t in brk if inwl(t, 30000) and intop(t, 10)]),
+           "관심 10종목(시총 1조↑)에서 나온 신호": st([t for t in brk if inwl(t, 10000)]), "관심 10종목(1조↑) ∩ 거래대금 10위": st([t for t in brk if inwl(t, 10000) and intop(t, 10)])}
+    sig_list = [{k: t.get(k) for k in ("date", "stock", "r", "how", "cap_eok", "sec_rank")} for t in brk if inwl(t, 30000)]
+    last = days[-1]
+    out = {"made_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "define": run_focus.__doc__.strip(), "period": [days[0], days[-1]], "split": split,
+           "kospi": {"cagr_pct": cagr([x[1] for x in kospi_xs]), "old_cagr": cagr([x[1] for x in kospi_xs if x[0] < split]), "recent_cagr": cagr([x[1] for x in kospi_xs if x[0] >= split])},
+           "hold": hold, "signals": sig, "signals_in_watch_3jo": sig_list,
+           "watch_now": {"date": last, "groups": wl[30000][last][1], "stocks": [name_of[c] for c in wl[30000][last][0]], "in_top10_today": [name_of[c] for c in wl[30000][last][0] if c in top[last]]},
+           "watch_samples": {d: {"groups": wl[30000][d][1], "stocks": [name_of[c] for c in wl[30000][d][0]]} for d in days[::125]},
+           "limits": ["관심 종목 고르는 법(업종 3 × 4종목 · 3조 · 정배열 · 20일 상대강도 · 5일마다)은 Claude가 숫자로 옮긴 가정 — 전황은 뉴스·재료·시나리오로 직접 고름", "거래대금 = 종가 × 거래량 어림 · 업종 분류와 주식 수는 지금 기준(과거 시총은 어림) · 상장폐지 종목은 업종이 없어 관심 종목에서 빠짐",
+                      "(나)는 일봉 종가 → 다음 날 종가로 들고 간 것 — 전황의 분봉 타점·종가 매수 뒤 아침 매도·불타기·예수금 1.5~2.5배는 넣지 않음", "빚을 쓰면 수익과 낙폭이 함께 커짐(예: 2배면 낙폭도 약 2배, 이자 별도)",
+                      "(가)는 건수가 적어 평균 R이 크게 흔들림", "여러 조합을 견줬으므로 가장 좋은 숫자는 실제보다 좋게 보임 — 옛·최근 두 기간을 함께 볼 것"],
+           "seconds": round(time.time() - t0)}
+    (DATA / "backtest" / f"long_focus{_sfx(years)}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"period": out["period"], "split": split, "kospi": out["kospi"], "signals": sig, "watch_now": out["watch_now"], "seconds": out["seconds"]}
+
+
 def run_anatomy(years=10):
     """실패한 돌파 해부 (2026-12-09 사용자 요청, 비교 자료 — 매매 규칙을 바꾸지 않는다).
     10년 정식 돌파 신호를 신호일에 알 수 있는 특징별로 5등분해, 지금 매도 규칙 성적(R) · 3일 안 손절 비율 · 3R 도달 비율이 어떻게 다른지 본다.
@@ -3321,6 +3500,7 @@ if __name__ == "__main__":
     ap.add_argument("--kq", action="store_true", help="쿨라매기식 손절(신호일 저가)·익절(3~5일 뒤 일부, 10일선)을 지금 돌파 신호에 응용 → data/backtest/long_kq.json")
     ap.add_argument("--adr", action="store_true", help="ADR(등락비율) 장세별 돌파·포켓피봇 성적 → data/backtest/long_adr.json")
     ap.add_argument("--stage", action="store_true", help="전황 강의의 ADR 시장 3단계별 정식 돌파 신호 성적 → data/backtest/long_stage.json")
+    ap.add_argument("--focus", action="store_true", help="전황식 종목 압축(관심 10종목 ∩ 거래대금 상위) 시험 + 베타 가르기 → data/backtest/long_focus.json")
     ap.add_argument("--anatomy", action="store_true", help="실패한 돌파 해부: 신호일 특징별 성적 → data/backtest/long_anatomy.json")
     ap.add_argument("--pyramid", action="store_true", help="불타기(1R·2R에 추가 매수) 비교 → data/backtest/long_pyramid.json")
     ap.add_argument("--edge", action="store_true", help="코스피보다 나은 전략 찾기(날마다 계좌 가치 · 현금 지수 · 신호등 노출) → data/backtest/long_edge.json")
@@ -3330,5 +3510,5 @@ if __name__ == "__main__":
     ap.add_argument("--zone", action="store_true", help="기준가 돌파와 매물대 돌파 비교 → data/backtest/long_zone.json")
     ap.add_argument("--review", action="store_true", help="1월 말 규칙 재검토: 바꿀 후보를 앞·뒤 절반으로 나눠 지금 규칙과 견줌 → data/backtest/review.json")
     a = ap.parse_args()
-    res = run_stage(a.years) if a.stage else run_edge(a.years) if a.edge else run_review(a.years) if a.review else run_pyr_trig(a.years) if a.pyr_trig else run_supply(a.years) if a.supply else run_alba(a.years) if a.alba else run_anatomy(a.years) if a.anatomy else run_pyramid(a.years) if a.pyramid else run_adr(a.years) if a.adr else run_kq(a.years) if a.kq else run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
+    res = run_focus(a.years) if a.focus else run_stage(a.years) if a.stage else run_edge(a.years) if a.edge else run_review(a.years) if a.review else run_pyr_trig(a.years) if a.pyr_trig else run_supply(a.years) if a.supply else run_alba(a.years) if a.alba else run_anatomy(a.years) if a.anatomy else run_pyramid(a.years) if a.pyramid else run_adr(a.years) if a.adr else run_kq(a.years) if a.kq else run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
     print(json.dumps(res, ensure_ascii=False, indent=1))

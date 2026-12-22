@@ -1,0 +1,2822 @@
+{
+ "made_at": "2026-12-22 12:08",
+ "define": "전황식 '종목 압축' 시험 (2026-12-22 사용자 요청, 비교 자료 — 매매 규칙은 2027-01-31까지 고정, 이 결과로 바꾸지 않는다).\n사용자 설명: 대장 테마 2~3개 × 테마마다 3~4종목 = 관심 종목 10개 이내, 그 가운데 거래대금 상위 5~10위 안에 든 것만 매매. 숫자는 Claude가 정한 가정:\n관심 종목 = 5거래일마다 다시 고름. 시총 3조↑(또는 1조↑) · 20일 수익률이 코스피보다 높음 · 종가 > 60일선 > 120일선인 종목을 20일 평균 거래대금 큰 순 30개로 추린 뒤,\n  업종(sector_map → 네이버 업종)별 거래대금 합이 큰 업종 3개에서 업종마다 거래대금 큰 순 4종목씩, 모두 10종목까지.\n매매 대상 = 관심 종목 가운데 그날 전 종목 거래대금(종가 × 거래량) 5위/10위 안.\n(가) 타점 있음: 그 종목이 그날 정식 돌파 신호를 냈을 때만(지금 매도 규칙의 R). (나) 타점 없음: 매매 대상인 동안 같은 비중으로 들고 감(그날 종가 → 다음 날 종가, 비용 한쪽 0.115%).\n베타 가르기 = 날마다 수익률을 코스피 수익률에 견줘(회귀) 민감도(베타)와 나머지(알파, 연율)로 나눔. 지수 구간(전황 1·2·3번)과 ADR 단계(_adr_stage)별 하루 평균 수익도 함께.",
+ "period": [
+  "20170125",
+  "20261222"
+ ],
+ "split": "20220105",
+ "kospi": {
+  "cagr_pct": 9.9,
+  "old_cagr": 7.9,
+  "recent_cagr": 12.0
+ },
+ "hold": [
+  {
+   "name": "관심 10종목 ∩ 거래대금 10위 (시총 3조↑)",
+   "cagr_pct": -18.3,
+   "max_dd_pct": -96.3,
+   "old_cagr": -36.6,
+   "recent_cagr": 5.1,
+   "invested_days_pct": 78.3,
+   "avg_holdings": 2.3,
+   "cost_pct_per_year": 16.4,
+   "beta_all": {
+    "beta": 0.84,
+    "alpha_pct_per_year": -17.7,
+    "r2": 0.17
+   },
+   "beta_old": {
+    "beta": 0.55,
+    "alpha_pct_per_year": -37.9,
+    "r2": 0.04
+   },
+   "beta_recent": {
+    "beta": 0.93,
+    "alpha_pct_per_year": 3.7,
+    "r2": 0.31
+   },
+   "beta_invested_days": {
+    "beta": 1.04,
+    "alpha_pct_per_year": -18.7,
+    "r2": 0.22
+   },
+   "by_year_strategy_vs_kospi": {
+    "2017": [
+     4.9,
+     19.4
+    ],
+    "2018": [
+     -6.7,
+     -17.3
+    ],
+    "2019": [
+     -53.7,
+     7.7
+    ],
+    "2020": [
+     -49.5,
+     30.8
+    ],
+    "2021": [
+     -51.0,
+     3.6
+    ],
+    "2022": [
+     -45.2,
+     -24.9
+    ],
+    "2023": [
+     28.4,
+     18.7
+    ],
+    "2024": [
+     -19.2,
+     -9.6
+    ],
+    "2025": [
+     142.4,
+     75.6
+    ],
+    "2026": [
+     -9.6,
+     23.1
+    ]
+   },
+   "by_zone": {
+    "1번(20일선·5일선 위)": {
+     "days": 1052,
+     "invested_days": 888,
+     "strategy_pct_per_day": 0.064,
+     "kospi_pct_per_day": 0.094,
+     "old_new": [
+      -0.228,
+      0.367
+     ]
+    },
+    "2번(20일선 위·5일선 아래)": {
+     "days": 313,
+     "invested_days": 265,
+     "strategy_pct_per_day": 0.087,
+     "kospi_pct_per_day": 0.006,
+     "old_new": [
+      0.061,
+      0.114
+     ]
+    },
+    "3번(20일선 아래)": {
+     "days": 1062,
+     "invested_days": 747,
+     "strategy_pct_per_day": -0.153,
+     "kospi_pct_per_day": 0.021,
+     "old_new": [
+      -0.091,
+      -0.212
+     ]
+    }
+   },
+   "by_adr_stage": {
+    "1단계(순환매)": {
+     "days": 516,
+     "invested_days": 387,
+     "strategy_pct_per_day": -0.032,
+     "kospi_pct_per_day": -0.009,
+     "old_new": [
+      0.208,
+      -0.262
+     ]
+    },
+    "2단계(쏠림·추세)": {
+     "days": 447,
+     "invested_days": 343,
+     "strategy_pct_per_day": -0.022,
+     "kospi_pct_per_day": 0.159,
+     "old_new": [
+      -0.285,
+      0.295
+     ]
+    },
+    "3단계 초입": {
+     "days": 232,
+     "invested_days": 173,
+     "strategy_pct_per_day": -0.003,
+     "kospi_pct_per_day": 0.017,
+     "old_new": [
+      -0.09,
+      0.139
+     ]
+    },
+    "3단계 후반(하락)": {
+     "days": 1232,
+     "invested_days": 997,
+     "strategy_pct_per_day": -0.033,
+     "kospi_pct_per_day": 0.043,
+     "old_new": [
+      -0.226,
+      0.134
+     ]
+    }
+   },
+   "years_beating_kospi": 3
+  },
+  {
+   "name": "관심 10종목 ∩ 거래대금 5위 (시총 3조↑)",
+   "cagr_pct": -0.9,
+   "max_dd_pct": -93.4,
+   "old_cagr": -31.3,
+   "recent_cagr": 43.0,
+   "invested_days_pct": 62.8,
+   "avg_holdings": 1.7,
+   "cost_pct_per_year": 12.9,
+   "beta_all": {
+    "beta": 0.74,
+    "alpha_pct_per_year": 2.4,
+    "r2": 0.14
+   },
+   "beta_old": {
+    "beta": 0.61,
+    "alpha_pct_per_year": -31.0,
+    "r2": 0.05
+   },
+   "beta_recent": {
+    "beta": 0.78,
+    "alpha_pct_per_year": 36.2,
+    "r2": 0.23
+   },
+   "beta_invested_days": {
+    "beta": 1.3,
+    "alpha_pct_per_year": -3.8,
+    "r2": 0.25
+   },
+   "by_year_strategy_vs_kospi": {
+    "2017": [
+     14.6,
+     19.4
+    ],
+    "2018": [
+     -1.0,
+     -17.3
+    ],
+    "2019": [
+     -50.3,
+     7.7
+    ],
+    "2020": [
+     -45.2,
+     30.8
+    ],
+    "2021": [
+     -46.7,
+     3.6
+    ],
+    "2022": [
+     -27.2,
+     -24.9
+    ],
+    "2023": [
+     67.4,
+     18.7
+    ],
+    "2024": [
+     -9.9,
+     -9.6
+    ],
+    "2025": [
+     191.2,
+     75.6
+    ],
+    "2026": [
+     74.1,
+     23.1
+    ]
+   },
+   "by_zone": {
+    "1번(20일선·5일선 위)": {
+     "days": 1052,
+     "invested_days": 751,
+     "strategy_pct_per_day": 0.083,
+     "kospi_pct_per_day": 0.094,
+     "old_new": [
+      -0.21,
+      0.388
+     ]
+    },
+    "2번(20일선 위·5일선 아래)": {
+     "days": 313,
+     "invested_days": 224,
+     "strategy_pct_per_day": 0.223,
+     "kospi_pct_per_day": 0.006,
+     "old_new": [
+      0.053,
+      0.401
+     ]
+    },
+    "3번(20일선 아래)": {
+     "days": 1062,
+     "invested_days": 550,
+     "strategy_pct_per_day": -0.041,
+     "kospi_pct_per_day": 0.021,
+     "old_new": [
+      -0.037,
+      -0.044
+     ]
+    }
+   },
+   "by_adr_stage": {
+    "1단계(순환매)": {
+     "days": 516,
+     "invested_days": 316,
+     "strategy_pct_per_day": 0.146,
+     "kospi_pct_per_day": -0.009,
+     "old_new": [
+      0.106,
+      0.185
+     ]
+    },
+    "2단계(쏠림·추세)": {
+     "days": 447,
+     "invested_days": 270,
+     "strategy_pct_per_day": 0.005,
+     "kospi_pct_per_day": 0.159,
+     "old_new": [
+      -0.306,
+      0.383
+     ]
+    },
+    "3단계 초입": {
+     "days": 232,
+     "invested_days": 128,
+     "strategy_pct_per_day": 0.048,
+     "kospi_pct_per_day": 0.017,
+     "old_new": [
+      -0.031,
+      0.179
+     ]
+    },
+    "3단계 후반(하락)": {
+     "days": 1232,
+     "invested_days": 811,
+     "strategy_pct_per_day": 0.021,
+     "kospi_pct_per_day": 0.043,
+     "old_new": [
+      -0.124,
+      0.145
+     ]
+    }
+   },
+   "years_beating_kospi": 4
+  },
+  {
+   "name": "관심 10종목 모두 (시총 3조↑, 거래대금 순위 조건 없음)",
+   "cagr_pct": -2.0,
+   "max_dd_pct": -69.4,
+   "old_cagr": 7.5,
+   "recent_cagr": -10.7,
+   "invested_days_pct": 100.0,
+   "avg_holdings": 6.8,
+   "cost_pct_per_year": 5.0,
+   "beta_all": {
+    "beta": 0.85,
+    "alpha_pct_per_year": -5.6,
+    "r2": 0.32
+   },
+   "beta_old": {
+    "beta": 0.91,
+    "alpha_pct_per_year": 4.4,
+    "r2": 0.23
+   },
+   "beta_recent": {
+    "beta": 0.84,
+    "alpha_pct_per_year": -15.8,
+    "r2": 0.38
+   },
+   "beta_invested_days": {
+    "beta": 0.85,
+    "alpha_pct_per_year": -5.6,
+    "r2": 0.32
+   },
+   "by_year_strategy_vs_kospi": {
+    "2017": [
+     33.8,
+     19.4
+    ],
+    "2018": [
+     -29.2,
+     -17.3
+    ],
+    "2019": [
+     -17.6,
+     7.7
+    ],
+    "2020": [
+     58.7,
+     30.8
+    ],
+    "2021": [
+     16.5,
+     3.6
+    ],
+    "2022": [
+     -55.1,
+     -24.9
+    ],
+    "2023": [
+     66.9,
+     18.7
+    ],
+    "2024": [
+     -7.5,
+     -9.6
+    ],
+    "2025": [
+     33.9,
+     75.6
+    ],
+    "2026": [
+     -38.7,
+     23.1
+    ]
+   },
+   "by_zone": {
+    "1번(20일선·5일선 위)": {
+     "days": 1052,
+     "invested_days": 1052,
+     "strategy_pct_per_day": 0.082,
+     "kospi_pct_per_day": 0.094,
+     "old_new": [
+      0.015,
+      0.152
+     ]
+    },
+    "2번(20일선 위·5일선 아래)": {
+     "days": 313,
+     "invested_days": 313,
+     "strategy_pct_per_day": 0.018,
+     "kospi_pct_per_day": 0.006,
+     "old_new": [
+      0.169,
+      -0.139
+     ]
+    },
+    "3번(20일선 아래)": {
+     "days": 1062,
+     "invested_days": 1062,
+     "strategy_pct_per_day": -0.038,
+     "kospi_pct_per_day": 0.021,
+     "old_new": [
+      0.052,
+      -0.124
+     ]
+    }
+   },
+   "by_adr_stage": {
+    "1단계(순환매)": {
+     "days": 516,
+     "invested_days": 516,
+     "strategy_pct_per_day": 0.066,
+     "kospi_pct_per_day": -0.009,
+     "old_new": [
+      0.309,
+      -0.168
+     ]
+    },
+    "2단계(쏠림·추세)": {
+     "days": 447,
+     "invested_days": 447,
+     "strategy_pct_per_day": 0.087,
+     "kospi_pct_per_day": 0.159,
+     "old_new": [
+      0.031,
+      0.156
+     ]
+    },
+    "3단계 초입": {
+     "days": 232,
+     "invested_days": 232,
+     "strategy_pct_per_day": 0.03,
+     "kospi_pct_per_day": 0.017,
+     "old_new": [
+      0.043,
+      0.01
+     ]
+    },
+    "3단계 후반(하락)": {
+     "days": 1232,
+     "invested_days": 1232,
+     "strategy_pct_per_day": -0.023,
+     "kospi_pct_per_day": 0.043,
+     "old_new": [
+      -0.053,
+      0.002
+     ]
+    }
+   },
+   "years_beating_kospi": 5
+  },
+  {
+   "name": "관심 10종목 ∩ 거래대금 10위 (시총 1조↑)",
+   "cagr_pct": -28.1,
+   "max_dd_pct": -98.6,
+   "old_cagr": -41.5,
+   "recent_cagr": -11.7,
+   "invested_days_pct": 84.0,
+   "avg_holdings": 2.3,
+   "cost_pct_per_year": 18.7,
+   "beta_all": {
+    "beta": 0.82,
+    "alpha_pct_per_year": -23.7,
+    "r2": 0.11
+   },
+   "beta_old": {
+    "beta": 0.38,
+    "alpha_pct_per_year": -39.3,
+    "r2": 0.01
+   },
+   "beta_recent": {
+    "beta": 0.96,
+    "alpha_pct_per_year": -6.4,
+    "r2": 0.21
+   },
+   "beta_invested_days": {
+    "beta": 0.94,
+    "alpha_pct_per_year": -25.3,
+    "r2": 0.13
+   },
+   "by_year_strategy_vs_kospi": {
+    "2017": [
+     -45.4,
+     19.4
+    ],
+    "2018": [
+     4.6,
+     -17.3
+    ],
+    "2019": [
+     -52.9,
+     7.7
+    ],
+    "2020": [
+     -39.4,
+     30.8
+    ],
+    "2021": [
+     -52.1,
+     3.6
+    ],
+    "2022": [
+     -65.0,
+     -24.9
+    ],
+    "2023": [
+     17.6,
+     18.7
+    ],
+    "2024": [
+     -53.7,
+     -9.6
+    ],
+    "2025": [
+     209.9,
+     75.6
+    ],
+    "2026": [
+     -12.6,
+     23.1
+    ]
+   },
+   "by_zone": {
+    "1번(20일선·5일선 위)": {
+     "days": 1052,
+     "invested_days": 943,
+     "strategy_pct_per_day": 0.019,
+     "kospi_pct_per_day": 0.094,
+     "old_new": [
+      -0.263,
+      0.311
+     ]
+    },
+    "2번(20일선 위·5일선 아래)": {
+     "days": 313,
+     "invested_days": 275,
+     "strategy_pct_per_day": 0.159,
+     "kospi_pct_per_day": 0.006,
+     "old_new": [
+      0.146,
+      0.172
+     ]
+    },
+    "3번(20일선 아래)": {
+     "days": 1062,
+     "invested_days": 820,
+     "strategy_pct_per_day": -0.187,
+     "kospi_pct_per_day": 0.021,
+     "old_new": [
+      -0.11,
+      -0.26
+     ]
+    }
+   },
+   "by_adr_stage": {
+    "1단계(순환매)": {
+     "days": 516,
+     "invested_days": 424,
+     "strategy_pct_per_day": 0.074,
+     "kospi_pct_per_day": -0.009,
+     "old_new": [
+      0.375,
+      -0.214
+     ]
+    },
+    "2단계(쏠림·추세)": {
+     "days": 447,
+     "invested_days": 378,
+     "strategy_pct_per_day": -0.124,
+     "kospi_pct_per_day": 0.159,
+     "old_new": [
+      -0.51,
+      0.345
+     ]
+    },
+    "3단계 초입": {
+     "days": 232,
+     "invested_days": 186,
+     "strategy_pct_per_day": -0.056,
+     "kospi_pct_per_day": 0.017,
+     "old_new": [
+      -0.163,
+      0.119
+     ]
+    },
+    "3단계 후반(하락)": {
+     "days": 1232,
+     "invested_days": 1050,
+     "strategy_pct_per_day": -0.081,
+     "kospi_pct_per_day": 0.043,
+     "old_new": [
+      -0.211,
+      0.032
+     ]
+    }
+   },
+   "years_beating_kospi": 2
+  },
+  {
+   "name": "관심 10종목 모두 (시총 1조↑)",
+   "cagr_pct": -4.4,
+   "max_dd_pct": -72.7,
+   "old_cagr": -4.1,
+   "recent_cagr": -4.6,
+   "invested_days_pct": 100.0,
+   "avg_holdings": 7.8,
+   "cost_pct_per_year": 5.2,
+   "beta_all": {
+    "beta": 0.85,
+    "alpha_pct_per_year": -7.3,
+    "r2": 0.29
+   },
+   "beta_old": {
+    "beta": 0.84,
+    "alpha_pct_per_year": -5.6,
+    "r2": 0.17
+   },
+   "beta_recent": {
+    "beta": 0.86,
+    "alpha_pct_per_year": -8.9,
+    "r2": 0.37
+   },
+   "beta_invested_days": {
+    "beta": 0.85,
+    "alpha_pct_per_year": -7.3,
+    "r2": 0.29
+   },
+   "by_year_strategy_vs_kospi": {
+    "2017": [
+     15.3,
+     19.4
+    ],
+    "2018": [
+     -43.5,
+     -17.3
+    ],
+    "2019": [
+     -18.8,
+     7.7
+    ],
+    "2020": [
+     77.4,
+     30.8
+    ],
+    "2021": [
+     -10.2,
+     3.6
+    ],
+    "2022": [
+     -49.8,
+     -24.9
+    ],
+    "2023": [
+     57.9,
+     18.7
+    ],
+    "2024": [
+     -19.6,
+     -9.6
+    ],
+    "2025": [
+     49.8,
+     75.6
+    ],
+    "2026": [
+     -19.7,
+     23.1
+    ]
+   },
+   "by_zone": {
+    "1번(20일선·5일선 위)": {
+     "days": 1052,
+     "invested_days": 1052,
+     "strategy_pct_per_day": 0.079,
+     "kospi_pct_per_day": 0.094,
+     "old_new": [
+      -0.007,
+      0.169
+     ]
+    },
+    "2번(20일선 위·5일선 아래)": {
+     "days": 313,
+     "invested_days": 313,
+     "strategy_pct_per_day": 0.038,
+     "kospi_pct_per_day": 0.006,
+     "old_new": [
+      0.175,
+      -0.106
+     ]
+    },
+    "3번(20일선 아래)": {
+     "days": 1062,
+     "invested_days": 1062,
+     "strategy_pct_per_day": -0.057,
+     "kospi_pct_per_day": 0.021,
+     "old_new": [
+      -0.028,
+      -0.085
+     ]
+    }
+   },
+   "by_adr_stage": {
+    "1단계(순환매)": {
+     "days": 516,
+     "invested_days": 516,
+     "strategy_pct_per_day": 0.07,
+     "kospi_pct_per_day": -0.009,
+     "old_new": [
+      0.245,
+      -0.098
+     ]
+    },
+    "2단계(쏠림·추세)": {
+     "days": 447,
+     "invested_days": 447,
+     "strategy_pct_per_day": 0.079,
+     "kospi_pct_per_day": 0.159,
+     "old_new": [
+      -0.062,
+      0.249
+     ]
+    },
+    "3단계 초입": {
+     "days": 232,
+     "invested_days": 232,
+     "strategy_pct_per_day": -0.051,
+     "kospi_pct_per_day": 0.017,
+     "old_new": [
+      -0.048,
+      -0.056
+     ]
+    },
+    "3단계 후반(하락)": {
+     "days": 1232,
+     "invested_days": 1232,
+     "strategy_pct_per_day": -0.02,
+     "kospi_pct_per_day": 0.043,
+     "old_new": [
+      -0.053,
+      0.008
+     ]
+    }
+   },
+   "years_beating_kospi": 2
+  },
+  {
+   "name": "견줄 대상: 거래대금 10위 안 시총 3조↑ 그냥 보유(압축 없음)",
+   "cagr_pct": -16.1,
+   "max_dd_pct": -92.9,
+   "old_cagr": -26.1,
+   "recent_cagr": -4.7,
+   "invested_days_pct": 100.0,
+   "avg_holdings": 5.8,
+   "cost_pct_per_year": 21.7,
+   "beta_all": {
+    "beta": 1.12,
+    "alpha_pct_per_year": -23.0,
+    "r2": 0.46
+   },
+   "beta_old": {
+    "beta": 1.1,
+    "alpha_pct_per_year": -33.0,
+    "r2": 0.25
+   },
+   "beta_recent": {
+    "beta": 1.13,
+    "alpha_pct_per_year": -12.9,
+    "r2": 0.61
+   },
+   "beta_invested_days": {
+    "beta": 1.12,
+    "alpha_pct_per_year": -23.0,
+    "r2": 0.46
+   },
+   "by_year_strategy_vs_kospi": {
+    "2017": [
+     2.3,
+     19.4
+    ],
+    "2018": [
+     -22.5,
+     -17.3
+    ],
+    "2019": [
+     -22.8,
+     7.7
+    ],
+    "2020": [
+     -29.5,
+     30.8
+    ],
+    "2021": [
+     -44.5,
+     3.6
+    ],
+    "2022": [
+     -57.8,
+     -24.9
+    ],
+    "2023": [
+     131.5,
+     18.7
+    ],
+    "2024": [
+     -32.6,
+     -9.6
+    ],
+    "2025": [
+     56.5,
+     75.6
+    ],
+    "2026": [
+     -26.0,
+     23.1
+    ]
+   },
+   "by_zone": {
+    "1번(20일선·5일선 위)": {
+     "days": 1052,
+     "invested_days": 1052,
+     "strategy_pct_per_day": -0.021,
+     "kospi_pct_per_day": 0.094,
+     "old_new": [
+      -0.241,
+      0.207
+     ]
+    },
+    "2번(20일선 위·5일선 아래)": {
+     "days": 313,
+     "invested_days": 313,
+     "strategy_pct_per_day": -0.024,
+     "kospi_pct_per_day": 0.006,
+     "old_new": [
+      -0.028,
+      -0.02
+     ]
+    },
+    "3번(20일선 아래)": {
+     "days": 1062,
+     "invested_days": 1061,
+     "strategy_pct_per_day": -0.052,
+     "kospi_pct_per_day": 0.021,
+     "old_new": [
+      0.043,
+      -0.142
+     ]
+    }
+   },
+   "by_adr_stage": {
+    "1단계(순환매)": {
+     "days": 516,
+     "invested_days": 516,
+     "strategy_pct_per_day": -0.048,
+     "kospi_pct_per_day": -0.009,
+     "old_new": [
+      -0.019,
+      -0.076
+     ]
+    },
+    "2단계(쏠림·추세)": {
+     "days": 447,
+     "invested_days": 447,
+     "strategy_pct_per_day": 0.126,
+     "kospi_pct_per_day": 0.159,
+     "old_new": [
+      -0.02,
+      0.303
+     ]
+    },
+    "3단계 초입": {
+     "days": 232,
+     "invested_days": 231,
+     "strategy_pct_per_day": -0.147,
+     "kospi_pct_per_day": 0.017,
+     "old_new": [
+      -0.206,
+      -0.049
+     ]
+    },
+    "3단계 후반(하락)": {
+     "days": 1232,
+     "invested_days": 1232,
+     "strategy_pct_per_day": -0.067,
+     "kospi_pct_per_day": 0.043,
+     "old_new": [
+      -0.126,
+      -0.016
+     ]
+    }
+   },
+   "years_beating_kospi": 1
+  },
+  {
+   "name": "관심 ∩ 10위 + 코스피 20일선 위에서만",
+   "cagr_pct": 1.4,
+   "max_dd_pct": -86.7,
+   "old_cagr": -26.4,
+   "recent_cagr": 39.7,
+   "invested_days_pct": 47.5,
+   "avg_holdings": 2.4,
+   "cost_pct_per_year": 11.4,
+   "beta_all": {
+    "beta": 0.44,
+    "alpha_pct_per_year": 2.6,
+    "r2": 0.09
+   },
+   "beta_old": {
+    "beta": 0.35,
+    "alpha_pct_per_year": -27.9,
+    "r2": 0.03
+   },
+   "beta_recent": {
+    "beta": 0.47,
+    "alpha_pct_per_year": 33.3,
+    "r2": 0.14
+   },
+   "beta_invested_days": {
+    "beta": 1.27,
+    "alpha_pct_per_year": -0.0,
+    "r2": 0.27
+   },
+   "by_year_strategy_vs_kospi": {
+    "2017": [
+     11.6,
+     19.4
+    ],
+    "2018": [
+     -26.3,
+     -17.3
+    ],
+    "2019": [
+     -38.0,
+     7.7
+    ],
+    "2020": [
+     -31.0,
+     30.8
+    ],
+    "2021": [
+     -35.9,
+     3.6
+    ],
+    "2022": [
+     -8.8,
+     -24.9
+    ],
+    "2023": [
+     16.6,
+     18.7
+    ],
+    "2024": [
+     38.4,
+     -9.6
+    ],
+    "2025": [
+     79.9,
+     75.6
+    ],
+    "2026": [
+     91.8,
+     23.1
+    ]
+   },
+   "by_zone": {
+    "1번(20일선·5일선 위)": {
+     "days": 1052,
+     "invested_days": 888,
+     "strategy_pct_per_day": 0.062,
+     "kospi_pct_per_day": 0.094,
+     "old_new": [
+      -0.23,
+      0.364
+     ]
+    },
+    "2번(20일선 위·5일선 아래)": {
+     "days": 313,
+     "invested_days": 265,
+     "strategy_pct_per_day": 0.085,
+     "kospi_pct_per_day": 0.006,
+     "old_new": [
+      0.059,
+      0.112
+     ]
+    },
+    "3번(20일선 아래)": {
+     "days": 1062,
+     "invested_days": 0,
+     "strategy_pct_per_day": -0.012,
+     "kospi_pct_per_day": 0.021,
+     "old_new": [
+      -0.012,
+      -0.012
+     ]
+    }
+   },
+   "by_adr_stage": {
+    "1단계(순환매)": {
+     "days": 516,
+     "invested_days": 245,
+     "strategy_pct_per_day": 0.09,
+     "kospi_pct_per_day": -0.009,
+     "old_new": [
+      0.133,
+      0.049
+     ]
+    },
+    "2단계(쏠림·추세)": {
+     "days": 447,
+     "invested_days": 313,
+     "strategy_pct_per_day": -0.051,
+     "kospi_pct_per_day": 0.159,
+     "old_new": [
+      -0.364,
+      0.329
+     ]
+    },
+    "3단계 초입": {
+     "days": 232,
+     "invested_days": 144,
+     "strategy_pct_per_day": 0.031,
+     "kospi_pct_per_day": 0.017,
+     "old_new": [
+      -0.024,
+      0.122
+     ]
+    },
+    "3단계 후반(하락)": {
+     "days": 1232,
+     "invested_days": 451,
+     "strategy_pct_per_day": 0.039,
+     "kospi_pct_per_day": 0.043,
+     "old_new": [
+      -0.106,
+      0.164
+     ]
+    }
+   },
+   "years_beating_kospi": 4
+  },
+  {
+   "name": "관심 ∩ 10위 + 코스피 120일선 위에서만",
+   "cagr_pct": 8.9,
+   "max_dd_pct": -58.7,
+   "old_cagr": -7.7,
+   "recent_cagr": 28.5,
+   "invested_days_pct": 52.8,
+   "avg_holdings": 2.6,
+   "cost_pct_per_year": 10.7,
+   "beta_all": {
+    "beta": 0.67,
+    "alpha_pct_per_year": 7.8,
+    "r2": 0.18
+   },
+   "beta_old": {
+    "beta": 0.49,
+    "alpha_pct_per_year": -6.2,
+    "r2": 0.06
+   },
+   "beta_recent": {
+    "beta": 0.72,
+    "alpha_pct_per_year": 22.6,
+    "r2": 0.28
+   },
+   "beta_invested_days": {
+    "beta": 1.26,
+    "alpha_pct_per_year": 0.9,
+    "r2": 0.35
+   },
+   "by_year_strategy_vs_kospi": {
+    "2017": [
+     -2.0,
+     19.4
+    ],
+    "2018": [
+     -7.2,
+     -17.3
+    ],
+    "2019": [
+     -25.6,
+     7.7
+    ],
+    "2020": [
+     22.2,
+     30.8
+    ],
+    "2021": [
+     -18.1,
+     3.6
+    ],
+    "2022": [
+     -5.8,
+     -24.9
+    ],
+    "2023": [
+     62.5,
+     18.7
+    ],
+    "2024": [
+     32.0,
+     -9.6
+    ],
+    "2025": [
+     30.7,
+     75.6
+    ],
+    "2026": [
+     28.0,
+     23.1
+    ]
+   },
+   "by_zone": {
+    "1번(20일선·5일선 위)": {
+     "days": 1052,
+     "invested_days": 727,
+     "strategy_pct_per_day": 0.149,
+     "kospi_pct_per_day": 0.094,
+     "old_new": [
+      -0.088,
+      0.395
+     ]
+    },
+    "2번(20일선 위·5일선 아래)": {
+     "days": 313,
+     "invested_days": 210,
+     "strategy_pct_per_day": 0.108,
+     "kospi_pct_per_day": 0.006,
+     "old_new": [
+      0.134,
+      0.081
+     ]
+    },
+    "3번(20일선 아래)": {
+     "days": 1062,
+     "invested_days": 345,
+     "strategy_pct_per_day": -0.031,
+     "kospi_pct_per_day": 0.021,
+     "old_new": [
+      0.033,
+      -0.092
+     ]
+    }
+   },
+   "by_adr_stage": {
+    "1단계(순환매)": {
+     "days": 516,
+     "invested_days": 266,
+     "strategy_pct_per_day": 0.066,
+     "kospi_pct_per_day": -0.009,
+     "old_new": [
+      0.19,
+      -0.053
+     ]
+    },
+    "2단계(쏠림·추세)": {
+     "days": 447,
+     "invested_days": 256,
+     "strategy_pct_per_day": 0.052,
+     "kospi_pct_per_day": 0.159,
+     "old_new": [
+      -0.154,
+      0.301
+     ]
+    },
+    "3단계 초입": {
+     "days": 232,
+     "invested_days": 118,
+     "strategy_pct_per_day": 0.264,
+     "kospi_pct_per_day": 0.017,
+     "old_new": [
+      0.287,
+      0.226
+     ]
+    },
+    "3단계 후반(하락)": {
+     "days": 1232,
+     "invested_days": 642,
+     "strategy_pct_per_day": 0.032,
+     "kospi_pct_per_day": 0.043,
+     "old_new": [
+      -0.105,
+      0.151
+     ]
+    }
+   },
+   "years_beating_kospi": 5
+  },
+  {
+   "name": "관심 ∩ 10위 + ADR 2단계·3단계 초입에서만",
+   "cagr_pct": -5.3,
+   "max_dd_pct": -82.3,
+   "old_cagr": -19.9,
+   "recent_cagr": 11.9,
+   "invested_days_pct": 21.3,
+   "avg_holdings": 2.1,
+   "cost_pct_per_year": 6.3,
+   "beta_all": {
+    "beta": 0.14,
+    "alpha_pct_per_year": -4.4,
+    "r2": 0.02
+   },
+   "beta_old": {
+    "beta": 0.17,
+    "alpha_pct_per_year": -20.2,
+    "r2": 0.01
+   },
+   "beta_recent": {
+    "beta": 0.13,
+    "alpha_pct_per_year": 11.3,
+    "r2": 0.04
+   },
+   "beta_invested_days": {
+    "beta": 1.23,
+    "alpha_pct_per_year": -30.1,
+    "r2": 0.2
+   },
+   "by_year_strategy_vs_kospi": {
+    "2017": [
+     7.7,
+     19.4
+    ],
+    "2018": [
+     -11.6,
+     -17.3
+    ],
+    "2019": [
+     -36.4,
+     7.7
+    ],
+    "2020": [
+     -39.6,
+     30.8
+    ],
+    "2021": [
+     -5.1,
+     3.6
+    ],
+    "2022": [
+     -11.4,
+     -24.9
+    ],
+    "2023": [
+     -23.0,
+     18.7
+    ],
+    "2024": [
+     2.4,
+     -9.6
+    ],
+    "2025": [
+     61.3,
+     75.6
+    ],
+    "2026": [
+     50.6,
+     23.1
+    ]
+   },
+   "by_zone": {
+    "1번(20일선·5일선 위)": {
+     "days": 1052,
+     "invested_days": 358,
+     "strategy_pct_per_day": -0.029,
+     "kospi_pct_per_day": 0.094,
+     "old_new": [
+      -0.158,
+      0.106
+     ]
+    },
+    "2번(20일선 위·5일선 아래)": {
+     "days": 313,
+     "invested_days": 99,
+     "strategy_pct_per_day": 0.022,
+     "kospi_pct_per_day": 0.006,
+     "old_new": [
+      -0.069,
+      0.118
+     ]
+    },
+    "3번(20일선 아래)": {
+     "days": 1062,
+     "invested_days": 59,
+     "strategy_pct_per_day": -0.002,
+     "kospi_pct_per_day": 0.021,
+     "old_new": [
+      0.011,
+      -0.014
+     ]
+    }
+   },
+   "by_adr_stage": {
+    "1단계(순환매)": {
+     "days": 516,
+     "invested_days": 0,
+     "strategy_pct_per_day": -0.01,
+     "kospi_pct_per_day": -0.009,
+     "old_new": [
+      -0.014,
+      -0.006
+     ]
+    },
+    "2단계(쏠림·추세)": {
+     "days": 447,
+     "invested_days": 343,
+     "strategy_pct_per_day": -0.028,
+     "kospi_pct_per_day": 0.159,
+     "old_new": [
+      -0.291,
+      0.291
+     ]
+    },
+    "3단계 초입": {
+     "days": 232,
+     "invested_days": 173,
+     "strategy_pct_per_day": -0.007,
+     "kospi_pct_per_day": 0.017,
+     "old_new": [
+      -0.092,
+      0.132
+     ]
+    },
+    "3단계 후반(하락)": {
+     "days": 1232,
+     "invested_days": 0,
+     "strategy_pct_per_day": -0.005,
+     "kospi_pct_per_day": 0.043,
+     "old_new": [
+      -0.005,
+      -0.006
+     ]
+    }
+   },
+   "years_beating_kospi": 4
+  }
+ ],
+ "signals": {
+  "정식 돌파 신호 모두": {
+   "n": 2056,
+   "win_rate": 31.1,
+   "avg_r": 0.24,
+   "profit_factor": 1.33,
+   "old": {
+    "n": 735,
+    "avg_r": 0.12
+   },
+   "recent": {
+    "n": 1321,
+    "avg_r": 0.3
+   }
+  },
+  "시총 3조↑ 신호(압축 없음)": {
+   "n": 691,
+   "win_rate": 32.7,
+   "avg_r": 0.32,
+   "profit_factor": 1.45,
+   "old": {
+    "n": 188,
+    "avg_r": 0.27
+   },
+   "recent": {
+    "n": 503,
+    "avg_r": 0.34
+   }
+  },
+  "그날 거래대금 10위 안(관심 종목 무관)": {
+   "n": 453,
+   "win_rate": 34.0,
+   "avg_r": 0.36,
+   "profit_factor": 1.51,
+   "old": {
+    "n": 148,
+    "avg_r": 0.42
+   },
+   "recent": {
+    "n": 305,
+    "avg_r": 0.32
+   }
+  },
+  "관심 10종목(시총 3조↑)에서 나온 신호": {
+   "n": 130,
+   "win_rate": 30.8,
+   "avg_r": 0.21,
+   "profit_factor": 1.28,
+   "old": {
+    "n": 55,
+    "avg_r": -0.01
+   },
+   "recent": {
+    "n": 75,
+    "avg_r": 0.36
+   }
+  },
+  "관심 10종목(3조↑) ∩ 거래대금 10위": {
+   "n": 83,
+   "win_rate": 37.3,
+   "avg_r": 0.45,
+   "profit_factor": 1.67,
+   "old": {
+    "n": 30,
+    "avg_r": 0.03
+   },
+   "recent": {
+    "n": 53,
+    "avg_r": 0.69
+   }
+  },
+  "관심 10종목(시총 1조↑)에서 나온 신호": {
+   "n": 145,
+   "win_rate": 31.0,
+   "avg_r": 0.15,
+   "profit_factor": 1.2,
+   "old": {
+    "n": 55,
+    "avg_r": -0.07
+   },
+   "recent": {
+    "n": 90,
+    "avg_r": 0.28
+   }
+  },
+  "관심 10종목(1조↑) ∩ 거래대금 10위": {
+   "n": 99,
+   "win_rate": 36.4,
+   "avg_r": 0.31,
+   "profit_factor": 1.45,
+   "old": {
+    "n": 36,
+    "avg_r": 0.17
+   },
+   "recent": {
+    "n": 63,
+    "avg_r": 0.38
+   }
+  }
+ },
+ "signals_in_watch_3jo": [
+  {
+   "date": "20170308",
+   "stock": "SK텔레콤",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 89435,
+   "sec_rank": 4
+  },
+  {
+   "date": "20170721",
+   "stock": "KB금융",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 212103,
+   "sec_rank": 7
+  },
+  {
+   "date": "20170801",
+   "stock": "DB손해보험",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 54724,
+   "sec_rank": 5
+  },
+  {
+   "date": "20170801",
+   "stock": "삼성화재",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 136165,
+   "sec_rank": 5
+  },
+  {
+   "date": "20170804",
+   "stock": "LG화학",
+   "r": 2.41,
+   "how": "20일선 이탈",
+   "cap_eok": 242687,
+   "sec_rank": 2
+  },
+  {
+   "date": "20170828",
+   "stock": "한미사이언스",
+   "r": 2.59,
+   "how": "20일선 이탈",
+   "cap_eok": 55842,
+   "sec_rank": 21
+  },
+  {
+   "date": "20170911",
+   "stock": "삼성SDI",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 153682,
+   "sec_rank": 2
+  },
+  {
+   "date": "20171115",
+   "stock": "헬릭스미스",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 39514,
+   "sec_rank": 2
+  },
+  {
+   "date": "20171213",
+   "stock": "NC",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 105367,
+   "sec_rank": 3
+  },
+  {
+   "date": "20180102",
+   "stock": "삼성바이오로직스",
+   "r": 3.35,
+   "how": "20일선 이탈",
+   "cap_eok": 272415,
+   "sec_rank": 7
+  },
+  {
+   "date": "20180112",
+   "stock": "한미약품",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 70316,
+   "sec_rank": 2
+  },
+  {
+   "date": "20180112",
+   "stock": "헬릭스미스",
+   "r": 2.82,
+   "how": "20일선 이탈",
+   "cap_eok": 43591,
+   "sec_rank": 2
+  },
+  {
+   "date": "20180402",
+   "stock": "호텔신라",
+   "r": 2.6,
+   "how": "20일선 이탈",
+   "cap_eok": 40203,
+   "sec_rank": 37
+  },
+  {
+   "date": "20180419",
+   "stock": "GS건설",
+   "r": 3.09,
+   "how": "20일선 이탈",
+   "cap_eok": 31631,
+   "sec_rank": 24
+  },
+  {
+   "date": "20180514",
+   "stock": "현대건설",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 79606,
+   "sec_rank": 9
+  },
+  {
+   "date": "20180528",
+   "stock": "현대건설",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 85905,
+   "sec_rank": 31
+  },
+  {
+   "date": "20180816",
+   "stock": "SK텔레콤",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 98157,
+   "sec_rank": 4
+  },
+  {
+   "date": "20181108",
+   "stock": "포스코퓨처엠",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 62257,
+   "sec_rank": 17
+  },
+  {
+   "date": "20181112",
+   "stock": "DB손해보험",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 48688,
+   "sec_rank": 25
+  },
+  {
+   "date": "20181112",
+   "stock": "현대해상",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 38020,
+   "sec_rank": 25
+  },
+  {
+   "date": "20181120",
+   "stock": "KT",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 76652,
+   "sec_rank": 35
+  },
+  {
+   "date": "20181213",
+   "stock": "HD한국조선해양",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 101771,
+   "sec_rank": 18
+  },
+  {
+   "date": "20190123",
+   "stock": "아난티",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 30310,
+   "sec_rank": 22
+  },
+  {
+   "date": "20190128",
+   "stock": "삼성중공업",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 69773,
+   "sec_rank": 2
+  },
+  {
+   "date": "20200113",
+   "stock": "LG생활건강",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 210709,
+   "sec_rank": 1
+  },
+  {
+   "date": "20200204",
+   "stock": "LG화학",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 268904,
+   "sec_rank": 1
+  },
+  {
+   "date": "20200204",
+   "stock": "삼성SDI",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 233748,
+   "sec_rank": 1
+  },
+  {
+   "date": "20200211",
+   "stock": "포스코퓨처엠",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 51880,
+   "sec_rank": 1
+  },
+  {
+   "date": "20200211",
+   "stock": "삼성전기",
+   "r": -1.13,
+   "how": "손절",
+   "cap_eok": 105428,
+   "sec_rank": 8
+  },
+  {
+   "date": "20200417",
+   "stock": "한진칼",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 73537,
+   "sec_rank": 5
+  },
+  {
+   "date": "20200513",
+   "stock": "삼성SDI",
+   "r": 2.25,
+   "how": "20일선 이탈",
+   "cap_eok": 234886,
+   "sec_rank": 28
+  },
+  {
+   "date": "20200526",
+   "stock": "삼성SDI",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 294461,
+   "sec_rank": 2
+  },
+  {
+   "date": "20200601",
+   "stock": "셀트리온제약",
+   "r": 2.36,
+   "how": "20일선 이탈",
+   "cap_eok": 40648,
+   "sec_rank": 40
+  },
+  {
+   "date": "20200709",
+   "stock": "포스코퓨처엠",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 67202,
+   "sec_rank": 5
+  },
+  {
+   "date": "20201005",
+   "stock": "기아",
+   "r": -1.84,
+   "how": "손절",
+   "cap_eok": 197895,
+   "sec_rank": 2
+  },
+  {
+   "date": "20201103",
+   "stock": "녹십자",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 44176,
+   "sec_rank": 30
+  },
+  {
+   "date": "20201105",
+   "stock": "금호석유화학",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 38563,
+   "sec_rank": 11
+  },
+  {
+   "date": "20201109",
+   "stock": "롯데케미칼",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 110833,
+   "sec_rank": 11
+  },
+  {
+   "date": "20201109",
+   "stock": "한화솔루션",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 133607,
+   "sec_rank": 4
+  },
+  {
+   "date": "20201209",
+   "stock": "포스코퓨처엠",
+   "r": 4.16,
+   "how": "20일선 이탈",
+   "cap_eok": 91116,
+   "sec_rank": 23
+  },
+  {
+   "date": "20201209",
+   "stock": "SK이노베이션",
+   "r": 4.72,
+   "how": "20일선 이탈",
+   "cap_eok": 308396,
+   "sec_rank": 23
+  },
+  {
+   "date": "20210119",
+   "stock": "기아",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 326821,
+   "sec_rank": 13
+  },
+  {
+   "date": "20210120",
+   "stock": "LG전자",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 271196,
+   "sec_rank": 13
+  },
+  {
+   "date": "20210510",
+   "stock": "대한항공",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 110103,
+   "sec_rank": 9
+  },
+  {
+   "date": "20210805",
+   "stock": "삼성SDI",
+   "r": -1.18,
+   "how": "손절",
+   "cap_eok": 585128,
+   "sec_rank": 5
+  },
+  {
+   "date": "20210809",
+   "stock": "에코프로비엠",
+   "r": 3.42,
+   "how": "20일선 이탈",
+   "cap_eok": 82245,
+   "sec_rank": 8
+  },
+  {
+   "date": "20210823",
+   "stock": "셀트리온제약",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 64309,
+   "sec_rank": 8
+  },
+  {
+   "date": "20210924",
+   "stock": "엘앤에프",
+   "r": -1.15,
+   "how": "손절",
+   "cap_eok": 77691,
+   "sec_rank": 8
+  },
+  {
+   "date": "20210927",
+   "stock": "포스코퓨처엠",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 147686,
+   "sec_rank": 8
+  },
+  {
+   "date": "20211013",
+   "stock": "엘앤에프",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 86953,
+   "sec_rank": 18
+  },
+  {
+   "date": "20211014",
+   "stock": "위메이드",
+   "r": 5.17,
+   "how": "20일선 이탈",
+   "cap_eok": 39814,
+   "sec_rank": 6
+  },
+  {
+   "date": "20211021",
+   "stock": "펄어비스",
+   "r": 1.95,
+   "how": "20일선 이탈",
+   "cap_eok": 67678,
+   "sec_rank": 5
+  },
+  {
+   "date": "20211025",
+   "stock": "두산에너빌리티",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 159512,
+   "sec_rank": 4
+  },
+  {
+   "date": "20211101",
+   "stock": "카카오게임즈",
+   "r": 2.23,
+   "how": "20일선 이탈",
+   "cap_eok": 93673,
+   "sec_rank": 2
+  },
+  {
+   "date": "20211116",
+   "stock": "카카오게임즈",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 115840,
+   "sec_rank": 1
+  },
+  {
+   "date": "20220114",
+   "stock": "LG이노텍",
+   "r": -1.18,
+   "how": "손절",
+   "cap_eok": 91259,
+   "sec_rank": 15
+  },
+  {
+   "date": "20220228",
+   "stock": "한전기술",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 34137,
+   "sec_rank": 12
+  },
+  {
+   "date": "20220811",
+   "stock": "한화솔루션",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 122787,
+   "sec_rank": 2
+  },
+  {
+   "date": "20220824",
+   "stock": "한화에어로스페이스",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 39868,
+   "sec_rank": 11
+  },
+  {
+   "date": "20220824",
+   "stock": "현대로템",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 34318,
+   "sec_rank": 11
+  },
+  {
+   "date": "20220824",
+   "stock": "한화솔루션",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 130181,
+   "sec_rank": 3
+  },
+  {
+   "date": "20220906",
+   "stock": "한화솔루션",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 143384,
+   "sec_rank": 20
+  },
+  {
+   "date": "20220913",
+   "stock": "포스코퓨처엠",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 155027,
+   "sec_rank": 19
+  },
+  {
+   "date": "20221101",
+   "stock": "LG화학",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 492459,
+   "sec_rank": 1
+  },
+  {
+   "date": "20221103",
+   "stock": "포스코퓨처엠",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 183096,
+   "sec_rank": 1
+  },
+  {
+   "date": "20230105",
+   "stock": "KB금융",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 191177,
+   "sec_rank": 38
+  },
+  {
+   "date": "20230106",
+   "stock": "하나금융지주",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 131431,
+   "sec_rank": 38
+  },
+  {
+   "date": "20230216",
+   "stock": "LG화학",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 508048,
+   "sec_rank": 4
+  },
+  {
+   "date": "20230303",
+   "stock": "에코프로비엠",
+   "r": 1.47,
+   "how": "본전 청산",
+   "cap_eok": 193290,
+   "sec_rank": 10
+  },
+  {
+   "date": "20230306",
+   "stock": "삼성SDI",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 592717,
+   "sec_rank": 10
+  },
+  {
+   "date": "20230329",
+   "stock": "에코프로",
+   "r": 3.21,
+   "how": "20일선 이탈",
+   "cap_eok": 132613,
+   "sec_rank": 12
+  },
+  {
+   "date": "20230410",
+   "stock": "에코프로비엠",
+   "r": -1.35,
+   "how": "손절",
+   "cap_eok": 310474,
+   "sec_rank": 3
+  },
+  {
+   "date": "20230526",
+   "stock": "삼성전자",
+   "r": 2.78,
+   "how": "20일선 이탈",
+   "cap_eok": 4100816,
+   "sec_rank": 2
+  },
+  {
+   "date": "20230530",
+   "stock": "LG전자",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 202828,
+   "sec_rank": 15
+  },
+  {
+   "date": "20230602",
+   "stock": "SK아이이테크놀로지",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 79890,
+   "sec_rank": 25
+  },
+  {
+   "date": "20230609",
+   "stock": "SK하이닉스",
+   "r": 2.58,
+   "how": "20일선 이탈",
+   "cap_eok": 815646,
+   "sec_rank": 9
+  },
+  {
+   "date": "20230703",
+   "stock": "에코프로",
+   "r": 2.0,
+   "how": "20일선 이탈",
+   "cap_eok": 241551,
+   "sec_rank": 44
+  },
+  {
+   "date": "20230718",
+   "stock": "포스코퓨처엠",
+   "r": 1.5,
+   "how": "본전 청산",
+   "cap_eok": 395557,
+   "sec_rank": 40
+  },
+  {
+   "date": "20230718",
+   "stock": "에코프로",
+   "r": 1.47,
+   "how": "본전 청산",
+   "cap_eok": 297416,
+   "sec_rank": 40
+  },
+  {
+   "date": "20230718",
+   "stock": "에코프로비엠",
+   "r": 1.74,
+   "how": "20일선 이탈",
+   "cap_eok": 346033,
+   "sec_rank": 40
+  },
+  {
+   "date": "20231017",
+   "stock": "SK하이닉스",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 918839,
+   "sec_rank": 2
+  },
+  {
+   "date": "20231106",
+   "stock": "포스코DX",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 96746,
+   "sec_rank": 13
+  },
+  {
+   "date": "20231106",
+   "stock": "SK하이닉스",
+   "r": 2.84,
+   "how": "20일선 이탈",
+   "cap_eok": 940043,
+   "sec_rank": null
+  },
+  {
+   "date": "20231128",
+   "stock": "레인보우로보틱스",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 36828,
+   "sec_rank": 31
+  },
+  {
+   "date": "20231211",
+   "stock": "삼성에스디에스",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 133090,
+   "sec_rank": 49
+  },
+  {
+   "date": "20240201",
+   "stock": "현대차",
+   "r": 2.53,
+   "how": "20일선 이탈",
+   "cap_eok": 423886,
+   "sec_rank": 43
+  },
+  {
+   "date": "20240213",
+   "stock": "SK하이닉스",
+   "r": 2.68,
+   "how": "20일선 이탈",
+   "cap_eok": 1060199,
+   "sec_rank": 31
+  },
+  {
+   "date": "20240219",
+   "stock": "하나금융지주",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 158633,
+   "sec_rank": 11
+  },
+  {
+   "date": "20240326",
+   "stock": "SK하이닉스",
+   "r": 3.71,
+   "how": "20일선 이탈",
+   "cap_eok": 1248207,
+   "sec_rank": 6
+  },
+  {
+   "date": "20240524",
+   "stock": "HD현대일렉트릭",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 101828,
+   "sec_rank": 2
+  },
+  {
+   "date": "20240701",
+   "stock": "유한양행",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 61690,
+   "sec_rank": 31
+  },
+  {
+   "date": "20240723",
+   "stock": "현대로템",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 50658,
+   "sec_rank": 6
+  },
+  {
+   "date": "20240724",
+   "stock": "한화시스템",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 42035,
+   "sec_rank": 6
+  },
+  {
+   "date": "20240919",
+   "stock": "삼성바이오로직스",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 742357,
+   "sec_rank": 7
+  },
+  {
+   "date": "20240919",
+   "stock": "알테오젠",
+   "r": 1.93,
+   "how": "20일선 이탈",
+   "cap_eok": 187627,
+   "sec_rank": 7
+  },
+  {
+   "date": "20241025",
+   "stock": "KB금융",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 358234,
+   "sec_rank": 8
+  },
+  {
+   "date": "20241106",
+   "stock": "한국항공우주",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 59015,
+   "sec_rank": 41
+  },
+  {
+   "date": "20241118",
+   "stock": "HD현대중공업",
+   "r": -1.13,
+   "how": "손절",
+   "cap_eok": 239633,
+   "sec_rank": 2
+  },
+  {
+   "date": "20241125",
+   "stock": "HD한국조선해양",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 154079,
+   "sec_rank": 3
+  },
+  {
+   "date": "20241203",
+   "stock": "우리금융지주",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 126285,
+   "sec_rank": 1
+  },
+  {
+   "date": "20241211",
+   "stock": "NAVER",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 347045,
+   "sec_rank": 2
+  },
+  {
+   "date": "20241223",
+   "stock": "HD한국조선해양",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 163687,
+   "sec_rank": 11
+  },
+  {
+   "date": "20250107",
+   "stock": "한화오션",
+   "r": 5.55,
+   "how": "20일선 이탈",
+   "cap_eok": 131953,
+   "sec_rank": 4
+  },
+  {
+   "date": "20250115",
+   "stock": "삼성중공업",
+   "r": 3.22,
+   "how": "20일선 이탈",
+   "cap_eok": 114541,
+   "sec_rank": 1
+  },
+  {
+   "date": "20250212",
+   "stock": "HD현대중공업",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 371827,
+   "sec_rank": 12
+  },
+  {
+   "date": "20250219",
+   "stock": "삼성중공업",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 129784,
+   "sec_rank": 9
+  },
+  {
+   "date": "20250304",
+   "stock": "한화오션",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 261752,
+   "sec_rank": 38
+  },
+  {
+   "date": "20250305",
+   "stock": "HD한국조선해양",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 178633,
+   "sec_rank": 38
+  },
+  {
+   "date": "20250424",
+   "stock": "HD현대중공업",
+   "r": 2.26,
+   "how": "20일선 이탈",
+   "cap_eok": 396053,
+   "sec_rank": 7
+  },
+  {
+   "date": "20250425",
+   "stock": "HD한국조선해양",
+   "r": 3.31,
+   "how": "20일선 이탈",
+   "cap_eok": 188952,
+   "sec_rank": 2
+  },
+  {
+   "date": "20250605",
+   "stock": "두산에너빌리티",
+   "r": 3.38,
+   "how": "20일선 이탈",
+   "cap_eok": 294585,
+   "sec_rank": 5
+  },
+  {
+   "date": "20250827",
+   "stock": "HD현대중공업",
+   "r": 2.27,
+   "how": "20일선 이탈",
+   "cap_eok": 548787,
+   "sec_rank": 3
+  },
+  {
+   "date": "20250911",
+   "stock": "한국항공우주",
+   "r": 5.14,
+   "how": "20일선 이탈",
+   "cap_eok": 99333,
+   "sec_rank": 13
+  },
+  {
+   "date": "20251002",
+   "stock": "SK하이닉스",
+   "r": 4.2,
+   "how": "20일선 이탈",
+   "cap_eok": 2795390,
+   "sec_rank": 2
+  },
+  {
+   "date": "20251022",
+   "stock": "LG에너지솔루션",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 1065049,
+   "sec_rank": 2
+  },
+  {
+   "date": "20251203",
+   "stock": "LG이노텍",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 64321,
+   "sec_rank": 4
+  },
+  {
+   "date": "20251226",
+   "stock": "삼성전자",
+   "r": 4.42,
+   "how": "20일선 이탈",
+   "cap_eok": 6824971,
+   "sec_rank": 6
+  },
+  {
+   "date": "20260105",
+   "stock": "한미반도체",
+   "r": 5.59,
+   "how": "20일선 이탈",
+   "cap_eok": 159177,
+   "sec_rank": 6
+  },
+  {
+   "date": "20260105",
+   "stock": "이오테크닉스",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 39053,
+   "sec_rank": 6
+  },
+  {
+   "date": "20260107",
+   "stock": "현대차",
+   "r": 3.55,
+   "how": "20일선 이탈",
+   "cap_eok": 714289,
+   "sec_rank": 7
+  },
+  {
+   "date": "20260107",
+   "stock": "현대모비스",
+   "r": 2.16,
+   "how": "20일선 이탈",
+   "cap_eok": 350596,
+   "sec_rank": 7
+  },
+  {
+   "date": "20260224",
+   "stock": "삼성SDI",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 326736,
+   "sec_rank": 38
+  },
+  {
+   "date": "20260408",
+   "stock": "현대건설",
+   "r": -1.13,
+   "how": "손절",
+   "cap_eok": 210627,
+   "sec_rank": 3
+  },
+  {
+   "date": "20260408",
+   "stock": "대우건설",
+   "r": 3.57,
+   "how": "20일선 이탈",
+   "cap_eok": 92981,
+   "sec_rank": 3
+  },
+  {
+   "date": "20260421",
+   "stock": "엘앤에프",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 80139,
+   "sec_rank": 12
+  },
+  {
+   "date": "20260513",
+   "stock": "현대차",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 1446919,
+   "sec_rank": 9
+  },
+  {
+   "date": "20260522",
+   "stock": "SK",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 467233,
+   "sec_rank": 11
+  },
+  {
+   "date": "20260526",
+   "stock": "DB하이텍",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 94994,
+   "sec_rank": 2
+  },
+  {
+   "date": "20260825",
+   "stock": "에이피알",
+   "r": -1.03,
+   "how": "손절",
+   "cap_eok": 164916,
+   "sec_rank": 5
+  },
+  {
+   "date": "20260922",
+   "stock": "심텍",
+   "r": -1.66,
+   "how": "손절",
+   "cap_eok": 59265,
+   "sec_rank": 38
+  }
+ ],
+ "watch_now": {
+  "date": "20261222",
+  "groups": [
+   "로봇",
+   "2차전지",
+   "IT/소프트웨어"
+  ],
+  "stocks": [
+   "LG씨엔에스",
+   "삼성에스디에스",
+   "로보티즈",
+   "LG에너지솔루션",
+   "포스코퓨처엠",
+   "안랩",
+   "포스코DX"
+  ],
+  "in_top10_today": [
+   "안랩"
+  ]
+ },
+ "watch_samples": {
+  "20170125": {
+   "groups": [
+    "바이오",
+    "반도체(메모리·대형)",
+    "철강/비철금속"
+   ],
+   "stocks": [
+    "앱토크롬",
+    "SK하이닉스",
+    "삼성전자",
+    "POSCO홀딩스",
+    "고려아연"
+   ]
+  },
+  "20170731": {
+   "groups": [
+    "은행",
+    "2차전지",
+    "보험"
+   ],
+   "stocks": [
+    "KB금융",
+    "신한지주",
+    "하나금융지주",
+    "기업은행",
+    "LG화학",
+    "SK이노베이션",
+    "삼성생명",
+    "한화생명",
+    "삼성화재",
+    "DB손해보험"
+   ]
+  },
+  "20180205": {
+   "groups": [
+    "바이오",
+    "증권",
+    "유통"
+   ],
+   "stocks": [
+    "헬릭스미스",
+    "셀트리온제약",
+    "삼성바이오로직스",
+    "앱토크롬",
+    "미래에셋증권",
+    "한국금융지주",
+    "NH투자증권",
+    "삼성증권",
+    "호텔신라",
+    "이마트"
+   ]
+  },
+  "20180809": {
+   "groups": [
+    "통신서비스",
+    "지주사",
+    "생활용품"
+   ],
+   "stocks": [
+    "SK텔레콤",
+    "LG유플러스",
+    "KT",
+    "KT&G",
+    "코웨이"
+   ]
+  },
+  "20190218": {
+   "groups": [
+    "2차전지",
+    "바이오",
+    "조선"
+   ],
+   "stocks": [
+    "LG화학",
+    "헬릭스미스",
+    "한미약품",
+    "삼성중공업"
+   ]
+  },
+  "20190819": {
+   "groups": [
+    "포장재",
+    "로봇",
+    "2차전지"
+   ],
+   "stocks": [
+    "에스엠국일",
+    "현대모비스",
+    "기아",
+    "삼성SDI"
+   ]
+  },
+  "20200221": {
+   "groups": [
+    "2차전지",
+    "반도체(메모리·대형)",
+    "바이오"
+   ],
+   "stocks": [
+    "LG화학",
+    "삼성SDI",
+    "포스코퓨처엠",
+    "SK하이닉스",
+    "셀트리온",
+    "삼성바이오로직스"
+   ]
+  },
+  "20200821": {
+   "groups": [
+    "2차전지",
+    "바이오",
+    "로봇"
+   ],
+   "stocks": [
+    "LG화학",
+    "삼성SDI",
+    "SK이노베이션",
+    "포스코퓨처엠",
+    "씨젠",
+    "제넥신",
+    "한미약품",
+    "유한양행",
+    "현대차",
+    "LG전자"
+   ]
+  },
+  "20210225": {
+   "groups": [
+    "반도체(메모리·대형)",
+    "IT/소프트웨어",
+    "화학"
+   ],
+   "stocks": [
+    "SK하이닉스",
+    "NAVER",
+    "카카오",
+    "금호석유화학",
+    "롯데케미칼"
+   ]
+  },
+  "20210825": {
+   "groups": [
+    "2차전지",
+    "IT/소프트웨어",
+    "바이오"
+   ],
+   "stocks": [
+    "삼성SDI",
+    "엘앤에프",
+    "한솔케미칼",
+    "에코프로비엠",
+    "카카오",
+    "삼성바이오로직스",
+    "셀트리온제약"
+   ]
+  },
+  "20220302": {
+   "groups": [
+    "반도체(메모리·대형)",
+    "2차전지",
+    "은행"
+   ],
+   "stocks": [
+    "SK하이닉스",
+    "엘앤에프",
+    "하나금융지주"
+   ]
+  },
+  "20220831": {
+   "groups": [
+    "우주/방산",
+    "2차전지",
+    "신재생에너지"
+   ],
+   "stocks": [
+    "현대로템",
+    "한화에어로스페이스",
+    "한국항공우주",
+    "포스코퓨처엠",
+    "LG화학",
+    "한화솔루션"
+   ]
+  },
+  "20230306": {
+   "groups": [
+    "2차전지",
+    "철강/비철금속",
+    "로봇"
+   ],
+   "stocks": [
+    "에코프로비엠",
+    "에코프로",
+    "포스코퓨처엠",
+    "삼성SDI",
+    "POSCO홀딩스",
+    "현대제철",
+    "LG전자",
+    "현대모비스"
+   ]
+  },
+  "20230904": {
+   "groups": [
+    "반도체(메모리·대형)",
+    "철강/비철금속",
+    "IT/소프트웨어"
+   ],
+   "stocks": [
+    "삼성전자",
+    "POSCO홀딩스",
+    "포스코DX"
+   ]
+  },
+  "20240312": {
+   "groups": [
+    "반도체(메모리·대형)",
+    "바이오",
+    "반도체 장비"
+   ],
+   "stocks": [
+    "SK하이닉스",
+    "알테오젠",
+    "삼성바이오로직스",
+    "셀트리온제약",
+    "유한양행",
+    "한미반도체",
+    "HPSP"
+   ]
+  },
+  "20240911": {
+   "groups": [
+    "바이오",
+    "통신서비스",
+    "지주사"
+   ],
+   "stocks": [
+    "유한양행",
+    "알테오젠",
+    "삼성바이오로직스",
+    "SK바이오팜",
+    "SK텔레콤",
+    "KT",
+    "LG유플러스",
+    "KT&G",
+    "LG"
+   ]
+  },
+  "20250325": {
+   "groups": [
+    "우주/방산",
+    "반도체(메모리·대형)",
+    "조선"
+   ],
+   "stocks": [
+    "한화시스템",
+    "한국항공우주",
+    "현대로템",
+    "SK하이닉스",
+    "삼성중공업"
+   ]
+  },
+  "20250924": {
+   "groups": [
+    "반도체(메모리·대형)",
+    "우주/방산",
+    "바이오"
+   ],
+   "stocks": [
+    "삼성전자",
+    "SK하이닉스",
+    "한화에어로스페이스",
+    "현대로템",
+    "한국항공우주",
+    "한화시스템",
+    "알테오젠",
+    "삼천당제약",
+    "한미약품",
+    "코오롱티슈진"
+   ]
+  },
+  "20260403": {
+   "groups": [
+    "반도체(메모리·대형)",
+    "건설",
+    "우주/방산"
+   ],
+   "stocks": [
+    "삼성전자",
+    "대우건설",
+    "현대건설",
+    "삼성E&A",
+    "LIG디펜스앤에어로스페이스",
+    "한화에어로스페이스",
+    "한국항공우주"
+   ]
+  },
+  "20261008": {
+   "groups": [
+    "반도체 장비",
+    "2차전지",
+    "반도체 기판·전자부품"
+   ],
+   "stocks": [
+    "주성엔지니어링",
+    "테스",
+    "피에스케이",
+    "피에스케이홀딩스",
+    "SK이노베이션",
+    "심텍"
+   ]
+  }
+ },
+ "limits": [
+  "관심 종목 고르는 법(업종 3 × 4종목 · 3조 · 정배열 · 20일 상대강도 · 5일마다)은 Claude가 숫자로 옮긴 가정 — 전황은 뉴스·재료·시나리오로 직접 고름",
+  "거래대금 = 종가 × 거래량 어림 · 업종 분류와 주식 수는 지금 기준(과거 시총은 어림) · 상장폐지 종목은 업종이 없어 관심 종목에서 빠짐",
+  "(나)는 일봉 종가 → 다음 날 종가로 들고 간 것 — 전황의 분봉 타점·종가 매수 뒤 아침 매도·불타기·예수금 1.5~2.5배는 넣지 않음",
+  "빚을 쓰면 수익과 낙폭이 함께 커짐(예: 2배면 낙폭도 약 2배, 이자 별도)",
+  "(가)는 건수가 적어 평균 R이 크게 흔들림",
+  "여러 조합을 견줬으므로 가장 좋은 숫자는 실제보다 좋게 보임 — 옛·최근 두 기간을 함께 볼 것"
+ ],
+ "seconds": 62
+}
