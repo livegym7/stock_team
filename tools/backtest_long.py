@@ -2617,7 +2617,8 @@ def run_edge(years=10):
     종목당 크기 = 계좌 × 위험 ÷ 손절폭(한 종목 계좌의 30%까지 — 알바트로스 '확신이 있어도 30% 안팎'), 본전 전 위험 합 ≤ 한도.
     견줄 것: 코스피 들고 있기(배당 빼고 가격 지수) · 지금 규칙 · 120일선 묶음(알바트로스) · 신호등에 따라 노출 바꾸기(깡토 '권장 노출') ·
     3R 익절 없이 20일선까지(찐쌤 '맞은 걸 끝까지') · 트리거가 모이면 크게(깡토 '베이지안': 업종 1~5위 + 120일선 위면 위험 1.5배) ·
-    쉬는 현금을 지수에 두기(코스피가 120일선 위일 때만) · 그 조합."""
+    쉬는 현금을 지수에 두기(코스피가 120일선 위일 때만) · 그 조합 ·
+    전황 방식(사용자 설명: 대형주 주도장이면 대형주, 순환매장이면 돌파) — 쏠림 잣대 = 코스피 60일 수익률 − 시총 2천억↑ 종목 같은 비중 평균 60일 수익률, +5%p↑면 대형장."""
     import random
     import statistics as stt
     import sector_etf
@@ -2664,11 +2665,11 @@ def run_edge(years=10):
         for x in ts:
             if keep is None or keep(x["t"]):
                 by_day[x["t"]["date"]].append(x)
-        cash, idx, open_, curve, expo = 1.0, 0.0, [], [], []
+        cash, idx, open_, curve, expo, hk = 1.0, 0.0, [], [], [], None
         last = {}
         for n, d in enumerate(days):
             if n and idx:
-                idx *= kpx[d] / kpx[days[n - 1]]
+                idx *= 1 + asset[hk].get(d, 0.0)
             for p in [p for p in open_ if p["x"]["exit"] == d]:
                 cash += p["amt"] * p["x"]["val"][d]; open_.remove(p)
             for p in open_:
@@ -2690,10 +2691,11 @@ def run_edge(years=10):
                 else:
                     cash -= amt
                 p = {"x": x, "amt": amt, "risk": rk}; open_.append(p); last[id(p)] = 1.0
-            if park and park(d):
-                idx += cash; cash = 0.0
+            k = park(d) if park else None
+            if k:
+                idx += cash; cash = 0.0; hk = k
             elif idx:
-                cash += idx; idx = 0.0
+                cash += idx; idx = 0.0; hk = None
             held = sum(p["amt"] * last.get(id(p), 1.0) for p in open_)
             eq = cash + idx + held
             curve.append(eq); expo.append((held + idx) / eq)
@@ -2729,7 +2731,46 @@ def run_edge(years=10):
     expo_k = {"green": (0.025, 0.12), "yellow": (0.02, 0.06), "red": (0.0, 0.0)}
     expo_k1 = {"green": (0.025, 0.12), "yellow": (0.02, 0.06), "red": (0.01, 0.02)}
     kexpo = lambda tbl: (lambda d: tbl[light.get(d, "red")])  # noqa: E731
-    park120 = lambda d: above120.get(d, False)  # noqa: E731
+    park120 = lambda d: "idx" if above120.get(d) else None  # noqa: E731
+    asset = {"idx": {days[n]: kpx[days[n]] / kpx[days[n - 1]] - 1 for n in range(1, len(days))}}
+    # ── 전황 방식: 대형주 주도장 vs 순환매장 (2026-12-22 사용자 설명) ──
+    # 쏠림 잣대 = 코스피 60일 수익률 − 시총 2천억↑ 종목 동일 비중 평균의 60일 수익률(%p). 크면 큰 종목이 시장을 끄는 장.
+    # 대형 주도주 바구니 = 그날 시총 상위 30 가운데 60일 수익률 상위 5(코스피보다 강한 것만), 5거래일마다 다시 고름, 같은 비중.
+    data, shares, _ = _load(years, None, True)
+    dset = set(days)
+    px = {}
+    for s_, rr in data:
+        px[s_["code"]] = {r["date"]: r["close"] for r in rr if r["close"]}
+    ew, prevd = {}, None
+    allk = [d for d in kd if d >= days[0] or d >= kd[max(0, kd.index(days[0]) - 70)]]
+    for n in range(1, len(allk)):
+        a, b = allk[n - 1], allk[n]; rs_ = []
+        for c_, m in px.items():
+            if a in m and b in m and shares.get(c_) and m[a] * shares[c_] >= 2e11:
+                rs_.append(max(-0.3, min(0.3, m[b] / m[a] - 1)))
+        ew[b] = sum(rs_) / len(rs_) if rs_ else 0.0
+    ewi, v = {}, 1.0
+    for d in allk[1:]:
+        v *= 1 + ew[d]; ewi[d] = v
+    ewk = [d for d in allk if d in ewi]
+    spread = {}
+    for n in range(60, len(ewk)):
+        d, d0 = ewk[n], ewk[n - 60]
+        spread[d] = ((kpx[d] / kpx[d0] - 1) - (ewi[d] / ewi[d0] - 1)) * 100
+    lead_ret, basket, picks = {}, [], {}
+    for n, d in enumerate(days):
+        if n and basket:
+            rr_ = [px[c_][d] / px[c_][days[n - 1]] - 1 for c_ in basket if d in px[c_] and days[n - 1] in px[c_]]
+            lead_ret[d] = sum(rr_) / len(basket) if rr_ else 0.0
+        if n % 5 == 0 and n >= 60:
+            d0 = days[n - 60]
+            caps = sorted(((px[c_][d] * shares[c_], c_) for c_ in px if d in px[c_] and shares.get(c_)), reverse=True)[:30]
+            k60 = kpx[d] / kpx[d0] - 1
+            mom = sorted(((px[c_][d] / px[c_][d0] - 1, c_) for _, c_ in caps if d0 in px[c_]), reverse=True)
+            basket = [c_ for m_, c_ in mom[:5] if m_ > k60]
+            picks[d] = basket
+    asset["lead"] = lead_ret
+    reg = lambda d, th: "weak" if not above120.get(d) else "big" if spread.get(d, 0) >= th else "rot"  # noqa: E731
 
     def mult(ts):       # 트리거가 모이면 위험 1.5배 (업종 1~5위 + 코스피 120일선 위)
         return [{**x, "mult": 1.5 if (x["t"].get("sec_rank") or 99) <= 5 and k120(x["t"]) else 1.0} for x in ts]
@@ -2747,6 +2788,14 @@ def run_edge(years=10):
         ("①+②+③+④", lambda: trades(trend=True, bad=bad120), {"keep": k120, "risk_of": kexpo(expo_k), "park": park120}),
         ("①+④ + 트리거 모이면 1.5배 — 깡토 '베이지안'", lambda: mult(trades(bad=bad120)), {"keep": k120, "park": park120}),
         ("① 크기 1.5배(위험 3% · 한도 9% — 한 종목 30% 상한에 걸려 2배도 같음)", lambda: trades(bad=bad120), {"keep": k120, "risk_of": lambda d: (0.03, 0.09)}),
+        ("⑤ 대형 주도주 바구니만(120일선 위일 때)", lambda: [], {"park": lambda d: "lead" if above120.get(d) else None}),
+        ("⑥ 전황: 대형장 = 지수 · 순환장 = 돌파(대형장엔 새 돌파 안 삼)", lambda: trades(bad=bad120), {"keep": lambda t: reg(t["date"], 5) == "rot", "park": lambda d: "idx" if reg(d, 5) == "big" else None}),
+        ("⑦ 전황: 대형장 = 주도주 바구니 · 순환장 = 돌파", lambda: trades(bad=bad120), {"keep": lambda t: reg(t["date"], 5) == "rot", "park": lambda d: "lead" if reg(d, 5) == "big" else None}),
+        ("⑧ 돌파는 늘(①) + 대형장일 때만 남는 돈을 지수에", lambda: trades(bad=bad120), {"keep": k120, "park": lambda d: "idx" if reg(d, 5) == "big" else None}),
+        ("⑨ 돌파는 늘(①) + 대형장일 때만 남는 돈을 주도주 바구니에", lambda: trades(bad=bad120), {"keep": k120, "park": lambda d: "lead" if reg(d, 5) == "big" else None}),
+        ("⑨' 같은데 쏠림 잣대 +3%p", lambda: trades(bad=bad120), {"keep": k120, "park": lambda d: "lead" if reg(d, 3) == "big" else None}),
+        ("⑨'' 같은데 쏠림 잣대 +10%p", lambda: trades(bad=bad120), {"keep": k120, "park": lambda d: "lead" if reg(d, 10) == "big" else None}),
+        ("⑩ 돌파는 늘(①) + 남는 돈은 늘 주도주 바구니에(120일선 위)", lambda: trades(bad=bad120), {"keep": k120, "park": lambda d: "lead" if above120.get(d) else None}),
     ]
     rows_out = [{"name": "코스피 들고 있기(가격 지수)", "cagr": stats(kos)[0], "mdd": stats(kos)[1], "old": stats(kos, None, split), "recent": stats(kos, split),
                  "yearly": yearly(kos), "expo": 100.0},
@@ -2770,7 +2819,9 @@ def run_edge(years=10):
            "limits": ["코스피는 가격 지수(배당 약 연 1.5~2% 빠짐) — 지수에 둔 돈도 같은 값이라 서로는 공정, 실제 ETF는 배당만큼 더 좋음", "현금 이자 0 · 체결 미끄러짐 0 · 지수 사고팔기 비용 0",
                       "일봉 · 신호일 종가 진입 · 업종 분류는 지금 기준", "여러 조합을 견주면 1등은 실제보다 좋게 보임 — 옛·최근 두 기간을 함께 볼 것",
                       "깡토·찐쌤 뷰는 채널에 올라온 강의 노트(2차 자료), 알바트로스는 블로그(2차 자료) — 숫자(위험 2.5%, 1.5배 등)는 Claude가 정한 가정"],
-           "rows": rows_out, "seconds": round(time.time() - t0)}
+           "rows": rows_out, "regime_share": {k: round(100 * sum(1 for d in days if reg(d, 5) == k) / len(days), 1) for k in ("big", "rot", "weak")},
+           "regime_now": {"date": days[-1], "spread60": round(spread.get(days[-1], 0), 1), "regime": reg(days[-1], 5), "basket": picks[max(picks)] if picks else []},
+           "spread_series": [[d, round(spread[d], 1)] for d in days[-260:] if d in spread], "seconds": round(time.time() - t0)}
     (DATA / "backtest" / f"long_edge{_sfx(years)}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     return res
 
