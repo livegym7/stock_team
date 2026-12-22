@@ -249,7 +249,7 @@ def briefs(days=21):
     for f in sorted(glob.glob(str(ROOT / "reports" / "*" / "*.md")), reverse=True):
         p = Path(f)
         day = p.parent.name
-        if day < since or p.stem.endswith(("_test", "_tg")):   # _tg = 텔레그램으로 보낸 요약본(본문과 중복)
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) or day < since or p.stem.endswith(("_test", "_tg")):   # 날짜 폴더만 (reports/review·outlook 제외, 2026-12-22)   # _tg = 텔레그램으로 보낸 요약본(본문과 중복)
             continue
         kind = next((k for k in KIND if p.stem.startswith(k)), "etc")
         text = p.read_text(encoding="utf-8")

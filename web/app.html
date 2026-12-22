@@ -2077,10 +2077,10 @@ function viewHome2(){   // 2026-12-03 사용자 확정(새 틀): 머리줄 → �
 /* ---------- 시장 날짜 고르기 (2026-11-13): 날짜별로 아래로 쌓이던 것을 한 날짜씩 · ◀ ▶ · 📅 작은 달력(자료 있는 날 점) ---------- */
 const WD=["일","월","화","수","목","금","토"];
 function fdPick(days){   // days: 자료 있는 날짜(YYYY-MM-DD) 배열 → 선택 날짜
-  const ds=[...new Set(days)].sort();let d=ui.fd;if(!d||!ds.includes(d))d=ds[ds.length-1]||kstNow().toISOString().slice(0,10);return {d,ds}}
+  const ds=[...new Set(days)].filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x||"")).sort();/* 날짜 모양만 (2026-12-22: reports/review·outlook 폴더가 날짜로 들어와 소식 메뉴가 멈췄음) */let d=ui.fd;if(!d||!ds.includes(d))d=ds[ds.length-1]||kstNow().toISOString().slice(0,10);return {d,ds}}
 function datePicker(days,label){
   const {d,ds}=fdPick(days),i=ds.indexOf(d),prev=i>0?ds[i-1]:null,next=i>=0&&i<ds.length-1?ds[i+1]:null;
-  const dt=new Date(d+"T00:00:00Z"),cm=ui.fcm||d.slice(0,7),[Y,M]=cm.split("-").map(Number),first=new Date(Date.UTC(Y,M-1,1)),nd=new Date(Date.UTC(Y,M,0)).getUTCDate(),has=new Set(ds);
+  const dt=new Date(d+"T00:00:00Z"),cm=/^\d{4}-\d{2}$/.test(ui.fcm||"")?ui.fcm:d.slice(0,7),[Y,M]=cm.split("-").map(Number),first=new Date(Date.UTC(Y,M-1,1)),nd=new Date(Date.UTC(Y,M,0)).getUTCDate(),has=new Set(ds);
   let cells="";for(let k=0;k<first.getUTCDay();k++)cells+="<span></span>";
   for(let k=1;k<=nd;k++){const x=`${cm}-${String(k).padStart(2,"0")}`;cells+=has.has(x)?`<button class="${x==d?"on":""}" data-fd="${x}">${k}<i></i></button>`:`<span class="off">${k}</span>`}
   const pm=new Date(Date.UTC(Y,M-2,1)).toISOString().slice(0,7),nm=new Date(Date.UTC(Y,M,1)).toISOString().slice(0,7);
