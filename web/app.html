@@ -669,7 +669,7 @@ tr.sgrow>td{background:color-mix(in srgb,#d6336c 6%,transparent)}
 .htag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--soft);color:var(--muted);white-space:nowrap}.htag.h0{background:var(--warn-soft);color:var(--warn)}.htag.h1{background:var(--accent-soft);color:var(--accent)}.htag.h2{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
 .mvl.ngl{margin-top:6px;gap:6px 16px}.mvl.ngl>span{white-space:nowrap}
 .tbnm.none{color:var(--muted)}.tbnm .more{margin-left:auto;color:var(--accent)}
-.sdots{color:var(--accent);letter-spacing:-1px;font-size:11px;white-space:nowrap}
+.sdots{color:var(--accent);letter-spacing:-1px;font-size:11px;white-space:nowrap}.ppfs small{white-space:nowrap}@media(max-width:820px){.fsc br{display:none}.fsc .ftag{margin-left:3px}}
 @media(max-width:860px){.trk{grid-template-columns:repeat(2,minmax(0,1fr))}.trk .ti{border-bottom:1px solid var(--line)}}
 @media(max-width:820px){
  html body .view table.slist{display:block;border:0}html body .view table.slist tbody{display:block}html body .view table.slist tr.mh{display:none}
@@ -2271,6 +2271,11 @@ function fdots(x,col){const I=x.fitems;if(!I)return `<span class="sdots">${"●"
   const A=x.ftype=="A";
   const tag=`<small class="ftag ${A?"a":"e"}">${A?"발표":"추정"}</small>`,dt=`<span class="sdots ${A?"fa":""}">${I.map(i=>i.ok?"●":i.ok===false?"○":'<i class="fna">◌</i>').join("")}</span>`;
   return col?dt+"<br>"+tag:tag+" "+dt}
+/* 펀더 칸 한 곳 (2026-12-22): 매매 보드 · 이번 주 매매 대상 · 거래대금 탭 · 종목 팝업이 같은 표시 — 마우스를 올리면 항목별 근거 */
+function fsCell(code,col){const s=(D.fscore||{})[code];if(!s||!s.i)return '<span class="muted">-</span>';
+  return `<span class="fsc" title="${esc((s.t=="A"?"발표 점수":"추정 점수")+" "+s.p+"/"+s.i.length+"\n"+s.i.map(([k,ok,t])=>(ok?"● ":ok===false?"○ ":"◌ ")+k+" — "+t).join("\n"))}">${fdots({ftype:s.t,fitems:s.i.map(([k,ok,t])=>({k,ok,t}))},col)}</span>`}
+function fsPop(code){const s=(D.fscore||{})[code];if(!s||!s.i)return "";
+  return `<div class="ppfs">펀더 ${fsCell(code)}<br><small class="muted">${s.i.map(([k,ok])=>`${k} ${ok?"●":ok===false?"○":"◌"}`).join(" · ")}</small></div>`}
 function fscoreBox(code){const s=(D.fscore||{})[code];if(!s||!s.i)return "";
   const A=s.t=="A",x={ftype:s.t,fitems:s.i.map(([k,ok,t])=>({k,ok,t}))},Q={"이익":"이익이 느는가","EPS":"주주 몫도 느는가","기대":"기대가 올라가는 중인가"};
   return `<div class="fsb"><div class="fsh"><b>펀더 점수</b> ${fdots(x)} <b>${s.p}/${s.i.length}</b> <small class="muted">${A?"증권사 추정치(컨센서스)가 없어 <b>발표된 실적</b>으로 본 점수입니다":"증권사 추정치(컨센서스) 기준"} · 0점이면 핵심 후보에서 뺍니다 · 표시용, 매매 규칙 아님 · 출처: 네이버 증권 컨센서스(비공식)</small></div>
@@ -2580,7 +2585,7 @@ function vtopTab(){
   const S=ui.vs||{k:"value_eok",d:"desc"}, f=ui.vf||"all";
   let R=items.map((x,i)=>{const c=stockByCode(x.code)||{},t=c.trend||{},rs=x.rs??t.rs;
     const rng=x.hi&&x.lo&&x.hi>x.lo?Math.max(0,Math.min(100,(x.price-x.lo)/(x.hi-x.lo)*100)):null;
-    return {...x,rank:i+1,grp:c.detail||c.group||"",rs,rng,a20:x.ma20?x.price>=x.ma20:t.above20,a60:x.ma60?x.price>=x.ma60:null,off:x.hi?(x.price/x.hi-1)*100:t.off_high}});
+    return {...x,rank:i+1,grp:c.detail||c.group||"",rs,rng,fp:((D.fscore||{})[x.code]||{}).p??-1,a20:x.ma20?x.price>=x.ma20:t.above20,a60:x.ma60?x.price>=x.ma60:null,off:x.hi?(x.price/x.hi-1)*100:t.off_high}});
   if(f=="up")R=R.filter(r=>r.chg>0);else if(f=="down")R=R.filter(r=>r.chg<0);else if(f=="trend")R=R.filter(r=>r.a20&&r.a60);else if(f=="mine")R=R.filter(r=>pos.has(r.code)||pool.has(r.code));
   const v=(r,k)=>k=="name"?r.name:(r[k]??-1e9);R.sort((a,b)=>{const x=v(a,S.k),y=v(b,S.k);return (typeof x=="string"?x.localeCompare(y,"ko"):x-y)*(S.d=="asc"?1:-1)});
   const th=(k,n,l)=>`<th class="sortable${l?" l":""}${S.k==k?" on":""}" data-vsort="${k}">${n}<span class="sar">${S.k==k?(S.d=="asc"?"▲":"▼"):"↕"}</span></th>`;
@@ -2589,11 +2594,11 @@ function vtopTab(){
   const bar=r=>r.rng==null?"-":`<span class="rngb" title="52주 범위에서 지금 위치 ${r.rng.toFixed(0)}% (저가 ${w(r.lo)} ~ 고가 ${w(r.hi)})"><i style="left:${r.rng.toFixed(0)}%"></i></span>`;
   return `<!--bar--><div class="chips">${F.map(([k,n])=>`<button class="chip ${f==k?"on":""}" data-vf="${k}">${n}</button>`).join("")}</div><!--/bar-->
   <div class="sub" style="margin-top:-4px">${live?`<b>장중 ${esc(String(L.made_at).slice(11))}</b> 1분마다 갱신`:`<b>${esc(B.made_at||"")}</b> 기준 (장중엔 웹이 1분마다 새로 받습니다)`} · ${esc(B.rule||"코스피·코스닥 합산 · ETF·ETN·스팩·우선주·리츠 제외")} · ${R.length}종목</div>
-  <div class="tw"><table class="slist"><tr>${th("rank","#")}${th("name","종목",1)}${th("price","현재가")}${th("chg","오늘")}<th class="bw" title="0 가운데 · 오른쪽 빨강 오름 · 왼쪽 파랑 내림 · 끝 = ±30%(상·하한가) · 가는 선 = 오늘 움직인 범위">등락</th>${th("rs","RS")}${th("value_eok","거래대금(억)")}${th("cap_eok","시총(억)")}<th>20·60일선</th>${th("rng","52주 위치")}${th("off","고점 대비")}<th>수급</th></tr>
+  <div class="tw"><table class="slist"><tr>${th("rank","#")}${th("name","종목",1)}${th("price","현재가")}${th("chg","오늘")}<th class="bw" title="0 가운데 · 오른쪽 빨강 오름 · 왼쪽 파랑 내림 · 끝 = ±30%(상·하한가) · 가는 선 = 오늘 움직인 범위">등락</th>${th("rs","RS")}${th("value_eok","거래대금(억)")}${th("cap_eok","시총(억)")}<th>20·60일선</th>${th("rng","52주 위치")}${th("off","고점 대비")}<th>수급</th>${th("fp","펀더")}</tr>
   ${R.map(r=>`<tr class="click" data-go-s="${r.code}"><td class="num muted">${r.rank}</td><td class="l"><b class="stk">${esc(r.name)}</b> ${pos.has(r.code)?"⭐":""}${pool.has(r.code)?"🎯":""}${H.has(r.code)?"🏔":""}${(r.cap_eok!=null&&r.cap_eok<2000)||!r.grp?' <span class="pill sm" title="시총 2천억 미만이라 관리 대상(관문) 밖 — RS·이평선·수급 같은 계산값이 없고 매매 규칙상 진입 대상도 아님">소형</span>':""}<br><small class="muted">${esc(r.grp||((r.market||"")+(r.cap_eok?" · 시총 "+w(r.cap_eok)+"억":"")))}</small></td>
    <td class="num"><b>${w(r.price)}</b></td><td class="num ${cls(r.chg)}">${pc(r.chg,2)}</td><td class="bw vbw">${(dr=>bbar(r.chg||0,30,50,dr?{lo:dr.lo,hi:dr.hi,t:`오늘 저가 ${pc(dr.lo,2)} · 고가 ${pc(dr.hi,2)} · 지금 ${pc(r.chg,2)}`}:{}))(dayRange(r.code))}</td><td class="num">${r.rs??"-"}</td><td class="num"><b>${w(r.value_eok)}</b></td><td class="num">${w(r.cap_eok)}</td>
-   <td>${ma(r.a20)} · ${ma(r.a60)}</td><td>${bar(r)}</td><td class="num">${pc(r.off)}</td><td>${flowTag(r.code)||'<span class="vnone">-</span>'}</td></tr>`).join("")}</table></div>
-  ${src("소형 = 시총 2천억 미만(관리 대상 밖이라 RS·이평선·수급 칸이 비어 있음, 매매 규칙상 진입 대상 아님) · 52주 위치 = 1년 저가(왼쪽)~고가(오른쪽) 사이 지금 가격 · 20·60일선 = 마지막 일봉 기준 이동평균 위/아래 · ⭐ 보유 🎯 관찰 풀 🏔 오늘 신고가 · 종목에 마우스를 올리면 차트, 누르면 종목 페이지 · 출처: 네이버 거래대금 상위(비공식)")}`}
+   <td>${ma(r.a20)} · ${ma(r.a60)}</td><td>${bar(r)}</td><td class="num">${pc(r.off)}</td><td>${flowTag(r.code)||'<span class="vnone">-</span>'}</td><td>${fsCell(r.code,1)}</td></tr>`).join("")}</table></div>
+  ${src("소형 = 시총 2천억 미만(관리 대상 밖이라 RS·이평선·수급 칸이 비어 있음, 매매 규칙상 진입 대상 아님) · 52주 위치 = 1년 저가(왼쪽)~고가(오른쪽) 사이 지금 가격 · 20·60일선 = 마지막 일봉 기준 이동평균 위/아래 · 펀더 = 매매 보드와 같은 점수(● 통과 ○ 미달 ◌ 확인 불가, 추정/발표 — 마우스를 올리면 근거, 표시만) · ⭐ 보유 🎯 관찰 풀 🏔 오늘 신고가 · 종목에 마우스를 올리면 차트, 누르면 종목 페이지 · 출처: 네이버 거래대금 상위(비공식)")}`}
 /* ---------- 신고가 모아보기 (2026-11-13): 60·240일, 고가 기준, 시총 2천억↑ · 마감 확정 + 장중 20분 참고 ---------- */
 function highsData(){const E=D.highs,L=D.highsLive,today=kstNow().toISOString().slice(0,10);
   const liveOk=L&&String(L.made_at||"").slice(0,10)==today&&(!E||E.as_of!=today.replace(/-/g,""));
@@ -2666,7 +2671,7 @@ function foldPages(html){   // 보고서가 너무 길어(13,000px) 요약 장�
    매매 보드와 같은 자료(tbRows)를 지금 가격으로 계산한다(보고서 글이 아님). 순서는 단순 계산이고 추천이 아니다 — 자세한 칸은 매매 보드에서 */
 function tradeTargets(){const R=tbRows();if(!R.length)return "";const F=D.fscore||{},ok=r=>{const f=F[r.code];return !!(f&&f.p>0)};
   const sortf=(a,b)=>((ok(b)?1:0)-(ok(a)?1:0))||((a.sg?-1:a.next?a.next.d:99)-(b.sg?-1:b.next?b.next.d:99));
-  const fd=c=>{const x=F[c];return x?fdots({ftype:x.t,fitems:x.i.map(([k,o,t])=>({k,ok:o,t}))},1):'<span class="muted">-</span>'};
+  const fd=c=>fsCell(c,1);
   const near=r=>r.sg?'<b class="up">오늘 넘음</b>':r.next?`${r.next.n} <b class="down">−${r.next.d.toFixed(1)}%</b>`:'<span class="muted">선 위</span>';
   const G=((D.watch_pool||{}).themes||[]).map(t=>({t:`${t.id} ${(t.name||"").replace(/^🌳\s*/,"")}`,rows:R.filter(r=>r.pl&&r.pl.th==t.id)}));
   G.push({t:"풀 밖 발굴 (감시 목록)",rows:R.filter(r=>!r.pl)});
@@ -3114,7 +3119,7 @@ function tbStrip(R){const S=R.filter(r=>r.sg);   // 신호 줄 (2026-11-24 사�
   const top=S.length?`🔔 <b>${sigDayName()} ${S.length}</b> ${S.map(nm).join("")}`:`<span class="muted">🔔 오늘 선을 넘은 종목이 없습니다</span>`;
   return `<div class="tbnm${S.length||yd?"":" none"}${yd?" two":""}"><div class="tbl1">${top}</div>${yd}</div>`}   // 이름에 마우스를 올리면(휴대폰은 한 번 누르면) 종목 팝업, 한 번 더 누르면 종목 페이지 (2026-11-26)
 function tradeBoard(){const all=tbRows(),ths=((D.watch_pool||{}).themes||[]),f=ui.tbf||"all",R=all.filter(r=>f=="all"||(f=="out"?!r.pl:r.pl&&r.pl.th==f));let sel=ui.tbsel;
-  const fd=c=>{const s=(D.fscore||{})[c];return s?fdots({ftype:s.t,fitems:s.i.map(([k,ok,t])=>({k,ok,t}))},1):'<span class="muted">-</span>'};
+  const fd=c=>fsCell(c,1);
   const row=r=>`<tr class="${r.sg?"sgrow":r.yd?"ydrow":""}${sel==r.code?" tbsel":""}" data-go-s="${r.code}" data-tbrow="${r.code}"><td class="l"><b data-pop="${esc(r.name)}" class="stk">${esc(r.name)}</b>${r.two?' <span class="sgt t2" title="어제 넘은 종목이 오늘 또 선을 넘음 (어제 넘음 묶음에서 이리로 옮김)">이틀 연속</span>':""}${r.yd&&r.yd.formal?' <span class="sgt t1" title="정식 신호: 기준가 돌파 + 거래량 1.5배 + 업종 동행">정식</span>':""}${r.yd?` <small class="muted">${r.yd.k.join(" · ")}</small>`:""}<br><small class="muted tbg">${esc(r.group)}${r.pl?` · ${esc(r.pl.th)} ${esc(r.pl.thn)}`:""}</small></td>${pxCells(r.code)}<td class="num">${r.rs??"-"}</td>
     ${[["기준가","bo","t1"],["매물대","zb","t2"],["60일 신고가","nh","t6"]].map(([n,k,c])=>{const l=r.lines.find(x=>x.n==n);if(!l)return n=="기준가"&&r.norest?`<td class="num muted" title="쉬는 구간 없이 오르는 중입니다. 쉬는 구간이 생기면 기준가가 정해집니다"><small>쉬는 구간 없음</small></td>`:`<td class="num muted">-</td>`;const g=-l.d,hit=r.sg&&r.sg[k];
       return `<td class="num${n=="기준가"?" tbbo":""}" title="${n} ${w(l.v)}">${n=="기준가"?`<span class="rngb pvb" title="기준가 대비 지금 위치 · 가운데 = 기준가, 왼쪽 끝 −25% · 오른쪽 끝 +25%"><i style="left:${(50+Math.max(-25,Math.min(25,g))*2).toFixed(1)}%"></i></span>`:""}${hit?`<span class="sgt ${c}">${g>=0?"+":""}${g.toFixed(1)}%</span>`:`<span class="${g>=0?"up":"down"}">${g>=0?"+":""}${g.toFixed(1)}%</span>`}</td>`}).join("")}
@@ -3496,7 +3501,7 @@ function showPop(t,sub){   // sub = ETF 팝업 안에서 띄우는 두 번째 �
     <div>RS <b class="num">${x.rs??"-"}</b>${x.rs_chg4w?` <small class="${x.rs_chg4w>0?"up":"down"}">${x.rs_chg4w>0?"▲":"▼"}${Math.abs(x.rs_chg4w)}</small>`:""}</div>
     <div>20일선 ${x.above20==null?"-":x.above20?'<span class="up">위</span>':'<span class="down">아래</span>'}</div>${flowP(c.code)!=null?`<div>${flowTag(c.code)}</div>`:""}${invShort(c.code)?`<div class="ppinv">${invShort(c.code)}</div>`:""}
     ${c.pseudo?'<div class="muted">기업 카드 없음</div>':""}<div ${c.pseudo?"hidden":""}>리포트 ${c.n_reports||0} <small><span class="up">${c.up||0}</span>/<span class="down">${c.down||0}</span></small></div>
-    ${pos?`<div class="up">보유 · 손절까지 ${pc(pos.to_stop_pct)}</div>`:""}${pool?`<div>관찰 풀 ${esc(pool.id)}</div>`:""}${fundLine(c.code)}</div></div>
+    ${pos?`<div class="up">보유 · 손절까지 ${pc(pos.to_stop_pct)}</div>`:""}${pool?`<div>관찰 풀 ${esc(pool.id)}</div>`:""}${fsPop(c.code)}${fundLine(c.code)}</div></div>
    ${HOVER?"":`<div class="muted" style="font-size:11px;text-align:center;margin-top:6px">카드를 한 번 더 누르면 닫힙니다</div>`}`;
   const r=t.el.getBoundingClientRect(),pw=Math.min(HOVER?600:430,innerWidth-16);   // 넓은 화면 팝업 1.4배(2026-11-15 사용자 확정), 늘어난 폭은 차트에
   P.style.width=pw+"px";P.hidden=false;
