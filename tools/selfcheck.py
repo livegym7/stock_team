@@ -212,7 +212,7 @@ def build(send=False):
 def sources(send=False, limit=40):
     """바깥 자료원 점검 (2026-12-22 도구 점검 — DART 코드표·나스닥 실적 일정처럼 한 출처가 느려지면 배포·점검표가 통째로 멈췄음).
     출처마다 도구의 실제 함수를 한 번 부르고, limit초 안에 안 끝나면 '멈춤'으로 적고 넘어간다(뒤에 남은 요청은 버림).
-    결과: data/selfcheck/sources.json · 15초 넘으면 '느림'. --send면 실패·멈춤이 있을 때만 🛠 텔레그램."""
+    결과: data/cache/sources.json · 15초 넘으면 '느림' · 429는 '제한'. --send면 같은 출처가 연속 3회 실패했을 때만(출처마다 하루 한 번) 🛠 텔레그램."""
     import threading
     from datetime import timedelta
     import naver_quote as NQ
@@ -262,7 +262,7 @@ def sources(send=False, limit=40):
         if th.is_alive():
             st, note = "멈춤", f"{limit}초 안에 안 끝남"
         elif "e" in box:
-            st, note = "실패", box["e"]
+            st, note = ("제한" if "429" in box["e"] else "실패"), box["e"]   # 429 = 요청이 많다는 일시 제한(깃허브 공용 주소에서 흔함)
         elif not box.get("v"):
             st, note = "빈 값", ""
         elif isinstance(box["v"], str) and box["v"].startswith(("건너뜀", "장 밖")):
@@ -271,13 +271,30 @@ def sources(send=False, limit=40):
             st, note = ("느림" if sec > 15 else "정상"), ""
         rows.append({"source": name, "status": st, "sec": sec, "note": note})
         print(f"{st:3} {sec:5.1f}초  {name} {note}", file=sys.stderr, flush=True)
-    bad = [r for r in rows if r["status"] in ("실패", "멈춤", "빈 값")]
-    res = {"at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "ok": not bad, "rows": rows}
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "sources.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 알림은 '같은 출처가 연속 3회 실패'일 때만, 출처마다 하루 한 번 (2026-12-22 첫날 — 배포마다 돌며 한 번의 시간 초과·429에도 알림이 3번 옴).
+    # 기록은 배포 캐시(data/cache)에 둔다 — 저장소에 회차마다 올리지 않음.
+    from common import CACHE
+    sf = CACHE / "sources_state.json"
+    try:
+        state = json.loads(sf.read_text(encoding="utf-8"))
+    except Exception:
+        state = {}
+    today = datetime.now(KST).strftime("%Y-%m-%d")
+    bad = []
+    for r in rows:
+        st = state.get(r["source"]) or {}
+        streak = (st.get("streak", 0) + 1) if r["status"] in ("실패", "멈춤", "빈 값") else 0
+        r["streak"] = streak
+        if streak >= 3 and st.get("told") != today:
+            bad.append(r); st["told"] = today
+        state[r["source"]] = {**st, "streak": streak}
+    res = {"at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "ok": not any(r["streak"] for r in rows), "alert": [r["source"] for r in bad], "rows": rows}
+    CACHE.mkdir(parents=True, exist_ok=True)
+    sf.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
+    (CACHE / "sources.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     if send and bad:
         from telegram_send import send
-        send("🛠 [점검 알림] 자료 출처\n" + "\n".join(f"· {r['source']}: {r['status']} ({r['sec']}초) {r['note']}" for r in bad))
+        send("🛠 [점검 알림] 자료 출처 (연속 3회 이상 실패)\n" + "\n".join(f"· {r['source']}: {r['status']} {r['streak']}회 연속 ({r['sec']}초) {r['note'][:80]}" for r in bad))
     return res
 
 

@@ -147,9 +147,8 @@ jobs:
           timeout 600 python3 tools/selfcheck.py daily --send > /dev/null || echo "값 점검 실패(배포는 계속)"
           # 조용한 실패 잡기 (2026-12-01): 화면 자료 중 핵심 칸이 비었거나 같은 칸이 2회 연속 실패하면 텔레그램. 오래 걸린 칸도 기록에 남긴다
           python3 tools/selfcheck.py build --send || echo "자료 점검 실패(배포는 계속)"
-          # 바깥 자료원 13곳 짧게 불러 보기 (2026-12-22 도구 점검 — 한 출처가 느려지면 배포가 통째로 멈췄음). 실패·멈춤만 텔레그램
+          # 바깥 자료원 13곳 짧게 불러 보기 (2026-12-22 도구 점검). 같은 출처가 연속 3회 실패할 때만 텔레그램(기록은 배포 캐시)
           timeout 400 python3 tools/selfcheck.py sources --send > /dev/null || echo "출처 점검 실패(배포는 계속)"
-          [ -f data/selfcheck/sources.json ] && git add data/selfcheck/sources.json
           if [ -f data/selfcheck/latest.json ]; then
             git add data/selfcheck/latest.json
             [ -d data/flow_intraday ] && git add data/flow_intraday
