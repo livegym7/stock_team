@@ -1,0 +1,3684 @@
+{
+ "years": 10.0,
+ "period": [
+  "20170125",
+  "20261222"
+ ],
+ "split": "20220105",
+ "signals": 2056,
+ "methods": [
+  "전황식",
+  "거래대금 비중",
+  "거래대금 급증",
+  "20일 수익률",
+  "강한 종목 비율"
+ ],
+ "combos": [
+  {
+   "name": "지금 규칙(정식 돌파 신호 모두)",
+   "kind": "기준",
+   "n": 2056,
+   "win_rate": 31.1,
+   "avg_r": 0.24,
+   "profit_factor": 1.33,
+   "old": {
+    "n": 735,
+    "avg_r": 0.12
+   },
+   "recent": {
+    "n": 1321,
+    "avg_r": 0.3
+   },
+   "account": {
+    "cagr_median": 11.6,
+    "max_dd_median": -41.4,
+    "taken_median": 398
+   },
+   "account_old": {
+    "cagr_median": 7.7,
+    "max_dd_median": -22.9,
+    "taken_median": 159
+   },
+   "account_recent": {
+    "cagr_median": 13.6,
+    "max_dd_median": -33.5,
+    "taken_median": 235
+   },
+   "dropped": {
+    "n": 0
+   },
+   "by_year": {
+    "2017": {
+     "n": 72,
+     "avg_r": 0.09
+    },
+    "2018": {
+     "n": 111,
+     "avg_r": -0.02
+    },
+    "2019": {
+     "n": 44,
+     "avg_r": -0.14
+    },
+    "2020": {
+     "n": 262,
+     "avg_r": 0.31
+    },
+    "2021": {
+     "n": 246,
+     "avg_r": 0.02
+    },
+    "2022": {
+     "n": 108,
+     "avg_r": -0.39
+    },
+    "2023": {
+     "n": 242,
+     "avg_r": 0.38
+    },
+    "2024": {
+     "n": 211,
+     "avg_r": 0.09
+    },
+    "2025": {
+     "n": 331,
+     "avg_r": 0.54
+    },
+    "2026": {
+     "n": 429,
+     "avg_r": 0.36
+    }
+   }
+  },
+  {
+   "name": "코스피 120일선 위에서만",
+   "kind": "기준",
+   "n": 1602,
+   "win_rate": 33.5,
+   "avg_r": 0.35,
+   "profit_factor": 1.51,
+   "old": {
+    "n": 552,
+    "avg_r": 0.18
+   },
+   "recent": {
+    "n": 1050,
+    "avg_r": 0.45
+   },
+   "account": {
+    "cagr_median": 18.7,
+    "max_dd_median": -26.1,
+    "taken_median": 259
+   },
+   "account_old": {
+    "cagr_median": 13.0,
+    "max_dd_median": -26.0,
+    "taken_median": 106
+   },
+   "account_recent": {
+    "cagr_median": 29.0,
+    "max_dd_median": -17.2,
+    "taken_median": 151
+   },
+   "dropped": {
+    "n": 454,
+    "avg_r": -0.18,
+    "old": {
+     "n": 183,
+     "avg_r": -0.07
+    },
+    "recent": {
+     "n": 271,
+     "avg_r": -0.25
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 67,
+     "avg_r": 0.06
+    },
+    "2018": {
+     "n": 59,
+     "avg_r": -0.19
+    },
+    "2019": {
+     "n": 21,
+     "avg_r": 0.39
+    },
+    "2020": {
+     "n": 234,
+     "avg_r": 0.35
+    },
+    "2021": {
+     "n": 171,
+     "avg_r": 0.1
+    },
+    "2022": {
+     "n": 7,
+     "avg_r": -0.23
+    },
+    "2023": {
+     "n": 208,
+     "avg_r": 0.48
+    },
+    "2024": {
+     "n": 151,
+     "avg_r": 0.24
+    },
+    "2025": {
+     "n": 289,
+     "avg_r": 0.54
+    },
+    "2026": {
+     "n": 395,
+     "avg_r": 0.45
+    }
+   }
+  },
+  {
+   "name": "레이더 순위 1~5위",
+   "kind": "기준",
+   "n": 542,
+   "win_rate": 33.4,
+   "avg_r": 0.36,
+   "profit_factor": 1.52,
+   "old": {
+    "n": 193,
+    "avg_r": 0.08
+   },
+   "recent": {
+    "n": 349,
+    "avg_r": 0.52
+   },
+   "account": {
+    "cagr_median": 21.0,
+    "max_dd_median": -37.4,
+    "taken_median": 269
+   },
+   "account_old": {
+    "cagr_median": 6.4,
+    "max_dd_median": -37.4,
+    "taken_median": 107
+   },
+   "account_recent": {
+    "cagr_median": 41.7,
+    "max_dd_median": -22.3,
+    "taken_median": 160
+   },
+   "dropped": {
+    "n": 1514,
+    "avg_r": 0.19,
+    "old": {
+     "n": 542,
+     "avg_r": 0.13
+    },
+    "recent": {
+     "n": 972,
+     "avg_r": 0.23
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 27,
+     "avg_r": -0.15
+    },
+    "2018": {
+     "n": 27,
+     "avg_r": -0.45
+    },
+    "2019": {
+     "n": 15,
+     "avg_r": -0.17
+    },
+    "2020": {
+     "n": 56,
+     "avg_r": 0.14
+    },
+    "2021": {
+     "n": 68,
+     "avg_r": 0.4
+    },
+    "2022": {
+     "n": 37,
+     "avg_r": -0.52
+    },
+    "2023": {
+     "n": 44,
+     "avg_r": 0.26
+    },
+    "2024": {
+     "n": 67,
+     "avg_r": 0.54
+    },
+    "2025": {
+     "n": 94,
+     "avg_r": 1.13
+    },
+    "2026": {
+     "n": 107,
+     "avg_r": 0.42
+    }
+   }
+  },
+  {
+   "name": "레이더 순위 1~10위",
+   "kind": "기준",
+   "n": 928,
+   "win_rate": 33.1,
+   "avg_r": 0.35,
+   "profit_factor": 1.5,
+   "old": {
+    "n": 327,
+    "avg_r": 0.06
+   },
+   "recent": {
+    "n": 601,
+    "avg_r": 0.51
+   },
+   "account": {
+    "cagr_median": 18.0,
+    "max_dd_median": -45.5,
+    "taken_median": 318
+   },
+   "account_old": {
+    "cagr_median": 0.0,
+    "max_dd_median": -45.5,
+    "taken_median": 130
+   },
+   "account_recent": {
+    "cagr_median": 37.2,
+    "max_dd_median": -25.9,
+    "taken_median": 189
+   },
+   "dropped": {
+    "n": 1128,
+    "avg_r": 0.14,
+    "old": {
+     "n": 408,
+     "avg_r": 0.16
+    },
+    "recent": {
+     "n": 720,
+     "avg_r": 0.13
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 41,
+     "avg_r": 0.07
+    },
+    "2018": {
+     "n": 52,
+     "avg_r": -0.17
+    },
+    "2019": {
+     "n": 25,
+     "avg_r": 0.09
+    },
+    "2020": {
+     "n": 97,
+     "avg_r": 0.09
+    },
+    "2021": {
+     "n": 112,
+     "avg_r": 0.13
+    },
+    "2022": {
+     "n": 47,
+     "avg_r": -0.5
+    },
+    "2023": {
+     "n": 90,
+     "avg_r": 0.85
+    },
+    "2024": {
+     "n": 112,
+     "avg_r": 0.2
+    },
+    "2025": {
+     "n": 157,
+     "avg_r": 0.82
+    },
+    "2026": {
+     "n": 195,
+     "avg_r": 0.53
+    }
+   }
+  },
+  {
+   "name": "레이더 순위 1~5위 + 120일선 위",
+   "kind": "기준",
+   "n": 418,
+   "win_rate": 36.1,
+   "avg_r": 0.53,
+   "profit_factor": 1.78,
+   "old": {
+    "n": 143,
+    "avg_r": 0.17
+   },
+   "recent": {
+    "n": 275,
+    "avg_r": 0.72
+   },
+   "account": {
+    "cagr_median": 25.4,
+    "max_dd_median": -32.5,
+    "taken_median": 198
+   },
+   "account_old": {
+    "cagr_median": 8.4,
+    "max_dd_median": -32.5,
+    "taken_median": 73
+   },
+   "account_recent": {
+    "cagr_median": 63.3,
+    "max_dd_median": -15.5,
+    "taken_median": 124
+   },
+   "dropped": {
+    "n": 1638,
+    "avg_r": 0.16,
+    "old": {
+     "n": 592,
+     "avg_r": 0.1
+    },
+    "recent": {
+     "n": 1046,
+     "avg_r": 0.19
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 26,
+     "avg_r": -0.23
+    },
+    "2018": {
+     "n": 19,
+     "avg_r": -0.21
+    },
+    "2019": {
+     "n": 5,
+     "avg_r": 0.37
+    },
+    "2020": {
+     "n": 47,
+     "avg_r": 0.13
+    },
+    "2021": {
+     "n": 46,
+     "avg_r": 0.55
+    },
+    "2022": {
+     "n": 1,
+     "avg_r": -1.03
+    },
+    "2023": {
+     "n": 42,
+     "avg_r": 0.32
+    },
+    "2024": {
+     "n": 53,
+     "avg_r": 0.78
+    },
+    "2025": {
+     "n": 78,
+     "avg_r": 1.22
+    },
+    "2026": {
+     "n": 101,
+     "avg_r": 0.48
+    }
+   }
+  },
+  {
+   "name": "레이더 순위 1~10위 + 120일선 위",
+   "kind": "기준",
+   "n": 722,
+   "win_rate": 36.3,
+   "avg_r": 0.53,
+   "profit_factor": 1.79,
+   "old": {
+    "n": 237,
+    "avg_r": 0.15
+   },
+   "recent": {
+    "n": 485,
+    "avg_r": 0.72
+   },
+   "account": {
+    "cagr_median": 27.8,
+    "max_dd_median": -34.7,
+    "taken_median": 226
+   },
+   "account_old": {
+    "cagr_median": 5.6,
+    "max_dd_median": -34.7,
+    "taken_median": 86
+   },
+   "account_recent": {
+    "cagr_median": 71.2,
+    "max_dd_median": -15.5,
+    "taken_median": 137
+   },
+   "dropped": {
+    "n": 1334,
+    "avg_r": 0.08,
+    "old": {
+     "n": 498,
+     "avg_r": 0.1
+    },
+    "recent": {
+     "n": 836,
+     "avg_r": 0.06
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 38,
+     "avg_r": -0.04
+    },
+    "2018": {
+     "n": 33,
+     "avg_r": 0.04
+    },
+    "2019": {
+     "n": 11,
+     "avg_r": 0.98
+    },
+    "2020": {
+     "n": 83,
+     "avg_r": 0.09
+    },
+    "2021": {
+     "n": 72,
+     "avg_r": 0.24
+    },
+    "2022": {
+     "n": 3,
+     "avg_r": -0.2
+    },
+    "2023": {
+     "n": 84,
+     "avg_r": 0.98
+    },
+    "2024": {
+     "n": 82,
+     "avg_r": 0.44
+    },
+    "2025": {
+     "n": 134,
+     "avg_r": 0.88
+    },
+    "2026": {
+     "n": 182,
+     "avg_r": 0.62
+    }
+   }
+  },
+  {
+   "name": "전황식 위 3업종",
+   "kind": "전황식",
+   "n": 425,
+   "win_rate": 33.4,
+   "avg_r": 0.29,
+   "profit_factor": 1.41,
+   "old": {
+    "n": 186,
+    "avg_r": 0.23
+   },
+   "recent": {
+    "n": 239,
+    "avg_r": 0.33
+   },
+   "account": {
+    "cagr_median": 1.4,
+    "max_dd_median": -40.8,
+    "taken_median": 221
+   },
+   "account_old": {
+    "cagr_median": 3.2,
+    "max_dd_median": -40.4,
+    "taken_median": 90
+   },
+   "account_recent": {
+    "cagr_median": -0.9,
+    "max_dd_median": -33.2,
+    "taken_median": 130
+   },
+   "dropped": {
+    "n": 1631,
+    "avg_r": 0.22,
+    "old": {
+     "n": 549,
+     "avg_r": 0.08
+    },
+    "recent": {
+     "n": 1082,
+     "avg_r": 0.3
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 20,
+     "avg_r": 0.04
+    },
+    "2018": {
+     "n": 39,
+     "avg_r": -0.15
+    },
+    "2019": {
+     "n": 4,
+     "avg_r": -1.03
+    },
+    "2020": {
+     "n": 90,
+     "avg_r": 0.65
+    },
+    "2021": {
+     "n": 33,
+     "avg_r": -0.18
+    },
+    "2022": {
+     "n": 25,
+     "avg_r": -0.25
+    },
+    "2023": {
+     "n": 47,
+     "avg_r": 0.52
+    },
+    "2024": {
+     "n": 49,
+     "avg_r": 0.18
+    },
+    "2025": {
+     "n": 71,
+     "avg_r": 0.67
+    },
+    "2026": {
+     "n": 47,
+     "avg_r": 0.11
+    }
+   }
+  },
+  {
+   "name": "전황식 위 3업종 + 120일선 위",
+   "kind": "전황식+120",
+   "n": 295,
+   "win_rate": 38.6,
+   "avg_r": 0.55,
+   "profit_factor": 1.85,
+   "old": {
+    "n": 134,
+    "avg_r": 0.45
+   },
+   "recent": {
+    "n": 161,
+    "avg_r": 0.63
+   },
+   "account": {
+    "cagr_median": 11.8,
+    "max_dd_median": -28.7,
+    "taken_median": 149
+   },
+   "account_old": {
+    "cagr_median": 9.3,
+    "max_dd_median": -28.7,
+    "taken_median": 56
+   },
+   "account_recent": {
+    "cagr_median": 18.7,
+    "max_dd_median": -17.9,
+    "taken_median": 93
+   },
+   "dropped": {
+    "n": 1761,
+    "avg_r": 0.18,
+    "old": {
+     "n": 601,
+     "avg_r": 0.04
+    },
+    "recent": {
+     "n": 1160,
+     "avg_r": 0.26
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 18,
+     "avg_r": -0.09
+    },
+    "2018": {
+     "n": 18,
+     "avg_r": 0.37
+    },
+    "2019": {
+     "n": 1,
+     "avg_r": -1.03
+    },
+    "2020": {
+     "n": 82,
+     "avg_r": 0.68
+    },
+    "2021": {
+     "n": 15,
+     "avg_r": 0.05
+    },
+    "2023": {
+     "n": 38,
+     "avg_r": 0.89
+    },
+    "2024": {
+     "n": 28,
+     "avg_r": 0.51
+    },
+    "2025": {
+     "n": 58,
+     "avg_r": 0.65
+    },
+    "2026": {
+     "n": 37,
+     "avg_r": 0.44
+    }
+   }
+  },
+  {
+   "name": "전황식 위 5업종",
+   "kind": "전황식",
+   "n": 637,
+   "win_rate": 31.2,
+   "avg_r": 0.17,
+   "profit_factor": 1.23,
+   "old": {
+    "n": 249,
+    "avg_r": 0.18
+   },
+   "recent": {
+    "n": 388,
+    "avg_r": 0.16
+   },
+   "account": {
+    "cagr_median": 0.0,
+    "max_dd_median": -52.8,
+    "taken_median": 293
+   },
+   "account_old": {
+    "cagr_median": 0.7,
+    "max_dd_median": -50.7,
+    "taken_median": 110
+   },
+   "account_recent": {
+    "cagr_median": -1.9,
+    "max_dd_median": -42.3,
+    "taken_median": 178
+   },
+   "dropped": {
+    "n": 1419,
+    "avg_r": 0.27,
+    "old": {
+     "n": 486,
+     "avg_r": 0.08
+    },
+    "recent": {
+     "n": 933,
+     "avg_r": 0.36
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 30,
+     "avg_r": 0.07
+    },
+    "2018": {
+     "n": 51,
+     "avg_r": -0.31
+    },
+    "2019": {
+     "n": 7,
+     "avg_r": -1.03
+    },
+    "2020": {
+     "n": 105,
+     "avg_r": 0.65
+    },
+    "2021": {
+     "n": 56,
+     "avg_r": -0.05
+    },
+    "2022": {
+     "n": 36,
+     "avg_r": -0.42
+    },
+    "2023": {
+     "n": 68,
+     "avg_r": 0.13
+    },
+    "2024": {
+     "n": 74,
+     "avg_r": -0.04
+    },
+    "2025": {
+     "n": 96,
+     "avg_r": 0.68
+    },
+    "2026": {
+     "n": 114,
+     "avg_r": 0.05
+    }
+   }
+  },
+  {
+   "name": "전황식 위 5업종 + 120일선 위",
+   "kind": "전황식+120",
+   "n": 465,
+   "win_rate": 34.4,
+   "avg_r": 0.33,
+   "profit_factor": 1.48,
+   "old": {
+    "n": 186,
+    "avg_r": 0.33
+   },
+   "recent": {
+    "n": 279,
+    "avg_r": 0.34
+   },
+   "account": {
+    "cagr_median": 10.0,
+    "max_dd_median": -35.5,
+    "taken_median": 201
+   },
+   "account_old": {
+    "cagr_median": 7.6,
+    "max_dd_median": -35.5,
+    "taken_median": 73
+   },
+   "account_recent": {
+    "cagr_median": 14.1,
+    "max_dd_median": -30.2,
+    "taken_median": 127
+   },
+   "dropped": {
+    "n": 1591,
+    "avg_r": 0.21,
+    "old": {
+     "n": 549,
+     "avg_r": 0.04
+    },
+    "recent": {
+     "n": 1042,
+     "avg_r": 0.29
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 28,
+     "avg_r": -0.01
+    },
+    "2018": {
+     "n": 25,
+     "avg_r": -0.02
+    },
+    "2019": {
+     "n": 3,
+     "avg_r": -1.03
+    },
+    "2020": {
+     "n": 96,
+     "avg_r": 0.65
+    },
+    "2021": {
+     "n": 34,
+     "avg_r": 0.08
+    },
+    "2022": {
+     "n": 1,
+     "avg_r": -1.03
+    },
+    "2023": {
+     "n": 58,
+     "avg_r": 0.33
+    },
+    "2024": {
+     "n": 43,
+     "avg_r": 0.15
+    },
+    "2025": {
+     "n": 80,
+     "avg_r": 0.62
+    },
+    "2026": {
+     "n": 97,
+     "avg_r": 0.2
+    }
+   }
+  },
+  {
+   "name": "전황식 위 8업종",
+   "kind": "전황식",
+   "n": 876,
+   "win_rate": 31.6,
+   "avg_r": 0.21,
+   "profit_factor": 1.29,
+   "old": {
+    "n": 330,
+    "avg_r": 0.19
+   },
+   "recent": {
+    "n": 546,
+    "avg_r": 0.22
+   },
+   "account": {
+    "cagr_median": 2.5,
+    "max_dd_median": -47.7,
+    "taken_median": 326
+   },
+   "account_old": {
+    "cagr_median": 4.5,
+    "max_dd_median": -41.2,
+    "taken_median": 123
+   },
+   "account_recent": {
+    "cagr_median": 1.5,
+    "max_dd_median": -43.8,
+    "taken_median": 203
+   },
+   "dropped": {
+    "n": 1180,
+    "avg_r": 0.26,
+    "old": {
+     "n": 405,
+     "avg_r": 0.06
+    },
+    "recent": {
+     "n": 775,
+     "avg_r": 0.36
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 37,
+     "avg_r": 0.05
+    },
+    "2018": {
+     "n": 57,
+     "avg_r": -0.31
+    },
+    "2019": {
+     "n": 14,
+     "avg_r": -0.29
+    },
+    "2020": {
+     "n": 136,
+     "avg_r": 0.66
+    },
+    "2021": {
+     "n": 86,
+     "avg_r": -0.08
+    },
+    "2022": {
+     "n": 45,
+     "avg_r": -0.32
+    },
+    "2023": {
+     "n": 95,
+     "avg_r": 0.11
+    },
+    "2024": {
+     "n": 102,
+     "avg_r": 0.11
+    },
+    "2025": {
+     "n": 140,
+     "avg_r": 0.7
+    },
+    "2026": {
+     "n": 164,
+     "avg_r": 0.1
+    }
+   }
+  },
+  {
+   "name": "전황식 위 8업종 + 120일선 위",
+   "kind": "전황식+120",
+   "n": 653,
+   "win_rate": 35.2,
+   "avg_r": 0.39,
+   "profit_factor": 1.57,
+   "old": {
+    "n": 245,
+    "avg_r": 0.37
+   },
+   "recent": {
+    "n": 408,
+    "avg_r": 0.4
+   },
+   "account": {
+    "cagr_median": 14.6,
+    "max_dd_median": -32.7,
+    "taken_median": 213
+   },
+   "account_old": {
+    "cagr_median": 9.8,
+    "max_dd_median": -29.8,
+    "taken_median": 76
+   },
+   "account_recent": {
+    "cagr_median": 27.7,
+    "max_dd_median": -29.2,
+    "taken_median": 136
+   },
+   "dropped": {
+    "n": 1403,
+    "avg_r": 0.16,
+    "old": {
+     "n": 490,
+     "avg_r": -0.01
+    },
+    "recent": {
+     "n": 913,
+     "avg_r": 0.26
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 34,
+     "avg_r": 0.02
+    },
+    "2018": {
+     "n": 26,
+     "avg_r": -0.06
+    },
+    "2019": {
+     "n": 6,
+     "avg_r": 0.11
+    },
+    "2020": {
+     "n": 126,
+     "avg_r": 0.67
+    },
+    "2021": {
+     "n": 53,
+     "avg_r": 0.13
+    },
+    "2022": {
+     "n": 2,
+     "avg_r": 0.54
+    },
+    "2023": {
+     "n": 81,
+     "avg_r": 0.31
+    },
+    "2024": {
+     "n": 62,
+     "avg_r": 0.41
+    },
+    "2025": {
+     "n": 118,
+     "avg_r": 0.72
+    },
+    "2026": {
+     "n": 145,
+     "avg_r": 0.19
+    }
+   }
+  },
+  {
+   "name": "전황식 위 5업종 + 120일선 위 (20일마다 다시 매김)",
+   "kind": "전황식+120·확인",
+   "n": 412,
+   "win_rate": 35.7,
+   "avg_r": 0.42,
+   "profit_factor": 1.62,
+   "old": {
+    "n": 154,
+    "avg_r": 0.53
+   },
+   "recent": {
+    "n": 258,
+    "avg_r": 0.36
+   },
+   "account": {
+    "cagr_median": 12.5,
+    "max_dd_median": -25.4,
+    "taken_median": 189
+   },
+   "account_old": {
+    "cagr_median": 21.0,
+    "max_dd_median": -16.9,
+    "taken_median": 73
+   },
+   "account_recent": {
+    "cagr_median": 9.6,
+    "max_dd_median": -25.9,
+    "taken_median": 116
+   },
+   "dropped": {
+    "n": 1644,
+    "avg_r": 0.19,
+    "old": {
+     "n": 581,
+     "avg_r": 0.01
+    },
+    "recent": {
+     "n": 1063,
+     "avg_r": 0.29
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 16,
+     "avg_r": 0.29
+    },
+    "2018": {
+     "n": 20,
+     "avg_r": 0.52
+    },
+    "2019": {
+     "n": 5,
+     "avg_r": 0.33
+    },
+    "2020": {
+     "n": 92,
+     "avg_r": 0.61
+    },
+    "2021": {
+     "n": 21,
+     "avg_r": 0.41
+    },
+    "2022": {
+     "n": 1,
+     "avg_r": -1.03
+    },
+    "2023": {
+     "n": 55,
+     "avg_r": 0.51
+    },
+    "2024": {
+     "n": 31,
+     "avg_r": 0.29
+    },
+    "2025": {
+     "n": 86,
+     "avg_r": 0.35
+    },
+    "2026": {
+     "n": 85,
+     "avg_r": 0.31
+    }
+   }
+  },
+  {
+   "name": "거래대금 비중 위 3업종",
+   "kind": "거래대금 비중",
+   "n": 305,
+   "win_rate": 32.8,
+   "avg_r": 0.26,
+   "profit_factor": 1.37,
+   "old": {
+    "n": 138,
+    "avg_r": 0.07
+   },
+   "recent": {
+    "n": 167,
+    "avg_r": 0.43
+   },
+   "account": {
+    "cagr_median": 3.4,
+    "max_dd_median": -42.8,
+    "taken_median": 189
+   },
+   "account_old": {
+    "cagr_median": 1.5,
+    "max_dd_median": -32.8,
+    "taken_median": 82
+   },
+   "account_recent": {
+    "cagr_median": 4.6,
+    "max_dd_median": -27.4,
+    "taken_median": 107
+   },
+   "dropped": {
+    "n": 1751,
+    "avg_r": 0.23,
+    "old": {
+     "n": 597,
+     "avg_r": 0.13
+    },
+    "recent": {
+     "n": 1154,
+     "avg_r": 0.28
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 15,
+     "avg_r": 0.23
+    },
+    "2018": {
+     "n": 36,
+     "avg_r": -0.25
+    },
+    "2019": {
+     "n": 1,
+     "avg_r": -1.03
+    },
+    "2020": {
+     "n": 68,
+     "avg_r": 0.39
+    },
+    "2021": {
+     "n": 18,
+     "avg_r": -0.61
+    },
+    "2022": {
+     "n": 10,
+     "avg_r": -1.03
+    },
+    "2023": {
+     "n": 34,
+     "avg_r": 1.1
+    },
+    "2024": {
+     "n": 22,
+     "avg_r": 0.1
+    },
+    "2025": {
+     "n": 60,
+     "avg_r": 0.58
+    },
+    "2026": {
+     "n": 41,
+     "avg_r": 0.19
+    }
+   }
+  },
+  {
+   "name": "거래대금 비중 위 3업종 + 120일선 위",
+   "kind": "거래대금 비중+120",
+   "n": 233,
+   "win_rate": 36.9,
+   "avg_r": 0.48,
+   "profit_factor": 1.71,
+   "old": {
+    "n": 101,
+    "avg_r": 0.24
+   },
+   "recent": {
+    "n": 132,
+    "avg_r": 0.67
+   },
+   "account": {
+    "cagr_median": 10.3,
+    "max_dd_median": -27.3,
+    "taken_median": 134
+   },
+   "account_old": {
+    "cagr_median": 9.6,
+    "max_dd_median": -27.3,
+    "taken_median": 58
+   },
+   "account_recent": {
+    "cagr_median": 15.9,
+    "max_dd_median": -14.4,
+    "taken_median": 76
+   },
+   "dropped": {
+    "n": 1823,
+    "avg_r": 0.21,
+    "old": {
+     "n": 634,
+     "avg_r": 0.1
+    },
+    "recent": {
+     "n": 1189,
+     "avg_r": 0.26
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 13,
+     "avg_r": 0.08
+    },
+    "2018": {
+     "n": 22,
+     "avg_r": -0.18
+    },
+    "2019": {
+     "n": 1,
+     "avg_r": -1.03
+    },
+    "2020": {
+     "n": 62,
+     "avg_r": 0.45
+    },
+    "2021": {
+     "n": 3,
+     "avg_r": -0.04
+    },
+    "2023": {
+     "n": 30,
+     "avg_r": 1.25
+    },
+    "2024": {
+     "n": 18,
+     "avg_r": 0.2
+    },
+    "2025": {
+     "n": 50,
+     "avg_r": 0.62
+    },
+    "2026": {
+     "n": 34,
+     "avg_r": 0.47
+    }
+   }
+  },
+  {
+   "name": "거래대금 비중 위 5업종",
+   "kind": "거래대금 비중",
+   "n": 537,
+   "win_rate": 32.0,
+   "avg_r": 0.21,
+   "profit_factor": 1.3,
+   "old": {
+    "n": 220,
+    "avg_r": 0.3
+   },
+   "recent": {
+    "n": 317,
+    "avg_r": 0.16
+   },
+   "account": {
+    "cagr_median": -0.4,
+    "max_dd_median": -55.3,
+    "taken_median": 262
+   },
+   "account_old": {
+    "cagr_median": 9.6,
+    "max_dd_median": -37.7,
+    "taken_median": 96
+   },
+   "account_recent": {
+    "cagr_median": -7.3,
+    "max_dd_median": -51.3,
+    "taken_median": 166
+   },
+   "dropped": {
+    "n": 1519,
+    "avg_r": 0.24,
+    "old": {
+     "n": 515,
+     "avg_r": 0.04
+    },
+    "recent": {
+     "n": 1004,
+     "avg_r": 0.35
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 23,
+     "avg_r": 0.08
+    },
+    "2018": {
+     "n": 47,
+     "avg_r": -0.3
+    },
+    "2019": {
+     "n": 2,
+     "avg_r": -1.03
+    },
+    "2020": {
+     "n": 105,
+     "avg_r": 0.79
+    },
+    "2021": {
+     "n": 43,
+     "avg_r": -0.07
+    },
+    "2022": {
+     "n": 17,
+     "avg_r": -1.03
+    },
+    "2023": {
+     "n": 63,
+     "avg_r": 0.46
+    },
+    "2024": {
+     "n": 51,
+     "avg_r": 0.07
+    },
+    "2025": {
+     "n": 96,
+     "avg_r": 0.46
+    },
+    "2026": {
+     "n": 90,
+     "avg_r": -0.11
+    }
+   }
+  },
+  {
+   "name": "거래대금 비중 위 5업종 + 120일선 위",
+   "kind": "거래대금 비중+120",
+   "n": 416,
+   "win_rate": 35.8,
+   "avg_r": 0.4,
+   "profit_factor": 1.59,
+   "old": {
+    "n": 166,
+    "avg_r": 0.53
+   },
+   "recent": {
+    "n": 250,
+    "avg_r": 0.31
+   },
+   "account": {
+    "cagr_median": 12.7,
+    "max_dd_median": -29.1,
+    "taken_median": 184
+   },
+   "account_old": {
+    "cagr_median": 17.6,
+    "max_dd_median": -26.7,
+    "taken_median": 64
+   },
+   "account_recent": {
+    "cagr_median": 10.8,
+    "max_dd_median": -27.8,
+    "taken_median": 119
+   },
+   "dropped": {
+    "n": 1640,
+    "avg_r": 0.2,
+    "old": {
+     "n": 569,
+     "avg_r": -0.0
+    },
+    "recent": {
+     "n": 1071,
+     "avg_r": 0.3
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 20,
+     "avg_r": 0.03
+    },
+    "2018": {
+     "n": 25,
+     "avg_r": -0.02
+    },
+    "2019": {
+     "n": 1,
+     "avg_r": -1.03
+    },
+    "2020": {
+     "n": 96,
+     "avg_r": 0.8
+    },
+    "2021": {
+     "n": 24,
+     "avg_r": 0.5
+    },
+    "2023": {
+     "n": 52,
+     "avg_r": 0.7
+    },
+    "2024": {
+     "n": 35,
+     "avg_r": 0.26
+    },
+    "2025": {
+     "n": 84,
+     "avg_r": 0.39
+    },
+    "2026": {
+     "n": 79,
+     "avg_r": 0.0
+    }
+   }
+  },
+  {
+   "name": "거래대금 비중 위 8업종",
+   "kind": "거래대금 비중",
+   "n": 819,
+   "win_rate": 31.7,
+   "avg_r": 0.21,
+   "profit_factor": 1.29,
+   "old": {
+    "n": 291,
+    "avg_r": 0.22
+   },
+   "recent": {
+    "n": 528,
+    "avg_r": 0.2
+   },
+   "account": {
+    "cagr_median": 3.8,
+    "max_dd_median": -50.8,
+    "taken_median": 318
+   },
+   "account_old": {
+    "cagr_median": 7.2,
+    "max_dd_median": -39.1,
+    "taken_median": 122
+   },
+   "account_recent": {
+    "cagr_median": 1.4,
+    "max_dd_median": -49.2,
+    "taken_median": 196
+   },
+   "dropped": {
+    "n": 1237,
+    "avg_r": 0.26,
+    "old": {
+     "n": 444,
+     "avg_r": 0.05
+    },
+    "recent": {
+     "n": 793,
+     "avg_r": 0.37
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 29,
+     "avg_r": -0.06
+    },
+    "2018": {
+     "n": 54,
+     "avg_r": -0.2
+    },
+    "2019": {
+     "n": 2,
+     "avg_r": -1.03
+    },
+    "2020": {
+     "n": 130,
+     "avg_r": 0.69
+    },
+    "2021": {
+     "n": 76,
+     "avg_r": -0.16
+    },
+    "2022": {
+     "n": 33,
+     "avg_r": -0.73
+    },
+    "2023": {
+     "n": 93,
+     "avg_r": 0.16
+    },
+    "2024": {
+     "n": 80,
+     "avg_r": 0.29
+    },
+    "2025": {
+     "n": 141,
+     "avg_r": 0.39
+    },
+    "2026": {
+     "n": 181,
+     "avg_r": 0.21
+    }
+   }
+  },
+  {
+   "name": "거래대금 비중 위 8업종 + 120일선 위",
+   "kind": "거래대금 비중+120",
+   "n": 637,
+   "win_rate": 35.0,
+   "avg_r": 0.36,
+   "profit_factor": 1.52,
+   "old": {
+    "n": 223,
+    "avg_r": 0.38
+   },
+   "recent": {
+    "n": 414,
+    "avg_r": 0.35
+   },
+   "account": {
+    "cagr_median": 17.9,
+    "max_dd_median": -26.5,
+    "taken_median": 231
+   },
+   "account_old": {
+    "cagr_median": 13.2,
+    "max_dd_median": -26.2,
+    "taken_median": 82
+   },
+   "account_recent": {
+    "cagr_median": 27.0,
+    "max_dd_median": -24.2,
+    "taken_median": 150
+   },
+   "dropped": {
+    "n": 1419,
+    "avg_r": 0.18,
+    "old": {
+     "n": 512,
+     "avg_r": 0.0
+    },
+    "recent": {
+     "n": 907,
+     "avg_r": 0.28
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 26,
+     "avg_r": -0.12
+    },
+    "2018": {
+     "n": 30,
+     "avg_r": 0.16
+    },
+    "2019": {
+     "n": 1,
+     "avg_r": -1.03
+    },
+    "2020": {
+     "n": 118,
+     "avg_r": 0.71
+    },
+    "2021": {
+     "n": 48,
+     "avg_r": -0.01
+    },
+    "2022": {
+     "n": 3,
+     "avg_r": -0.2
+    },
+    "2023": {
+     "n": 78,
+     "avg_r": 0.33
+    },
+    "2024": {
+     "n": 50,
+     "avg_r": 0.61
+    },
+    "2025": {
+     "n": 119,
+     "avg_r": 0.33
+    },
+    "2026": {
+     "n": 164,
+     "avg_r": 0.3
+    }
+   }
+  },
+  {
+   "name": "거래대금 비중 위 5업종 + 120일선 위 (20일마다 다시 매김)",
+   "kind": "거래대금 비중+120·확인",
+   "n": 398,
+   "win_rate": 35.4,
+   "avg_r": 0.4,
+   "profit_factor": 1.59,
+   "old": {
+    "n": 156,
+    "avg_r": 0.56
+   },
+   "recent": {
+    "n": 242,
+    "avg_r": 0.3
+   },
+   "account": {
+    "cagr_median": 8.6,
+    "max_dd_median": -27.7,
+    "taken_median": 175
+   },
+   "account_old": {
+    "cagr_median": 13.2,
+    "max_dd_median": -27.3,
+    "taken_median": 60
+   },
+   "account_recent": {
+    "cagr_median": 6.7,
+    "max_dd_median": -25.3,
+    "taken_median": 113
+   },
+   "dropped": {
+    "n": 1658,
+    "avg_r": 0.2,
+    "old": {
+     "n": 579,
+     "avg_r": -0.0
+    },
+    "recent": {
+     "n": 1079,
+     "avg_r": 0.3
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 18,
+     "avg_r": -0.23
+    },
+    "2018": {
+     "n": 21,
+     "avg_r": 0.45
+    },
+    "2019": {
+     "n": 1,
+     "avg_r": -1.03
+    },
+    "2020": {
+     "n": 95,
+     "avg_r": 0.82
+    },
+    "2021": {
+     "n": 21,
+     "avg_r": 0.22
+    },
+    "2023": {
+     "n": 47,
+     "avg_r": 0.63
+    },
+    "2024": {
+     "n": 32,
+     "avg_r": 0.38
+    },
+    "2025": {
+     "n": 89,
+     "avg_r": 0.23
+    },
+    "2026": {
+     "n": 74,
+     "avg_r": 0.14
+    }
+   }
+  },
+  {
+   "name": "거래대금 급증 위 3업종",
+   "kind": "거래대금 급증",
+   "n": 191,
+   "win_rate": 23.6,
+   "avg_r": -0.17,
+   "profit_factor": 0.79,
+   "old": {
+    "n": 64,
+    "avg_r": -0.31
+   },
+   "recent": {
+    "n": 127,
+    "avg_r": -0.1
+   },
+   "account": {
+    "cagr_median": -4.1,
+    "max_dd_median": -44.2,
+    "taken_median": 146
+   },
+   "account_old": {
+    "cagr_median": -4.5,
+    "max_dd_median": -28.6,
+    "taken_median": 52
+   },
+   "account_recent": {
+    "cagr_median": -4.5,
+    "max_dd_median": -30.5,
+    "taken_median": 93
+   },
+   "dropped": {
+    "n": 1865,
+    "avg_r": 0.28,
+    "old": {
+     "n": 671,
+     "avg_r": 0.16
+    },
+    "recent": {
+     "n": 1194,
+     "avg_r": 0.35
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 13,
+     "avg_r": -0.42
+    },
+    "2018": {
+     "n": 15,
+     "avg_r": -0.77
+    },
+    "2019": {
+     "n": 9,
+     "avg_r": -0.27
+    },
+    "2020": {
+     "n": 12,
+     "avg_r": 0.62
+    },
+    "2021": {
+     "n": 15,
+     "avg_r": -0.52
+    },
+    "2022": {
+     "n": 22,
+     "avg_r": -0.4
+    },
+    "2023": {
+     "n": 25,
+     "avg_r": -0.29
+    },
+    "2024": {
+     "n": 32,
+     "avg_r": 0.31
+    },
+    "2025": {
+     "n": 28,
+     "avg_r": -0.41
+    },
+    "2026": {
+     "n": 20,
+     "avg_r": 0.26
+    }
+   }
+  },
+  {
+   "name": "거래대금 급증 위 3업종 + 120일선 위",
+   "kind": "거래대금 급증+120",
+   "n": 137,
+   "win_rate": 25.5,
+   "avg_r": -0.05,
+   "profit_factor": 0.94,
+   "old": {
+    "n": 52,
+    "avg_r": -0.29
+   },
+   "recent": {
+    "n": 85,
+    "avg_r": 0.1
+   },
+   "account": {
+    "cagr_median": -0.6,
+    "max_dd_median": -28.4,
+    "taken_median": 108
+   },
+   "account_old": {
+    "cagr_median": -3.3,
+    "max_dd_median": -21.9,
+    "taken_median": 40
+   },
+   "account_recent": {
+    "cagr_median": 2.7,
+    "max_dd_median": -20.8,
+    "taken_median": 67
+   },
+   "dropped": {
+    "n": 1919,
+    "avg_r": 0.26,
+    "old": {
+     "n": 683,
+     "avg_r": 0.15
+    },
+    "recent": {
+     "n": 1236,
+     "avg_r": 0.32
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 12,
+     "avg_r": -0.61
+    },
+    "2018": {
+     "n": 15,
+     "avg_r": -0.77
+    },
+    "2019": {
+     "n": 3,
+     "avg_r": 1.24
+    },
+    "2020": {
+     "n": 12,
+     "avg_r": 0.62
+    },
+    "2021": {
+     "n": 10,
+     "avg_r": -0.75
+    },
+    "2023": {
+     "n": 21,
+     "avg_r": -0.14
+    },
+    "2024": {
+     "n": 24,
+     "avg_r": 0.49
+    },
+    "2025": {
+     "n": 24,
+     "avg_r": -0.41
+    },
+    "2026": {
+     "n": 16,
+     "avg_r": 0.58
+    }
+   }
+  },
+  {
+   "name": "거래대금 급증 위 5업종",
+   "kind": "거래대금 급증",
+   "n": 310,
+   "win_rate": 26.1,
+   "avg_r": -0.08,
+   "profit_factor": 0.89,
+   "old": {
+    "n": 112,
+    "avg_r": -0.24
+   },
+   "recent": {
+    "n": 198,
+    "avg_r": 0.01
+   },
+   "account": {
+    "cagr_median": -0.7,
+    "max_dd_median": -40.6,
+    "taken_median": 206
+   },
+   "account_old": {
+    "cagr_median": -4.8,
+    "max_dd_median": -40.3,
+    "taken_median": 80
+   },
+   "account_recent": {
+    "cagr_median": 1.6,
+    "max_dd_median": -24.0,
+    "taken_median": 128
+   },
+   "dropped": {
+    "n": 1746,
+    "avg_r": 0.29,
+    "old": {
+     "n": 623,
+     "avg_r": 0.18
+    },
+    "recent": {
+     "n": 1123,
+     "avg_r": 0.36
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 21,
+     "avg_r": -0.47
+    },
+    "2018": {
+     "n": 21,
+     "avg_r": -0.76
+    },
+    "2019": {
+     "n": 15,
+     "avg_r": -0.58
+    },
+    "2020": {
+     "n": 17,
+     "avg_r": 0.53
+    },
+    "2021": {
+     "n": 38,
+     "avg_r": -0.05
+    },
+    "2022": {
+     "n": 28,
+     "avg_r": -0.29
+    },
+    "2023": {
+     "n": 35,
+     "avg_r": 0.15
+    },
+    "2024": {
+     "n": 44,
+     "avg_r": 0.12
+    },
+    "2025": {
+     "n": 47,
+     "avg_r": -0.19
+    },
+    "2026": {
+     "n": 44,
+     "avg_r": 0.17
+    }
+   }
+  },
+  {
+   "name": "거래대금 급증 위 5업종 + 120일선 위",
+   "kind": "거래대금 급증+120",
+   "n": 222,
+   "win_rate": 28.4,
+   "avg_r": 0.03,
+   "profit_factor": 1.04,
+   "old": {
+    "n": 81,
+    "avg_r": -0.21
+   },
+   "recent": {
+    "n": 141,
+    "avg_r": 0.17
+   },
+   "account": {
+    "cagr_median": 3.1,
+    "max_dd_median": -33.3,
+    "taken_median": 148
+   },
+   "account_old": {
+    "cagr_median": -1.4,
+    "max_dd_median": -33.3,
+    "taken_median": 56
+   },
+   "account_recent": {
+    "cagr_median": 11.2,
+    "max_dd_median": -24.7,
+    "taken_median": 93
+   },
+   "dropped": {
+    "n": 1834,
+    "avg_r": 0.26,
+    "old": {
+     "n": 654,
+     "avg_r": 0.16
+    },
+    "recent": {
+     "n": 1180,
+     "avg_r": 0.32
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 20,
+     "avg_r": -0.59
+    },
+    "2018": {
+     "n": 20,
+     "avg_r": -0.87
+    },
+    "2019": {
+     "n": 5,
+     "avg_r": 0.33
+    },
+    "2020": {
+     "n": 15,
+     "avg_r": 0.73
+    },
+    "2021": {
+     "n": 21,
+     "avg_r": -0.02
+    },
+    "2023": {
+     "n": 31,
+     "avg_r": 0.31
+    },
+    "2024": {
+     "n": 32,
+     "avg_r": 0.36
+    },
+    "2025": {
+     "n": 41,
+     "avg_r": -0.21
+    },
+    "2026": {
+     "n": 37,
+     "avg_r": 0.32
+    }
+   }
+  },
+  {
+   "name": "거래대금 급증 위 8업종",
+   "kind": "거래대금 급증",
+   "n": 495,
+   "win_rate": 29.9,
+   "avg_r": 0.15,
+   "profit_factor": 1.21,
+   "old": {
+    "n": 161,
+    "avg_r": 0.0
+   },
+   "recent": {
+    "n": 334,
+    "avg_r": 0.23
+   },
+   "account": {
+    "cagr_median": 3.7,
+    "max_dd_median": -32.3,
+    "taken_median": 255
+   },
+   "account_old": {
+    "cagr_median": 4.0,
+    "max_dd_median": -31.3,
+    "taken_median": 97
+   },
+   "account_recent": {
+    "cagr_median": 1.0,
+    "max_dd_median": -29.2,
+    "taken_median": 164
+   },
+   "dropped": {
+    "n": 1561,
+    "avg_r": 0.26,
+    "old": {
+     "n": 574,
+     "avg_r": 0.15
+    },
+    "recent": {
+     "n": 987,
+     "avg_r": 0.33
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 27,
+     "avg_r": -0.19
+    },
+    "2018": {
+     "n": 28,
+     "avg_r": -0.25
+    },
+    "2019": {
+     "n": 21,
+     "avg_r": -0.24
+    },
+    "2020": {
+     "n": 38,
+     "avg_r": 0.43
+    },
+    "2021": {
+     "n": 47,
+     "avg_r": 0.02
+    },
+    "2022": {
+     "n": 39,
+     "avg_r": -0.11
+    },
+    "2023": {
+     "n": 51,
+     "avg_r": 0.12
+    },
+    "2024": {
+     "n": 63,
+     "avg_r": 0.06
+    },
+    "2025": {
+     "n": 99,
+     "avg_r": 0.47
+    },
+    "2026": {
+     "n": 82,
+     "avg_r": 0.3
+    }
+   }
+  },
+  {
+   "name": "거래대금 급증 위 8업종 + 120일선 위",
+   "kind": "거래대금 급증+120",
+   "n": 378,
+   "win_rate": 32.3,
+   "avg_r": 0.29,
+   "profit_factor": 1.4,
+   "old": {
+    "n": 123,
+    "avg_r": 0.08
+   },
+   "recent": {
+    "n": 255,
+    "avg_r": 0.39
+   },
+   "account": {
+    "cagr_median": 5.3,
+    "max_dd_median": -27.0,
+    "taken_median": 195
+   },
+   "account_old": {
+    "cagr_median": 6.5,
+    "max_dd_median": -27.0,
+    "taken_median": 73
+   },
+   "account_recent": {
+    "cagr_median": 4.4,
+    "max_dd_median": -22.7,
+    "taken_median": 124
+   },
+   "dropped": {
+    "n": 1678,
+    "avg_r": 0.22,
+    "old": {
+     "n": 612,
+     "avg_r": 0.12
+    },
+    "recent": {
+     "n": 1066,
+     "avg_r": 0.28
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 26,
+     "avg_r": -0.27
+    },
+    "2018": {
+     "n": 26,
+     "avg_r": -0.43
+    },
+    "2019": {
+     "n": 8,
+     "avg_r": 1.06
+    },
+    "2020": {
+     "n": 35,
+     "avg_r": 0.44
+    },
+    "2021": {
+     "n": 28,
+     "avg_r": 0.15
+    },
+    "2022": {
+     "n": 1,
+     "avg_r": -1.03
+    },
+    "2023": {
+     "n": 47,
+     "avg_r": 0.22
+    },
+    "2024": {
+     "n": 46,
+     "avg_r": 0.32
+    },
+    "2025": {
+     "n": 87,
+     "avg_r": 0.52
+    },
+    "2026": {
+     "n": 74,
+     "avg_r": 0.4
+    }
+   }
+  },
+  {
+   "name": "거래대금 급증 위 5업종 + 120일선 위 (20일마다 다시 매김)",
+   "kind": "거래대금 급증+120·확인",
+   "n": 227,
+   "win_rate": 31.7,
+   "avg_r": 0.2,
+   "profit_factor": 1.28,
+   "old": {
+    "n": 62,
+    "avg_r": 0.01
+   },
+   "recent": {
+    "n": 165,
+    "avg_r": 0.27
+   },
+   "account": {
+    "cagr_median": 6.5,
+    "max_dd_median": -25.5,
+    "taken_median": 142
+   },
+   "account_old": {
+    "cagr_median": 1.5,
+    "max_dd_median": -23.4,
+    "taken_median": 52
+   },
+   "account_recent": {
+    "cagr_median": 16.5,
+    "max_dd_median": -25.6,
+    "taken_median": 90
+   },
+   "dropped": {
+    "n": 1829,
+    "avg_r": 0.24,
+    "old": {
+     "n": 673,
+     "avg_r": 0.13
+    },
+    "recent": {
+     "n": 1156,
+     "avg_r": 0.31
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 14,
+     "avg_r": -0.15
+    },
+    "2018": {
+     "n": 14,
+     "avg_r": -0.62
+    },
+    "2019": {
+     "n": 5,
+     "avg_r": 0.33
+    },
+    "2020": {
+     "n": 19,
+     "avg_r": 0.34
+    },
+    "2021": {
+     "n": 10,
+     "avg_r": 0.33
+    },
+    "2023": {
+     "n": 33,
+     "avg_r": 0.05
+    },
+    "2024": {
+     "n": 33,
+     "avg_r": 0.2
+    },
+    "2025": {
+     "n": 50,
+     "avg_r": 0.05
+    },
+    "2026": {
+     "n": 49,
+     "avg_r": 0.69
+    }
+   }
+  },
+  {
+   "name": "20일 수익률 위 3업종",
+   "kind": "20일 수익률",
+   "n": 306,
+   "win_rate": 31.0,
+   "avg_r": 0.22,
+   "profit_factor": 1.3,
+   "old": {
+    "n": 103,
+    "avg_r": -0.17
+   },
+   "recent": {
+    "n": 203,
+    "avg_r": 0.42
+   },
+   "account": {
+    "cagr_median": 6.0,
+    "max_dd_median": -39.9,
+    "taken_median": 190
+   },
+   "account_old": {
+    "cagr_median": -3.6,
+    "max_dd_median": -33.9,
+    "taken_median": 80
+   },
+   "account_recent": {
+    "cagr_median": 14.8,
+    "max_dd_median": -28.0,
+    "taken_median": 111
+   },
+   "dropped": {
+    "n": 1750,
+    "avg_r": 0.24,
+    "old": {
+     "n": 632,
+     "avg_r": 0.16
+    },
+    "recent": {
+     "n": 1118,
+     "avg_r": 0.28
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 10,
+     "avg_r": 0.03
+    },
+    "2018": {
+     "n": 14,
+     "avg_r": -0.59
+    },
+    "2019": {
+     "n": 12,
+     "avg_r": -0.46
+    },
+    "2020": {
+     "n": 18,
+     "avg_r": 0.26
+    },
+    "2021": {
+     "n": 49,
+     "avg_r": -0.18
+    },
+    "2022": {
+     "n": 25,
+     "avg_r": -0.71
+    },
+    "2023": {
+     "n": 21,
+     "avg_r": 0.94
+    },
+    "2024": {
+     "n": 50,
+     "avg_r": 0.63
+    },
+    "2025": {
+     "n": 52,
+     "avg_r": 1.13
+    },
+    "2026": {
+     "n": 55,
+     "avg_r": -0.15
+    }
+   }
+  },
+  {
+   "name": "20일 수익률 위 3업종 + 120일선 위",
+   "kind": "20일 수익률+120",
+   "n": 233,
+   "win_rate": 35.6,
+   "avg_r": 0.44,
+   "profit_factor": 1.65,
+   "old": {
+    "n": 75,
+    "avg_r": 0.0
+   },
+   "recent": {
+    "n": 158,
+    "avg_r": 0.65
+   },
+   "account": {
+    "cagr_median": 10.9,
+    "max_dd_median": -25.9,
+    "taken_median": 148
+   },
+   "account_old": {
+    "cagr_median": 1.4,
+    "max_dd_median": -25.9,
+    "taken_median": 60
+   },
+   "account_recent": {
+    "cagr_median": 26.5,
+    "max_dd_median": -21.2,
+    "taken_median": 88
+   },
+   "dropped": {
+    "n": 1823,
+    "avg_r": 0.21,
+    "old": {
+     "n": 660,
+     "avg_r": 0.13
+    },
+    "recent": {
+     "n": 1163,
+     "avg_r": 0.26
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 9,
+     "avg_r": -0.18
+    },
+    "2018": {
+     "n": 12,
+     "avg_r": -0.51
+    },
+    "2019": {
+     "n": 6,
+     "avg_r": 0.11
+    },
+    "2020": {
+     "n": 17,
+     "avg_r": 0.33
+    },
+    "2021": {
+     "n": 31,
+     "avg_r": 0.05
+    },
+    "2022": {
+     "n": 2,
+     "avg_r": 0.54
+    },
+    "2023": {
+     "n": 19,
+     "avg_r": 0.98
+    },
+    "2024": {
+     "n": 42,
+     "avg_r": 0.95
+    },
+    "2025": {
+     "n": 41,
+     "avg_r": 1.21
+    },
+    "2026": {
+     "n": 54,
+     "avg_r": -0.13
+    }
+   }
+  },
+  {
+   "name": "20일 수익률 위 5업종",
+   "kind": "20일 수익률",
+   "n": 457,
+   "win_rate": 30.6,
+   "avg_r": 0.22,
+   "profit_factor": 1.31,
+   "old": {
+    "n": 166,
+    "avg_r": -0.02
+   },
+   "recent": {
+    "n": 291,
+    "avg_r": 0.36
+   },
+   "account": {
+    "cagr_median": 9.4,
+    "max_dd_median": -40.8,
+    "taken_median": 226
+   },
+   "account_old": {
+    "cagr_median": 2.8,
+    "max_dd_median": -37.0,
+    "taken_median": 95
+   },
+   "account_recent": {
+    "cagr_median": 15.4,
+    "max_dd_median": -38.3,
+    "taken_median": 133
+   },
+   "dropped": {
+    "n": 1599,
+    "avg_r": 0.24,
+    "old": {
+     "n": 569,
+     "avg_r": 0.16
+    },
+    "recent": {
+     "n": 1030,
+     "avg_r": 0.29
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 15,
+     "avg_r": 0.1
+    },
+    "2018": {
+     "n": 33,
+     "avg_r": -0.63
+    },
+    "2019": {
+     "n": 14,
+     "avg_r": -0.54
+    },
+    "2020": {
+     "n": 31,
+     "avg_r": 0.49
+    },
+    "2021": {
+     "n": 73,
+     "avg_r": 0.11
+    },
+    "2022": {
+     "n": 35,
+     "avg_r": -0.72
+    },
+    "2023": {
+     "n": 39,
+     "avg_r": 0.8
+    },
+    "2024": {
+     "n": 67,
+     "avg_r": 0.34
+    },
+    "2025": {
+     "n": 78,
+     "avg_r": 1.17
+    },
+    "2026": {
+     "n": 72,
+     "avg_r": -0.19
+    }
+   }
+  },
+  {
+   "name": "20일 수익률 위 5업종 + 120일선 위",
+   "kind": "20일 수익률+120",
+   "n": 333,
+   "win_rate": 35.1,
+   "avg_r": 0.47,
+   "profit_factor": 1.68,
+   "old": {
+    "n": 110,
+    "avg_r": 0.18
+   },
+   "recent": {
+    "n": 223,
+    "avg_r": 0.61
+   },
+   "account": {
+    "cagr_median": 16.3,
+    "max_dd_median": -29.0,
+    "taken_median": 168
+   },
+   "account_old": {
+    "cagr_median": 8.7,
+    "max_dd_median": -29.0,
+    "taken_median": 66
+   },
+   "account_recent": {
+    "cagr_median": 34.6,
+    "max_dd_median": -21.4,
+    "taken_median": 101
+   },
+   "dropped": {
+    "n": 1723,
+    "avg_r": 0.19,
+    "old": {
+     "n": 625,
+     "avg_r": 0.11
+    },
+    "recent": {
+     "n": 1098,
+     "avg_r": 0.24
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 14,
+     "avg_r": -0.03
+    },
+    "2018": {
+     "n": 19,
+     "avg_r": -0.84
+    },
+    "2019": {
+     "n": 6,
+     "avg_r": 0.11
+    },
+    "2020": {
+     "n": 30,
+     "avg_r": 0.54
+    },
+    "2021": {
+     "n": 41,
+     "avg_r": 0.46
+    },
+    "2022": {
+     "n": 2,
+     "avg_r": 0.54
+    },
+    "2023": {
+     "n": 36,
+     "avg_r": 0.86
+    },
+    "2024": {
+     "n": 53,
+     "avg_r": 0.63
+    },
+    "2025": {
+     "n": 64,
+     "avg_r": 1.33
+    },
+    "2026": {
+     "n": 68,
+     "avg_r": -0.21
+    }
+   }
+  },
+  {
+   "name": "20일 수익률 위 8업종",
+   "kind": "20일 수익률",
+   "n": 689,
+   "win_rate": 29.8,
+   "avg_r": 0.2,
+   "profit_factor": 1.27,
+   "old": {
+    "n": 228,
+    "avg_r": 0.13
+   },
+   "recent": {
+    "n": 461,
+    "avg_r": 0.23
+   },
+   "account": {
+    "cagr_median": 16.3,
+    "max_dd_median": -44.0,
+    "taken_median": 289
+   },
+   "account_old": {
+    "cagr_median": 16.2,
+    "max_dd_median": -27.8,
+    "taken_median": 107
+   },
+   "account_recent": {
+    "cagr_median": 18.5,
+    "max_dd_median": -47.2,
+    "taken_median": 183
+   },
+   "dropped": {
+    "n": 1367,
+    "avg_r": 0.26,
+    "old": {
+     "n": 507,
+     "avg_r": 0.11
+    },
+    "recent": {
+     "n": 860,
+     "avg_r": 0.34
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 19,
+     "avg_r": 0.07
+    },
+    "2018": {
+     "n": 37,
+     "avg_r": -0.68
+    },
+    "2019": {
+     "n": 18,
+     "avg_r": 0.19
+    },
+    "2020": {
+     "n": 57,
+     "avg_r": 0.65
+    },
+    "2021": {
+     "n": 97,
+     "avg_r": 0.14
+    },
+    "2022": {
+     "n": 47,
+     "avg_r": -0.8
+    },
+    "2023": {
+     "n": 69,
+     "avg_r": 0.49
+    },
+    "2024": {
+     "n": 96,
+     "avg_r": 0.15
+    },
+    "2025": {
+     "n": 125,
+     "avg_r": 0.63
+    },
+    "2026": {
+     "n": 124,
+     "avg_r": 0.12
+    }
+   }
+  },
+  {
+   "name": "20일 수익률 위 8업종 + 120일선 위",
+   "kind": "20일 수익률+120",
+   "n": 526,
+   "win_rate": 32.5,
+   "avg_r": 0.35,
+   "profit_factor": 1.49,
+   "old": {
+    "n": 160,
+    "avg_r": 0.29
+   },
+   "recent": {
+    "n": 366,
+    "avg_r": 0.38
+   },
+   "account": {
+    "cagr_median": 22.8,
+    "max_dd_median": -20.1,
+    "taken_median": 216
+   },
+   "account_old": {
+    "cagr_median": 22.1,
+    "max_dd_median": -18.1,
+    "taken_median": 73
+   },
+   "account_recent": {
+    "cagr_median": 30.2,
+    "max_dd_median": -22.5,
+    "taken_median": 144
+   },
+   "dropped": {
+    "n": 1530,
+    "avg_r": 0.2,
+    "old": {
+     "n": 575,
+     "avg_r": 0.07
+    },
+    "recent": {
+     "n": 955,
+     "avg_r": 0.27
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 18,
+     "avg_r": -0.03
+    },
+    "2018": {
+     "n": 21,
+     "avg_r": -0.86
+    },
+    "2019": {
+     "n": 8,
+     "avg_r": 1.3
+    },
+    "2020": {
+     "n": 55,
+     "avg_r": 0.71
+    },
+    "2021": {
+     "n": 58,
+     "avg_r": 0.25
+    },
+    "2022": {
+     "n": 3,
+     "avg_r": 0.01
+    },
+    "2023": {
+     "n": 66,
+     "avg_r": 0.52
+    },
+    "2024": {
+     "n": 69,
+     "avg_r": 0.41
+    },
+    "2025": {
+     "n": 108,
+     "avg_r": 0.58
+    },
+    "2026": {
+     "n": 120,
+     "avg_r": 0.12
+    }
+   }
+  },
+  {
+   "name": "20일 수익률 위 5업종 + 120일선 위 (20일마다 다시 매김)",
+   "kind": "20일 수익률+120·확인",
+   "n": 304,
+   "win_rate": 32.2,
+   "avg_r": 0.39,
+   "profit_factor": 1.55,
+   "old": {
+    "n": 77,
+    "avg_r": 0.22
+   },
+   "recent": {
+    "n": 227,
+    "avg_r": 0.45
+   },
+   "account": {
+    "cagr_median": 10.0,
+    "max_dd_median": -20.2,
+    "taken_median": 176
+   },
+   "account_old": {
+    "cagr_median": 8.4,
+    "max_dd_median": -14.2,
+    "taken_median": 56
+   },
+   "account_recent": {
+    "cagr_median": 17.9,
+    "max_dd_median": -19.7,
+    "taken_median": 118
+   },
+   "dropped": {
+    "n": 1752,
+    "avg_r": 0.21,
+    "old": {
+     "n": 658,
+     "avg_r": 0.1
+    },
+    "recent": {
+     "n": 1094,
+     "avg_r": 0.27
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 17,
+     "avg_r": -0.12
+    },
+    "2018": {
+     "n": 14,
+     "avg_r": -0.68
+    },
+    "2019": {
+     "n": 3,
+     "avg_r": 5.71
+    },
+    "2020": {
+     "n": 19,
+     "avg_r": 0.44
+    },
+    "2021": {
+     "n": 24,
+     "avg_r": 0.11
+    },
+    "2022": {
+     "n": 1,
+     "avg_r": -1.03
+    },
+    "2023": {
+     "n": 36,
+     "avg_r": 0.82
+    },
+    "2024": {
+     "n": 52,
+     "avg_r": 0.52
+    },
+    "2025": {
+     "n": 59,
+     "avg_r": 0.2
+    },
+    "2026": {
+     "n": 79,
+     "avg_r": 0.44
+    }
+   }
+  },
+  {
+   "name": "강한 종목 비율 위 3업종",
+   "kind": "강한 종목 비율",
+   "n": 328,
+   "win_rate": 25.3,
+   "avg_r": 0.04,
+   "profit_factor": 1.06,
+   "old": {
+    "n": 106,
+    "avg_r": -0.43
+   },
+   "recent": {
+    "n": 222,
+    "avg_r": 0.27
+   },
+   "account": {
+    "cagr_median": -3.6,
+    "max_dd_median": -64.9,
+    "taken_median": 191
+   },
+   "account_old": {
+    "cagr_median": -14.1,
+    "max_dd_median": -55.9,
+    "taken_median": 74
+   },
+   "account_recent": {
+    "cagr_median": 5.8,
+    "max_dd_median": -31.2,
+    "taken_median": 120
+   },
+   "dropped": {
+    "n": 1728,
+    "avg_r": 0.27,
+    "old": {
+     "n": 629,
+     "avg_r": 0.21
+    },
+    "recent": {
+     "n": 1099,
+     "avg_r": 0.31
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 8,
+     "avg_r": -1.03
+    },
+    "2018": {
+     "n": 31,
+     "avg_r": -0.53
+    },
+    "2019": {
+     "n": 13,
+     "avg_r": -1.03
+    },
+    "2020": {
+     "n": 20,
+     "avg_r": -0.08
+    },
+    "2021": {
+     "n": 34,
+     "avg_r": -0.19
+    },
+    "2022": {
+     "n": 26,
+     "avg_r": -0.47
+    },
+    "2023": {
+     "n": 39,
+     "avg_r": -0.0
+    },
+    "2024": {
+     "n": 52,
+     "avg_r": -0.05
+    },
+    "2025": {
+     "n": 53,
+     "avg_r": 1.4
+    },
+    "2026": {
+     "n": 52,
+     "avg_r": 0.02
+    }
+   }
+  },
+  {
+   "name": "강한 종목 비율 위 3업종 + 120일선 위",
+   "kind": "강한 종목 비율+120",
+   "n": 222,
+   "win_rate": 31.1,
+   "avg_r": 0.35,
+   "profit_factor": 1.47,
+   "old": {
+    "n": 61,
+    "avg_r": -0.23
+   },
+   "recent": {
+    "n": 161,
+    "avg_r": 0.57
+   },
+   "account": {
+    "cagr_median": 5.1,
+    "max_dd_median": -35.4,
+    "taken_median": 137
+   },
+   "account_old": {
+    "cagr_median": -5.8,
+    "max_dd_median": -34.2,
+    "taken_median": 45
+   },
+   "account_recent": {
+    "cagr_median": 19.9,
+    "max_dd_median": -21.9,
+    "taken_median": 92
+   },
+   "dropped": {
+    "n": 1834,
+    "avg_r": 0.22,
+    "old": {
+     "n": 674,
+     "avg_r": 0.15
+    },
+    "recent": {
+     "n": 1160,
+     "avg_r": 0.27
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 8,
+     "avg_r": -1.03
+    },
+    "2018": {
+     "n": 15,
+     "avg_r": -0.37
+    },
+    "2019": {
+     "n": 2,
+     "avg_r": -1.03
+    },
+    "2020": {
+     "n": 17,
+     "avg_r": 0.09
+    },
+    "2021": {
+     "n": 19,
+     "avg_r": 0.01
+    },
+    "2022": {
+     "n": 1,
+     "avg_r": 2.1
+    },
+    "2023": {
+     "n": 35,
+     "avg_r": 0.12
+    },
+    "2024": {
+     "n": 36,
+     "avg_r": 0.28
+    },
+    "2025": {
+     "n": 44,
+     "avg_r": 1.49
+    },
+    "2026": {
+     "n": 45,
+     "avg_r": 0.2
+    }
+   }
+  },
+  {
+   "name": "강한 종목 비율 위 5업종",
+   "kind": "강한 종목 비율",
+   "n": 524,
+   "win_rate": 25.8,
+   "avg_r": 0.03,
+   "profit_factor": 1.03,
+   "old": {
+    "n": 179,
+    "avg_r": -0.18
+   },
+   "recent": {
+    "n": 345,
+    "avg_r": 0.13
+   },
+   "account": {
+    "cagr_median": -2.8,
+    "max_dd_median": -54.9,
+    "taken_median": 257
+   },
+   "account_old": {
+    "cagr_median": -8.2,
+    "max_dd_median": -54.7,
+    "taken_median": 109
+   },
+   "account_recent": {
+    "cagr_median": 4.0,
+    "max_dd_median": -37.3,
+    "taken_median": 148
+   },
+   "dropped": {
+    "n": 1532,
+    "avg_r": 0.31,
+    "old": {
+     "n": 556,
+     "avg_r": 0.21
+    },
+    "recent": {
+     "n": 976,
+     "avg_r": 0.36
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 13,
+     "avg_r": -0.27
+    },
+    "2018": {
+     "n": 45,
+     "avg_r": -0.5
+    },
+    "2019": {
+     "n": 19,
+     "avg_r": -0.85
+    },
+    "2020": {
+     "n": 39,
+     "avg_r": 0.52
+    },
+    "2021": {
+     "n": 63,
+     "avg_r": -0.16
+    },
+    "2022": {
+     "n": 35,
+     "avg_r": -0.36
+    },
+    "2023": {
+     "n": 57,
+     "avg_r": -0.04
+    },
+    "2024": {
+     "n": 67,
+     "avg_r": -0.2
+    },
+    "2025": {
+     "n": 87,
+     "avg_r": 0.77
+    },
+    "2026": {
+     "n": 99,
+     "avg_r": 0.07
+    }
+   }
+  },
+  {
+   "name": "강한 종목 비율 위 5업종 + 120일선 위",
+   "kind": "강한 종목 비율+120",
+   "n": 370,
+   "win_rate": 28.1,
+   "avg_r": 0.18,
+   "profit_factor": 1.23,
+   "old": {
+    "n": 112,
+    "avg_r": -0.12
+   },
+   "recent": {
+    "n": 258,
+    "avg_r": 0.31
+   },
+   "account": {
+    "cagr_median": 2.8,
+    "max_dd_median": -39.6,
+    "taken_median": 180
+   },
+   "account_old": {
+    "cagr_median": -1.2,
+    "max_dd_median": -39.6,
+    "taken_median": 66
+   },
+   "account_recent": {
+    "cagr_median": 10.8,
+    "max_dd_median": -27.6,
+    "taken_median": 115
+   },
+   "dropped": {
+    "n": 1686,
+    "avg_r": 0.25,
+    "old": {
+     "n": 623,
+     "avg_r": 0.16
+    },
+    "recent": {
+     "n": 1063,
+     "avg_r": 0.3
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 12,
+     "avg_r": -0.45
+    },
+    "2018": {
+     "n": 28,
+     "avg_r": -0.38
+    },
+    "2019": {
+     "n": 6,
+     "avg_r": -1.03
+    },
+    "2020": {
+     "n": 31,
+     "avg_r": 0.56
+    },
+    "2021": {
+     "n": 35,
+     "avg_r": -0.25
+    },
+    "2022": {
+     "n": 2,
+     "avg_r": 0.54
+    },
+    "2023": {
+     "n": 50,
+     "avg_r": 0.03
+    },
+    "2024": {
+     "n": 45,
+     "avg_r": 0.02
+    },
+    "2025": {
+     "n": 73,
+     "avg_r": 0.82
+    },
+    "2026": {
+     "n": 88,
+     "avg_r": 0.18
+    }
+   }
+  },
+  {
+   "name": "강한 종목 비율 위 8업종",
+   "kind": "강한 종목 비율",
+   "n": 798,
+   "win_rate": 28.4,
+   "avg_r": 0.14,
+   "profit_factor": 1.18,
+   "old": {
+    "n": 286,
+    "avg_r": 0.07
+   },
+   "recent": {
+    "n": 512,
+    "avg_r": 0.17
+   },
+   "account": {
+    "cagr_median": 5.2,
+    "max_dd_median": -47.7,
+    "taken_median": 281
+   },
+   "account_old": {
+    "cagr_median": 0.3,
+    "max_dd_median": -47.7,
+    "taken_median": 121
+   },
+   "account_recent": {
+    "cagr_median": 7.4,
+    "max_dd_median": -38.9,
+    "taken_median": 164
+   },
+   "dropped": {
+    "n": 1258,
+    "avg_r": 0.3,
+    "old": {
+     "n": 449,
+     "avg_r": 0.15
+    },
+    "recent": {
+     "n": 809,
+     "avg_r": 0.39
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 28,
+     "avg_r": -0.23
+    },
+    "2018": {
+     "n": 53,
+     "avg_r": -0.44
+    },
+    "2019": {
+     "n": 25,
+     "avg_r": -0.29
+    },
+    "2020": {
+     "n": 72,
+     "avg_r": 0.75
+    },
+    "2021": {
+     "n": 108,
+     "avg_r": 0.03
+    },
+    "2022": {
+     "n": 51,
+     "avg_r": -0.37
+    },
+    "2023": {
+     "n": 80,
+     "avg_r": 0.26
+    },
+    "2024": {
+     "n": 96,
+     "avg_r": -0.17
+    },
+    "2025": {
+     "n": 137,
+     "avg_r": 0.52
+    },
+    "2026": {
+     "n": 148,
+     "avg_r": 0.21
+    }
+   }
+  },
+  {
+   "name": "강한 종목 비율 위 8업종 + 120일선 위",
+   "kind": "강한 종목 비율+120",
+   "n": 584,
+   "win_rate": 31.2,
+   "avg_r": 0.28,
+   "profit_factor": 1.39,
+   "old": {
+    "n": 199,
+    "avg_r": 0.23
+   },
+   "recent": {
+    "n": 385,
+    "avg_r": 0.31
+   },
+   "account": {
+    "cagr_median": 11.7,
+    "max_dd_median": -31.1,
+    "taken_median": 190
+   },
+   "account_old": {
+    "cagr_median": 7.2,
+    "max_dd_median": -30.6,
+    "taken_median": 69
+   },
+   "account_recent": {
+    "cagr_median": 21.4,
+    "max_dd_median": -28.0,
+    "taken_median": 119
+   },
+   "dropped": {
+    "n": 1472,
+    "avg_r": 0.22,
+    "old": {
+     "n": 536,
+     "avg_r": 0.08
+    },
+    "recent": {
+     "n": 936,
+     "avg_r": 0.3
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 26,
+     "avg_r": -0.28
+    },
+    "2018": {
+     "n": 34,
+     "avg_r": -0.28
+    },
+    "2019": {
+     "n": 9,
+     "avg_r": 0.27
+    },
+    "2020": {
+     "n": 60,
+     "avg_r": 0.8
+    },
+    "2021": {
+     "n": 70,
+     "avg_r": 0.16
+    },
+    "2022": {
+     "n": 2,
+     "avg_r": 0.54
+    },
+    "2023": {
+     "n": 69,
+     "avg_r": 0.42
+    },
+    "2024": {
+     "n": 65,
+     "avg_r": 0.0
+    },
+    "2025": {
+     "n": 114,
+     "avg_r": 0.49
+    },
+    "2026": {
+     "n": 135,
+     "avg_r": 0.26
+    }
+   }
+  },
+  {
+   "name": "강한 종목 비율 위 5업종 + 120일선 위 (20일마다 다시 매김)",
+   "kind": "강한 종목 비율+120·확인",
+   "n": 330,
+   "win_rate": 33.0,
+   "avg_r": 0.39,
+   "profit_factor": 1.55,
+   "old": {
+    "n": 104,
+    "avg_r": 0.08
+   },
+   "recent": {
+    "n": 226,
+    "avg_r": 0.54
+   },
+   "account": {
+    "cagr_median": 13.2,
+    "max_dd_median": -35.2,
+    "taken_median": 155
+   },
+   "account_old": {
+    "cagr_median": 1.2,
+    "max_dd_median": -35.2,
+    "taken_median": 58
+   },
+   "account_recent": {
+    "cagr_median": 36.6,
+    "max_dd_median": -14.4,
+    "taken_median": 98
+   },
+   "dropped": {
+    "n": 1726,
+    "avg_r": 0.21,
+    "old": {
+     "n": 631,
+     "avg_r": 0.12
+    },
+    "recent": {
+     "n": 1095,
+     "avg_r": 0.26
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 11,
+     "avg_r": -0.8
+    },
+    "2018": {
+     "n": 19,
+     "avg_r": -0.81
+    },
+    "2019": {
+     "n": 3,
+     "avg_r": -1.03
+    },
+    "2020": {
+     "n": 46,
+     "avg_r": 0.9
+    },
+    "2021": {
+     "n": 25,
+     "avg_r": -0.24
+    },
+    "2022": {
+     "n": 1,
+     "avg_r": -1.03
+    },
+    "2023": {
+     "n": 49,
+     "avg_r": -0.04
+    },
+    "2024": {
+     "n": 41,
+     "avg_r": 0.57
+    },
+    "2025": {
+     "n": 64,
+     "avg_r": 0.73
+    },
+    "2026": {
+     "n": 71,
+     "avg_r": 0.76
+    }
+   }
+  },
+  {
+   "name": "거래대금 비중 위 8 ∩ 강한 종목 비율 위 8 + 120일선 위",
+   "kind": "겹침",
+   "n": 276,
+   "win_rate": 31.2,
+   "avg_r": 0.29,
+   "profit_factor": 1.4,
+   "old": {
+    "n": 106,
+    "avg_r": 0.35
+   },
+   "recent": {
+    "n": 170,
+    "avg_r": 0.26
+   },
+   "account": {
+    "cagr_median": 7.6,
+    "max_dd_median": -33.4,
+    "taken_median": 143
+   },
+   "account_old": {
+    "cagr_median": 9.3,
+    "max_dd_median": -21.9,
+    "taken_median": 55
+   },
+   "account_recent": {
+    "cagr_median": 8.3,
+    "max_dd_median": -34.0,
+    "taken_median": 88
+   },
+   "dropped": {
+    "n": 1780,
+    "avg_r": 0.23,
+    "old": {
+     "n": 629,
+     "avg_r": 0.08
+    },
+    "recent": {
+     "n": 1151,
+     "avg_r": 0.31
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 16,
+     "avg_r": -0.25
+    },
+    "2018": {
+     "n": 26,
+     "avg_r": -0.02
+    },
+    "2020": {
+     "n": 31,
+     "avg_r": 1.54
+    },
+    "2021": {
+     "n": 33,
+     "avg_r": -0.19
+    },
+    "2022": {
+     "n": 1,
+     "avg_r": -1.03
+    },
+    "2023": {
+     "n": 27,
+     "avg_r": 0.61
+    },
+    "2024": {
+     "n": 18,
+     "avg_r": 0.43
+    },
+    "2025": {
+     "n": 58,
+     "avg_r": 0.41
+    },
+    "2026": {
+     "n": 66,
+     "avg_r": -0.06
+    }
+   }
+  },
+  {
+   "name": "전황식 위 5 ∩ 레이더 1~10위 + 120일선 위",
+   "kind": "겹침",
+   "n": 268,
+   "win_rate": 31.7,
+   "avg_r": 0.31,
+   "profit_factor": 1.42,
+   "old": {
+    "n": 98,
+    "avg_r": 0.12
+   },
+   "recent": {
+    "n": 170,
+    "avg_r": 0.42
+   },
+   "account": {
+    "cagr_median": 4.4,
+    "max_dd_median": -37.9,
+    "taken_median": 149
+   },
+   "account_old": {
+    "cagr_median": -4.2,
+    "max_dd_median": -37.9,
+    "taken_median": 49
+   },
+   "account_recent": {
+    "cagr_median": 17.3,
+    "max_dd_median": -18.6,
+    "taken_median": 102
+   },
+   "dropped": {
+    "n": 1788,
+    "avg_r": 0.23,
+    "old": {
+     "n": 637,
+     "avg_r": 0.12
+    },
+    "recent": {
+     "n": 1151,
+     "avg_r": 0.29
+    }
+   },
+   "by_year": {
+    "2017": {
+     "n": 18,
+     "avg_r": -0.2
+    },
+    "2018": {
+     "n": 21,
+     "avg_r": -0.02
+    },
+    "2019": {
+     "n": 1,
+     "avg_r": -1.03
+    },
+    "2020": {
+     "n": 40,
+     "avg_r": 0.44
+    },
+    "2021": {
+     "n": 18,
+     "avg_r": -0.04
+    },
+    "2022": {
+     "n": 1,
+     "avg_r": -1.03
+    },
+    "2023": {
+     "n": 33,
+     "avg_r": 0.58
+    },
+    "2024": {
+     "n": 23,
+     "avg_r": 0.28
+    },
+    "2025": {
+     "n": 48,
+     "avg_r": 0.49
+    },
+    "2026": {
+     "n": 65,
+     "avg_r": 0.36
+    }
+   }
+  }
+ ],
+ "vs_120_only": {
+  "variants": 20,
+  "avg_r_better_both_periods": [
+   "전황식 위 3업종 + 120일선 위",
+   "거래대금 비중 위 3업종 + 120일선 위"
+  ],
+  "account_better_both_periods": [
+   "20일 수익률 위 8업종 + 120일선 위"
+  ]
+ },
+ "now": {
+  "date": "20261222",
+  "top5": {
+   "전황식": [
+    "IT/소프트웨어",
+    "로봇",
+    "2차전지",
+    "광통신",
+    "양자"
+   ],
+   "거래대금 비중": [
+    "반도체(메모리·대형)",
+    "로봇",
+    "반도체 기판·전자부품",
+    "지주사",
+    "바이오"
+   ],
+   "거래대금 급증": [
+    "통신장비",
+    "IT/소프트웨어",
+    "미디어/엔터",
+    "기타금융",
+    "스테이블코인"
+   ],
+   "20일 수익률": [
+    "통신장비",
+    "기계",
+    "IT/소프트웨어",
+    "스테이블코인",
+    "로봇"
+   ],
+   "강한 종목 비율": [
+    "광통신",
+    "IT/소프트웨어",
+    "기계",
+    "벤처캐피탈",
+    "교육"
+   ]
+  }
+ },
+ "note": "비교 자료 — 매매 규칙 그대로. 잣대·숫자(30개·3종목↑·5일)는 Claude 가정. 여러 조합을 견줘 1등은 부풀려짐. 업종 분류는 지금 분류를 과거에도 씀. 과거 시총은 지금 주식 수 × 그날 종가.",
+ "elapsed_sec": 70
+}
