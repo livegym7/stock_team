@@ -1,6 +1,6 @@
 {
- "at": "2026-12-22 13:56",
- "ok": true,
+ "at": "2026-12-22 14:57",
+ "ok": false,
  "rows": [
   {
    "source": "네이버 현재가",
@@ -11,73 +11,73 @@
   {
    "source": "네이버 일봉",
    "status": "정상",
-   "sec": 0.6,
+   "sec": 0.7,
    "note": ""
   },
   {
    "source": "네이버 지수",
    "status": "정상",
-   "sec": 1.8,
+   "sec": 1.7,
    "note": ""
   },
   {
    "source": "네이버 재무",
    "status": "정상",
-   "sec": 1.4,
+   "sec": 1.5,
    "note": ""
   },
   {
    "source": "컨센서스 추이(와이즈리포트)",
    "status": "정상",
-   "sec": 1.3,
+   "sec": 1.2,
    "note": ""
   },
   {
    "source": "DART 공시",
-   "status": "정상",
-   "sec": 0.9,
-   "note": ""
+   "status": "참고",
+   "sec": 0.0,
+   "note": "건너뜀(DART_API_KEY 없음)"
   },
   {
    "source": "장중 수급(다음 금융)",
-   "status": "정상",
-   "sec": 2.8,
-   "note": ""
+   "status": "실패",
+   "sec": 26.5,
+   "note": "URLError: <urlopen error timed out>"
   },
   {
    "source": "선물 수급(네이버)",
    "status": "정상",
-   "sec": 1.2,
+   "sec": 1.5,
    "note": ""
   },
   {
    "source": "해외 일봉(야후)",
    "status": "정상",
-   "sec": 0.2,
+   "sec": 0.1,
    "note": ""
   },
   {
    "source": "거래대금 상위",
    "status": "정상",
-   "sec": 2.5,
+   "sec": 2.7,
    "note": ""
   },
   {
    "source": "검색 상위(네이버)",
    "status": "정상",
-   "sec": 1.3,
+   "sec": 1.4,
    "note": ""
   },
   {
    "source": "뉴스 검색(구글 RSS)",
    "status": "정상",
-   "sec": 0.6,
+   "sec": 0.5,
    "note": ""
   },
   {
    "source": "텔레그램 채널 페이지",
    "status": "정상",
-   "sec": 0.7,
+   "sec": 0.6,
    "note": ""
   },
   {
