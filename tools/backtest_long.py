@@ -2043,6 +2043,129 @@ def run_adr(years=10):
     return {k: out[k] for k in ("period", "adr_now", "adr_dist", "regimes", "breakout_by_adr_band", "seconds")}
 
 
+def _adr_stage(adr, days, swing=15, level=100):
+    """ADR의 큰 방향으로 시장 단계를 나눈다(지난 값만 씀): 저점에서 swing포인트 넘게 오르면 '오르는 중', 고점에서 swing포인트 넘게 내리면 '내리는 중'.
+    1단계 = 오르는 중 + level 아래 / 2단계 = 오르는 중 + level 이상 / 3단계 초입 = 내리는 중 + level 이상 / 3단계 후반 = 내리는 중 + level 아래."""
+    st, up, ext = {}, None, None
+    for d in days:
+        v = adr[d]
+        if ext is None:
+            ext, lo0, hi0 = v, v, v
+        if up is None:      # 처음 방향이 정해질 때까지
+            lo0, hi0 = min(lo0, v), max(hi0, v)
+            if v >= lo0 + swing:
+                up, ext = True, v
+            elif v <= hi0 - swing:
+                up, ext = False, v
+            else:
+                continue
+        elif up:
+            ext = max(ext, v)
+            if v <= ext - swing:
+                up, ext = False, v
+        else:
+            ext = min(ext, v)
+            if v >= ext + swing:
+                up, ext = True, v
+        st[d] = ("1단계(순환매)" if v < level else "2단계(쏠림·추세)") if up else ("3단계 초입" if v >= level else "3단계 후반(하락)")
+    return st
+
+
+def run_stage(years=10):
+    """전황 강의의 'ADR 시장 3단계'별 정식 돌파 신호 성적 (2026-12-22 사용자 요청, 비교 자료 — 매매 규칙은 2027-01-31까지 고정, 이 결과로 바꾸지 않는다).
+    강의(사용자 전달 스크립트, 2차 자료): 1단계 = ADR이 바닥에서 100으로 오르는 순환매 / 2단계 = 100에서 130으로 오르는 쏠림·추세(수익의 70%가 여기) /
+    3단계 = 고점을 찍고 내려오는 하락(초입은 대장주 쏠림). --adr(12/09)은 '5일 전보다 높은가'로 방향을 봐 3~5일마다 바뀌었다.
+    여기서는 고점·저점에서 15포인트 넘게 돌아서야 방향이 바뀐 것으로 본다(Claude가 정한 가정 — 10·20포인트, 경계 90도 함께 봄).
+    신호일 '전날'의 단계로 나눈다. 성적 = 지금 매도 규칙의 R(비용 0.23%), 옛·최근 절반 따로, 계좌 = 같은 날 신호 무작위 31번의 가운데값."""
+    import statistics as stt
+    import sector_etf
+    t0 = time.time()
+    data, shares, names = _load(years, None, True)
+    bench = sector_etf.daily("KOSPI", "코스피", 250 * 30)["rows"]
+    bd = [r["date"] for r in bench]; bc = [r["close"] for r in bench]
+    ix = {d: i for i, d in enumerate(bd)}
+    ma120 = {bd[k]: sum(bc[k - 119:k + 1]) / 120 for k in range(119, len(bc))}
+    above120 = {x: bc[ix[x]] > ma120[x] for x in ma120}
+    adr = _adr_series(data, bd)
+    cand = json.loads((CACHE / f"long_cand_port{_sfx(years)}.json").read_text())["cand"]
+    brk = sorted([{**t, "stop": 0.08, "took": bool(t["be"]), "days": 0} for t in cand if t["kind"] == "돌파" and t["exit"]], key=lambda t: t["date"])
+    split = brk[len(brk) // 2]["date"]
+    adays = [d for d in bd if d in adr]
+    days = [d for d in adays if d >= brk[0]["date"]]
+    ORDER = ["1단계(순환매)", "2단계(쏠림·추세)", "3단계 초입", "3단계 후반(하락)"]
+
+    def st(ts):
+        if not ts:
+            return {"n": 0}
+        o = {k: B.stats(ts).get(k) for k in ("n", "win_rate", "avg_r", "profit_factor")}
+        r = [x["r"] for x in ts]
+        o["avg_r_se"] = round(stt.stdev(r) / len(r) ** 0.5, 3) if len(r) > 2 else None
+        return o
+
+    def halves(ts):
+        a, b = [t for t in ts if t["date"] < split], [t for t in ts if t["date"] >= split]
+        return {**st(ts), "old": {k: st(a).get(k) for k in ("n", "avg_r")}, "recent": {k: st(b).get(k) for k in ("n", "avg_r")}}
+
+    def acct(ts):
+        if len(ts) < 20:
+            return None
+        rr = sorted((_acct_by_stop(ts, seed=k) for k in range(31)), key=lambda x: x["cagr_pct"])
+        return {"cagr_median": rr[15]["cagr_pct"], "max_dd_median": sorted(x["max_dd_pct"] for x in rr)[15], "taken_median": sorted(x["taken"] for x in rr)[15]}
+
+    def one(swing, level, full):
+        stage = _adr_stage(adr, adays, swing, level)
+        prev = {bd[i]: stage.get(bd[i - 1]) for i in range(1, len(bd))}
+        o = {"swing": swing, "level": level, "by_stage": {}}
+        for s_ in ORDER:
+            g = [t for t in brk if prev.get(t["date"]) == s_]
+            row = halves(g)
+            if full:
+                dd = [d for d in days if stage.get(d) == s_]
+                runs_, ln = [], 0
+                for d in days:
+                    if stage.get(d) == s_:
+                        ln += 1
+                    elif ln:
+                        runs_.append(ln); ln = 0
+                if ln:
+                    runs_.append(ln)
+                f20 = [(bc[ix[d] + 20] / bc[ix[d]] - 1) * 100 for d in dd if ix[d] + 20 < len(bc)]
+                row.update({"days": len(dd), "share_pct": round(len(dd) / len(days) * 100, 1), "avg_run_days": round(stt.mean(runs_), 1) if runs_ else None,
+                            "kospi_next20d_avg": round(stt.mean(f20), 2) if f20 else None,
+                            "코스피 120일선 위": halves([t for t in g if above120.get(t["date"])]), "코스피 120일선 아래": halves([t for t in g if not above120.get(t["date"])]),
+                            "시총 3조↑": halves([t for t in g if (t["cap_eok"] or 0) >= 30000]), "시총 3조 미만": halves([t for t in g if (t["cap_eok"] or 0) < 30000]),
+                            "업종 1~5위": halves([t for t in g if (t["sec_rank"] or 99) <= 5]), "업종 6위 아래": halves([t for t in g if (t["sec_rank"] or 99) > 5])})
+            o["by_stage"][s_] = row
+        if full:
+            k120 = lambda t: above120.get(t["date"], False)  # noqa: E731
+            sg = lambda t: prev.get(t["date"])  # noqa: E731
+            flt = [("지금 규칙", lambda t: True), ("2단계에서만", lambda t: sg(t) == ORDER[1]), ("1·2단계(ADR 오르는 중)에서만", lambda t: sg(t) in ORDER[:2]),
+                   ("2단계 + 3단계 초입(강의의 '메인 구간')", lambda t: sg(t) in ORDER[1:3]), ("3단계 후반만 빼고", lambda t: sg(t) != ORDER[3]),
+                   ("코스피 120일선 위에서만(견줄 기준)", k120), ("120일선 위 + ADR 오르는 중", lambda t: k120(t) and sg(t) in ORDER[:2]),
+                   ("120일선 위 + 3단계 후반 빼고", lambda t: k120(t) and sg(t) != ORDER[3])]
+            o["filters"] = []
+            for nm, f in flt:
+                keep, drop = [t for t in brk if f(t)], [t for t in brk if not f(t)]
+                a, b = [t for t in keep if t["date"] < split], [t for t in keep if t["date"] >= split]
+                o["filters"].append({"name": nm, **halves(keep), "account": acct(keep), "account_old": acct(a), "account_recent": acct(b),
+                                     "dropped": {"n": len(drop), **({} if not drop else {"avg_r": st(drop)["avg_r"], "old_avg_r": halves(drop)["old"]["avg_r"], "recent_avg_r": halves(drop)["recent"]["avg_r"]})}})
+            last = days[-1]
+            o["now"] = {"date": last, "adr": round(adr[last], 1), "stage": stage.get(last), "kospi_above_120": above120.get(last)}
+            o["stage_series"] = [[d, round(adr[d], 1), stage.get(d)] for d in days][-260:]
+        return o
+    main = one(15, 100, True)
+    out = {"made_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "define": run_stage.__doc__.strip(), "period": [brk[0]["date"], brk[-1]["date"]], "split": split, "signals": len(brk),
+           "adr_dist": {"min": round(min(adr[d] for d in days), 1), "median": round(stt.median(adr[d] for d in days), 1), "max": round(max(adr[d] for d in days), 1)},
+           "main": main, "variants": [one(sw, lv, False) for sw, lv in ((10, 100), (20, 100), (15, 90), (25, 100))],
+           "limits": ["단계 정의(15포인트 돌아섬 · 경계 100)는 Claude가 숫자로 옮긴 가정 — 강의는 '숫자에 갇히지 말라'고 함", "ADR은 받아 둔 전 종목(상장폐지 포함)으로 계산해 네이버·증권사 값과 다름(가운데값이 100보다 낮음)",
+                      "강의의 단계별 기법(눌림·분봉 리턴·종가 매수 크기 조절)은 보지 않고 '정식 돌파 신호가 단계별로 갈리는가'만 봄", "일봉 · 신호일 종가 진입 · 업종 분류는 지금 기준",
+                      "여러 정의·거르기를 견줬으므로 가장 좋은 숫자는 실제보다 좋게 보임 — 옛·최근 두 기간 모두 같은 방향인 것만 의미"],
+           "seconds": round(time.time() - t0)}
+    (DATA / "backtest" / f"long_stage{_sfx(years)}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"period": out["period"], "split": split, "now": main["now"], "by_stage": {k: {x: v.get(x) for x in ("n", "avg_r", "old", "recent", "share_pct", "avg_run_days")} for k, v in main["by_stage"].items()},
+            "filters": [{k: f.get(k) for k in ("name", "n", "avg_r", "old", "recent", "account", "account_old", "account_recent", "dropped")} for f in main["filters"]], "seconds": out["seconds"]}
+
+
 def run_anatomy(years=10):
     """실패한 돌파 해부 (2026-12-09 사용자 요청, 비교 자료 — 매매 규칙을 바꾸지 않는다).
     10년 정식 돌파 신호를 신호일에 알 수 있는 특징별로 5등분해, 지금 매도 규칙 성적(R) · 3일 안 손절 비율 · 3R 도달 비율이 어떻게 다른지 본다.
@@ -3197,6 +3320,7 @@ if __name__ == "__main__":
     ap.add_argument("--atr", action="store_true", help="ATR 배수 손절 vs 지금 규칙(−8% 고정) → data/backtest/long_atr.json")
     ap.add_argument("--kq", action="store_true", help="쿨라매기식 손절(신호일 저가)·익절(3~5일 뒤 일부, 10일선)을 지금 돌파 신호에 응용 → data/backtest/long_kq.json")
     ap.add_argument("--adr", action="store_true", help="ADR(등락비율) 장세별 돌파·포켓피봇 성적 → data/backtest/long_adr.json")
+    ap.add_argument("--stage", action="store_true", help="전황 강의의 ADR 시장 3단계별 정식 돌파 신호 성적 → data/backtest/long_stage.json")
     ap.add_argument("--anatomy", action="store_true", help="실패한 돌파 해부: 신호일 특징별 성적 → data/backtest/long_anatomy.json")
     ap.add_argument("--pyramid", action="store_true", help="불타기(1R·2R에 추가 매수) 비교 → data/backtest/long_pyramid.json")
     ap.add_argument("--edge", action="store_true", help="코스피보다 나은 전략 찾기(날마다 계좌 가치 · 현금 지수 · 신호등 노출) → data/backtest/long_edge.json")
@@ -3206,5 +3330,5 @@ if __name__ == "__main__":
     ap.add_argument("--zone", action="store_true", help="기준가 돌파와 매물대 돌파 비교 → data/backtest/long_zone.json")
     ap.add_argument("--review", action="store_true", help="1월 말 규칙 재검토: 바꿀 후보를 앞·뒤 절반으로 나눠 지금 규칙과 견줌 → data/backtest/review.json")
     a = ap.parse_args()
-    res = run_edge(a.years) if a.edge else run_review(a.years) if a.review else run_pyr_trig(a.years) if a.pyr_trig else run_supply(a.years) if a.supply else run_alba(a.years) if a.alba else run_anatomy(a.years) if a.anatomy else run_pyramid(a.years) if a.pyramid else run_adr(a.years) if a.adr else run_kq(a.years) if a.kq else run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
+    res = run_stage(a.years) if a.stage else run_edge(a.years) if a.edge else run_review(a.years) if a.review else run_pyr_trig(a.years) if a.pyr_trig else run_supply(a.years) if a.supply else run_alba(a.years) if a.alba else run_anatomy(a.years) if a.anatomy else run_pyramid(a.years) if a.pyramid else run_adr(a.years) if a.adr else run_kq(a.years) if a.kq else run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
     print(json.dumps(res, ensure_ascii=False, indent=1))
