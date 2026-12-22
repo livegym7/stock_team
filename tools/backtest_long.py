@@ -2237,7 +2237,7 @@ def run_focus(years=10):
         return out, best
 
     wl = {}
-    for min_cap in (30000, 10000):
+    for min_cap in (30000, 10000, 2000):
         cur, m = ([], []), {}
         for k, d in enumerate(days):
             if k % 5 == 0:
@@ -2331,10 +2331,33 @@ def run_focus(years=10):
            "관심 10종목(시총 3조↑)에서 나온 신호": st([t for t in brk if inwl(t, 30000)]), "관심 10종목(3조↑) ∩ 거래대금 10위": st([t for t in brk if inwl(t, 30000) and intop(t, 10)]),
            "관심 10종목(시총 1조↑)에서 나온 신호": st([t for t in brk if inwl(t, 10000)]), "관심 10종목(1조↑) ∩ 거래대금 10위": st([t for t in brk if inwl(t, 10000) and intop(t, 10)])}
     sig_list = [{k: t.get(k) for k in ("date", "stock", "r", "how", "cap_eok", "sec_rank")} for t in brk if inwl(t, 30000)]
+    # 묶음 시스템(전황식 종목 선정 + 깡토식 매매 = 지금 규칙)을 계좌 하나로 굴림: 종목당 위험 2% · 동시 위험 6% · 같은 날 신호 무작위 31번의 가운데값
+    def acct(ts):
+        ts = [{**t, "stop": 0.08} for t in ts]
+        if len(ts) < 20:
+            return None
+        rr = sorted((_acct_by_stop(ts, seed=k) for k in range(31)), key=lambda x: x["cagr_pct"])
+        return {"cagr_median": rr[15]["cagr_pct"], "cagr_min": rr[0]["cagr_pct"], "cagr_max": rr[-1]["cagr_pct"], "max_dd_median": sorted(x["max_dd_pct"] for x in rr)[15], "taken_median": sorted(x["taken"] for x in rr)[15]}
+    k120 = lambda t: above120.get(t["date"], False)  # noqa: E731
+    z3 = lambda t: zone.get(t["date"], "").startswith("3")  # noqa: E731
+    combos = [("지금 규칙(정식 돌파 신호 모두)", lambda t: True), ("견줄 기준: 코스피 120일선 위에서만", k120), ("견줄 기준: 업종 순위 1~5위만", lambda t: (t.get("sec_rank") or 99) <= 5),
+              ("포커스(시총 3조↑)", lambda t: inwl(t, 30000)), ("포커스(시총 1조↑)", lambda t: inwl(t, 10000)), ("포커스(시총 2천억↑)", lambda t: inwl(t, 2000)),
+              ("포커스(3조↑) ∩ 거래대금 10위", lambda t: inwl(t, 30000) and intop(t, 10)), ("포커스(2천억↑) ∩ 거래대금 10위", lambda t: inwl(t, 2000) and intop(t, 10)),
+              ("포커스(3조↑) + 120일선 위", lambda t: inwl(t, 30000) and k120(t)), ("포커스(1조↑) + 120일선 위", lambda t: inwl(t, 10000) and k120(t)), ("포커스(2천억↑) + 120일선 위", lambda t: inwl(t, 2000) and k120(t)),
+              ("포커스(2천억↑) + 20일선 위(3번 구간 쉼)", lambda t: inwl(t, 2000) and not z3(t)),
+              ("포커스 업종의 신호 모두(종목은 안 가림, 2천억↑ 기준 업종)", lambda t: t["date"] in wl[2000] and t.get("ia_group") in wl[2000][t["date"]][1]),
+              ("포커스 업종의 신호 + 120일선 위", lambda t: t["date"] in wl[2000] and t.get("ia_group") in wl[2000][t["date"]][1] and k120(t))]
+    system = []
+    for nm, f in combos:
+        keep, drop = [t for t in brk if f(t)], [t for t in brk if not f(t)]
+        a_, b_ = [t for t in keep if t["date"] < split], [t for t in keep if t["date"] >= split]
+        o = {"name": nm, **st(keep), "account": acct(keep), "account_old": acct(a_), "account_recent": acct(b_), "dropped": {k: v for k, v in st(drop).items() if k in ("n", "avg_r", "old", "recent")}}
+        system.append(o)
+        print(f"[묶음] {nm} · n {o['n']} · R {o.get('avg_r')} · 옛 {o['old']['avg_r'] if o['n'] else None} 최근 {o['recent']['avg_r'] if o['n'] else None} · 계좌 {(o['account'] or {}).get('cagr_median')}% (옛 {(o['account_old'] or {}).get('cagr_median')} · 최근 {(o['account_recent'] or {}).get('cagr_median')}) 낙폭 {(o['account'] or {}).get('max_dd_median')} · 빠지는 신호 R {o['dropped'].get('avg_r')}", flush=True)
     last = days[-1]
     out = {"made_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "define": run_focus.__doc__.strip(), "period": [days[0], days[-1]], "split": split,
            "kospi": {"cagr_pct": cagr([x[1] for x in kospi_xs]), "old_cagr": cagr([x[1] for x in kospi_xs if x[0] < split]), "recent_cagr": cagr([x[1] for x in kospi_xs if x[0] >= split])},
-           "hold": hold, "signals": sig, "signals_in_watch_3jo": sig_list,
+           "hold": hold, "signals": sig, "system": system, "signals_in_watch_3jo": sig_list,
            "watch_now": {"date": last, "groups": wl[30000][last][1], "stocks": [name_of[c] for c in wl[30000][last][0]], "in_top10_today": [name_of[c] for c in wl[30000][last][0] if c in top[last]]},
            "watch_samples": {d: {"groups": wl[30000][d][1], "stocks": [name_of[c] for c in wl[30000][d][0]]} for d in days[::125]},
            "limits": ["관심 종목 고르는 법(업종 3 × 4종목 · 3조 · 정배열 · 20일 상대강도 · 5일마다)은 Claude가 숫자로 옮긴 가정 — 전황은 뉴스·재료·시나리오로 직접 고름", "거래대금 = 종가 × 거래량 어림 · 업종 분류와 주식 수는 지금 기준(과거 시총은 어림) · 상장폐지 종목은 업종이 없어 관심 종목에서 빠짐",

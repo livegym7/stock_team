@@ -1,5 +1,5 @@
 {
- "made_at": "2026-12-22 12:08",
+ "made_at": "2026-12-22 12:29",
  "define": "전황식 '종목 압축' 시험 (2026-12-22 사용자 요청, 비교 자료 — 매매 규칙은 2027-01-31까지 고정, 이 결과로 바꾸지 않는다).\n사용자 설명: 대장 테마 2~3개 × 테마마다 3~4종목 = 관심 종목 10개 이내, 그 가운데 거래대금 상위 5~10위 안에 든 것만 매매. 숫자는 Claude가 정한 가정:\n관심 종목 = 5거래일마다 다시 고름. 시총 3조↑(또는 1조↑) · 20일 수익률이 코스피보다 높음 · 종가 > 60일선 > 120일선인 종목을 20일 평균 거래대금 큰 순 30개로 추린 뒤,\n  업종(sector_map → 네이버 업종)별 거래대금 합이 큰 업종 3개에서 업종마다 거래대금 큰 순 4종목씩, 모두 10종목까지.\n매매 대상 = 관심 종목 가운데 그날 전 종목 거래대금(종가 × 거래량) 5위/10위 안.\n(가) 타점 있음: 그 종목이 그날 정식 돌파 신호를 냈을 때만(지금 매도 규칙의 R). (나) 타점 없음: 매매 대상인 동안 같은 비중으로 들고 감(그날 종가 → 다음 날 종가, 비용 한쪽 0.115%).\n베타 가르기 = 날마다 수익률을 코스피 수익률에 견줘(회귀) 민감도(베타)와 나머지(알파, 연율)로 나눔. 지수 구간(전황 1·2·3번)과 ADR 단계(_adr_stage)별 하루 평균 수익도 함께.",
  "period": [
   "20170125",
@@ -7,9 +7,9 @@
  ],
  "split": "20220105",
  "kospi": {
-  "cagr_pct": 9.9,
+  "cagr_pct": 10.0,
   "old_cagr": 7.9,
-  "recent_cagr": 12.0
+  "recent_cagr": 12.1
  },
  "hold": [
   {
@@ -33,7 +33,7 @@
    },
    "beta_recent": {
     "beta": 0.93,
-    "alpha_pct_per_year": 3.7,
+    "alpha_pct_per_year": 3.6,
     "r2": 0.31
    },
    "beta_invested_days": {
@@ -80,7 +80,7 @@
     ],
     "2026": [
      -9.6,
-     23.1
+     23.5
     ]
    },
    "by_zone": {
@@ -88,7 +88,7 @@
      "days": 1052,
      "invested_days": 888,
      "strategy_pct_per_day": 0.064,
-     "kospi_pct_per_day": 0.094,
+     "kospi_pct_per_day": 0.095,
      "old_new": [
       -0.228,
       0.367
@@ -130,7 +130,7 @@
      "days": 447,
      "invested_days": 343,
      "strategy_pct_per_day": -0.022,
-     "kospi_pct_per_day": 0.159,
+     "kospi_pct_per_day": 0.16,
      "old_new": [
       -0.285,
       0.295
@@ -170,7 +170,7 @@
    "cost_pct_per_year": 12.9,
    "beta_all": {
     "beta": 0.74,
-    "alpha_pct_per_year": 2.4,
+    "alpha_pct_per_year": 2.3,
     "r2": 0.14
    },
    "beta_old": {
@@ -185,7 +185,7 @@
    },
    "beta_invested_days": {
     "beta": 1.3,
-    "alpha_pct_per_year": -3.8,
+    "alpha_pct_per_year": -3.9,
     "r2": 0.25
    },
    "by_year_strategy_vs_kospi": {
@@ -227,7 +227,7 @@
     ],
     "2026": [
      74.1,
-     23.1
+     23.5
     ]
    },
    "by_zone": {
@@ -235,7 +235,7 @@
      "days": 1052,
      "invested_days": 751,
      "strategy_pct_per_day": 0.083,
-     "kospi_pct_per_day": 0.094,
+     "kospi_pct_per_day": 0.095,
      "old_new": [
       -0.21,
       0.388
@@ -277,7 +277,7 @@
      "days": 447,
      "invested_days": 270,
      "strategy_pct_per_day": 0.005,
-     "kospi_pct_per_day": 0.159,
+     "kospi_pct_per_day": 0.16,
      "old_new": [
       -0.306,
       0.383
@@ -374,7 +374,7 @@
     ],
     "2026": [
      -38.7,
-     23.1
+     23.5
     ]
    },
    "by_zone": {
@@ -382,7 +382,7 @@
      "days": 1052,
      "invested_days": 1052,
      "strategy_pct_per_day": 0.082,
-     "kospi_pct_per_day": 0.094,
+     "kospi_pct_per_day": 0.095,
      "old_new": [
       0.015,
       0.152
@@ -424,7 +424,7 @@
      "days": 447,
      "invested_days": 447,
      "strategy_pct_per_day": 0.087,
-     "kospi_pct_per_day": 0.159,
+     "kospi_pct_per_day": 0.16,
      "old_new": [
       0.031,
       0.156
@@ -464,7 +464,7 @@
    "cost_pct_per_year": 18.7,
    "beta_all": {
     "beta": 0.82,
-    "alpha_pct_per_year": -23.7,
+    "alpha_pct_per_year": -23.8,
     "r2": 0.11
    },
    "beta_old": {
@@ -479,7 +479,7 @@
    },
    "beta_invested_days": {
     "beta": 0.94,
-    "alpha_pct_per_year": -25.3,
+    "alpha_pct_per_year": -25.4,
     "r2": 0.13
    },
    "by_year_strategy_vs_kospi": {
@@ -521,7 +521,7 @@
     ],
     "2026": [
      -12.6,
-     23.1
+     23.5
     ]
    },
    "by_zone": {
@@ -529,7 +529,7 @@
      "days": 1052,
      "invested_days": 943,
      "strategy_pct_per_day": 0.019,
-     "kospi_pct_per_day": 0.094,
+     "kospi_pct_per_day": 0.095,
      "old_new": [
       -0.263,
       0.311
@@ -571,7 +571,7 @@
      "days": 447,
      "invested_days": 378,
      "strategy_pct_per_day": -0.124,
-     "kospi_pct_per_day": 0.159,
+     "kospi_pct_per_day": 0.16,
      "old_new": [
       -0.51,
       0.345
@@ -668,7 +668,7 @@
     ],
     "2026": [
      -19.7,
-     23.1
+     23.5
     ]
    },
    "by_zone": {
@@ -676,7 +676,7 @@
      "days": 1052,
      "invested_days": 1052,
      "strategy_pct_per_day": 0.079,
-     "kospi_pct_per_day": 0.094,
+     "kospi_pct_per_day": 0.095,
      "old_new": [
       -0.007,
       0.169
@@ -718,7 +718,7 @@
      "days": 447,
      "invested_days": 447,
      "strategy_pct_per_day": 0.079,
-     "kospi_pct_per_day": 0.159,
+     "kospi_pct_per_day": 0.16,
      "old_new": [
       -0.062,
       0.249
@@ -773,7 +773,7 @@
    },
    "beta_invested_days": {
     "beta": 1.12,
-    "alpha_pct_per_year": -23.0,
+    "alpha_pct_per_year": -23.1,
     "r2": 0.46
    },
    "by_year_strategy_vs_kospi": {
@@ -815,7 +815,7 @@
     ],
     "2026": [
      -26.0,
-     23.1
+     23.5
     ]
    },
    "by_zone": {
@@ -823,7 +823,7 @@
      "days": 1052,
      "invested_days": 1052,
      "strategy_pct_per_day": -0.021,
-     "kospi_pct_per_day": 0.094,
+     "kospi_pct_per_day": 0.095,
      "old_new": [
       -0.241,
       0.207
@@ -865,7 +865,7 @@
      "days": 447,
      "invested_days": 447,
      "strategy_pct_per_day": 0.126,
-     "kospi_pct_per_day": 0.159,
+     "kospi_pct_per_day": 0.16,
      "old_new": [
       -0.02,
       0.303
@@ -905,7 +905,7 @@
    "cost_pct_per_year": 11.4,
    "beta_all": {
     "beta": 0.44,
-    "alpha_pct_per_year": 2.6,
+    "alpha_pct_per_year": 2.5,
     "r2": 0.09
    },
    "beta_old": {
@@ -920,7 +920,7 @@
    },
    "beta_invested_days": {
     "beta": 1.27,
-    "alpha_pct_per_year": -0.0,
+    "alpha_pct_per_year": -0.1,
     "r2": 0.27
    },
    "by_year_strategy_vs_kospi": {
@@ -962,7 +962,7 @@
     ],
     "2026": [
      91.8,
-     23.1
+     23.5
     ]
    },
    "by_zone": {
@@ -970,7 +970,7 @@
      "days": 1052,
      "invested_days": 888,
      "strategy_pct_per_day": 0.062,
-     "kospi_pct_per_day": 0.094,
+     "kospi_pct_per_day": 0.095,
      "old_new": [
       -0.23,
       0.364
@@ -1012,7 +1012,7 @@
      "days": 447,
      "invested_days": 313,
      "strategy_pct_per_day": -0.051,
-     "kospi_pct_per_day": 0.159,
+     "kospi_pct_per_day": 0.16,
      "old_new": [
       -0.364,
       0.329
@@ -1062,7 +1062,7 @@
    },
    "beta_recent": {
     "beta": 0.72,
-    "alpha_pct_per_year": 22.6,
+    "alpha_pct_per_year": 22.5,
     "r2": 0.28
    },
    "beta_invested_days": {
@@ -1109,7 +1109,7 @@
     ],
     "2026": [
      28.0,
-     23.1
+     23.5
     ]
    },
    "by_zone": {
@@ -1117,7 +1117,7 @@
      "days": 1052,
      "invested_days": 727,
      "strategy_pct_per_day": 0.149,
-     "kospi_pct_per_day": 0.094,
+     "kospi_pct_per_day": 0.095,
      "old_new": [
       -0.088,
       0.395
@@ -1159,7 +1159,7 @@
      "days": 447,
      "invested_days": 256,
      "strategy_pct_per_day": 0.052,
-     "kospi_pct_per_day": 0.159,
+     "kospi_pct_per_day": 0.16,
      "old_new": [
       -0.154,
       0.301
@@ -1214,7 +1214,7 @@
    },
    "beta_invested_days": {
     "beta": 1.23,
-    "alpha_pct_per_year": -30.1,
+    "alpha_pct_per_year": -30.3,
     "r2": 0.2
    },
    "by_year_strategy_vs_kospi": {
@@ -1256,7 +1256,7 @@
     ],
     "2026": [
      50.6,
-     23.1
+     23.5
     ]
    },
    "by_zone": {
@@ -1264,7 +1264,7 @@
      "days": 1052,
      "invested_days": 358,
      "strategy_pct_per_day": -0.029,
-     "kospi_pct_per_day": 0.094,
+     "kospi_pct_per_day": 0.095,
      "old_new": [
       -0.158,
       0.106
@@ -1306,7 +1306,7 @@
      "days": 447,
      "invested_days": 343,
      "strategy_pct_per_day": -0.028,
-     "kospi_pct_per_day": 0.159,
+     "kospi_pct_per_day": 0.16,
      "old_new": [
       -0.291,
       0.291
@@ -1436,6 +1436,671 @@
    }
   }
  },
+ "system": [
+  {
+   "name": "지금 규칙(정식 돌파 신호 모두)",
+   "n": 2056,
+   "win_rate": 31.1,
+   "avg_r": 0.24,
+   "profit_factor": 1.33,
+   "old": {
+    "n": 735,
+    "avg_r": 0.12
+   },
+   "recent": {
+    "n": 1321,
+    "avg_r": 0.3
+   },
+   "account": {
+    "cagr_median": 11.6,
+    "cagr_min": 3.6,
+    "cagr_max": 20.8,
+    "max_dd_median": -41.4,
+    "taken_median": 398
+   },
+   "account_old": {
+    "cagr_median": 7.7,
+    "cagr_min": 2.7,
+    "cagr_max": 17.0,
+    "max_dd_median": -22.9,
+    "taken_median": 159
+   },
+   "account_recent": {
+    "cagr_median": 13.6,
+    "cagr_min": 2.2,
+    "cagr_max": 27.4,
+    "max_dd_median": -33.5,
+    "taken_median": 235
+   },
+   "dropped": {
+    "n": 0
+   }
+  },
+  {
+   "name": "견줄 기준: 코스피 120일선 위에서만",
+   "n": 1602,
+   "win_rate": 33.5,
+   "avg_r": 0.35,
+   "profit_factor": 1.51,
+   "old": {
+    "n": 552,
+    "avg_r": 0.18
+   },
+   "recent": {
+    "n": 1050,
+    "avg_r": 0.45
+   },
+   "account": {
+    "cagr_median": 18.7,
+    "cagr_min": 10.1,
+    "cagr_max": 28.0,
+    "max_dd_median": -26.1,
+    "taken_median": 259
+   },
+   "account_old": {
+    "cagr_median": 13.0,
+    "cagr_min": 4.7,
+    "cagr_max": 18.3,
+    "max_dd_median": -26.0,
+    "taken_median": 106
+   },
+   "account_recent": {
+    "cagr_median": 29.0,
+    "cagr_min": 6.1,
+    "cagr_max": 57.9,
+    "max_dd_median": -17.2,
+    "taken_median": 151
+   },
+   "dropped": {
+    "n": 454,
+    "avg_r": -0.18,
+    "old": {
+     "n": 183,
+     "avg_r": -0.07
+    },
+    "recent": {
+     "n": 271,
+     "avg_r": -0.25
+    }
+   }
+  },
+  {
+   "name": "견줄 기준: 업종 순위 1~5위만",
+   "n": 542,
+   "win_rate": 33.4,
+   "avg_r": 0.36,
+   "profit_factor": 1.52,
+   "old": {
+    "n": 193,
+    "avg_r": 0.08
+   },
+   "recent": {
+    "n": 349,
+    "avg_r": 0.52
+   },
+   "account": {
+    "cagr_median": 21.0,
+    "cagr_min": 17.3,
+    "cagr_max": 26.0,
+    "max_dd_median": -37.4,
+    "taken_median": 269
+   },
+   "account_old": {
+    "cagr_median": 6.4,
+    "cagr_min": 3.6,
+    "cagr_max": 9.7,
+    "max_dd_median": -37.4,
+    "taken_median": 107
+   },
+   "account_recent": {
+    "cagr_median": 41.7,
+    "cagr_min": 32.7,
+    "cagr_max": 50.6,
+    "max_dd_median": -22.3,
+    "taken_median": 160
+   },
+   "dropped": {
+    "n": 1514,
+    "avg_r": 0.19,
+    "old": {
+     "n": 542,
+     "avg_r": 0.13
+    },
+    "recent": {
+     "n": 972,
+     "avg_r": 0.23
+    }
+   }
+  },
+  {
+   "name": "포커스(시총 3조↑)",
+   "n": 130,
+   "win_rate": 30.8,
+   "avg_r": 0.21,
+   "profit_factor": 1.28,
+   "old": {
+    "n": 55,
+    "avg_r": -0.01
+   },
+   "recent": {
+    "n": 75,
+    "avg_r": 0.36
+   },
+   "account": {
+    "cagr_median": 1.7,
+    "cagr_min": 1.6,
+    "cagr_max": 2.0,
+    "max_dd_median": -28.2,
+    "taken_median": 108
+   },
+   "account_old": {
+    "cagr_median": 0.4,
+    "cagr_min": 0.4,
+    "cagr_max": 0.4,
+    "max_dd_median": -23.5,
+    "taken_median": 45
+   },
+   "account_recent": {
+    "cagr_median": 3.0,
+    "cagr_min": 2.9,
+    "cagr_max": 3.6,
+    "max_dd_median": -24.9,
+    "taken_median": 63
+   },
+   "dropped": {
+    "n": 1926,
+    "avg_r": 0.24,
+    "old": {
+     "n": 680,
+     "avg_r": 0.13
+    },
+    "recent": {
+     "n": 1246,
+     "avg_r": 0.3
+    }
+   }
+  },
+  {
+   "name": "포커스(시총 1조↑)",
+   "n": 145,
+   "win_rate": 31.0,
+   "avg_r": 0.15,
+   "profit_factor": 1.2,
+   "old": {
+    "n": 55,
+    "avg_r": -0.07
+   },
+   "recent": {
+    "n": 90,
+    "avg_r": 0.28
+   },
+   "account": {
+    "cagr_median": 2.1,
+    "cagr_min": 1.3,
+    "cagr_max": 2.9,
+    "max_dd_median": -28.5,
+    "taken_median": 121
+   },
+   "account_old": {
+    "cagr_median": -3.6,
+    "cagr_min": -4.0,
+    "cagr_max": -2.5,
+    "max_dd_median": -28.5,
+    "taken_median": 44
+   },
+   "account_recent": {
+    "cagr_median": 8.7,
+    "cagr_min": 7.0,
+    "cagr_max": 8.9,
+    "max_dd_median": -19.2,
+    "taken_median": 77
+   },
+   "dropped": {
+    "n": 1911,
+    "avg_r": 0.24,
+    "old": {
+     "n": 680,
+     "avg_r": 0.13
+    },
+    "recent": {
+     "n": 1231,
+     "avg_r": 0.31
+    }
+   }
+  },
+  {
+   "name": "포커스(시총 2천억↑)",
+   "n": 145,
+   "win_rate": 35.2,
+   "avg_r": 0.24,
+   "profit_factor": 1.36,
+   "old": {
+    "n": 49,
+    "avg_r": -0.04
+   },
+   "recent": {
+    "n": 96,
+    "avg_r": 0.39
+   },
+   "account": {
+    "cagr_median": 5.1,
+    "cagr_min": 4.4,
+    "cagr_max": 5.7,
+    "max_dd_median": -33.7,
+    "taken_median": 120
+   },
+   "account_old": {
+    "cagr_median": -0.7,
+    "cagr_min": -1.1,
+    "cagr_max": -0.3,
+    "max_dd_median": -33.7,
+    "taken_median": 42
+   },
+   "account_recent": {
+    "cagr_median": 10.5,
+    "cagr_min": 10.5,
+    "cagr_max": 11.8,
+    "max_dd_median": -18.7,
+    "taken_median": 79
+   },
+   "dropped": {
+    "n": 1911,
+    "avg_r": 0.24,
+    "old": {
+     "n": 686,
+     "avg_r": 0.13
+    },
+    "recent": {
+     "n": 1225,
+     "avg_r": 0.3
+    }
+   }
+  },
+  {
+   "name": "포커스(3조↑) ∩ 거래대금 10위",
+   "n": 83,
+   "win_rate": 37.3,
+   "avg_r": 0.45,
+   "profit_factor": 1.67,
+   "old": {
+    "n": 30,
+    "avg_r": 0.03
+   },
+   "recent": {
+    "n": 53,
+    "avg_r": 0.69
+   },
+   "account": {
+    "cagr_median": 4.9,
+    "cagr_min": 4.9,
+    "cagr_max": 4.9,
+    "max_dd_median": -19.2,
+    "taken_median": 69
+   },
+   "account_old": {
+    "cagr_median": 0.8,
+    "cagr_min": 0.8,
+    "cagr_max": 0.8,
+    "max_dd_median": -17.7,
+    "taken_median": 28
+   },
+   "account_recent": {
+    "cagr_median": 9.3,
+    "cagr_min": 9.3,
+    "cagr_max": 9.3,
+    "max_dd_median": -17.6,
+    "taken_median": 41
+   },
+   "dropped": {
+    "n": 1973,
+    "avg_r": 0.23,
+    "old": {
+     "n": 705,
+     "avg_r": 0.12
+    },
+    "recent": {
+     "n": 1268,
+     "avg_r": 0.29
+    }
+   }
+  },
+  {
+   "name": "포커스(2천억↑) ∩ 거래대금 10위",
+   "n": 98,
+   "win_rate": 38.8,
+   "avg_r": 0.36,
+   "profit_factor": 1.56,
+   "old": {
+    "n": 32,
+    "avg_r": 0.07
+   },
+   "recent": {
+    "n": 66,
+    "avg_r": 0.5
+   },
+   "account": {
+    "cagr_median": 4.4,
+    "cagr_min": 4.2,
+    "cagr_max": 4.4,
+    "max_dd_median": -29.5,
+    "taken_median": 85
+   },
+   "account_old": {
+    "cagr_median": 0.1,
+    "cagr_min": -0.3,
+    "cagr_max": 0.1,
+    "max_dd_median": -20.5,
+    "taken_median": 29
+   },
+   "account_recent": {
+    "cagr_median": 9.1,
+    "cagr_min": 9.0,
+    "cagr_max": 9.1,
+    "max_dd_median": -21.5,
+    "taken_median": 56
+   },
+   "dropped": {
+    "n": 1958,
+    "avg_r": 0.23,
+    "old": {
+     "n": 703,
+     "avg_r": 0.12
+    },
+    "recent": {
+     "n": 1255,
+     "avg_r": 0.29
+    }
+   }
+  },
+  {
+   "name": "포커스(3조↑) + 120일선 위",
+   "n": 81,
+   "win_rate": 38.3,
+   "avg_r": 0.51,
+   "profit_factor": 1.78,
+   "old": {
+    "n": 36,
+    "avg_r": 0.0
+   },
+   "recent": {
+    "n": 45,
+    "avg_r": 0.92
+   },
+   "account": {
+    "cagr_median": 3.6,
+    "cagr_min": 3.3,
+    "cagr_max": 3.7,
+    "max_dd_median": -20.0,
+    "taken_median": 67
+   },
+   "account_old": {
+    "cagr_median": -0.8,
+    "cagr_min": -0.8,
+    "cagr_max": -0.7,
+    "max_dd_median": -20.0,
+    "taken_median": 30
+   },
+   "account_recent": {
+    "cagr_median": 10.9,
+    "cagr_min": 10.8,
+    "cagr_max": 11.7,
+    "max_dd_median": -9.9,
+    "taken_median": 37
+   },
+   "dropped": {
+    "n": 1975,
+    "avg_r": 0.23,
+    "old": {
+     "n": 699,
+     "avg_r": 0.12
+    },
+    "recent": {
+     "n": 1276,
+     "avg_r": 0.28
+    }
+   }
+  },
+  {
+   "name": "포커스(1조↑) + 120일선 위",
+   "n": 81,
+   "win_rate": 38.3,
+   "avg_r": 0.39,
+   "profit_factor": 1.61,
+   "old": {
+    "n": 34,
+    "avg_r": -0.0
+   },
+   "recent": {
+    "n": 47,
+    "avg_r": 0.68
+   },
+   "account": {
+    "cagr_median": 2.8,
+    "cagr_min": 2.2,
+    "cagr_max": 3.0,
+    "max_dd_median": -22.3,
+    "taken_median": 70
+   },
+   "account_old": {
+    "cagr_median": -2.9,
+    "cagr_min": -4.1,
+    "cagr_max": -2.5,
+    "max_dd_median": -22.3,
+    "taken_median": 27
+   },
+   "account_recent": {
+    "cagr_median": 12.1,
+    "cagr_min": 12.1,
+    "cagr_max": 12.2,
+    "max_dd_median": -11.7,
+    "taken_median": 43
+   },
+   "dropped": {
+    "n": 1975,
+    "avg_r": 0.23,
+    "old": {
+     "n": 701,
+     "avg_r": 0.12
+    },
+    "recent": {
+     "n": 1274,
+     "avg_r": 0.29
+    }
+   }
+  },
+  {
+   "name": "포커스(2천억↑) + 120일선 위",
+   "n": 79,
+   "win_rate": 41.8,
+   "avg_r": 0.48,
+   "profit_factor": 1.78,
+   "old": {
+    "n": 31,
+    "avg_r": 0.05
+   },
+   "recent": {
+    "n": 48,
+    "avg_r": 0.76
+   },
+   "account": {
+    "cagr_median": 5.2,
+    "cagr_min": 5.0,
+    "cagr_max": 5.4,
+    "max_dd_median": -24.4,
+    "taken_median": 68
+   },
+   "account_old": {
+    "cagr_median": -0.4,
+    "cagr_min": -0.8,
+    "cagr_max": 0.1,
+    "max_dd_median": -24.4,
+    "taken_median": 27
+   },
+   "account_recent": {
+    "cagr_median": 15.4,
+    "cagr_min": 15.4,
+    "cagr_max": 15.4,
+    "max_dd_median": -9.9,
+    "taken_median": 41
+   },
+   "dropped": {
+    "n": 1977,
+    "avg_r": 0.23,
+    "old": {
+     "n": 704,
+     "avg_r": 0.12
+    },
+    "recent": {
+     "n": 1273,
+     "avg_r": 0.29
+    }
+   }
+  },
+  {
+   "name": "포커스(2천억↑) + 20일선 위(3번 구간 쉼)",
+   "n": 88,
+   "win_rate": 40.9,
+   "avg_r": 0.52,
+   "profit_factor": 1.82,
+   "old": {
+    "n": 32,
+    "avg_r": 0.01
+   },
+   "recent": {
+    "n": 56,
+    "avg_r": 0.81
+   },
+   "account": {
+    "cagr_median": 6.3,
+    "cagr_min": 6.1,
+    "cagr_max": 6.7,
+    "max_dd_median": -24.5,
+    "taken_median": 75
+   },
+   "account_old": {
+    "cagr_median": -0.9,
+    "cagr_min": -1.3,
+    "cagr_max": -0.9,
+    "max_dd_median": -24.5,
+    "taken_median": 29
+   },
+   "account_recent": {
+    "cagr_median": 15.6,
+    "cagr_min": 14.7,
+    "cagr_max": 15.6,
+    "max_dd_median": -13.5,
+    "taken_median": 45
+   },
+   "dropped": {
+    "n": 1968,
+    "avg_r": 0.22,
+    "old": {
+     "n": 703,
+     "avg_r": 0.12
+    },
+    "recent": {
+     "n": 1265,
+     "avg_r": 0.28
+    }
+   }
+  },
+  {
+   "name": "포커스 업종의 신호 모두(종목은 안 가림, 2천억↑ 기준 업종)",
+   "n": 449,
+   "win_rate": 33.4,
+   "avg_r": 0.28,
+   "profit_factor": 1.39,
+   "old": {
+    "n": 204,
+    "avg_r": 0.22
+   },
+   "recent": {
+    "n": 245,
+    "avg_r": 0.33
+   },
+   "account": {
+    "cagr_median": 1.6,
+    "cagr_min": -1.5,
+    "cagr_max": 5.8,
+    "max_dd_median": -40.3,
+    "taken_median": 230
+   },
+   "account_old": {
+    "cagr_median": 2.9,
+    "cagr_min": 0.1,
+    "cagr_max": 8.4,
+    "max_dd_median": -40.3,
+    "taken_median": 100
+   },
+   "account_recent": {
+    "cagr_median": -1.6,
+    "cagr_min": -6.1,
+    "cagr_max": 6.1,
+    "max_dd_median": -34.5,
+    "taken_median": 130
+   },
+   "dropped": {
+    "n": 1607,
+    "avg_r": 0.23,
+    "old": {
+     "n": 531,
+     "avg_r": 0.08
+    },
+    "recent": {
+     "n": 1076,
+     "avg_r": 0.3
+    }
+   }
+  },
+  {
+   "name": "포커스 업종의 신호 + 120일선 위",
+   "n": 313,
+   "win_rate": 37.7,
+   "avg_r": 0.49,
+   "profit_factor": 1.74,
+   "old": {
+    "n": 151,
+    "avg_r": 0.41
+   },
+   "recent": {
+    "n": 162,
+    "avg_r": 0.57
+   },
+   "account": {
+    "cagr_median": 9.3,
+    "cagr_min": 7.0,
+    "cagr_max": 13.9,
+    "max_dd_median": -27.2,
+    "taken_median": 158
+   },
+   "account_old": {
+    "cagr_median": 8.8,
+    "cagr_min": 2.4,
+    "cagr_max": 14.4,
+    "max_dd_median": -27.2,
+    "taken_median": 65
+   },
+   "account_recent": {
+    "cagr_median": 14.3,
+    "cagr_min": 8.5,
+    "cagr_max": 27.5,
+    "max_dd_median": -18.2,
+    "taken_median": 91
+   },
+   "dropped": {
+    "n": 1743,
+    "avg_r": 0.19,
+    "old": {
+     "n": 584,
+     "avg_r": 0.04
+    },
+    "recent": {
+     "n": 1159,
+     "avg_r": 0.27
+    }
+   }
+  }
+ ],
  "signals_in_watch_3jo": [
   {
    "date": "20170308",
@@ -2818,5 +3483,5 @@
   "(가)는 건수가 적어 평균 R이 크게 흔들림",
   "여러 조합을 견줬으므로 가장 좋은 숫자는 실제보다 좋게 보임 — 옛·최근 두 기간을 함께 볼 것"
  ],
- "seconds": 62
+ "seconds": 69
 }
