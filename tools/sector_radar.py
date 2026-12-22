@@ -37,11 +37,18 @@ def load_data(source="daily"):
     cmap = custom_map()
     uni = [s for s in load()["stocks"] if (s.get("market_cap_eok") or 0) >= 2000 and not B.is_etf(s["name"])
            and s.get("market") not in ("KONEX", "2")]
-    # 2026-12-22 도구 점검: 한 종목씩 받아서 캐시가 없는 새 컨테이너에서는 약 800종목에 30~40분(매매 복기 재료) → 6개씩 동시에.
+    # 2026-12-22 도구 점검: 한 종목씩 받아서 캐시가 없는 새 컨테이너에서는 약 800종목에 30~40분(매매 복기 재료) → 4개씩 동시에(감시 목록과 같은 속도).
     # 캐시가 있으면(깃허브 배포) 파일만 읽으므로 전과 같다.
     from concurrent.futures import ThreadPoolExecutor
-    get = (lambda c: B.fetch_long(c)) if source == "long" else (lambda c: S.fetch_daily(c))
-    with ThreadPoolExecutor(6) as ex:
+    import time
+
+    def get(c):     # 감시 목록(screener.run: 4개씩 · 0.2초 쉼)과 같은 속도 — 네이버가 막지 않게. 캐시에서 읽을 때는 거의 즉시
+        t0 = time.time()
+        rows = B.fetch_long(c) if source == "long" else S.fetch_daily(c)
+        if time.time() - t0 > 0.05:       # 네트워크에서 받았을 때만 쉼(캐시 읽기는 그대로 빠르게)
+            time.sleep(0.15)
+        return rows
+    with ThreadPoolExecutor(4) as ex:
         got = list(ex.map(lambda s: get(s["code"]), uni))
     data = {}
     for s, rows in zip(uni, got):

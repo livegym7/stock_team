@@ -136,7 +136,7 @@
 | 웹·전송 | `web_build.py [--only channels\|analysis\|monitoring]` · `web_site.py` · `telegram_send.py [--test\|--file]` |
 
 - 새 도구는 표준 라이브러리 + `common.py`를 쓰고 결과를 JSON으로 낸다. 국내 시세는 `naver_quote.py`, 해외는 `us_quote.py`.
-- **네트워크는 `common.http_get` 한 곳으로**(2026-12-22 도구 점검): `timeout`은 응답이 멈춘 채 기다리는 한도, `total`(기본 timeout × 3)은 한 번 시도의 전체 한도다 — 조금씩이라도 오면 끝없이 기다리던 것(DART 코드표 25분 멈춤)을 막는다. 큰 파일은 `total`을 넘겨 준다. DART 코드표는 `dart.py`가 한 번 받아 고유번호표·상장폐지 포함 이름표를 함께 만든다. 여러 종목 일봉은 동시에 받는다(`sector_radar.load_data` 6개씩 — 새 컨테이너에서 복기 재료가 40분 걸렸음).
+- **네트워크는 `common.http_get` 한 곳으로**(2026-12-22 도구 점검): `timeout`은 응답이 멈춘 채 기다리는 한도, `total`(기본 timeout × 3)은 한 번 시도의 전체 한도다 — 조금씩이라도 오면 끝없이 기다리던 것(DART 코드표 25분 멈춤)을 막는다. 큰 파일은 `total`을 넘겨 준다. DART 코드표는 `dart.py`가 한 번 받아 고유번호표·상장폐지 포함 이름표를 함께 만든다. 여러 종목 일봉은 동시에 받는다(`sector_radar.load_data` 4개씩 · 네트워크에서 받을 때만 0.15초 쉼 = 감시 목록과 같은 속도 — 새 컨테이너에서 복기 재료가 40분 걸렸음).
 - "새로고침해줘" = `web_build.py` 전체, "채널만" = `--only channels`, "분석" = `--only analysis`, "모니터링" = `--only monitoring`(감시 목록 다시 계산, 관찰 풀 범위).
 - 스킬(`.claude/skills/`): `/checkpoint` · `/live-brief` · `/research-cards` · `/deep-research` · `/stock-memo` · `/strategy-report` · `/weekly-review` · `/company-card`.
 
