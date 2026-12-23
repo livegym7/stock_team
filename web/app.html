@@ -3322,15 +3322,21 @@ function candleChart(all,o){
       let i0=-1,i1=-1;R.forEach((r,i)=>{const d=r[0];if(d>=a&&d<=b){if(i0<0)i0=i;i1=i}});
       if(i0<0&&e&&R.length&&R[R.length-1][0]<a){const k=Math.round((new Date(+y0,m0-3,1)-new Date(R[R.length-1][0].replace(/(\d{4})(\d\d)(\d\d)/,"$1-$2-$3")))/6048e5);if(k<4){i0=R.length;i1=R.length+Math.max(1,12-k)}}   // 추정 분기가 아직 오지 않았으면 오른쪽 끝 너머에 짧게
       if(i0>=0)E.push({p,sl,op,e,x0:x(i0)-step/2,x1:x(Math.min(i1,R.length-1+12))+step/2})});
-    if(E.length){const om=Math.max(1,...E.map(q=>Math.abs(q.op||0))),neg=E.some(q=>(q.op||0)<0),z=neg?top+hh*0.6:vb,sc=(neg?hh*0.6:hh)/om,sm=Math.max(1,...E.map(q=>q.sl||0));
+    if(E.length){const small=W<460,NL=small?2:4,lf=fs-1.5,LH2=small?lf+2:lf*2+4,om=Math.max(1,...E.map(q=>Math.abs(q.op||0))),neg=E.some(q=>(q.op||0)<0),z=neg?top+LH2+(hh-LH2)*0.6:vb,sc=(neg?(hh-LH2)*0.6:hh-LH2)/om,sm=Math.max(1,...E.map(q=>q.sl||0));
       const fe=v=>Math.abs(v)>=1e4?(v/1e4).toFixed(Math.abs(v)>=1e5?0:1)+"조":Math.round(v).toLocaleString("en-US")+"억";
       E.forEach((q,k)=>{if(q.op==null)return;const x0=Math.max(PL,q.x0+1),x1=Math.min(PL+pw,q.x1-1);if(x1<=x0)return;const hgt=Math.abs(q.op)*sc,yy=q.op>=0?z-hgt:z,c=q.op>=0?"var(--up)":"var(--down)";
         const prev=E.find(o2=>o2.p==(+q.p.slice(0,4)-1)+q.p.slice(4)),yoy=prev&&prev.op>0&&q.op!=null?` · 1년 전보다 ${pc((q.op/prev.op-1)*100)}`:"";
-        g+=`<rect x="${x0.toFixed(1)}" y="${yy.toFixed(1)}" width="${(x1-x0).toFixed(1)}" height="${Math.max(.8,hgt).toFixed(1)}" fill="${c}" fill-opacity="${q.e?0.12:0.55}" ${q.e?`stroke="${c}" stroke-dasharray="3 2" stroke-width="1"`:""}><title>${q.p} ${q.e?"(추정) ":""}매출 ${fe(q.sl)} · 영업이익 ${fe(q.op)}${yoy}</title></rect>`});
+        g+=`<rect x="${x0.toFixed(1)}" y="${yy.toFixed(1)}" width="${(x1-x0).toFixed(1)}" height="${Math.max(.8,hgt).toFixed(1)}" fill="${c}" fill-opacity="${q.e?0.12:0.55}" ${q.e?`stroke="${c}" stroke-dasharray="3 2" stroke-width="1"`:""}><title>${q.p} ${q.e?"(추정) ":""}매출 ${fe(q.sl)} · 영업이익 ${fe(q.op)}${yoy}</title></rect>`;
+        /* 최근 분기 숫자 (2026-12-23 사용자 요청 — 얼마나 가파른지 감이 오게): 큰 차트는 최근 4분기 = 영업이익 + 1년 전 대비(+n% · 2배 넘으면 n배), 팝업은 마지막 발표 분기 한 줄 */
+        const LA=E.map(q2=>!q2.e).lastIndexOf(true);
+        if(small?k==LA:k>=E.length-NL){const g1=prev&&prev.op>0?(q.op/prev.op-1)*100:null,gt=prev&&prev.op<=0&&q.op>0?"흑전":g1==null?"":g1>=100?((g1/100+1)>=10?Math.round(g1/100+1):(g1/100+1).toFixed(1))+"배":(g1>=0?"+":"")+Math.round(g1)+"%",cx=((x0+x1)/2).toFixed(1),ty=Math.min(yy,z)-3,gc=g1==null?(gt?"var(--up)":"var(--muted)"):g1>=0?"var(--up)":"var(--down)";
+          const st2=`text-anchor="middle" font-size="${lf}" stroke="var(--panel)" stroke-width="3" paint-order="stroke"`;
+          if(small)g+=`<text x="${(x1+2).toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="end" font-size="${lf}" stroke="var(--panel)" stroke-width="3" paint-order="stroke" font-weight="700" fill="var(--fg)">${q.p.slice(2,4)}년 ${+q.p.slice(5)/3}분기 ${fe(q.op)}${gt?` <tspan fill="${gc}">${gt}</tspan>`:""}</text>`
+          else g+=`<text x="${cx}" y="${(ty-lf-2).toFixed(1)}" ${st2} font-weight="700" fill="var(--fg)">${fe(q.op)}${q.e?"(E)":""}</text>`+(gt?`<text x="${cx}" y="${ty.toFixed(1)}" ${st2} fill="${gc}">${gt}</text>`:"")}});
       let d="";E.forEach(q=>{if(q.sl==null)return;const cx=Math.min(PL+pw,(Math.max(PL,q.x0)+Math.min(PL+pw+40,q.x1))/2),cy=z-(q.sl/sm)*(z-top)*0.95;d+=(d?"L":"M")+cx.toFixed(1)+","+cy.toFixed(1)});
       if(d)g+=`<path d="${d}" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-opacity=".8"/>`;
       if(neg)g+=`<line x1="${PL}" x2="${PL+pw}" y1="${z.toFixed(1)}" y2="${z.toFixed(1)}" stroke="var(--line)"/>`;
-      if(o.axis)g+=`<text x="${W-PR+4}" y="${(top+fs*0.8).toFixed(1)}" font-size="${fs-1}" fill="var(--muted)">${fe(om)}</text>`;
+
       g+=`<text x="${PL+2}" y="${(vb-VH+fs-1).toFixed(1)}" font-size="${fs-1}" fill="var(--muted)"><tspan fill="var(--up)">■</tspan> 분기 영업이익 · <tspan>━</tspan> 매출${E.some(q=>q.e)?" · 점선 = 추정":""}</text>`}}
   else if(VH){const val=r=>o.vlab=="거래량"?r[5]:r[4]*r[5],vm=Math.max(...R.map(val))||1,vb=PT+ph+4+VH;
     g+=`<line x1="${PL}" x2="${PL+pw}" y1="${vb}" y2="${vb}" stroke="var(--line)"/>`;
