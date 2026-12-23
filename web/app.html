@@ -1639,11 +1639,11 @@ function stockPage(c){
    ${memoBox(c.code)}
    <div class="sp2">${H("① 가격",stockChartBox(c))}
    ${H("② 수급",(flowP(c.code)!=null?flowBox(c).replace(/^<h3[^>]*>[\s\S]*?<\/h3>/,""):`<div class="muted" style="font-size:13px">수급 오실레이터 없음 (보유·관찰 풀·기업 메뉴·신고가 종목부터 매일 채움)</div>`)+invBox(c))}</div>
-   ${H(`③ 최근 소식 · 왜 움직였나 <small class="muted">채널·리포트·실적·매매를 날짜순으로 · 채널 글은 2차 자료</small>`,stockNews(c))}
-   ${H(`④ 실적·밸류에이션 <small class="muted">분기·연간 실적과 컨센서스</small>`,fundBox(c),"spfF",sumF)}
-   ${H(`⑤ 리포트 목표가 <small class="muted">${c.n_reports?`최근 1개월 ${c.n_reports}건 · 🔴${c.up} 🔵${c.down} · 중앙값 ${w(c.median_target)}${c.median_target&&t.price?` (현재가 대비 ${pc((c.median_target/t.price-1)*100)})`:""}`:""}</small>`,(c.cons&&rev?`<div class="sp2 spcons"><div id="cc${c.code}">${consPx(c,t.price)}</div><div>${rev}</div></div>`:(c.cons?consChart(c.cons,t.price):"")+rev)||`<div class="muted" style="font-size:13px">최근 1개월 리포트 없음</div>`,"spfT",sumT)}
+   ${H(`③ 실적·밸류에이션 <small class="muted">분기·연간 실적과 컨센서스</small>`,fundBox(c),"spfF",sumF)}
+   ${H(`④ 리포트 목표가 <small class="muted">${c.n_reports?`최근 1개월 ${c.n_reports}건 · 🔴${c.up} 🔵${c.down} · 중앙값 ${w(c.median_target)}${c.median_target&&t.price?` (현재가 대비 ${pc((c.median_target/t.price-1)*100)})`:""}`:""}</small>`,(c.cons&&rev?`<div class="sp2 spcons"><div id="cc${c.code}">${consPx(c,t.price)}</div><div>${rev}</div></div>`:(c.cons?consChart(c.cons,t.price):"")+rev)||`<div class="muted" style="font-size:13px">최근 1개월 리포트 없음</div>`,"spfT",sumT)}
    <div class="sppeer ${t.rs_hist?"":"norl"}">${t.rs_hist?H(`강도(RS) 추이 · 12주 <small class="muted">${t.rs_chg4w==null?"":`4주 전보다 ${t.rs_chg4w>0?"+":""}${t.rs_chg4w}`}</small>`,rsLine(t.rs_hist,D.index_rs)+`<div class="src"><span style="color:var(--accent)">— 이 종목</span> · <span class="muted">┄ 코스피 지수(같은 식으로 계산한 RS)</span> · 점선 70 = 강한 종목 기준</div>`):""}
-   ${H("⑥ 같은 업종 비교",peerTable(c).replace(/^<h3>[\s\S]*?<\/h3>/,"")||`<div class="muted" style="font-size:13px">비교할 종목 없음</div>`,"spfP",sumP)}</div>
+   ${H("⑤ 같은 업종 비교",peerTable(c).replace(/^<h3>[\s\S]*?<\/h3>/,"")||`<div class="muted" style="font-size:13px">비교할 종목 없음</div>`,"spfP",sumP)}</div>
+   ${H(`⑥ 최근 소식 · 왜 움직였나 <small class="muted">채널·리포트·실적·매매를 날짜순으로 · 채널 글은 2차 자료</small>`,stockNews(c))}
    <div class="glinks" style="margin-top:14px"><a href="https://finance.naver.com/item/main.naver?code=${esc(c.code)}" target="_blank" rel="noopener">네이버 증권 ↗</a><a href="https://finance.naver.com/research/company_list.naver?searchType=itemCode&itemCode=${esc(c.code)}" target="_blank" rel="noopener">네이버 리서치 ↗</a><a href="https://dart.fss.or.kr/dsab007/main.do?textCrpNm=${encodeURIComponent(c.name)}" target="_blank" rel="noopener">DART 공시 ↗</a></div>
    ${src((c.updated?"깊은 카드 "+c.updated+" · ":"")+"시세 네이버 일봉(비공식) · 리포트·채널은 채널 요약(2차 자료) · 판단은 본인")}</article>`}
 function stockRows(all){   // 목록용 행: 기업 메뉴 종목 + (전체 보기면) 시총 2천억↑ 나머지
