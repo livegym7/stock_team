@@ -593,7 +593,7 @@ td.pearn{white-space:nowrap}td.pearn .pill{padding:1px 6px}
 .opr.cpk{grid-template-columns:104px minmax(0,1fr)}.opr.cpk .k{white-space:nowrap}
 /* 실적·밸류에이션 (2026-11-13) */
 .fgt{grid-template-columns:repeat(7,minmax(0,1fr));margin-bottom:10px}.fgt .tile b{font-size:15px}.fgt .tile span small{color:var(--muted)}
-.fgc{grid-template-columns:repeat(2,minmax(0,1fr))}.fgc h3{margin:0 0 4px;font-size:13px}
+.fgc{grid-template-columns:repeat(2,minmax(0,1fr))}.edcs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.edc{font-size:12px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}.edg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;align-items:start}.edh{font-size:12px;margin-bottom:2px}.edt{width:100%;border-collapse:collapse;font-size:12px}.edt th{font-weight:500;color:var(--muted);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}.edt td{padding:4px 6px;border-bottom:1px solid var(--line)}.edt .l{text-align:left}.edt tr.ede td{color:var(--muted);font-style:normal}.edt tr.ede td b{color:var(--muted)}.edt small{font-size:10.5px;margin-left:2px}.edm summary{font-size:12px;color:var(--muted);cursor:pointer;margin:6px 0}@media(max-width:900px){.edg{grid-template-columns:minmax(0,1fr)}}.fgc h3{margin:0 0 4px;font-size:13px}
 .epsper{display:flex;justify-content:space-around;font-size:12px;margin-top:2px}
 .ergrid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.tile .tsub{display:block;font-size:11px;margin-top:2px}
 .ftab td.nw{white-space:nowrap}.ppfund{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:4px;margin-top:2px}
@@ -2286,9 +2286,61 @@ function fundBox(c){const m=fundM(c.code);
   const tile=(k,v,h)=>`<div class="tile" ${h?`title="${esc(h)}"`:""}><span>${k}</span><b>${v}</b></div>`;
   const S=surList().filter(x=>x.code==c.code).slice(0,1)[0];
   return `<div class="grid fgt">${tile(...perTxt(m))}${tile("PBR",f1(m.pbr))}${tile(`ROE(${m.fy||""})`,m.roe!=null?f1(m.roe)+"%":"-")}${tile("올해 영업이익",gC(m.opg,m.turn),"올해 컨센서스 ÷ 작년 실제 − 1")}${tile(`최근 분기 YoY <small>${qlab(m.lq&&m.lq.p)}</small>`,gC(m.yoy,m.yturn),"최근 발표 분기 영업이익 ÷ 1년 전 같은 분기 − 1")}${tile("EPS 추정 1개월",m.rev!=null?retC(m.rev):`<small class="muted">기록 중</small>`,"올해 EPS 컨센서스가 4주 사이 바뀐 폭 (기록 시작 2026-11-14)")}${tile("배당수익률",m.dy!=null?f1(m.dy)+"%":"-")}</div>
-   ${fscoreBox(c.code)}<div class="sp2 fgc"><div><h3>분기 실적 · 영업이익률</h3>${qBars(m.Q)}</div><div><h3>EPS 추이 · 연간</h3>${epsBars(m.A,m.price)}</div></div>
+   ${fscoreBox(c.code)}${consBox(c.code)}<div class="sp2 fgc"><div><h3>분기 실적 · 영업이익률</h3>${qBars(m.Q)}</div><div><h3>EPS 추이 · 연간</h3>${epsBars(m.A,m.price)}</div></div>
+   ${earnDetail(c.code)}
    ${S?`<div class="earn">${S.v=="서프라이즈"?"🔴":S.v=="쇼크"?"🔵":"⚪"} <b>${esc(S.per)} 잠정실적</b> · 영업이익 <b>${eo(S.op)}</b>${S.est!=null?` (예상 ${eo(S.est)}, <span class="${cls(S.diff)}">${pc(S.diff)}</span>)`:""} ${S.v?`· <b>${S.v}</b>`:""}${reactTxt(c.code)} <small class="muted">${esc(S.time)} · 출처: ${S.src=="채널"?"채널 실적 공시 요약(2차 자료)":"네이버 컨센서스 vs 실제"}</small></div>`:""}
    <div class="src">재무·컨센서스 네이버(비공식) ${esc(m.at||"")} 기준 · 단위 억 원 · 부채비율 ${f1(m.debt)}% · 참고용, 매매 판단은 본인</div>`}
+/* 기대치 흐름 (2026-12-23 사용자 확정): 회계연도별 영업이익 컨센서스 월말 기록(data/consensus/hist.json → 주봉 파일 c) — 올해·내년 추정치가 달마다 어떻게 바뀌었나 + 주가(회색, 높낮이만) */
+function consBox(code){const id="cb"+code;
+  setTimeout(()=>wkGet(code).then(f=>{const el=document.getElementById(id);if(!el)return;const C=(f&&f.c)||{},ys=Object.keys(C).filter(y=>(C[y].op||[]).some(v=>v!=null));if(!ys.length){el.innerHTML="";return}
+    const td=d=>Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6)),now=Date.now(),cyr=String(kstNow().getUTCFullYear());
+    const S=ys.map(y=>({y,P:C[y].d.map((d,i)=>[td(d),C[y].op[i]]).filter(p=>p[1]!=null)})).filter(x=>x.P.length>=2);if(!S.length){el.innerHTML="";return}
+    const col=y=>y==cyr?"var(--fg)":+y>+cyr?"#1f8fb8":"var(--muted)",lab=y=>y==cyr?"올해":+y==+cyr+1?"내년":(+y<+cyr?"작년":"")+"";
+    const fe=v=>v==null?"-":Math.abs(v)>=1e4?(v/1e4).toFixed(Math.abs(v)>=1e5?0:1)+"조":Math.round(v).toLocaleString("en-US")+"억";
+    const at=(P,t)=>{let v=null;P.forEach(p=>{if(p[0]<=t)v=p[1]});return v},ch=(a,b)=>a!=null&&b>0?(a/b-1)*100:null,pct=g=>g==null?'<span class="muted">-</span>':Math.abs(g)<0.05?'<span class="muted">0.0%</span>':`<span class="${g>=0?"up":"down"}">${g>=0?"+":""}${g.toFixed(1)}%</span>`;
+    const t0=Math.min(...S.map(x=>x.P[0][0])),t1=Math.max(now,...S.map(x=>x.P[x.P.length-1][0])),W=640,H=190,L=8,R=86,T=12,B=22,pw=W-L-R,ph=H-T-B;
+    const vs=S.flatMap(x=>x.P.map(p=>p[1])),lo=Math.min(0,...vs),hi=Math.max(...vs)*1.08,X=t=>L+(t-t0)/(t1-t0||1)*pw,Y=v=>T+(hi-v)/(hi-lo||1)*ph;
+    let g=`<line x1="${L}" x2="${L+pw}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="var(--line)"/>`;
+    const Wk=((f&&f.w)||[]).map(r=>[td(r[0]),r[4]]).filter(p=>p[0]>=t0);if(Wk.length>3){const pl=Math.min(...Wk.map(p=>p[1])),phh=Math.max(...Wk.map(p=>p[1])),Yp=v=>T+ph*0.08+(phh-v)/(phh-pl||1)*ph*0.84;
+      g+=`<path d="${Wk.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+","+Yp(p[1]).toFixed(1)).join("")}" fill="none" stroke="var(--muted)" stroke-opacity=".35" stroke-width="1.2"><title>주가(주봉 종가, 높낮이만)</title></path>`}
+    for(let y=new Date(t0).getUTCFullYear(),m=new Date(t0).getUTCMonth()+1;;m++){if(m>12){m=1;y++}const t=Date.UTC(y,m-1,1);if(t>t1)break;if((m==1||m==7)&&X(t)>L+30)g+=`<line x1="${X(t).toFixed(1)}" x2="${X(t).toFixed(1)}" y1="${T}" y2="${T+ph}" stroke="var(--line)" stroke-opacity=".6"/><text x="${(X(t)+2).toFixed(1)}" y="${H-6}" font-size="10" fill="var(--muted)">${m==1?String(y).slice(2)+"년 1월":"7월"}</text>`}
+    const ends=[];S.forEach(x=>{const c=col(x.y),P=x.P;g+=`<path d="${P.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join("")}" fill="none" stroke="${c}" stroke-width="${x.y==cyr?2:1.6}" ${+x.y<+cyr?'stroke-dasharray="4 3"':""}/>`+P.map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.2" fill="${c}"><title>${x.y}년 영업이익 추정 ${fe(p[1])} (${new Date(p[0]).toISOString().slice(0,10)} 기록)</title></circle>`).join("");
+      const lp=P[P.length-1];ends.push({y:Y(lp[1]),x:X(lp[0]),t:`${x.y.slice(2)}년 ${fe(lp[1])}`,c})});
+    ends.sort((a,b)=>a.y-b.y).forEach((e,i,A)=>{if(i&&e.y-A[i-1].y<13)e.y=A[i-1].y+13;g+=`<text x="${(e.x+5).toFixed(1)}" y="${(e.y+4).toFixed(1)}" font-size="11" font-weight="700" fill="${e.c}" stroke="var(--panel)" stroke-width="3" paint-order="stroke">${e.t}</text>`});
+    const chip=(x)=>{const P=x.P,last=P[P.length-1][1],m1=ch(last,at(P,now-30*864e5)),m3=ch(last,at(P,now-91*864e5));let k=0,dir=0;for(let i=P.length-1;i>0;i--){const r=P[i-1][1]?(P[i][1]/P[i-1][1]-1)*100:0,d=Math.abs(r)<0.5?0:Math.sign(r);if(!d)continue;   /* 0.5% 안 되는 움직임은 '그대로'로 보고 건너뜀 */if(!dir)dir=d;if(d!=dir)break;k++}
+      return `<span class="edc"><b style="color:${col(x.y)}">${lab(x.y)}(${x.y.slice(2)})</b> 영업이익 추정 <b>${fe(last)}</b> · 1개월 ${pct(m1)} · 3개월 ${pct(m3)}${k>=2?` · <span class="${dir>0?"up":"down"}">${k}번 연속 ${dir>0?"상향":"하향"}</span>`:""}</span>`};
+    const cur=S.filter(x=>+x.y>=+cyr);
+    el.innerHTML=`<h3 style="margin:14px 0 6px">기대치 흐름 <small class="muted">증권사 영업이익 추정치(컨센서스)가 달마다 어떻게 바뀌었나</small></h3><div class="edcs">${(cur.length?cur:S.slice(-1)).map(chip).join("")}</div>
+     <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;max-width:${W}px" role="img" aria-label="영업이익 추정치 흐름">${g}</svg>
+     <div class="src">선 = 회계연도별 영업이익 추정치 월말 기록(진한 선 올해 · 청록 내년 · 점선 지난해) · 회색 = 주가(주봉 종가, 높낮이만) · 출처: 네이버 컨센서스(비공식) 월말 기록 · 추정치가 오르는데 주가가 따라가지 못하면 기대가 아직 덜 반영된 것일 수 있고, 반대면 기대가 앞서간 것일 수 있습니다 — 참고용</div>`}),0);
+  return `<div id="${id}"></div>`}
+/* 실적 흐름 5년 (2026-12-23 사용자 확정): 주봉 파일의 분기 매출·영업이익(DART 5년 + 네이버 최근 6분기·추정)으로 — 요약 한 줄 · 연간 표 · 분기 표(최근 8분기, 나머지는 펼치기) */
+function earnDetail(code){const id="ed"+code;
+  setTimeout(()=>wkGet(code).then(f=>{const el=document.getElementById(id);if(!el)return;const Q=(wkEarn(f)||[]).map(([p,sl,op,e])=>({p,sl,op,e,m:sl&&op!=null?op/sl*100:null}));
+    if(Q.length<5){el.innerHTML="";return}
+    const by={};Q.forEach(q=>by[q.p]=q);const ya=q=>by[(+q.p.slice(0,4)-1)+q.p.slice(4)],gr=(a,b)=>a==null||b==null?null:b>0?(a/b-1)*100:null;
+    const fe=v=>v==null?"-":Math.abs(v)>=1e4?(v/1e4).toFixed(Math.abs(v)>=1e5?0:1)+"조":Math.round(v).toLocaleString("en-US")+"억";
+    const gtx=(a,b)=>{if(a==null||b==null)return '<span class="muted">-</span>';if(b<=0)return a>0?'<span class="up">흑자 전환</span>':'<span class="down">적자</span>';const g=(a/b-1)*100;return `<span class="${g>=0?"up":"down"}">${g>=100?((g/100+1)>=10?Math.round(g/100+1):(g/100+1).toFixed(1))+"배":(g>=0?"+":"")+Math.round(g)+"%"}</span>`};
+    const A=Q.filter(q=>!q.e),L4=A.slice(-4),P4=L4.map(ya),ttm=L4.length==4?L4.reduce((s,q)=>s+(q.op||0),0):null,pttm=P4.every(Boolean)?P4.reduce((s,q)=>s+(q.op||0),0):null;
+    const yo=A.map(q=>{const p=ya(q);return {p:q.p,g:p&&p.op>0&&q.op!=null?(q.op/p.op-1)*100:null}}).filter(x=>x.g!=null);
+    let acc=0,dir=0;for(let i=yo.length-1;i>0;i--){const d=Math.sign(yo[i].g-yo[i-1].g);if(!dir)dir=d;if(d!=dir||!d)break;acc++}
+    const lq=A[A.length-1],best=A.reduce((b,q)=>q.op!=null&&(!b||q.op>b.op)?q:b,null),lp=lq&&ya(lq);
+    const chip=(t,h)=>`<span class="edc" title="${esc(h||"")}">${t}</span>`;
+    const chips=[ttm!=null?chip(`최근 4분기 영업이익 <b>${fe(ttm)}</b> · 1년 전 4분기보다 ${gtx(ttm,pttm)}`,"최근 발표 4개 분기 합 ÷ 그 1년 전 4개 분기 합"):"",
+      lq&&lq.m!=null?chip(`영업이익률 <b>${lq.m.toFixed(1)}%</b>${lp&&lp.m!=null?` <small class="muted">(1년 전 ${lp.m.toFixed(1)}%)</small>`:""}`,`${lq.p} 영업이익 ÷ 매출`):"",
+      acc>=2?chip(dir>0?`<span class="up">이익 성장 가속</span> ${acc}분기 연속`:`<span class="down">이익 성장 둔화</span> ${acc}분기 연속`,"1년 전 대비 영업이익 증가율이 분기마다 커지는지(가속) 작아지는지(둔화)"):"",
+      best&&lq&&best.p==lq.p?chip('<span class="up">5년 중 분기 최대 영업이익</span>',`${lq.p} 영업이익이 받아 둔 5년(최대 24분기) 중 가장 큼`):""].filter(Boolean).join("");
+    const yrs={};Q.forEach(q=>{const y=q.p.slice(0,4);(yrs[y]=yrs[y]||[]).push(q)});
+    const Y=Object.keys(yrs).sort().filter(y=>yrs[y].length==4).map(y=>{const L=yrs[y],sl=L.reduce((s,q)=>s+(q.sl||0),0),op=L.some(q=>q.op==null)?null:L.reduce((s,q)=>s+q.op,0);return {y,sl,op,m:sl&&op!=null?op/sl*100:null,e:L.some(q=>q.e)}});
+    Y.forEach((r,i)=>{r.p=Y[i-1]});
+    const yt=`<table class="edt"><tr><th class="l">연도</th><th>매출</th><th>영업이익</th><th>이익률</th><th>영업이익 증감</th></tr>${Y.slice(-5).map(r=>`<tr${r.e?' class="ede"':""}><td class="l">${r.y}${r.e?"<small>(E)</small>":""}</td><td class="num">${fe(r.sl)}</td><td class="num"><b>${fe(r.op)}</b></td><td class="num">${r.m!=null?r.m.toFixed(1)+"%":"-"}</td><td class="num">${r.p?gtx(r.op,r.p.op):'<span class="muted">-</span>'}</td></tr>`).join("")}</table>`;
+    const qrow=q=>{const p=ya(q);return `<tr${q.e?' class="ede"':""}><td class="l">${q.p.slice(2,4)}년 ${+q.p.slice(5)/3}분기${q.e?"<small>(E)</small>":""}</td><td class="num">${fe(q.sl)}</td><td class="num"><b>${fe(q.op)}</b></td><td class="num">${q.m!=null?q.m.toFixed(1)+"%":"-"}</td><td class="num">${p?gtx(q.sl,p.sl):'<span class="muted">-</span>'}</td><td class="num">${p?gtx(q.op,p.op):'<span class="muted">-</span>'}</td></tr>`};
+    const RQ=[...Q].reverse(),hd=`<tr><th class="l">분기</th><th>매출</th><th>영업이익</th><th>이익률</th><th title="1년 전 같은 분기 대비">매출 증감</th><th title="1년 전 같은 분기 대비">영업이익 증감</th></tr>`;
+    const qt=`<table class="edt">${hd}${RQ.slice(0,8).map(qrow).join("")}</table>${RQ.length>8?`<details class="edm"><summary>지난 분기 ${RQ.length-8}개 더 보기</summary><table class="edt">${hd}${RQ.slice(8).map(qrow).join("")}</table></details>`:""}`;
+    el.innerHTML=`<h3 style="margin:14px 0 6px">실적 흐름 5년 <small class="muted">분기 매출·영업이익 · 1년 전 같은 분기 대비</small></h3><div class="edcs">${chips}</div>
+     <div class="sp2 edg"><div><div class="muted edh">연간</div>${yt}</div><div><div class="muted edh">분기 (최근 8분기)</div>${qt}</div></div>
+     <div class="src">지난 분기 = DART 분기·반기·사업보고서(4분기 = 연간 − 3분기 누적) · 최근 6분기와 추정치(E) = 네이버 재무·컨센서스(비공식) · 단위 억 원(1조 = 1만 억) · 연결 재무 우선 · 참고용</div>`}),0);
+  return `<div id="${id}"></div>`}
 function earnTab(){
   const F=D.fund||{};if(!Object.keys(F).length)return `<div class="empty">실적 자료가 아직 없습니다 (다음 웹 갱신 때 생깁니다)</div>`;
   const pos=new Set(((D.risk||{}).positions||[]).map(p=>p.code)), pool=new Set(((D.watch_pool||{}).themes||[]).flatMap(th=>(th.stocks||[]).map(s=>s.code)));

@@ -1539,7 +1539,7 @@ def write_weekly(data, budget=150, max_age_days=28):
         return 1
     with ThreadPoolExecutor(4) as ex:
         got = sum(ex.map(one, todo))
-    n, fq = 0, None
+    n, fq, ch = 0, None, None
     for code in codes:
         f = cdir / f"{code}.json"
         if f.exists():
@@ -1553,7 +1553,15 @@ def write_weekly(data, budget=150, max_age_days=28):
                 except Exception:
                     fq = {}
             q = [] if code == "KOSPI" else quarter_hist(code, fq)
-            (out_dir / f"{code}.json").write_text(json.dumps({"w": rows, "q": q}, separators=(",", ":")), encoding="utf-8")
+            if ch is None:
+                try:
+                    ch = json.loads((DATA / "consensus" / "hist.json").read_text(encoding="utf-8"))
+                except Exception:
+                    ch = {}
+            cy = {y: {"d": v["d"], "op": [round(x) if x is not None else None for x in v["op"]]}
+                  for y, v in sorted((ch.get(code) or {}).items()) if y.isdigit() and isinstance(v, dict) and len(v.get("d") or []) >= 2}
+            cy = dict(list(cy.items())[-3:])   # 기대치 흐름 (2026-12-23 시안): 회계연도별 영업이익 컨센서스 월말 기록, 최근 3개 연도
+            (out_dir / f"{code}.json").write_text(json.dumps({"w": rows, "q": q, "c": cy}, separators=(",", ":")), encoding="utf-8")
             n += 1
     return {"files": n, "fetched": got, "todo": len(todo), "sec": round(time.time() - t0)}
 
