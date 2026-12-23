@@ -61,6 +61,8 @@ def build(placeholder=False):
     (SITE / "version.json").write_text(json.dumps({"v": ver, "at": now}), encoding="utf-8")
     if not placeholder and (WEB / "c").exists():   # 종목별 일봉 파일 (팝업·종목 페이지가 필요할 때 받음)
         shutil.copytree(WEB / "c", SITE / "c")
+    if not placeholder and (WEB / "w").exists():   # 종목별 주봉 5년 파일 (2026-12-22)
+        shutil.copytree(WEB / "w", SITE / "w")
     if not placeholder and (WEB / "f").exists():   # 수급 오실레이터 그림 데이터
         shutil.copytree(WEB / "f", SITE / "f")
     if not placeholder:   # 채널 사진(작게 줄인 것): 화면 데이터가 가리키는 파일만 site/t/로 (2026-12-01 — 화면 데이터 안에 글자로 넣던 것을 파일로 뺌)

@@ -1472,6 +1472,92 @@ def write_ohlc(data):
     return embed
 
 
+def quarter_hist(code, fq=None, fund=None):
+    """분기 매출·영업이익 5년 (2026-12-22, 주봉 아래 실적 칸): [[분기 'YYYY.MM', 매출(억), 영업이익(억), 추정 여부]].
+    지난 분기 = data/fin/quarters.json(DART 보고서 정리, tools/fin_quarters.py — 배포에 DART 키가 없어 저장소에 둠),
+    최근 6분기(추정치 포함) = 네이버 재무(data/cache/fund, 배포가 날마다 받음)가 덮어씀."""
+    from common import CACHE
+    if fq is None:
+        try:
+            fq = json.loads((DATA / "fin" / "quarters.json").read_text(encoding="utf-8")).get("items") or {}
+        except Exception:
+            fq = {}
+    out = {q[0]: [q[0], q[1], q[2], False] for q in fq.get(code) or []}
+    if fund is None:
+        try:
+            fund = json.loads((CACHE / "fund" / f"{code}.json").read_text())
+        except Exception:
+            fund = {}
+    for q in fund.get("quarter") or []:
+        if q.get("sales") is not None:
+            out[q["p"]] = [q["p"], round(q["sales"]), round(q["op"]) if q.get("op") is not None else None, bool(q.get("e"))]
+    return [out[k] for k in sorted(out)][-24:]
+
+
+def write_weekly(data, budget=150, max_age_days=28):
+    """주봉 5년 파일 web/w/코드.json (2026-12-22 사용자 요청 — 주봉을 1년보다 길게). 네이버 주봉(timeframe=week)을 종목마다 한 번 받아
+    data/cache/weekly/에 두고 28일 지나면 다시 받는다(지난 주봉은 바뀌지 않고, 최근 주는 화면이 일봉 400봉으로 다시 만들어 이어 붙임).
+    한 회차에 budget초까지만 받고 나머지는 다음 회차가 이어 받는다. KOSPI도 같이(주봉 RS선)."""
+    import re
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    from common import CACHE, http_get
+    import screener
+    cdir, out_dir = CACHE / "weekly", WEB / "w"
+    cdir.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(exist_ok=True)
+    now = datetime.now(KST)
+    codes = ["KOSPI"] + [c.get("code") for c in data.get("companies") or []] + list((data.get("uni") or {}).keys())
+    codes = list(dict.fromkeys(c for c in codes if c))
+
+    def age(c):
+        try:
+            return json.loads((cdir / f"{c}.json").read_text())["fetched_at"]
+        except Exception:
+            return ""
+    cut = (now - timedelta(days=max_age_days)).isoformat(timespec="seconds")
+    todo = sorted((c for c in codes if age(c) < cut), key=age)
+    t0, got = time.time(), 0
+    start = (now - timedelta(days=int(365 * 5.1))).strftime("%Y%m%d")
+
+    def one(code):
+        if time.time() - t0 > budget:
+            return 0
+        try:
+            raw = http_get(screener.SISE, {"symbol": code, "requestType": 1, "timeframe": "week", "startTime": start,
+                                           "endTime": now.strftime("%Y%m%d")}, timeout=15).decode("utf-8", "replace")
+        except Exception:
+            return 0
+        rows = []
+        for d, rest in re.findall(r"\[\"(\d{8})\",\s*([^\]]+)\]", raw):
+            o, h, l, c, v = [float(x) for x in rest.split(",")[:5]]
+            if o and h and l and c:
+                rows.append([d, o, h, l, c, v])
+        if not rows:
+            return 0
+        (cdir / f"{code}.json").write_text(json.dumps({"fetched_at": now.isoformat(timespec="seconds"), "rows": rows}, separators=(",", ":")))
+        return 1
+    with ThreadPoolExecutor(4) as ex:
+        got = sum(ex.map(one, todo))
+    n, fq = 0, None
+    for code in codes:
+        f = cdir / f"{code}.json"
+        if f.exists():
+            try:
+                rows = json.loads(f.read_text())["rows"]
+            except Exception:
+                continue
+            if fq is None:
+                try:
+                    fq = json.loads((DATA / "fin" / "quarters.json").read_text(encoding="utf-8")).get("items") or {}
+                except Exception:
+                    fq = {}
+            q = [] if code == "KOSPI" else quarter_hist(code, fq)
+            (out_dir / f"{code}.json").write_text(json.dumps({"w": rows, "q": q}, separators=(",", ":")), encoding="utf-8")
+            n += 1
+    return {"files": n, "fetched": got, "todo": len(todo), "sec": round(time.time() - t0)}
+
+
 def review_features():
     """매매 복기 재료(tools/trade_features.py 결과): 저장소의 파일과 웹 배포가 새로 만든 파일(data/cache) 가운데 더 새것을 싣는다."""
     best = {}
@@ -1521,6 +1607,7 @@ def write_html(data, only=None, light=False):
     if not (light and data.get("etfb")): data["etfb"] = safe(lambda: __import__("etf_board").fetch())   # ETF 시세판 (2026-11-13)
     safe(lambda: (WEB / "highs_base.json").write_text(json.dumps(new_highs.base(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8"))
     data["ohlc"] = safe(lambda: write_ohlc(data), {})
+    if not light: data["weekly_files"] = safe(lambda: write_weekly(data), {})
     # 수급 오실레이터 (2026-11-13, 후보 B): 캐시로 계산 → web/f/코드.json(종목 페이지 그림) + 요약 P
     import flow_osc
     data["flowosc"] = safe(lambda: flow_osc.build_web(WEB / "f"), {})
