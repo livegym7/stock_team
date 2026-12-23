@@ -1472,34 +1472,17 @@ def write_ohlc(data):
     return embed
 
 
-def quarter_hist(code, dart_rep=None, fund=None):
+def quarter_hist(code, fq=None, fund=None):
     """분기 매출·영업이익 5년 (2026-12-22, 주봉 아래 실적 칸): [[분기 'YYYY.MM', 매출(억), 영업이익(억), 추정 여부]].
-    지난 분기 = DART 분기·반기·사업보고서(data/cache/dart_fin — 4분기 = 연간 − 3분기 누적), 최근 6분기(추정치 포함) = 네이버 재무(data/cache/fund)가 덮어씀."""
+    지난 분기 = data/fin/quarters.json(DART 보고서 정리, tools/fin_quarters.py — 배포에 DART 키가 없어 저장소에 둠),
+    최근 6분기(추정치 포함) = 네이버 재무(data/cache/fund, 배포가 날마다 받음)가 덮어씀."""
     from common import CACHE
-    out = {}
-    QM = {"11013": "03", "11012": "06", "11014": "09", "11011": "12"}
-    if dart_rep is None:
-        dart_rep = {}
-        for f in (CACHE / "dart_fin").glob("*_*.json"):
-            try:
-                dart_rep[f.stem] = json.loads(f.read_text())
-            except Exception:
-                pass
-    for key, rep in sorted(dart_rep.items()):
-        y, rc = key.split("_")
-        r = rep.get(code)
-        if not r:
-            continue
-        if rc == "11011":
-            q3 = (dart_rep.get(f"{y}_11014") or {}).get(code) or {}
-            if r.get("s") is None or q3.get("sa") is None:
-                continue
-            s_, o_ = r["s"] - q3["sa"], (r["o"] - q3["oa"]) if r.get("o") is not None and q3.get("oa") is not None else None
-        else:
-            s_, o_ = r.get("s"), r.get("o")
-        if s_ is None:
-            continue
-        out[f"{y}.{QM[rc]}"] = [f"{y}.{QM[rc]}", round(s_ / 1e8), round(o_ / 1e8) if o_ is not None else None, False]
+    if fq is None:
+        try:
+            fq = json.loads((DATA / "fin" / "quarters.json").read_text(encoding="utf-8")).get("items") or {}
+        except Exception:
+            fq = {}
+    out = {q[0]: [q[0], q[1], q[2], False] for q in fq.get(code) or []}
     if fund is None:
         try:
             fund = json.loads((CACHE / "fund" / f"{code}.json").read_text())
@@ -1556,7 +1539,7 @@ def write_weekly(data, budget=150, max_age_days=28):
         return 1
     with ThreadPoolExecutor(4) as ex:
         got = sum(ex.map(one, todo))
-    n = 0
+    n, fq = 0, None
     for code in codes:
         f = cdir / f"{code}.json"
         if f.exists():
@@ -1564,16 +1547,12 @@ def write_weekly(data, budget=150, max_age_days=28):
                 rows = json.loads(f.read_text())["rows"]
             except Exception:
                 continue
-            dart_rep = getattr(write_weekly, "_dart", None)
-            if dart_rep is None:
-                dart_rep = {}
-                for f2 in (CACHE / "dart_fin").glob("*_*.json"):
-                    try:
-                        dart_rep[f2.stem] = json.loads(f2.read_text())
-                    except Exception:
-                        pass
-                write_weekly._dart = dart_rep
-            q = [] if code == "KOSPI" else quarter_hist(code, dart_rep)
+            if fq is None:
+                try:
+                    fq = json.loads((DATA / "fin" / "quarters.json").read_text(encoding="utf-8")).get("items") or {}
+                except Exception:
+                    fq = {}
+            q = [] if code == "KOSPI" else quarter_hist(code, fq)
             (out_dir / f"{code}.json").write_text(json.dumps({"w": rows, "q": q}, separators=(",", ":")), encoding="utf-8")
             n += 1
     return {"files": n, "fetched": got, "todo": len(todo), "sec": round(time.time() - t0)}

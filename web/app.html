@@ -670,7 +670,7 @@ tr.sgrow>td{background:color-mix(in srgb,#d6336c 6%,transparent)}
 .mvl.ngl{margin-top:6px;gap:6px 16px}.mvl.ngl>span{white-space:nowrap}
 .tbnm.none{color:var(--muted)}.tbnm .more{margin-left:auto;color:var(--accent)}
 .ppw{display:inline-flex;margin-left:auto;margin-right:8px;border:1px solid var(--line);border-radius:6px;overflow:hidden}.ppw button{font:inherit;font-size:11px;padding:1px 8px;border:0;background:none;color:var(--muted);cursor:pointer}.ppw button.on{background:var(--fg);color:var(--bg)}
-.sdots{color:var(--accent);letter-spacing:-1px;font-size:11px;white-space:nowrap}.ppfs small{white-space:nowrap}@media(max-width:820px){.fsc br{display:none}.fsc .ftag{margin-left:3px}}
+.sdots{color:var(--accent);letter-spacing:-1px;font-size:11px;white-space:nowrap}.ppfs small{white-space:nowrap}@media(max-width:820px){.ppfs{grid-column:1/-1}.fsc br{display:none}.fsc .ftag{margin-left:3px}}
 @media(max-width:860px){.trk{grid-template-columns:repeat(2,minmax(0,1fr))}.trk .ti{border-bottom:1px solid var(--line)}}
 @media(max-width:820px){
  html body .view table.slist{display:block;border:0}html body .view table.slist tbody{display:block}html body .view table.slist tr.mh{display:none}
@@ -3285,7 +3285,7 @@ function candleChart(all,o){
   const LONG=R.length>1&&(new Date(R[R.length-1][0].replace(/(\d{4})(\d\d)(\d\d)/,"$1-$2-$3"))-new Date(R[0][0].replace(/(\d{4})(\d\d)(\d\d)/,"$1-$2-$3")))>600*864e5;   // 주봉 5년처럼 긴 차트: 세로 격자·날짜 눈금을 해마다
   let lo=Math.min(...R.map(r=>r[3])),hi=Math.max(...R.map(r=>r[2]));
   const PL=4,PR=o.axis?Math.max(40,10+(o.fs||10)*0.64*fax(hi*1.05).length):6,PT=6,PB=o.dates?18:4,W=o.w,H=o.h,pw=W-PL-PR,
-    VH=o.vol?Math.round((H-PT-PB)*0.2):0, RH=o.rs?Math.round((H-PT-PB)*0.2):0, ph=H-PT-PB-(VH?VH+4:0)-(RH?RH+8:0);   // 아래 20%는 거래대금 막대 (2026-11-13) · RS선 칸 20% (3차 2026-11-14)
+    VH=o.vol?Math.round((H-PT-PB)*(o.earn&&W<460?0.3:0.2)):0, RH=o.rs?Math.round((H-PT-PB)*0.2):0, ph=H-PT-PB-(VH?VH+4:0)-(RH?RH+8:0);   // 아래 20%는 거래대금 막대 (2026-11-13) · RS선 칸 20% (3차 2026-11-14)
   mas.forEach(([n,a])=>a.slice(st).forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}}));
   /* 신고가 계단선 (시안 2026-12-22): 봉마다 '어제까지 N일 고가' — 60일 = 파란 실선, 240일 = 점선. 꽉 찬 N일이 있는 봉부터만 그린다(일봉 파일 400봉 → 240일선은 뒤쪽 약 160봉).
      가격 범위는 캔들 고가의 15% 위까지만 넓히고, 그보다 높은 구간은 그리지 않고 오른쪽 위 글자로 값만 */
@@ -3337,7 +3337,7 @@ function candleChart(all,o){
       if(d)g+=`<path d="${d}" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-opacity=".8"/>`;
       if(neg)g+=`<line x1="${PL}" x2="${PL+pw}" y1="${z.toFixed(1)}" y2="${z.toFixed(1)}" stroke="var(--line)"/>`;
 
-      g+=`<text x="${PL+2}" y="${(vb-VH+fs-1).toFixed(1)}" font-size="${fs-1}" fill="var(--muted)"><tspan fill="var(--up)">■</tspan> 분기 영업이익 · <tspan>━</tspan> 매출${E.some(q=>q.e)?" · 점선 = 추정":""}</text>`}}
+      g+=`<text x="${PL+2}" y="${(vb-VH+fs-1).toFixed(1)}" font-size="${fs-1}" fill="var(--muted)"><tspan fill="var(--up)">■</tspan> ${small?"영업이익":"분기 영업이익"} · <tspan>━</tspan> 매출${E.some(q=>q.e)&&!small?" · 점선 = 추정":""}</text>`}}
   else if(VH){const val=r=>o.vlab=="거래량"?r[5]:r[4]*r[5],vm=Math.max(...R.map(val))||1,vb=PT+ph+4+VH;
     g+=`<line x1="${PL}" x2="${PL+pw}" y1="${vb}" y2="${vb}" stroke="var(--line)"/>`;
     R.forEach((r,i)=>{const hgt=val(r)/vm*VH;g+=`<rect x="${(x(i)-cw/2).toFixed(1)}" y="${(vb-hgt).toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(.5,hgt).toFixed(1)}" fill="${r[4]>=r[1]?"var(--up)":"var(--down)"}" fill-opacity=".45"/>`});
