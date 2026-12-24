@@ -4,7 +4,7 @@
   - 손절가 도달 / 손절가까지 3% 이내
   - 3R 도달 (50% 익절 + 남은 물량 손절가 본전 규칙) — 둘 다 오늘 고가·저가로 본다(지금 돌아왔어도 닿은 것, 2026-12-24)
   - 3시 10분 판정: 15:10 회차(늦으면 15:20)에 하루 한 번 (close_call.py)
-  - 3R 이후 20일선 아래 (종가로 확인 필요)
+  - 3R에 닿은 뒤 20일선 아래: 장중에 깨지면 한 번 · 3시 10분에 '이대로 끝나면' · 종가로 확정되면 다음 거래일 아침에 한 번 (손절가 기록과 상관없이, 2026-12-24)
   - 하루 등락 -5% 이하 / +7% 이상
   - 감시 목록(전날 확정) 종목이 장중에 기준가나 최대 매물대를 넘으면 모두 — 웹 알림 센터에만(2026-12-24)(2026-11-24 단순화: 조건은 딱지로만 — 기준가·매물대·거래량·동행·펀더, 웹 신호 줄과 같음) · 기준가 근접(−2% 이내)은 관찰 풀·핵심 후보만
   - 보유 종목이 주인공인 채널 새 글 (기업·실적·리포트·정책 글, 중복·잡담·시황 나열 제외, 지난 확인 이후) — 웹 알림 센터에만 남기고 텔레그램으로는 보내지 않음(2026-11-24)
@@ -210,8 +210,14 @@ def check(state, now):
             add(f"{p['code']}:stop_hit", f"🚨 {head} — 오늘 손절가 {p['stop']:,}원 도달{more}. 규칙: 손절 (판단은 본인)")
         elif p.get("to_stop_pct") is not None and abs(p["to_stop_pct"]) <= NEAR_STOP:
             add(f"{p['code']}:stop_near", f"⚠️ {head} — 손절가 {p['stop']:,}원까지 {p['to_stop_pct']:+.1f}%")
-        if p.get("alert") and (p["stop"] >= p["avg_price"] or (T.get("r3") or {}).get("last") == td):   # 3R은 오늘 닿은 날만 바로 알림 — 지난 것은 3시 10분 판정의 '남은 할 일'로 (2026-12-24)
-            add(f"{p['code']}:rule:{p['phase'][:2]}", f"⚠️ {head} — {p['alert']}")
+        A = p.get("alerts") or {}
+        if A.get("r3") and (T.get("r3") or {}).get("last") == td:   # 3R은 오늘 닿은 날만 바로 알림 — 지난 것은 3시 10분 판정의 '남은 할 일'로 (2026-12-24)
+            add(f"{p['code']}:rule:r3", f"⚠️ {head} — {A['r3']}")
+        if A.get("ma"):   # 3R 뒤 20일선: 장중에 깨지면 하루 한 번, 종가 전 판단은 3시 10분 판정에서 다시 (2026-12-24)
+            add(f"{p['code']}:rule:ma", f"⚠️ {head} — 장중 {A['ma']}")
+        o = T.get("ma") or {}
+        if o.get("new") and o["first"] < td and not o.get("why"):   # 어제 종가로 확정 → 다음 거래일 아침에 한 번
+            add(f"{p['code']}:rule:ma_ok", f"⚠️ {head} — {int(o['first'][4:6])}/{int(o['first'][6:])} 종가로 20일선 이탈 확정. 규칙: 나머지 {p['qty']:g}주 매도 (판단은 본인)")
         if chg is not None and chg <= DROP:
             add(f"{p['code']}:drop", f"🔵 {head} — 오늘 {chg:+.2f}% 급락")
         if chg is not None and chg >= JUMP:
@@ -323,7 +329,7 @@ def live_snapshot(state, ev, now):
     except Exception as e:
         out["markets_error"] = type(e).__name__
     out["risk"] = {k: ev.get(k) for k in ("at", "E_pct", "invested_won", "CR_won", "CR_pct", "CR_limit_pct", "room_for_new_risk_won")}
-    out["positions"] = [{k: p.get(k) for k in ("code", "name", "price", "price_at", "pnl_won", "r_multiple", "to_stop_pct", "to_3r_pct", "value_won", "phase", "todo", "alert")} for p in ev["positions"]]
+    out["positions"] = [{k: p.get(k) for k in ("code", "name", "price", "price_at", "pnl_won", "r_multiple", "to_stop_pct", "to_3r_pct", "value_won", "phase", "todo", "alert", "alerts", "trail")} for p in ev["positions"]]
     pool = []
     for th in (load_toml("watch_pool.toml") or {}).get("themes", []):
         pool += [s.get("code") for s in th.get("stocks", []) if s.get("code")]

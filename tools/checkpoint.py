@@ -44,7 +44,7 @@ def prep(slot):
         import risk
         from common import positions
         ev = risk.evaluate(positions())
-        o["holdings"] = [{k: p.get(k) for k in ("name", "price", "avg_price", "stop", "to_stop_pct", "r_multiple", "phase", "alert", "todo", "earn", "breakeven_price_at_3r", "take_qty_at_3r")} for p in ev["positions"]]
+        o["holdings"] = [{k: p.get(k) for k in ("name", "price", "avg_price", "stop", "to_stop_pct", "r_multiple", "qty", "phase", "alert", "todo", "earn", "breakeven_price_at_3r", "take_qty_at_3r")} for p in ev["positions"]]
         o["account"] = {k: ev.get(k) for k in ("CR_pct", "CR_limit_pct", "E_pct", "room_for_new_risk_won")}
     except Exception as e:
         o["holdings_error"] = type(e).__name__

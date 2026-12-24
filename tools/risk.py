@@ -99,6 +99,7 @@ def evaluate(pos=None, prices=None):
         row["to_ma_pct"] = round((m / cur - 1) * 100, 1) if m and cur else None
         row["since"] = todo.history(p["code"], log)["start"]
         row["earn"] = todo.earn_line(p["code"])
+        row["trail"] = todo.ma_state(row, bars, log, r["trail_ma"])
         row["todo"] = todo.build(row, bars, log, hold)
         t3 = next((o for o in row["todo"] if o["kind"] == "r3"), None)
         if t3 and not t3.get("why"):
@@ -106,10 +107,15 @@ def evaluate(pos=None, prices=None):
             need = [f"{row['take_qty_at_3r']}주({int(tp * 100)}%) 익절"] if "take" in t3["need"] else []
             need += [f"남은 물량 손절가를 본전 {avg:,}원으로 (지금 {stop:,}원)"] if "stop" in t3["need"] else []
             row["alert"] = f"{r['breakeven_at_r']}R 도달({int(f[4:6])}/{int(f[6:])} 처음 닿음) → {' + '.join(need)}"
-        elif stop >= avg:
+            row["alerts"] = {"r3": row.pop("alert")}
+        if stop >= avg:
             row["note"] = "손절가 본전 이상 → 이 종목 CR 0"
-            if m and cur and cur < m:
-                row["alert"] = f"{r['trail_ma']}일선({m:,}원) 아래 → 종가로도 이탈하면 나머지 전략 매도"
+        # 3R 뒤 20일선 (2026-12-24 사용자 확정): 손절가 기록과 상관없이 3R에 닿은 종목이면 본다. 오늘 봉이 굳기 전이면 '이대로 끝나면'
+        cut = row["trail"]["cut"]
+        if row["trail"]["on"] and cur and cut and cur < cut and not row["trail"].get("broke") and todo.is_open_bar(bars):
+            row.setdefault("alerts", {})["ma"] = f"{r['trail_ma']}일선({m:,}원) 아래 → 이대로 종가가 되면 나머지 {qty:g}주 매도(규칙)"
+        if row.get("alerts"):
+            row["alert"] = " / ".join(row["alerts"].values())
         if addon:
             row.update(book="addon", bought=p.get("bought"), phase="🧩 부록 · 다음 날 종가 매도", alert=None, cr_won=0, one_r_won=0, one_r_vs_account=0,
                        ret_pct=round(row["pnl_won"] / (avg * qty) * 100, 2) if cur else None)

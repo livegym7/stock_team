@@ -181,6 +181,9 @@ def message(v, ev):
         if (m.get("x120") or 0) < 0 and m.get("r_below") is not None:
             L.append(f"🔵 코스피가 120일선보다 {abs(m['x120']):.1f}% 아래입니다. 이 구간의 정식 신호는 10년 평균 {m['r_below']:+.2f}R이었습니다.")
         L.append("종가로 확정됩니다. 마지막 20분에 바뀔 수 있습니다.")
+    B = [f"{p['name']} {won(p['price'])}원: {p['alerts']['ma']}" for p in ev["positions"] if (p.get("alerts") or {}).get("ma")]
+    if B:   # 3R 뒤 20일선 (2026-12-24)
+        L += ["", f"📉 20일선 아래 {len(B)}"] + B
     T = [todo.line(p, o) for p in ev["positions"] for o in p.get("todo") or [] if not o.get("why")]
     if T:
         L += ["", f"📋 남은 할 일 {len(T)}"] + T

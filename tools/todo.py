@@ -5,6 +5,8 @@
 무엇: 산 다음 날부터의 일봉 고가·저가로 '닿은 적이 있는가'를 세고, 처리한 기록이 생길 때까지 남긴다.
   stop = 저가가 지금 손절가 이하였던 날이 있다 (손절가를 바꿨으면 그다음 날부터 다시 센다)
   r3   = 고가가 3R 가격 이상이었던 날이 있는데, 그 뒤 판 기록이 없거나 손절가를 본전으로 올린 기록이 없다
+  ma   = 3R에 닿은 뒤(또는 손절가를 본전 이상으로 올린 뒤) 굳은 종가가 20일선 아래였던 날이 있다 → 규칙은 나머지 매도 (2026-12-24)
+         손절가 기록과 상관없이 본다(전에는 손절가를 본전으로 올린 기록이 있어야만 알렸음). 오늘 봉은 20:05에 굳으므로 그 전에는 '이대로 끝나면'으로만 알린다(cut)
   earn = 종목 메모의 이익선(earn_line: 회계연도 영업이익 추정치)이 기준 이하로 내려갔다 — 컨센서스 월말 기록 기준이라 '잠정'
 사라지는 때: 판다(trades.py sell) · 손절가를 올린다(trades.py stop) · 이유를 적고 둔다(아래 hold)
 
@@ -21,7 +23,7 @@ from common import DATA
 from naver_quote import KST
 
 HOLDS = DATA / "trades" / "holds.jsonl"
-KINDS = {"stop": "손절가", "r3": "3R", "earn": "이익선"}
+KINDS = {"stop": "손절가", "r3": "3R", "ma": "20일선", "earn": "이익선"}
 
 
 def _ymd(d):
@@ -78,6 +80,37 @@ def earn_line(code):
     return o
 
 
+def is_open_bar(rows, now=None):
+    """마지막 봉이 오늘 것이고 아직 굳지 않았나 (20:05 전)."""
+    from screener import settled
+    return len(settled(rows, now)) < len(rows)
+
+
+def trail_from(p, rows, log):
+    """20일선을 보기 시작하는 날: 3R에 처음 닿은 날. 닿은 적은 없지만 손절가를 본전 이상으로 올렸으면 올린 날. 아니면 None (백테스트와 같게 3R에 닿은 그날 종가부터 본다)."""
+    H = history(p["code"], log)
+    t = touch(rows, H["start"], lambda r: r["high"] >= p["breakeven_price_at_3r"]) if p.get("breakeven_price_at_3r") else None
+    return t["first"] if t else (H["stop_day"] or H["start"]) if p["stop"] >= p["avg_price"] else None
+
+
+def ma_state(p, rows, log, n, now=None):
+    """→ {on: 20일선을 보는 중인가, cut: 다음에 굳을 종가가 이 아래면 이탈, broke: 굳은 종가가 20일선 아래였던 날들}.
+    종가 < n일선 ⇔ 종가 < 앞선 n−1일 종가 평균이라, 장중에도 cut 하나와 견주면 된다."""
+    from screener import settled
+    S = settled(rows, now)
+    c = [r["close"] for r in S]
+    prev = lambda i: sum(c[i - n + 1:i]) / (n - 1)  # noqa: E731
+    o = {"on": False, "cut": round(prev(len(c)), 1) if len(c) >= n - 1 else None}
+    f = trail_from(p, rows, log)
+    if not f:
+        return o
+    o["on"] = True
+    d = [S[i]["date"] for i in range(n - 1, len(S)) if S[i]["date"] >= f and c[i] < prev(i)]
+    if d:
+        o["broke"] = {"first": d[0], "last": d[-1], "n": len(d), "nth": sum(1 for r in S if r["date"] >= d[0]), "new": d[0] == S[-1]["date"]}
+    return o
+
+
 def build(p, rows, log, hold=None):
     """보유 종목 하나(risk.evaluate의 줄)의 할 일 목록. rows = 일봉(마지막은 오늘 봉일 수 있음)."""
     H = history(p["code"], log)
@@ -97,6 +130,9 @@ def build(p, rows, log, hold=None):
                 need.append("stop")
             if need:
                 out.append({"kind": "r3", "need": need, **t})
+    if (p.get("trail") or {}).get("broke"):
+        out = [o for o in out if o["kind"] != "r3"]   # 나머지를 모두 파는 규칙이라 3R 절반 익절은 겹침
+        out.append({"kind": "ma", **p["trail"]["broke"]})
     e = p.get("earn")
     if e and e.get("hit"):
         out.append({"kind": "earn", "first": e.get("at")})
@@ -116,6 +152,8 @@ def line(p, o):
     if o["kind"] == "r3":
         need = " + ".join({"take": f"{p.get('take_qty_at_3r')}주 익절", "stop": f"손절가 본전 {p['avg_price']:,}원"}[k] for k in o["need"])
         return f"{p['name']}: {d(o['first'])}에 3R {p['breakeven_price_at_3r']:,}원에 처음 닿음(모두 {o['n']}일) · 규칙은 {need}{tail}"
+    if o["kind"] == "ma":
+        return f"{p['name']}: {d(o['first'])} 종가로 20일선 이탈 확정 · 규칙은 나머지 {p['qty']}주 매도{tail}"
     return f"{p['name']}: 이익선에 잠정으로 걸림 — {(p.get('earn') or {}).get('text')}{tail}"
 
 
