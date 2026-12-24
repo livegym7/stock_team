@@ -2,14 +2,14 @@
  "years": 10.0,
  "period": [
   "20160408",
-  "20261222"
+  "20261224"
  ],
- "split": "20210810",
+ "split": "20210811",
  "kospi": {
-  "cagr": 9.4,
+  "cagr": 9.6,
   "mdd": -48.5,
-  "old": 9.9,
-  "recent": 9.0
+  "old": 9.8,
+  "recent": 9.4
  },
  "base_rule": {
   "K": 20,
@@ -24,21 +24,28 @@
   "cost": 0.00115,
   "seed": null,
   "gap": null,
-  "exit_gate": false
+  "exit_gate": false,
+  "lowd": null,
+  "maxd": null,
+  "fail": null,
+  "r20": null,
+  "squeeze": null,
+  "risk": null,
+  "capw": 0.3
  },
  "base": {
-  "cagr": 22.1,
-  "mdd": -38.7,
-  "old": 15.5,
-  "recent": 29.1,
-  "trades": 621,
-  "win": 27.7,
-  "avg_ret": 2.66,
+  "cagr": 24.0,
+  "mdd": -38.3,
+  "old": 18.0,
+  "recent": 30.3,
+  "trades": 620,
+  "win": 27.9,
+  "avg_ret": 2.75,
   "avg_pos": 2.65,
   "thirds": [
-   10.9,
-   23.1,
-   33.5
+   11.6,
+   27.2,
+   34.4
   ],
   "by_year": {
    "2016": {
@@ -56,28 +63,28 @@
     "win": 34
    },
    "2018": {
-    "system": 4.6,
+    "system": 6.3,
     "kospi": -17.3,
-    "trades": 36,
-    "avg_ret": 2.8,
-    "win": 28
+    "trades": 35,
+    "avg_ret": 3.12,
+    "win": 29
    },
    "2019": {
-    "system": 7.6,
+    "system": 9.4,
     "kospi": 7.7,
-    "trades": 40,
-    "avg_ret": 1.73,
-    "win": 40
+    "trades": 39,
+    "avg_ret": 1.98,
+    "win": 41
    },
    "2020": {
-    "system": -5.4,
+    "system": 9.0,
     "kospi": 30.8,
     "trades": 77,
-    "avg_ret": 0.94,
-    "win": 30
+    "avg_ret": 1.53,
+    "win": 31
    },
    "2021": {
-    "system": 133.9,
+    "system": 134.1,
     "kospi": 3.6,
     "trades": 56,
     "avg_ret": 7.76,
@@ -91,10 +98,10 @@
     "win": 0
    },
    "2023": {
-    "system": 34.8,
+    "system": 33.3,
     "kospi": 18.7,
-    "trades": 76,
-    "avg_ret": 2.94,
+    "trades": 77,
+    "avg_ret": 2.79,
     "win": 25
    },
    "2024": {
@@ -113,25 +120,25 @@
    },
    "2026": {
     "system": 41.2,
-    "kospi": 22.8,
+    "kospi": 24.5,
     "trades": 58,
     "avg_ret": 3.8,
     "win": 19
    }
   },
   "beta": 0.4,
-  "alpha_yr_pct": 23.1,
-  "t_stat": 2.43,
-  "t_old": 1.37,
-  "avg_ret_old": 1.54,
-  "t_recent": 2.0,
-  "avg_ret_recent": 3.97,
-  "avg_ret_without_top5": 1.0,
-  "avg_ret_without_top5pct": -2.3,
-  "avg_win_pct": 28.8,
+  "alpha_yr_pct": 24.6,
+  "t_stat": 2.5,
+  "t_old": 1.53,
+  "avg_ret_old": 1.73,
+  "t_recent": 1.99,
+  "avg_ret_recent": 3.93,
+  "avg_ret_without_top5": 1.09,
+  "avg_ret_without_top5pct": -2.13,
+  "avg_win_pct": 28.9,
   "avg_loss_pct": -7.4,
-  "hold_days_median": 7,
-  "trades_per_year": 58.0,
+  "hold_days_median": 7.0,
+  "trades_per_year": 57.8,
   "max_losing_streak": 21,
   "longest_underwater_days": 601,
   "last_trades": [
@@ -231,93 +238,93 @@
  "sensitivity": [
   {
    "change": "거래대금 순위 5위 안",
-   "cagr": 7.2,
-   "mdd": -72.0,
-   "old": -8.3,
-   "recent": 25.2,
+   "cagr": 8.3,
+   "mdd": -68.7,
+   "old": -7.8,
+   "recent": 27.0,
    "trades": 461,
-   "win": 28.2,
-   "avg_ret": 1.57
+   "win": 28.4,
+   "avg_ret": 1.68
   },
   {
    "change": "거래대금 순위 10위 안",
-   "cagr": 28.3,
+   "cagr": 29.5,
    "mdd": -44.7,
-   "old": 17.6,
-   "recent": 39.9,
+   "old": 19.4,
+   "recent": 40.5,
    "trades": 568,
-   "win": 28.3,
-   "avg_ret": 3.46
+   "win": 28.5,
+   "avg_ret": 3.54
   },
   {
    "change": "거래대금 순위 15위 안",
-   "cagr": 30.9,
-   "mdd": -46.0,
-   "old": 14.5,
-   "recent": 49.5,
-   "trades": 602,
-   "win": 26.9,
-   "avg_ret": 3.66
+   "cagr": 32.5,
+   "mdd": -39.4,
+   "old": 16.6,
+   "recent": 50.6,
+   "trades": 603,
+   "win": 27.0,
+   "avg_ret": 3.71
   },
   {
    "change": "거래대금 순위 30위 안",
-   "cagr": 24.2,
+   "cagr": 25.7,
    "mdd": -48.2,
-   "old": 12.5,
-   "recent": 37.0,
-   "trades": 643,
-   "win": 27.5,
-   "avg_ret": 2.54
+   "old": 13.7,
+   "recent": 38.8,
+   "trades": 638,
+   "win": 28.1,
+   "avg_ret": 2.62
   },
   {
    "change": "거래대금 순위 50위 안",
-   "cagr": 12.2,
-   "mdd": -48.3,
-   "old": 4.0,
-   "recent": 21.0,
-   "trades": 680,
-   "win": 25.9,
-   "avg_ret": 1.41
+   "cagr": 13.8,
+   "mdd": -50.3,
+   "old": 8.6,
+   "recent": 19.2,
+   "trades": 681,
+   "win": 26.1,
+   "avg_ret": 1.5
   },
   {
    "change": "거래대금 순위 100위 안",
-   "cagr": 9.3,
+   "cagr": 12.4,
    "mdd": -52.5,
-   "old": 0.4,
-   "recent": 18.9,
-   "trades": 693,
-   "win": 26.1,
-   "avg_ret": 1.26
+   "old": 5.3,
+   "recent": 20.0,
+   "trades": 685,
+   "win": 27.0,
+   "avg_ret": 1.49
   },
   {
    "change": "거래대금 순위 300위 안",
-   "cagr": 6.3,
+   "cagr": 7.2,
    "mdd": -54.3,
-   "old": -5.0,
-   "recent": 18.8,
-   "trades": 694,
-   "win": 26.8,
-   "avg_ret": 0.93
+   "old": -4.2,
+   "recent": 19.9,
+   "trades": 691,
+   "win": 27.2,
+   "avg_ret": 1.04
   },
   {
    "change": "시총 2000억↑",
-   "cagr": 13.1,
-   "mdd": -55.1,
-   "old": 0.5,
-   "recent": 27.3,
-   "trades": 668,
-   "win": 26.0,
-   "avg_ret": 1.82
+   "cagr": 13.6,
+   "mdd": -53.3,
+   "old": 1.6,
+   "recent": 27.0,
+   "trades": 669,
+   "win": 26.2,
+   "avg_ret": 1.91
   },
   {
    "change": "시총 10000억↑",
-   "cagr": 20.0,
-   "mdd": -41.7,
-   "old": 12.4,
-   "recent": 28.0,
-   "trades": 505,
-   "win": 30.3,
-   "avg_ret": 2.85
+   "cagr": 16.5,
+   "mdd": -36.9,
+   "old": 13.7,
+   "recent": 19.4,
+   "trades": 509,
+   "win": 31.2,
+   "avg_ret": 2.29
   },
   {
    "change": "시총 30000억↑",
@@ -325,289 +332,842 @@
    "mdd": -34.5,
    "old": 11.1,
    "recent": 20.4,
-   "trades": 400,
-   "win": 34.0,
-   "avg_ret": 2.73
+   "trades": 396,
+   "win": 34.1,
+   "avg_ret": 2.75
   },
   {
    "change": "20일 신고가",
-   "cagr": 23.9,
+   "cagr": 24.7,
    "mdd": -50.6,
-   "old": 19.2,
-   "recent": 28.8,
-   "trades": 630,
-   "win": 27.6,
-   "avg_ret": 2.72
+   "old": 19.7,
+   "recent": 29.9,
+   "trades": 635,
+   "win": 27.4,
+   "avg_ret": 2.68
   },
   {
    "change": "120일 신고가",
-   "cagr": 26.9,
+   "cagr": 28.8,
    "mdd": -45.0,
-   "old": 20.2,
-   "recent": 34.0,
-   "trades": 603,
-   "win": 27.2,
-   "avg_ret": 3.26
+   "old": 23.3,
+   "recent": 34.6,
+   "trades": 602,
+   "win": 27.4,
+   "avg_ret": 3.35
   },
   {
    "change": "손절 −5%",
-   "cagr": 20.4,
-   "mdd": -50.4,
-   "old": 18.1,
-   "recent": 22.8,
-   "trades": 822,
+   "cagr": 18.0,
+   "mdd": -50.6,
+   "old": 20.8,
+   "recent": 15.4,
+   "trades": 825,
    "win": 20.2,
-   "avg_ret": 1.81
+   "avg_ret": 1.6
   },
   {
    "change": "손절 −6%",
-   "cagr": 11.6,
+   "cagr": 12.3,
    "mdd": -58.7,
-   "old": 8.2,
-   "recent": 15.1,
-   "trades": 769,
+   "old": 10.8,
+   "recent": 13.9,
+   "trades": 766,
    "win": 22.2,
-   "avg_ret": 1.41
+   "avg_ret": 1.44
   },
   {
    "change": "손절 −10%",
-   "cagr": 19.4,
-   "mdd": -49.4,
-   "old": 9.1,
-   "recent": 30.6,
-   "trades": 569,
-   "win": 30.6,
-   "avg_ret": 2.26
+   "cagr": 20.6,
+   "mdd": -43.3,
+   "old": 10.8,
+   "recent": 31.2,
+   "trades": 567,
+   "win": 31.0,
+   "avg_ret": 2.4
   },
   {
    "change": "손절 −12%",
-   "cagr": 20.2,
-   "mdd": -48.0,
-   "old": 13.7,
-   "recent": 27.1,
-   "trades": 542,
-   "win": 32.1,
-   "avg_ret": 2.54
-  },
-  {
-   "change": "손절 −15%",
-   "cagr": 14.9,
-   "mdd": -49.4,
-   "old": 10.1,
-   "recent": 20.0,
-   "trades": 505,
-   "win": 33.7,
-   "avg_ret": 2.26
-  },
-  {
-   "change": "매도 10일선 이탈",
-   "cagr": 4.9,
-   "mdd": -61.2,
-   "old": -5.5,
-   "recent": 16.5,
-   "trades": 933,
-   "win": 28.8,
-   "avg_ret": 0.72
-  },
-  {
-   "change": "매도 3R 절반+본전+20일선",
-   "cagr": 18.0,
-   "mdd": -36.4,
-   "old": 12.9,
-   "recent": 23.3,
-   "trades": 639,
-   "win": 32.2,
-   "avg_ret": 1.82
-  },
-  {
-   "change": "매도 고점 −15%",
-   "cagr": 7.8,
-   "mdd": -54.5,
-   "old": 0.7,
-   "recent": 15.3,
-   "trades": 441,
-   "win": 24.9,
-   "avg_ret": 1.49
-  },
-  {
-   "change": "관문 없음",
-   "cagr": 9.5,
-   "mdd": -73.9,
-   "old": 14.3,
-   "recent": 5.0,
-   "trades": 944,
-   "win": 24.7,
-   "avg_ret": 1.17
-  },
-  {
-   "change": "관문 코스피 20일선",
-   "cagr": 6.3,
-   "mdd": -63.1,
-   "old": 6.8,
-   "recent": 5.7,
-   "trades": 679,
-   "win": 26.8,
-   "avg_ret": 1.51
-  },
-  {
-   "change": "관문 코스피 60일선",
-   "cagr": 11.0,
-   "mdd": -58.0,
-   "old": 13.0,
-   "recent": 9.0,
-   "trades": 652,
-   "win": 26.8,
-   "avg_ret": 1.71
-  },
-  {
-   "change": "관문 120일선 + 깨지면 다음 날 모두 정리",
-   "cagr": 24.5,
-   "mdd": -33.4,
-   "old": 15.0,
-   "recent": 34.8,
-   "trades": 658,
-   "win": 32.5,
-   "avg_ret": 2.61
-  },
-  {
-   "change": "관문 60일선 + 깨지면 다음 날 모두 정리",
-   "cagr": 12.8,
-   "mdd": -47.6,
-   "old": 6.6,
-   "recent": 19.3,
-   "trades": 764,
-   "win": 32.5,
-   "avg_ret": 1.31
-  },
-  {
-   "change": "3종목",
-   "cagr": 13.2,
-   "mdd": -52.4,
-   "old": 5.7,
-   "recent": 21.2,
-   "trades": 383,
-   "win": 28.2,
-   "avg_ret": 1.96
-  },
-  {
-   "change": "4종목",
-   "cagr": 22.1,
-   "mdd": -42.6,
-   "old": 10.5,
-   "recent": 35.0,
-   "trades": 496,
-   "win": 28.6,
-   "avg_ret": 2.98
-  },
-  {
-   "change": "8종목",
-   "cagr": 26.2,
-   "mdd": -39.0,
-   "old": 14.6,
-   "recent": 38.9,
-   "trades": 911,
-   "win": 27.9,
-   "avg_ret": 2.79
-  },
-  {
-   "change": "10종목",
-   "cagr": 23.7,
-   "mdd": -43.3,
-   "old": 15.9,
-   "recent": 31.9,
-   "trades": 1094,
-   "win": 28.6,
-   "avg_ret": 2.79
-  },
-  {
-   "change": "그날 종가에 삼",
-   "cagr": 21.1,
-   "mdd": -51.8,
-   "old": 19.3,
-   "recent": 22.9,
-   "trades": 587,
-   "win": 29.5,
-   "avg_ret": 2.45
-  },
-  {
-   "change": "비용 2배(한쪽 0.23%)",
-   "cagr": 19.2,
-   "mdd": -41.0,
-   "old": 12.5,
-   "recent": 26.3,
-   "trades": 621,
-   "win": 27.4,
+   "cagr": 19.0,
+   "mdd": -55.2,
+   "old": 17.5,
+   "recent": 20.6,
+   "trades": 543,
+   "win": 32.4,
    "avg_ret": 2.42
   },
   {
-   "change": "비용 4배(한쪽 0.46%)",
-   "cagr": 13.6,
+   "change": "손절 −15%",
+   "cagr": 16.8,
+   "mdd": -49.4,
+   "old": 13.3,
+   "recent": 20.5,
+   "trades": 504,
+   "win": 34.1,
+   "avg_ret": 2.42
+  },
+  {
+   "change": "매도 10일선 이탈",
+   "cagr": 6.2,
+   "mdd": -59.3,
+   "old": -3.8,
+   "recent": 17.1,
+   "trades": 931,
+   "win": 29.1,
+   "avg_ret": 0.79
+  },
+  {
+   "change": "매도 3R 절반+본전+20일선",
+   "cagr": 19.6,
+   "mdd": -36.4,
+   "old": 15.7,
+   "recent": 23.6,
+   "trades": 638,
+   "win": 32.6,
+   "avg_ret": 1.93
+  },
+  {
+   "change": "매도 고점 −15%",
+   "cagr": 8.8,
+   "mdd": -49.5,
+   "old": 2.6,
+   "recent": 15.4,
+   "trades": 439,
+   "win": 25.3,
+   "avg_ret": 1.61
+  },
+  {
+   "change": "관문 없음",
+   "cagr": 10.3,
+   "mdd": -69.7,
+   "old": 16.6,
+   "recent": 4.4,
+   "trades": 943,
+   "win": 24.9,
+   "avg_ret": 1.16
+  },
+  {
+   "change": "관문 코스피 20일선",
+   "cagr": 6.8,
+   "mdd": -62.5,
+   "old": 6.4,
+   "recent": 7.1,
+   "trades": 680,
+   "win": 26.8,
+   "avg_ret": 1.55
+  },
+  {
+   "change": "관문 코스피 60일선",
+   "cagr": 10.8,
+   "mdd": -58.9,
+   "old": 11.9,
+   "recent": 9.8,
+   "trades": 653,
+   "win": 26.6,
+   "avg_ret": 1.69
+  },
+  {
+   "change": "관문 120일선 + 깨지면 다음 날 모두 정리",
+   "cagr": 26.5,
+   "mdd": -32.5,
+   "old": 17.3,
+   "recent": 36.3,
+   "trades": 656,
+   "win": 32.8,
+   "avg_ret": 2.71
+  },
+  {
+   "change": "관문 60일선 + 깨지면 다음 날 모두 정리",
+   "cagr": 13.2,
    "mdd": -45.9,
-   "old": 6.7,
-   "recent": 20.9,
-   "trades": 621,
-   "win": 26.1,
+   "old": 6.5,
+   "recent": 20.3,
+   "trades": 764,
+   "win": 32.6,
+   "avg_ret": 1.33
+  },
+  {
+   "change": "3종목",
+   "cagr": 12.9,
+   "mdd": -52.4,
+   "old": 4.0,
+   "recent": 22.5,
+   "trades": 388,
+   "win": 27.6,
    "avg_ret": 1.95
   },
   {
+   "change": "4종목",
+   "cagr": 24.1,
+   "mdd": -42.6,
+   "old": 12.8,
+   "recent": 36.5,
+   "trades": 490,
+   "win": 29.2,
+   "avg_ret": 3.21
+  },
+  {
+   "change": "8종목",
+   "cagr": 25.2,
+   "mdd": -38.9,
+   "old": 15.0,
+   "recent": 36.3,
+   "trades": 914,
+   "win": 27.7,
+   "avg_ret": 2.75
+  },
+  {
+   "change": "10종목",
+   "cagr": 21.3,
+   "mdd": -43.3,
+   "old": 14.1,
+   "recent": 28.9,
+   "trades": 1103,
+   "win": 28.4,
+   "avg_ret": 2.62
+  },
+  {
+   "change": "그날 종가에 삼",
+   "cagr": 22.6,
+   "mdd": -51.8,
+   "old": 21.4,
+   "recent": 23.7,
+   "trades": 586,
+   "win": 29.7,
+   "avg_ret": 2.55
+  },
+  {
+   "change": "비용 2배(한쪽 0.23%)",
+   "cagr": 21.1,
+   "mdd": -41.0,
+   "old": 14.9,
+   "recent": 27.5,
+   "trades": 620,
+   "win": 27.6,
+   "avg_ret": 2.51
+  },
+  {
+   "change": "비용 4배(한쪽 0.46%)",
+   "cagr": 15.4,
+   "mdd": -45.9,
+   "old": 9.1,
+   "recent": 22.1,
+   "trades": 620,
+   "win": 26.3,
+   "avg_ret": 2.04
+  },
+  {
    "change": "다음 날 시가가 +5% 넘게 뛰면 안 삼",
-   "cagr": 28.3,
-   "mdd": -39.9,
-   "old": 17.8,
-   "recent": 39.7,
-   "trades": 593,
-   "win": 29.5,
-   "avg_ret": 3.55
+   "cagr": 30.3,
+   "mdd": -37.9,
+   "old": 20.3,
+   "recent": 41.0,
+   "trades": 591,
+   "win": 29.8,
+   "avg_ret": 3.66
   },
   {
    "change": "다음 날 시가가 +3% 넘게 뛰면 안 삼",
-   "cagr": 30.9,
-   "mdd": -37.2,
-   "old": 21.1,
-   "recent": 41.4,
-   "trades": 583,
-   "win": 29.2,
-   "avg_ret": 3.63
+   "cagr": 32.8,
+   "mdd": -36.1,
+   "old": 23.4,
+   "recent": 42.8,
+   "trades": 581,
+   "win": 29.4,
+   "avg_ret": 3.75
   },
   {
    "change": "추세 조건 느슨(60일선 위만)",
-   "cagr": 15.4,
-   "mdd": -52.1,
-   "old": 4.0,
-   "recent": 28.1,
-   "trades": 673,
-   "win": 26.9,
-   "avg_ret": 1.99
+   "cagr": 17.8,
+   "mdd": -48.2,
+   "old": 6.6,
+   "recent": 30.1,
+   "trades": 669,
+   "win": 27.1,
+   "avg_ret": 2.12
   },
   {
    "change": "재료 빼기: 거래대금 순위 없음(300위) + 관문 없음",
-   "cagr": -3.1,
-   "mdd": -67.5,
-   "old": 3.2,
-   "recent": -9.1,
-   "trades": 1143,
-   "win": 24.9,
-   "avg_ret": 0.57
+   "cagr": -4.4,
+   "mdd": -71.2,
+   "old": 3.4,
+   "recent": -11.6,
+   "trades": 1145,
+   "win": 24.5,
+   "avg_ret": 0.38
   },
   {
    "change": "재료 빼기: 추세 느슨 + 관문 없음",
-   "cagr": -2.7,
-   "mdd": -83.7,
-   "old": -3.4,
-   "recent": -2.0,
-   "trades": 1096,
-   "win": 23.7,
-   "avg_ret": 0.49
+   "cagr": -1.0,
+   "mdd": -81.2,
+   "old": -2.2,
+   "recent": 0.2,
+   "trades": 1091,
+   "win": 24.0,
+   "avg_ret": 0.54
+  }
+ ],
+ "alba": [
+  {
+   "change": "기본형(손절 −8% · 5종목)",
+   "cagr": 24.0,
+   "mdd": -38.3,
+   "old": 18.0,
+   "recent": 30.3,
+   "trades": 620,
+   "win": 27.9,
+   "avg_ret": 2.75,
+   "avg_pos": 2.65,
+   "rand_median": {
+    "cagr": 20.5,
+    "old": 15.8,
+    "recent": 31.8,
+    "mdd": -44.8
+   },
+   "rand_min": 13.3,
+   "rand_max": 33.3
+  },
+  {
+   "change": "① 손절 = 최근 3일 저가(거리 제한 없음)",
+   "cagr": 19.7,
+   "mdd": -49.0,
+   "old": 10.3,
+   "recent": 29.8,
+   "trades": 455,
+   "win": 35.8,
+   "avg_ret": 3.54,
+   "avg_pos": 2.88,
+   "rand_median": {
+    "cagr": 17.7,
+    "old": 9.6,
+    "recent": 24.2,
+    "mdd": -46.9
+   },
+   "rand_min": 9.0,
+   "rand_max": 25.6
+  },
+  {
+   "change": "① 손절 = 최근 3일 저가 · 4% 안일 때만",
+   "cagr": -0.6,
+   "mdd": -13.6,
+   "old": -1.5,
+   "recent": 0.3,
+   "trades": 38,
+   "win": 13.2,
+   "avg_ret": -0.76,
+   "avg_pos": 0.11,
+   "rand_median": {
+    "cagr": -0.6,
+    "old": -1.5,
+    "recent": 0.3,
+    "mdd": -13.6
+   },
+   "rand_min": -0.6,
+   "rand_max": -0.6
+  },
+  {
+   "change": "① 손절 = 최근 3일 저가 · 6% 안일 때만",
+   "cagr": 0.5,
+   "mdd": -23.6,
+   "old": -0.9,
+   "recent": 1.9,
+   "trades": 136,
+   "win": 27.2,
+   "avg_ret": 0.27,
+   "avg_pos": 0.65,
+   "rand_median": {
+    "cagr": 0.3,
+    "old": -1.2,
+    "recent": 1.9,
+    "mdd": -24.5
+   },
+   "rand_min": 0.2,
+   "rand_max": 0.5
+  },
+  {
+   "change": "① 손절 = 최근 3일 저가 · 8% 안일 때만",
+   "cagr": 9.3,
+   "mdd": -23.0,
+   "old": 7.6,
+   "recent": 11.0,
+   "trades": 224,
+   "win": 35.3,
+   "avg_ret": 2.7,
+   "avg_pos": 1.26,
+   "rand_median": {
+    "cagr": 8.1,
+    "old": 8.0,
+    "recent": 8.3,
+    "mdd": -23.0
+   },
+   "rand_min": 7.5,
+   "rand_max": 9.6
+  },
+  {
+   "change": "① 손절 = 최근 5일 저가(거리 제한 없음)",
+   "cagr": 14.5,
+   "mdd": -45.9,
+   "old": 5.4,
+   "recent": 24.2,
+   "trades": 451,
+   "win": 37.7,
+   "avg_ret": 3.1,
+   "avg_pos": 2.9,
+   "rand_median": {
+    "cagr": 17.3,
+    "old": 8.8,
+    "recent": 27.9,
+    "mdd": -54.6
+   },
+   "rand_min": 5.3,
+   "rand_max": 24.8
+  },
+  {
+   "change": "① 손절 = 최근 5일 저가 · 4% 안일 때만",
+   "cagr": -0.6,
+   "mdd": -8.8,
+   "old": -0.9,
+   "recent": -0.3,
+   "trades": 15,
+   "win": 20.0,
+   "avg_ret": -2.16,
+   "avg_pos": 0.05,
+   "rand_median": {
+    "cagr": -0.6,
+    "old": -0.9,
+    "recent": -0.3,
+    "mdd": -8.8
+   },
+   "rand_min": -0.6,
+   "rand_max": -0.6
+  },
+  {
+   "change": "① 손절 = 최근 5일 저가 · 6% 안일 때만",
+   "cagr": -0.1,
+   "mdd": -13.5,
+   "old": -0.6,
+   "recent": 0.3,
+   "trades": 76,
+   "win": 28.9,
+   "avg_ret": 0.01,
+   "avg_pos": 0.38,
+   "rand_median": {
+    "cagr": -0.1,
+    "old": -0.5,
+    "recent": 0.3,
+    "mdd": -13.5
+   },
+   "rand_min": -0.1,
+   "rand_max": -0.1
+  },
+  {
+   "change": "① 손절 = 최근 5일 저가 · 8% 안일 때만",
+   "cagr": 3.9,
+   "mdd": -21.7,
+   "old": 2.7,
+   "recent": 5.1,
+   "trades": 151,
+   "win": 33.8,
+   "avg_ret": 1.71,
+   "avg_pos": 0.88,
+   "rand_median": {
+    "cagr": 3.8,
+    "old": 2.5,
+    "recent": 5.1,
+    "mdd": -21.7
+   },
+   "rand_min": 3.7,
+   "rand_max": 4.0
+  },
+  {
+   "change": "① 손절 = 최근 10일 저가(거리 제한 없음)",
+   "cagr": 19.7,
+   "mdd": -49.9,
+   "old": 13.8,
+   "recent": 25.8,
+   "trades": 440,
+   "win": 39.1,
+   "avg_ret": 3.83,
+   "avg_pos": 2.91,
+   "rand_median": {
+    "cagr": 17.8,
+    "old": 14.2,
+    "recent": 24.6,
+    "mdd": -54.1
+   },
+   "rand_min": 9.5,
+   "rand_max": 26.6
+  },
+  {
+   "change": "① 손절 = 최근 10일 저가 · 4% 안일 때만",
+   "cagr": -0.1,
+   "mdd": -1.6,
+   "old": -0.1,
+   "recent": 0.0,
+   "trades": 1,
+   "win": 0.0,
+   "avg_ret": -3.85,
+   "avg_pos": 0.0,
+   "rand_median": {
+    "cagr": -0.1,
+    "old": -0.1,
+    "recent": 0.0,
+    "mdd": -1.6
+   },
+   "rand_min": -0.1,
+   "rand_max": -0.1
+  },
+  {
+   "change": "① 손절 = 최근 10일 저가 · 6% 안일 때만",
+   "cagr": -0.1,
+   "mdd": -4.9,
+   "old": -0.2,
+   "recent": -0.0,
+   "trades": 16,
+   "win": 31.2,
+   "avg_ret": -0.45,
+   "avg_pos": 0.08,
+   "rand_median": {
+    "cagr": -0.1,
+    "old": -0.2,
+    "recent": -0.0,
+    "mdd": -4.9
+   },
+   "rand_min": -0.1,
+   "rand_max": -0.1
+  },
+  {
+   "change": "① 손절 = 최근 10일 저가 · 8% 안일 때만",
+   "cagr": 1.3,
+   "mdd": -9.6,
+   "old": 2.6,
+   "recent": -0.1,
+   "trades": 68,
+   "win": 33.8,
+   "avg_ret": 1.06,
+   "avg_pos": 0.39,
+   "rand_median": {
+    "cagr": 1.3,
+    "old": 2.6,
+    "recent": -0.1,
+    "mdd": -9.6
+   },
+   "rand_min": 1.2,
+   "rand_max": 1.3
+  },
+  {
+   "change": "①′ 같은 위험으로 크게: 최근 3일 저가 손절 · 6% 안 · 한 건 위험 1.5% · 한 종목 30%까지 · 10종목까지",
+   "cagr": 1.4,
+   "mdd": -29.3,
+   "old": 0.1,
+   "recent": 2.6,
+   "trades": 129,
+   "win": 28.7,
+   "avg_ret": 0.56,
+   "avg_pos": 0.63,
+   "rand_median": {
+    "cagr": 1.1,
+    "old": -0.4,
+    "recent": 2.6,
+    "mdd": -30.2
+   },
+   "rand_min": 0.8,
+   "rand_max": 1.3
+  },
+  {
+   "change": "①′ 같은 위험으로 크게: 최근 5일 저가 손절 · 6% 안 · 한 건 위험 1.5% · 한 종목 30%까지 · 10종목까지",
+   "cagr": -0.4,
+   "mdd": -19.3,
+   "old": -1.5,
+   "recent": 0.6,
+   "trades": 75,
+   "win": 28.0,
+   "avg_ret": -0.17,
+   "avg_pos": 0.36,
+   "rand_median": {
+    "cagr": -0.2,
+    "old": -1.1,
+    "recent": 0.6,
+    "mdd": -18.5
+   },
+   "rand_min": -0.4,
+   "rand_max": -0.2
+  },
+  {
+   "change": "①′ 같은 위험으로 크게: 최근 5일 저가 손절 · 8% 안 · 한 건 위험 1.5% · 한 종목 30%까지 · 10종목까지",
+   "cagr": 3.6,
+   "mdd": -22.7,
+   "old": 2.1,
+   "recent": 5.1,
+   "trades": 151,
+   "win": 33.1,
+   "avg_ret": 1.69,
+   "avg_pos": 0.88,
+   "rand_median": {
+    "cagr": 3.6,
+    "old": 2.1,
+    "recent": 5.1,
+    "mdd": -22.7
+   },
+   "rand_min": 3.3,
+   "rand_max": 3.8
+  },
+  {
+   "change": "①′ 같은 위험으로 크게: 최근 10일 저가 손절 · 8% 안 · 한 건 위험 1.5% · 한 종목 30%까지 · 10종목까지",
+   "cagr": 1.3,
+   "mdd": -11.0,
+   "old": 2.8,
+   "recent": -0.2,
+   "trades": 68,
+   "win": 33.8,
+   "avg_ret": 1.06,
+   "avg_pos": 0.39,
+   "rand_median": {
+    "cagr": 1.3,
+    "old": 2.8,
+    "recent": -0.2,
+    "mdd": -11.0
+   },
+   "rand_min": 1.2,
+   "rand_max": 1.3
+  },
+  {
+   "change": "①′ 견줄 기준: −8% 손절 · 한 건 위험 1.5%(= 한 종목 19%) · 10종목까지",
+   "cagr": 22.7,
+   "mdd": -40.8,
+   "old": 13.4,
+   "recent": 32.7,
+   "trades": 782,
+   "win": 27.2,
+   "avg_ret": 2.46,
+   "avg_pos": 3.27,
+   "rand_median": {
+    "cagr": 20.3,
+    "old": 14.7,
+    "recent": 28.9,
+    "mdd": -44.8
+   },
+   "rand_min": 10.8,
+   "rand_max": 31.4
+  },
+  {
+   "change": "② 산 뒤 2일 안에 종가가 넘은 선 아래로 돌아오면 매도",
+   "cagr": 27.6,
+   "mdd": -41.2,
+   "old": 24.8,
+   "recent": 30.4,
+   "trades": 669,
+   "win": 27.8,
+   "avg_ret": 2.71,
+   "avg_pos": 2.6,
+   "rand_median": {
+    "cagr": 23.5,
+    "old": 20.3,
+    "recent": 30.1,
+    "mdd": -47.9
+   },
+   "rand_min": 15.5,
+   "rand_max": 41.8
+  },
+  {
+   "change": "② 산 뒤 3일 안에 종가가 넘은 선 아래로 돌아오면 매도",
+   "cagr": 29.7,
+   "mdd": -36.7,
+   "old": 22.0,
+   "recent": 37.8,
+   "trades": 666,
+   "win": 27.6,
+   "avg_ret": 2.95,
+   "avg_pos": 2.58,
+   "rand_median": {
+    "cagr": 25.7,
+    "old": 18.0,
+    "recent": 39.0,
+    "mdd": -48.9
+   },
+   "rand_min": 15.2,
+   "rand_max": 44.3
+  },
+  {
+   "change": "② 산 뒤 5일 안에 종가가 넘은 선 아래로 돌아오면 매도",
+   "cagr": 27.7,
+   "mdd": -39.0,
+   "old": 21.9,
+   "recent": 33.7,
+   "trades": 696,
+   "win": 27.2,
+   "avg_ret": 2.41,
+   "avg_pos": 2.55,
+   "rand_median": {
+    "cagr": 24.8,
+    "old": 17.9,
+    "recent": 38.9,
+    "mdd": -47.1
+   },
+   "rand_min": 16.3,
+   "rand_max": 39.5
+  },
+  {
+   "change": "② 산 뒤 10일 안에 종가가 넘은 선 아래로 돌아오면 매도",
+   "cagr": 26.3,
+   "mdd": -45.2,
+   "old": 18.2,
+   "recent": 35.0,
+   "trades": 710,
+   "win": 26.6,
+   "avg_ret": 2.27,
+   "avg_pos": 2.53,
+   "rand_median": {
+    "cagr": 23.6,
+    "old": 13.8,
+    "recent": 40.3,
+    "mdd": -48.7
+   },
+   "rand_min": 16.2,
+   "rand_max": 38.5
+  },
+  {
+   "change": "③ 돌파 전 20일 움직임 폭 15% 안",
+   "cagr": 4.7,
+   "mdd": -30.6,
+   "old": 2.2,
+   "recent": 7.2,
+   "trades": 338,
+   "win": 33.7,
+   "avg_ret": 1.12,
+   "avg_pos": 1.78,
+   "rand_median": {
+    "cagr": 5.1,
+    "old": 3.1,
+    "recent": 7.3,
+    "mdd": -31.0
+   },
+   "rand_min": 3.4,
+   "rand_max": 6.5
+  },
+  {
+   "change": "③ 돌파 전 20일 움직임 폭 20% 안",
+   "cagr": 13.8,
+   "mdd": -45.8,
+   "old": 15.0,
+   "recent": 12.7,
+   "trades": 420,
+   "win": 33.1,
+   "avg_ret": 2.21,
+   "avg_pos": 2.2,
+   "rand_median": {
+    "cagr": 12.5,
+    "old": 13.2,
+    "recent": 12.2,
+    "mdd": -47.5
+   },
+   "rand_min": 10.3,
+   "rand_max": 15.0
+  },
+  {
+   "change": "③ 돌파 전 20일 움직임 폭 30% 안",
+   "cagr": 23.5,
+   "mdd": -39.0,
+   "old": 25.8,
+   "recent": 21.2,
+   "trades": 530,
+   "win": 30.9,
+   "avg_ret": 3.31,
+   "avg_pos": 2.55,
+   "rand_median": {
+    "cagr": 22.3,
+    "old": 26.2,
+    "recent": 19.5,
+    "mdd": -41.9
+   },
+   "rand_min": 16.8,
+   "rand_max": 29.5
+  },
+  {
+   "change": "③ 돌파 전 20일 폭이 60일 폭의 50% 안",
+   "cagr": 1.1,
+   "mdd": -73.1,
+   "old": 8.1,
+   "recent": -5.3,
+   "trades": 353,
+   "win": 25.8,
+   "avg_ret": 0.71,
+   "avg_pos": 1.54,
+   "rand_median": {
+    "cagr": 1.4,
+    "old": 8.8,
+    "recent": -5.6,
+    "mdd": -73.4
+   },
+   "rand_min": -0.2,
+   "rand_max": 3.1
+  },
+  {
+   "change": "③ 돌파 전 20일 폭이 60일 폭의 70% 안",
+   "cagr": 14.2,
+   "mdd": -49.7,
+   "old": 8.4,
+   "recent": 20.2,
+   "trades": 518,
+   "win": 28.2,
+   "avg_ret": 1.91,
+   "avg_pos": 2.27,
+   "rand_median": {
+    "cagr": 13.0,
+    "old": 7.3,
+    "recent": 17.4,
+    "mdd": -53.0
+   },
+   "rand_min": 7.3,
+   "rand_max": 18.1
+  },
+  {
+   "change": "①+② 최근 5일 저가 손절(8% 안) + 3일 안 실패 매도",
+   "cagr": 2.7,
+   "mdd": -16.9,
+   "old": 2.2,
+   "recent": 3.2,
+   "trades": 165,
+   "win": 30.3,
+   "avg_ret": 1.01,
+   "avg_pos": 0.68,
+   "rand_median": {
+    "cagr": 2.7,
+    "old": 2.2,
+    "recent": 3.2,
+    "mdd": -16.9
+   },
+   "rand_min": 2.6,
+   "rand_max": 2.8
+  },
+  {
+   "change": "①+②+③ 위 + 20일 폭 30% 안",
+   "cagr": 0.6,
+   "mdd": -17.1,
+   "old": 2.5,
+   "recent": -1.3,
+   "trades": 160,
+   "win": 29.4,
+   "avg_ret": 0.26,
+   "avg_pos": 0.66,
+   "rand_median": {
+    "cagr": 0.6,
+    "old": 2.6,
+    "recent": -1.3,
+    "mdd": -17.1
+   },
+   "rand_min": 0.5,
+   "rand_max": 0.7
   }
  ],
  "random_order_41": {
-  "cagr_min": 12.5,
-  "cagr_median": 19.9,
-  "cagr_max": 29.5,
-  "old_median": 15.0,
-  "recent_median": 26.1,
-  "mdd_median": -47.9
+  "cagr_min": 8.0,
+  "cagr_median": 21.0,
+  "cagr_max": 33.3,
+  "old_median": 14.6,
+  "recent_median": 29.8,
+  "mdd_median": -45.7
  },
  "note": "비교 자료 — 매매 규칙 그대로. 이 기본형은 2,400가지(--lab) 가운데 두 기간 모두 좋았던 무리에서 고른 것이라 숫자가 부풀려져 있음. 일봉만 · 상·하한가 체결 불가 반영 못 함 · 과거 시총 어림값.",
- "elapsed_sec": 79
+ "elapsed_sec": 209
 }

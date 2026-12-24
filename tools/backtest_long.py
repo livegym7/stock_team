@@ -2612,12 +2612,15 @@ def run_lab_deep(years=10):
             nh = tuple(cl > a["hh"][w][i] for w in (20, 60, 120))
             if not nh[0]:
                 continue
-            rows_.append((k, c, rank, a["sh"] * cl / 1e8, m60 > m120 and cl / a["c"][i - 20] - 1 > k20[d], nh, tvd))
+            lo, hi = a["l"], a["h"]
+            r20 = (max(hi[i - 20:i]) - min(lo[i - 20:i])) / cl; r60 = (max(hi[i - 60:i]) - min(lo[i - 60:i])) / cl
+            rows_.append((k, c, rank, a["sh"] * cl / 1e8, m60 > m120 and cl / a["c"][i - 20] - 1 > k20[d], nh, tvd, r20, r20 / r60 if r60 else 1.0))
     del dday
     print(f"[deep] 준비 {round(time.time() - t0)}초 · 후보 {len(rows_)}", flush=True)
     tcache = {}
-    def trade(c, k, x, stop_pct, fill):
-        key = (c, k, x, stop_pct, fill)
+    def trade(c, k, x, stop_pct, fill, lowd=None, maxd=None, fail=None, W=60):
+        """lowd = 최근 lowd일(신호일 포함) 저가를 손절가로, maxd = 그 손절까지 거리가 이보다 멀면 안 삼, fail = 산 뒤 fail일 안에 종가가 넘은 선(앞 W일 고가) 아래로 돌아오면 다음 날 시가 매도"""
+        key = (c, k, x, stop_pct, fill, lowd, maxd, fail, W)
         if key in tcache:
             return tcache[key]
         a = ST[c]; i = a["ix"][days[k]]; n = len(a["d"]); o, h, l, cl = a["o"], a["h"], a["l"], a["c"]
@@ -2628,6 +2631,12 @@ def run_lab_deep(years=10):
         if a["d"][i + 1] not in dix:
             tcache[key] = None; return None
         stop, legs, left, top_c, took = P * (1 - stop_pct), [], 1.0, P, False
+        if lowd:
+            stop = min(l[i - lowd + 1:i + 1])
+            if stop >= P or (maxd and 1 - stop / P > maxd):
+                tcache[key] = None; return None
+            stop_pct = 1 - stop / P
+        level = a["hh"][W][i]
         j = j0
         while True:
             first_bar = (j == e)
@@ -2637,13 +2646,15 @@ def run_lab_deep(years=10):
                 legs.append((j, 0.5, P * (1 + 3 * stop_pct) if first_bar else max(o[j], P * (1 + 3 * stop_pct)))); left, took, stop = 0.5, True, P
             top_c = max(top_c, cl[j])
             out = (cl[j] < ma(a, j, 10)) if x == "10" else (cl[j] < top_c * 0.85) if x == "hi15" else (cl[j] < ma(a, j, 20))
+            if fail and j - j0 < fail and cl[j] < level:
+                out = True
             if j + 1 >= n:
                 legs.append((j, left, cl[j])); break
             if out:
                 legs.append((j + 1, left, o[j + 1])); break
             j += 1
         dd = a["d"]
-        res = (dix[dd[e]], P, [(dix.get(dd[jj], len(days) - 1), fr, pr) for jj, fr, pr in legs], o[i + 1] / cl[i] - 1)
+        res = (dix[dd[e]], P, [(dix.get(dd[jj], len(days) - 1), fr, pr) for jj, fr, pr in legs], o[i + 1] / cl[i] - 1, stop_pct)
         tcache[key] = res
         return res
 
@@ -2658,16 +2669,18 @@ def run_lab_deep(years=10):
     half = len(days) // 2; third = len(days) // 3
     keq = [bc0[d] / bc0[days[0]] for d in days]
 
-    BASE = dict(K=20, cap=3000, strict=True, W=60, x="20", stop=0.08, g=120, N=5, fill="open", cost=0.00115, seed=None, gap=None, exit_gate=False)
+    BASE = dict(K=20, cap=3000, strict=True, W=60, x="20", stop=0.08, g=120, N=5, fill="open", cost=0.00115, seed=None, gap=None, exit_gate=False, lowd=None, maxd=None, fail=None, r20=None, squeeze=None, risk=None, capw=0.3)
     def run_one(detail=False, **kw):
         p = {**BASE, **kw}; wi = {20: 0, 60: 1, 120: 2}[p["W"]]
         trs = defaultdict(list)
-        for k, c, rank, cap, strict, nh, tvd in rows_:
+        for k, c, rank, cap, strict, nh, tvd, r20, sq in rows_:
             if rank > p["K"] or cap < p["cap"] or (p["strict"] and not strict) or not nh[wi] or not gate[p["g"]][days[k]]:
                 continue
-            tr = trade(c, k, p["x"], p["stop"], p["fill"])
+            if (p["r20"] and r20 > p["r20"]) or (p["squeeze"] and sq > p["squeeze"]):
+                continue
+            tr = trade(c, k, p["x"], p["stop"], p["fill"], p["lowd"], p["maxd"], p["fail"], p["W"])
             if tr and (p["gap"] is None or tr[3] <= p["gap"]) and tr[3] <= 0.2:
-                trs[tr[0]].append((tvd, c, tr[1], tr[2]))
+                trs[tr[0]].append((tvd, c, tr[1], tr[2], tr[4]))
         rnd = random.Random(p["seed"]) if p["seed"] is not None else None
         C1 = p["cost"]; N = p["N"]
         cash, pos, eq, last_px, equity, log, held = 1.0, {}, [], {}, 1.0, [], 0
@@ -2680,10 +2693,10 @@ def run_lab_deep(years=10):
                     p_ = pos.pop(c); got = p_[0] * p_[1] * a["o"][i] * (1 - C1); cash += got; p_[5] += got
                     log.append((p_[6], k, c, p_[5] / p_[4] - 1))
             lst = trs.get(k, ())
-            for tvd, c, P, legs in (sorted(lst, key=lambda z: rnd.random()) if rnd else sorted(lst, key=lambda z: -z[0])):
+            for tvd, c, P, legs, dist in (sorted(lst, key=lambda z: rnd.random()) if rnd else sorted(lst, key=lambda z: -z[0])):
                 if len(pos) >= N or c in pos:
                     continue
-                amt = min(equity / N, cash)
+                amt = min(equity * min(p["capw"], p["risk"] / max(dist, 0.005)), cash) if p["risk"] else min(equity / N, cash)
                 if amt <= 0:
                     continue
                 pos[c] = [amt / (P * (1 + C1)), 1.0, legs, 0, amt, 0.0, k]; cash -= amt
@@ -2754,8 +2767,32 @@ def run_lab_deep(years=10):
     rs = sorted((run_one(seed=k) for k in range(41)), key=lambda r: r["cagr"])
     order = {"random_order_41": {"cagr_min": rs[0]["cagr"], "cagr_median": rs[20]["cagr"], "cagr_max": rs[-1]["cagr"], "old_median": sorted(r["old"] for r in rs)[20], "recent_median": sorted(r["recent"] for r in rs)[20], "mdd_median": sorted(r["mdd"] for r in rs)[20]}}
     print("[deep] 같은 날 후보 순서를 무작위로", order, flush=True)
+    # 블로그(알바트로스) 글의 세 가지를 얹어 봄 (2026-12-24 사용자 요청): 가까운 손절 자리 · 돌파 실패 빨리 자르기 · 좁아진 뒤 돌파. 잡음이 커서 '같은 날 후보 순서 무작위 15번의 가운데값'도 함께.
+    alba = []
+    def addm(label, **kw):
+        r = run_one(**kw); rs_ = [run_one(seed=k, **kw) for k in range(15)]
+        md = lambda key: sorted(x[key] for x in rs_)[7]  # noqa: E731
+        o = {"change": label, **{k: r[k] for k in ("cagr", "mdd", "old", "recent", "trades", "win", "avg_ret", "avg_pos")}, "rand_median": {k: md(k) for k in ("cagr", "old", "recent", "mdd")}, "rand_min": min(x["cagr"] for x in rs_), "rand_max": max(x["cagr"] for x in rs_)}
+        alba.append(o)
+        print(f"[alba] {label} · 연 {r['cagr']}% (옛 {r['old']} · 최근 {r['recent']}) 낙폭 {r['mdd']} · 거래 {r['trades']} 승 {r['win']}% 평균 {r['avg_ret']}% || 무작위 가운데 {o['rand_median']['cagr']}% (옛 {o['rand_median']['old']} · 최근 {o['rand_median']['recent']}) 낙폭 {o['rand_median']['mdd']} [{o['rand_min']}~{o['rand_max']}]", flush=True)
+    addm("기본형(손절 −8% · 5종목)")
+    for L in (3, 5, 10):
+        addm(f"① 손절 = 최근 {L}일 저가(거리 제한 없음)", lowd=L)
+        for mx in (0.04, 0.06, 0.08):
+            addm(f"① 손절 = 최근 {L}일 저가 · {int(mx * 100)}% 안일 때만", lowd=L, maxd=mx)
+    for L, mx in ((3, 0.06), (5, 0.06), (5, 0.08), (10, 0.08)):
+        addm(f"①′ 같은 위험으로 크게: 최근 {L}일 저가 손절 · {int(mx * 100)}% 안 · 한 건 위험 1.5% · 한 종목 30%까지 · 10종목까지", lowd=L, maxd=mx, risk=0.015, N=10)
+    addm("①′ 견줄 기준: −8% 손절 · 한 건 위험 1.5%(= 한 종목 19%) · 10종목까지", risk=0.015, N=10)
+    for M in (2, 3, 5, 10):
+        addm(f"② 산 뒤 {M}일 안에 종가가 넘은 선 아래로 돌아오면 매도", fail=M)
+    for th in (0.15, 0.20, 0.30):
+        addm(f"③ 돌파 전 20일 움직임 폭 {int(th * 100)}% 안", r20=th)
+    for th in (0.5, 0.7):
+        addm(f"③ 돌파 전 20일 폭이 60일 폭의 {int(th * 100)}% 안", squeeze=th)
+    addm("①+② 최근 5일 저가 손절(8% 안) + 3일 안 실패 매도", lowd=5, maxd=0.08, fail=3)
+    addm("①+②+③ 위 + 20일 폭 30% 안", lowd=5, maxd=0.08, fail=3, r20=0.30)
     kall, kmdd = seg(keq, 0, len(keq)); ka, _ = seg(keq, 0, half); kb, _ = seg(keq, half, len(keq))
-    out = {"years": years, "period": [days[0], days[-1]], "split": days[half], "kospi": {"cagr": kall, "mdd": kmdd, "old": ka, "recent": kb}, "base_rule": {k: v for k, v in BASE.items()}, "base": base, "sensitivity": sens, **order,
+    out = {"years": years, "period": [days[0], days[-1]], "split": days[half], "kospi": {"cagr": kall, "mdd": kmdd, "old": ka, "recent": kb}, "base_rule": {k: v for k, v in BASE.items()}, "base": base, "sensitivity": sens, "alba": alba, **order,
            "note": "비교 자료 — 매매 규칙 그대로. 이 기본형은 2,400가지(--lab) 가운데 두 기간 모두 좋았던 무리에서 고른 것이라 숫자가 부풀려져 있음. 일봉만 · 상·하한가 체결 불가 반영 못 함 · 과거 시총 어림값.", "elapsed_sec": round(time.time() - t0)}
     (DATA / "backtest" / f"long_lab_deep{_sfx(years)}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"by_year": base["by_year"], "last_trades": base["last_trades"], "open_now": base["open_now"], "kospi": out["kospi"], "elapsed_sec": out["elapsed_sec"]}, ensure_ascii=False))
