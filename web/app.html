@@ -2934,7 +2934,7 @@ function reviewBox(){
    <div class="src">${esc(R.source||"")} · 연속 손절 3건 뒤 하루 쉬기·신호등별 노출은 2027-01 규칙 재검토 재료(지금은 표시만)</div></div>`;
 }
 function rulesCard(){
-  return `<div class="panel rulecard" style="margin-top:12px"><h2>📌 매매 규칙 한 장 <span class="pill">고정 2026-11-03 ~ 신호 30건${((D.lab||{}).scorecard||{}).signals_n!=null?"(지금 "+D.lab.scorecard.signals_n+"건)":""} 또는 2027-01-31</span></h2>
+  return `<div class="panel rulecard" style="margin-top:12px"><h2>📌 매매 규칙 한 장 <span class="pill">고정 2026-11-03 ~ 2027-01-31, 그날 재검토${((D.lab||{}).scorecard||{}).signals_n!=null?" · 실제 신호 "+D.lab.scorecard.signals_n+"건":""}</span></h2>
    <div class="grid g2">
     <div><h3>🎯 사는 신호</h3><p><b>돌파</b>: 쉬던 구간 고점을 <b>종가로</b> 넘음 + 거래량 <b>1.5배</b> + <b>업종이 같이 오름</b></p><p class="muted" style="font-size:12px">참고 신호(정식 아님): 포켓피봇 · 매물대 돌파 — 2026-11-23 변경</p>
      <h3>✅ 종목 조건</h3><p>시장보다 강하고(<b>RS 70↑</b>) 거래가 충분한(<b>시총 2천억 · 거래대금 100억↑</b>) 상승 추세 종목. 돌파는 추세 조건 1개 정도 부족해도 OK. 대상은 <b>관찰 풀(전략 보고서) + RS 70↑</b></p></div>
