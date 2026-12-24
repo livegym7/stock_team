@@ -282,7 +282,7 @@ def main():
             W = json.loads(f.read_text(encoding="utf-8"))
         except Exception:
             continue
-        for x in W.get("signals") or []:
+        for x in filter(S.is_formal, W.get("signals") or []):   # 기준가 돌파만 (2026-12-24)
             d = data.get(x["code"])
             i = d and d["idx"].get(W.get("as_of"))
             if i is None:

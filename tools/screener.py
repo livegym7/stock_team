@@ -462,6 +462,12 @@ def run(codes_info, workers=4, cut=None, ctx=None):
     return results
 
 
+def is_formal(x):
+    """확정 목록의 signals 항목이 지금 규칙의 정식 신호(기준가 돌파)인가. 11/23 전 목록에는 그때 정식이던 포켓피봇(G)만으로 오른 종목 4건이 섞여 있다
+    → '실제 신호 30건'과 복기의 '사지 않은 정식 신호'는 이것만 센다 (2026-12-24 사용자 확정)."""
+    return "돌파" in (x.get("today") or [])
+
+
 def watch_pool_codes():
     """관찰 풀(config/watch_pool.toml, 전략 보고서가 고른 종목) 코드 집합."""
     import tomllib

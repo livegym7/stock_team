@@ -358,7 +358,7 @@ def scorecard():
     for f in sorted((DATA / "bus").glob("*/screener.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         if (d.get("as_of") or "") >= "20261103":
-            sig += [{"day": d.get("as_of"), "stock": x.get("stock"), "code": x.get("code"), "setups": x.get("setups", [])} for x in d.get("signals", [])]
+            sig += [{"day": d.get("as_of"), "stock": x.get("stock"), "code": x.get("code"), "setups": x.get("setups", [])} for x in d.get("signals", []) if S.is_formal(x)]   # 기준가 돌파만 (2026-12-24 사용자 확정)
     out = {"signals": sig[::-1], "signals_n": len(sig), "signals_target": 30, "signals_since": "2026-11-03",
            "made_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "lists": len(list((DATA / "bus").glob("*/screener.json"))),
            "rows": rows_out[::-1], "broke": sum(r["broke"] for r in rows_out), "total": len(rows_out)}
