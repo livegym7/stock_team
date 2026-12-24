@@ -356,7 +356,74 @@ def rs_raw(c):
     return 0.2 * r12 + 0.3 * r6 + 0.5 * r3
 
 
-def run(codes_info, workers=4, cut=None):
+def make_item(s, rows, rs, iat, cmap, companies, mkt_ok):
+    """한 종목 판정: 마지막 봉을 '오늘'로 보고 관문·셋업·오늘 일어난 일을 센다. 확정 목록(run)과 3시 10분 판정(close_call.py)이 같은 함수를 쓴다 (2026-12-24).
+    rs = 상대강도 백분위, iat = industry_action(같은 업종 다른 종목들의 오늘 등락)의 결과."""
+    checks, extra = gate(rows, s, rs)
+    a = analyze(rows)
+    prev = analyze(rows[:-1])
+    ev, vr = today_events(rows, prev)
+    ia, ia_share, ia_med = iat
+    if "돌파" in ev and ia != "동반 상승":
+        ev = ["돌파(업종 무반응)" if e == "돌파" else e for e in ev]  # 인더스트리 액션 없으면 돌파 신호로 치지 않음
+    # 참고 이벤트: 60일 신고가 돌파 — 규칙 신호는 아니고 후보 판단용 (2026-11-03 · 11-25 사용자 확정: 신고가 탭과 같은 60일로 통일, 전에는 55일)
+    hi60 = max(r["high"] for r in rows[-(NH_DAYS + 1):-1]) if len(rows) > NH_DAYS + 1 else None
+    if hi60 and rows[-1]["close"] > hi60 and vr and vr >= RULES["breakout_vol"]:
+        ev.append("60일 신고가")
+    # 참고 신호: 매물대 돌파 — 어제 종가 ≤ 최대 매물대(차트 빨간 막대, 어제까지 240봉) 상단 < 오늘 종가 + 거래량 1.5배 (2026-11-23 사용자 확정: 참고 신호, 정식 신호·30건에 넣지 않음)
+    pz_prev = max_zone(rows[:-1]) if len(rows) > 61 else None
+    if pz_prev and rows[-2]["close"] <= pz_prev["top"] < rows[-1]["close"] and vr and vr >= RULES["breakout_vol"]:
+        ev.append("매물대 돌파")
+    stage1 = a["base"]["stage1_pct"] if a.get("base") else a.get("run_pct", 0)
+    stage1_ok = stage1 >= RULES["min_stage1"]
+    checks["1stage 상승"] = stage1_ok
+    card = companies.get(s["code"])
+    item = {
+        "stock": s["name"], "code": s["code"], "market": s["market"],
+        "sector": f"{card['sector']} > {card['detail']}" if card else (cmap.get(s["code"]) or s["industry"]),
+        "group": cmap.get(s["code"]) or s["industry"],  # 인더스트리 액션용 업종 (사용자 분류 우선)
+        "ia": ia, "ia_up_share": ia_share, "ia_median": ia_med,
+        "close": rows[-1]["close"], "prev_close": rows[-2]["close"] if len(rows) > 1 else None, "date": rows[-1]["date"], "rs": rs, **extra,
+        "vol50": round(sum(r["volume"] for r in rows[-50:]) / min(50, len(rows))),   # 장중 돌파 알림의 거래량 비교용
+        "checks": checks, "gate_score": sum(checks.values()),
+        # 관문: 돌파용은 1개 미달 허용(단 시총·거래대금·RS는 필수), 포켓피봇은 7/7 (사용자 확정 2026-11-03)
+        "gate_miss": [k for k, ok in checks.items() if not ok],
+        "gate_strict": all(checks.values()),
+        "gate_pass": (sum(not ok for ok in checks.values()) <= RULES["gate_allow_miss"]
+                      and all(checks.get(k, True) for k in RULES["gate_must"])),
+        "setups": a.get("setups", []), "run_pct": a.get("run_pct"), "base": a.get("base"), "today": ev, "vol_ratio": vr,
+        "stage": "1stage 진행 중" if not a.get("base") else "2stage 조정 중",
+        # 트리거 (2026-11-27, 표시·비교용): trig = 목록 기준일 봉의 트리거 7개, tg_next = 다음 거래일 장중에 화면·알림이 다시 셀 재료
+        # 어제까지의 선 (2026-12-01): 거래량과 상관없이 '오늘 종가로 넘은 선'을 적어 두려고 — 아래 crossed
+        "prev_lines": {"기준가": prev.get("handle_high", (prev.get("base") or {}).get("pivot")) if prev.get("base") and prev.get("setups") else None, "60일 신고가": hi60},
+        "trig": triggers(rows, prev, bool(vr and vr >= RULES["breakout_vol"]), ia == "동반 상승", mkt_ok),
+        "tg_next": {"atr20": atr20(rows), "hi250": max(r["high"] for r in rows[-250:]), "vcp": "C" in (a.get("setups") or []), "mkt": mkt_ok},
+    }
+    # 오늘 넘은 선 = 어제까지 정해진 기준가 (2026-11-25 사용자 확정): 오늘 봉을 넣어 다시 판정하면 넘는 순간 쉬는 구간과 셋업이 사라져
+    #   정식 신호가 빠졌다(안랩 11/25 · 심텍홀딩스 11/24 · 원익홀딩스 11/18). 돌파한 날의 기준가·셋업은 어제까지의 판정(prev)으로 본다 — 백테스트와 같음
+    pb = prev.get("base")
+    if pb and any(e.startswith("돌파") for e in ev):
+        item["broke"] = {"pivot": prev.get("handle_high", pb["pivot"]), "setups": prev.get("setups", []), "base": pb}
+    b = a.get("base")
+    if b:
+        pivot = a.get("handle_high", b["pivot"])
+        item["levels"] = {
+            "breakout": pivot, "alert": round(pivot * (1 - RULES["alert_gap"])),
+            "stop_1r": round(pivot * (1 - RULES["one_r"])),
+            "distance_pct": round((pivot / rows[-1]["close"] - 1) * 100, 1),
+        }
+        if "low_cheat_trigger" in a:
+            item["levels"]["low_cheat_trigger"] = a["low_cheat_trigger"]
+        above = [z for z in volume_zones(rows[-250:]) if z[1] > rows[-1]["close"]]
+        item["overhead_zone"] = above[0] if above else None
+    pz = max_zone(rows)
+    if pz:
+        item["max_zone_prev"] = pz_prev   # 어제까지의 최대 매물대 — 목록 기준일에 넘었는지 본 선(그날은 화면이 이 선을 보여 줌, 2026-11-25)
+        item["max_zone"] = pz   # 차트 빨간 막대(240봉·10칸 최대 매물대) 상단·비중 (2026-11-18 표시만, 규칙 아님)
+    return item
+
+
+def run(codes_info, workers=4, cut=None, ctx=None):
     """cut(YYYYMMDD)을 주면 그날까지의 봉만 쓴다 — 아직 굳지 않은 오늘 봉을 빼고 마지막 확정 거래일 기준으로 판정할 때."""
     def one(s):
         rows = fetch_daily(s["code"])
@@ -388,69 +455,10 @@ def run(codes_info, workers=4, cut=None):
     except Exception:
         pass
     for s, rows in data:
-        rs = pct(raws[s["code"]])
-        checks, extra = gate(rows, s, rs)
-        a = analyze(rows)
-        prev = analyze(rows[:-1])
-        ev, vr = today_events(rows, prev)
-        ia, ia_share, ia_med = industry_action([day_chg[c] for c in members[grp[s["code"]]] if c != s["code"] and c in day_chg])
-        if "돌파" in ev and ia != "동반 상승":
-            ev = ["돌파(업종 무반응)" if e == "돌파" else e for e in ev]  # 인더스트리 액션 없으면 돌파 신호로 치지 않음
-        # 참고 이벤트: 60일 신고가 돌파 — 규칙 신호는 아니고 후보 판단용 (2026-11-03 · 11-25 사용자 확정: 신고가 탭과 같은 60일로 통일, 전에는 55일)
-        hi60 = max(r["high"] for r in rows[-(NH_DAYS + 1):-1]) if len(rows) > NH_DAYS + 1 else None
-        if hi60 and rows[-1]["close"] > hi60 and vr and vr >= RULES["breakout_vol"]:
-            ev.append("60일 신고가")
-        # 참고 신호: 매물대 돌파 — 어제 종가 ≤ 최대 매물대(차트 빨간 막대, 어제까지 240봉) 상단 < 오늘 종가 + 거래량 1.5배 (2026-11-23 사용자 확정: 참고 신호, 정식 신호·30건에 넣지 않음)
-        pz_prev = max_zone(rows[:-1]) if len(rows) > 61 else None
-        if pz_prev and rows[-2]["close"] <= pz_prev["top"] < rows[-1]["close"] and vr and vr >= RULES["breakout_vol"]:
-            ev.append("매물대 돌파")
-        stage1 = a["base"]["stage1_pct"] if a.get("base") else a.get("run_pct", 0)
-        stage1_ok = stage1 >= RULES["min_stage1"]
-        checks["1stage 상승"] = stage1_ok
-        card = companies.get(s["code"])
-        item = {
-            "stock": s["name"], "code": s["code"], "market": s["market"],
-            "sector": f"{card['sector']} > {card['detail']}" if card else (cmap.get(s["code"]) or s["industry"]),
-            "group": cmap.get(s["code"]) or s["industry"],  # 인더스트리 액션용 업종 (사용자 분류 우선)
-            "ia": ia, "ia_up_share": ia_share, "ia_median": ia_med,
-            "close": rows[-1]["close"], "prev_close": rows[-2]["close"] if len(rows) > 1 else None, "date": rows[-1]["date"], "rs": rs, **extra,
-            "vol50": round(sum(r["volume"] for r in rows[-50:]) / min(50, len(rows))),   # 장중 돌파 알림의 거래량 비교용
-            "checks": checks, "gate_score": sum(checks.values()),
-            # 관문: 돌파용은 1개 미달 허용(단 시총·거래대금·RS는 필수), 포켓피봇은 7/7 (사용자 확정 2026-11-03)
-            "gate_miss": [k for k, ok in checks.items() if not ok],
-            "gate_strict": all(checks.values()),
-            "gate_pass": (sum(not ok for ok in checks.values()) <= RULES["gate_allow_miss"]
-                          and all(checks.get(k, True) for k in RULES["gate_must"])),
-            "setups": a.get("setups", []), "run_pct": a.get("run_pct"), "base": a.get("base"), "today": ev, "vol_ratio": vr,
-            "stage": "1stage 진행 중" if not a.get("base") else "2stage 조정 중",
-            # 트리거 (2026-11-27, 표시·비교용): trig = 목록 기준일 봉의 트리거 7개, tg_next = 다음 거래일 장중에 화면·알림이 다시 셀 재료
-            # 어제까지의 선 (2026-12-01): 거래량과 상관없이 '오늘 종가로 넘은 선'을 적어 두려고 — 아래 crossed
-            "prev_lines": {"기준가": prev.get("handle_high", (prev.get("base") or {}).get("pivot")) if prev.get("base") and prev.get("setups") else None, "60일 신고가": hi60},
-            "trig": triggers(rows, prev, bool(vr and vr >= RULES["breakout_vol"]), ia == "동반 상승", mkt_ok),
-            "tg_next": {"atr20": atr20(rows), "hi250": max(r["high"] for r in rows[-250:]), "vcp": "C" in (a.get("setups") or []), "mkt": mkt_ok},
-        }
-        # 오늘 넘은 선 = 어제까지 정해진 기준가 (2026-11-25 사용자 확정): 오늘 봉을 넣어 다시 판정하면 넘는 순간 쉬는 구간과 셋업이 사라져
-        #   정식 신호가 빠졌다(안랩 11/25 · 심텍홀딩스 11/24 · 원익홀딩스 11/18). 돌파한 날의 기준가·셋업은 어제까지의 판정(prev)으로 본다 — 백테스트와 같음
-        pb = prev.get("base")
-        if pb and any(e.startswith("돌파") for e in ev):
-            item["broke"] = {"pivot": prev.get("handle_high", pb["pivot"]), "setups": prev.get("setups", []), "base": pb}
-        b = a.get("base")
-        if b:
-            pivot = a.get("handle_high", b["pivot"])
-            item["levels"] = {
-                "breakout": pivot, "alert": round(pivot * (1 - RULES["alert_gap"])),
-                "stop_1r": round(pivot * (1 - RULES["one_r"])),
-                "distance_pct": round((pivot / rows[-1]["close"] - 1) * 100, 1),
-            }
-            if "low_cheat_trigger" in a:
-                item["levels"]["low_cheat_trigger"] = a["low_cheat_trigger"]
-            above = [z for z in volume_zones(rows[-250:]) if z[1] > rows[-1]["close"]]
-            item["overhead_zone"] = above[0] if above else None
-        pz = max_zone(rows)
-        if pz:
-            item["max_zone_prev"] = pz_prev   # 어제까지의 최대 매물대 — 목록 기준일에 넘었는지 본 선(그날은 화면이 이 선을 보여 줌, 2026-11-25)
-            item["max_zone"] = pz   # 차트 빨간 막대(240봉·10칸 최대 매물대) 상단·비중 (2026-11-18 표시만, 규칙 아님)
-        results.append(item)
+        iat = industry_action([day_chg[c] for c in members[grp[s["code"]]] if c != s["code"] and c in day_chg])
+        results.append(make_item(s, rows, pct(raws[s["code"]]), iat, cmap, companies, mkt_ok))
+    if ctx is not None:   # 3시 10분 판정 재료: 상대강도 순위표
+        ctx["rs_vals"] = [round(x, 4) for x in vals]
     return results
 
 
@@ -665,7 +673,8 @@ def main():
         if f and f.exists() and json.loads(f.read_text(encoding="utf-8")).get("as_of") == last[0]:
             print(f"[확정 목록 {last[0]} 이미 있음 — 건너뜀]", file=sys.stderr)
             return
-    results = run(pool, a.workers, cut)
+    ctx = {}
+    results = run(pool, a.workers, cut, ctx)
     as_of = max(r["date"] for r in results)
     out_dir = ROOT / "data" / "bus" / f"{as_of[:4]}-{as_of[4:6]}-{as_of[6:]}"     # 폴더 = 목록의 기준일
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -743,6 +752,11 @@ def main():
                "near_miss": sorted((r for r in results if r["gate_score"] == 6 and not r["gate_pass"]),
                                    key=lambda r: -(r["rs"] or 0))[:30]}
     (out_dir / "screener.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    if not a.asof or a.asof == as_of:
+        # 3시 10분 판정(close_call.py) 재료 (2026-12-24): 감시 대상 전체의 기준가·50일 평균 거래량 + 상대강도 순위표. 마지막 확정 목록 것 하나만 덮어쓴다
+        #   (전날 감시 목록에 없던 종목에서도 정식 신호가 나와서 — 11/3~12/21 신호 22건 가운데 8건)
+        L = {r["code"]: [(r.get("base") or {}).get("pivot") if set(r["setups"]) & set("ABCDE") else None, r["vol50"]] for r in results}
+        (ROOT / "data" / "bus" / "lines.json").write_text(json.dumps({"as_of": as_of, "rs_vals": ctx.get("rs_vals"), "rows": L}, separators=(",", ":")), encoding="utf-8")
     try:  # 주도 섹터 레이더 (같은 일봉 캐시 재사용, 몇 초)
         import sector_radar
         radar = sector_radar.build(as_of)   # 감시 목록과 같은 기준일로 (2026-11-25: 전에는 가진 봉 중 가장 최근 날짜 — 굳지 않은 오늘 봉이 섞였음)

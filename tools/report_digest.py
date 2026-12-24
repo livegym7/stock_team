@@ -65,8 +65,10 @@ def live_prices(codes):
         except Exception:
             continue
         for x in d.get("datas", []):
+            n = lambda k: float(str(x.get(k) or "").replace(",", "")) if str(x.get(k) or "").replace(",", "").replace(".", "").isdigit() else None  # noqa: E731
             out[x["itemCode"]] = {"price": float(str(x["closePrice"]).replace(",", "")),
-                                  "change_pct": float(x["fluctuationsRatio"]), "at": x.get("localTradedAt", "")[:16]}
+                                  "change_pct": float(x["fluctuationsRatio"]), "at": x.get("localTradedAt", "")[:16],
+                                  "open": n("openPrice"), "high": n("highPrice"), "low": n("lowPrice"), "vol": n("accumulatedTradingVolume")}
         time.sleep(0.3)
     return out
 

@@ -34,14 +34,26 @@ def rules():
             "take_profit_at_3r": a.get("take_profit_at_3r"), "trail_ma": a.get("trail_ma", 20)}
 
 
-def ma(code, n):
-    """n일 이동평균 (네이버 일봉, 마지막 봉은 장중이면 현재가). 실패하면 None."""
+def daily_rows(code, q=None):
+    """일봉 (네이버). q(현재가·오늘 고가·저가)가 오늘 것이면 마지막 봉을 그 값으로 맞춘다 — 받아 둔 일봉이 아침 것이어도 오늘 닿은 것을 놓치지 않게. 실패하면 []."""
     try:
         import screener
-        c = [x["close"] for x in screener.fetch_daily(code)][-n:]
-        return round(sum(c) / n) if len(c) == n else None
+        rows = [dict(x) for x in screener.fetch_daily(code)]
     except Exception:
-        return None
+        return []
+    d = str((q or {}).get("at") or "")[:10].replace("-", "")
+    if rows and d and q.get("high") and q.get("low"):
+        if rows[-1]["date"] < d:
+            rows.append({"date": d, "open": q.get("open") or q["price"], "high": q["high"], "low": q["low"], "close": q["price"], "volume": q.get("vol") or 0})
+        elif rows[-1]["date"] == d:
+            rows[-1].update(high=max(rows[-1]["high"], q["high"]), low=min(rows[-1]["low"], q["low"]), close=q["price"])
+    return rows
+
+
+def ma(rows, n):
+    """n일 이동평균 (마지막 봉은 장중이면 현재가). 봉이 모자라면 None."""
+    c = [x["close"] for x in rows][-n:]
+    return round(sum(c) / n) if len(c) == n else None
 
 
 def evaluate(pos=None, prices=None):
@@ -51,6 +63,13 @@ def evaluate(pos=None, prices=None):
     prices = live_prices([p["code"] for p in pos]) if prices is None else prices
     one_r_acct = r["capital"] * r["risk_per_trade"]
     rows, total_value, total_cr = [], 0, 0
+    import todo   # 지금 할 일: 산 뒤 고가·저가로 손절가·3R에 닿은 적이 있는지 (2026-12-24)
+    try:
+        import trades
+        log = trades.read_log()
+    except Exception:
+        log = []
+    hold = todo.holds()
     for p in pos:
         avg, qty = p["avg_price"], p["qty"]
         init_stop = p.get("initial_stop") or p.get("stop") or round(avg * (1 - r["stop_pct"]))
@@ -73,13 +92,20 @@ def evaluate(pos=None, prices=None):
         row["take_qty_at_3r"] = int(qty * tp) if tp else None
         row["take_won_at_3r"] = round(int(qty * tp) * (target - avg)) if tp else None
         row["phase"] = "3R 이후 (추세 추종)" if stop >= avg else "초기 (1R 위험)"
-        m = ma(p["code"], r["trail_ma"])
+        bars = daily_rows(p["code"], prices.get(p["code"]))
+        m = ma(bars, r["trail_ma"])
         row[f"ma{r['trail_ma']}"] = m
         row["trail_ma"] = r["trail_ma"]
         row["to_ma_pct"] = round((m / cur - 1) * 100, 1) if m and cur else None
-        if r_mult is not None and r_mult >= r["breakeven_at_r"] and stop < avg:
-            take = f"{row['take_qty_at_3r']}주({int(tp * 100)}%) 익절 + " if tp else ""
-            row["alert"] = f"{r['breakeven_at_r']}R 도달 → {take}남은 물량 손절가를 본전 {avg:,}원으로 (지금 {stop:,}원)"
+        row["since"] = todo.history(p["code"], log)["start"]
+        row["earn"] = todo.earn_line(p["code"])
+        row["todo"] = todo.build(row, bars, log, hold)
+        t3 = next((o for o in row["todo"] if o["kind"] == "r3"), None)
+        if t3 and not t3.get("why"):
+            f = t3["first"]
+            need = [f"{row['take_qty_at_3r']}주({int(tp * 100)}%) 익절"] if "take" in t3["need"] else []
+            need += [f"남은 물량 손절가를 본전 {avg:,}원으로 (지금 {stop:,}원)"] if "stop" in t3["need"] else []
+            row["alert"] = f"{r['breakeven_at_r']}R 도달({int(f[4:6])}/{int(f[6:])} 처음 닿음) → {' + '.join(need)}"
         elif stop >= avg:
             row["note"] = "손절가 본전 이상 → 이 종목 CR 0"
             if m and cur and cur < m:

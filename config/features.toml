@@ -8,4 +8,5 @@ scope = "pool"
 #   아침·리포트 브리핑·마감 리뷰·채널 정리·감시 목록 그림·자료실 요약은 웹에만 (telegram_send.py가 걸러 냄)
 [telegram]
 mode = "v2"
+intraday_breakout = false   # 장중 돌파·기준가 근접을 텔레그램으로도 보낼지 (2026-12-24 사용자 확정: 3시 10분 판정 한 통으로 모으고 웹에만 남김, true로 바꾸면 예전처럼)
 allow_files = ["checkpoint_", "weekly", "strategy_tg"]

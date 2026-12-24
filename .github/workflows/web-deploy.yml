@@ -16,6 +16,7 @@ on:
       - "data/strategy/tf/latest.json"
       - "config/watch_pool.toml"
       - "config/positions.toml"   # 샀어/팔았어 기록
+      - "data/trades/holds.jsonl"  # 할 일을 이유 적고 두는 기록 (2026-12-24)
       - "web/app.html"            # 화면 틀
       - "functions/**"            # 시세 중계(Cloudflare 함수)
       - "config/web.toml"

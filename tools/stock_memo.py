@@ -106,6 +106,9 @@ def save(path):
         raise SystemExit("customers에는 name·note, lead에는 what·where가 있어야 합니다")
     if not isinstance(d["checks"], dict) or any(not d["checks"].get(k) for k in ("dilution", "quality", "priced")):
         raise SystemExit("checks에는 dilution·quality·priced 세 문장이 있어야 합니다 (python3 tools/stock_check.py show 숫자를 해석)")
+    L = d.get("earn_line")   # 이익선 (2026-12-24): invalid 가운데 가장 먼저 확인할 이익 조건 한 줄 — '오늘' 보유 표와 할 일이 읽는다
+    if not L or not L.get("text") or not L.get("due") or len(L["text"]) > 40 or bool(L.get("year")) != bool(L.get("op")):
+        raise SystemExit('earn_line은 {"text": "2027 추정치가 6,040억 아래면 깨짐"(40자 이내), "due": "1월 하순"} + 회계연도 영업이익 추정치 기준이면 "year": 2027, "op": 6040(억 원)을 함께')
     js = json.dumps(d, ensure_ascii=False)
     hit = [b for b in BAD if b in js]
     if hit:

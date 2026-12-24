@@ -44,7 +44,7 @@ def prep(slot):
         import risk
         from common import positions
         ev = risk.evaluate(positions())
-        o["holdings"] = [{k: p.get(k) for k in ("name", "price", "avg_price", "stop", "to_stop_pct", "r_multiple", "phase", "alert")} for p in ev["positions"]]
+        o["holdings"] = [{k: p.get(k) for k in ("name", "price", "avg_price", "stop", "to_stop_pct", "r_multiple", "phase", "alert", "todo", "earn", "breakeven_price_at_3r", "take_qty_at_3r")} for p in ev["positions"]]
         o["account"] = {k: ev.get(k) for k in ("CR_pct", "CR_limit_pct", "E_pct", "room_for_new_risk_won")}
     except Exception as e:
         o["holdings_error"] = type(e).__name__
@@ -115,6 +115,9 @@ def md_prep(o):
     L.append("## 보유·계좌")
     for h in o.get("holdings") or []:
         L.append(f"- {h['name']} {h['price']} (평단 {h['avg_price']}, 손절 {h['stop']}, 손절까지 {h['to_stop_pct']}%, {h['r_multiple']}R, {h['phase']}) {h.get('alert') or ''}")
+    import todo   # 산 뒤 고가·저가로 센 것 (2026-12-24): 지금 가격이 돌아왔어도 닿은 적이 있으면 "도달 없음"이라고 쓰지 않게
+    T0 = [todo.line(h, t) for h in o.get("holdings") or [] for t in h.get("todo") or []]
+    L.append("- 손절가·3R에 닿은 적(산 뒤 고가·저가 기준 — '도달 없음'은 이 줄이 '없음'일 때만 쓴다): " + (" / ".join(T0) or "없음"))
     if o.get("account"):
         L.append(f"- 계좌: CR {o['account']['CR_pct']}% / 한도 {o['account']['CR_limit_pct']}% · 투자 비중 {o['account']['E_pct']}%")
     T = o.get("topdown") or {}

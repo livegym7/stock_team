@@ -2,10 +2,11 @@
 
 알림 조건 (보유 종목마다, 같은 알림은 하루 한 번만):
   - 손절가 도달 / 손절가까지 3% 이내
-  - 3R 도달 (50% 익절 + 남은 물량 손절가 본전 규칙)
+  - 3R 도달 (50% 익절 + 남은 물량 손절가 본전 규칙) — 둘 다 오늘 고가·저가로 본다(지금 돌아왔어도 닿은 것, 2026-12-24)
+  - 3시 10분 판정: 15:10 회차(늦으면 15:20)에 하루 한 번 (close_call.py)
   - 3R 이후 20일선 아래 (종가로 확인 필요)
   - 하루 등락 -5% 이하 / +7% 이상
-  - 감시 목록(전날 확정) 종목이 장중에 기준가나 최대 매물대를 넘으면 모두(2026-11-24 단순화: 조건은 딱지로만 — 기준가·매물대·거래량·동행·펀더, 웹 신호 줄과 같음) · 기준가 근접(−2% 이내)은 관찰 풀·핵심 후보만
+  - 감시 목록(전날 확정) 종목이 장중에 기준가나 최대 매물대를 넘으면 모두 — 웹 알림 센터에만(2026-12-24)(2026-11-24 단순화: 조건은 딱지로만 — 기준가·매물대·거래량·동행·펀더, 웹 신호 줄과 같음) · 기준가 근접(−2% 이내)은 관찰 풀·핵심 후보만
   - 보유 종목이 주인공인 채널 새 글 (기업·실적·리포트·정책 글, 중복·잡담·시황 나열 제외, 지난 확인 이후) — 웹 알림 센터에만 남기고 텔레그램으로는 보내지 않음(2026-11-24)
 판단만 알린다. 매수·매도를 대신하지 않는다 (절대 규칙 1·4).
 
@@ -201,16 +202,32 @@ def check(state, now):
         name, q = p["name"], quotes.get(p["code"], {})
         chg = q.get("change_pct")
         head = f"{name} {p['price']:,.0f}원" + (f" ({chg:+.2f}%)" if chg is not None else "")
-        if p["price"] <= p["stop"]:
-            add(f"{p['code']}:stop_hit", f"🚨 {head} — 손절가 {p['stop']:,}원 도달. 규칙: 손절 (판단은 본인)")
+        td = today.replace("-", "")
+        T = {o["kind"]: o for o in p.get("todo") or []}
+        if p["price"] <= p["stop"] or (T.get("stop") or {}).get("last") == td:   # 오늘 저가가 닿았으면 지금 돌아왔어도 알린다 (2026-12-24)
+            o = T.get("stop") or {}
+            more = f" · {int(o['first'][4:6])}/{int(o['first'][6:])}부터 {o['n']}일째 닿음" if o.get("n", 1) > 1 else ""
+            add(f"{p['code']}:stop_hit", f"🚨 {head} — 오늘 손절가 {p['stop']:,}원 도달{more}. 규칙: 손절 (판단은 본인)")
         elif p.get("to_stop_pct") is not None and abs(p["to_stop_pct"]) <= NEAR_STOP:
             add(f"{p['code']}:stop_near", f"⚠️ {head} — 손절가 {p['stop']:,}원까지 {p['to_stop_pct']:+.1f}%")
-        if p.get("alert"):
+        if p.get("alert") and (p["stop"] >= p["avg_price"] or (T.get("r3") or {}).get("last") == td):   # 3R은 오늘 닿은 날만 바로 알림 — 지난 것은 3시 10분 판정의 '남은 할 일'로 (2026-12-24)
             add(f"{p['code']}:rule:{p['phase'][:2]}", f"⚠️ {head} — {p['alert']}")
         if chg is not None and chg <= DROP:
             add(f"{p['code']}:drop", f"🔵 {head} — 오늘 {chg:+.2f}% 급락")
         if chg is not None and chg >= JUMP:
             add(f"{p['code']}:jump", f"🔴 {head} — 오늘 {chg:+.2f}% 급등 (3R까지 {p.get('to_3r_pct', 0):+.1f}%)")
+
+    # 3시 10분 판정 (2026-12-24): 하루 한 번, 이대로 끝나면 정식 신호인 종목 + 남은 할 일. 신호가 없는 날도 보낸다
+    import close_call
+    if close_call.due(now, sent):
+        try:
+            v = _timed("check.verdict", lambda: close_call.judge(now, ev))
+            if v:
+                sent.add("verdict"); out.append(close_call.message(v, ev))
+                state["verdict"] = v
+                state["verdicts"] = [h for h in state.get("verdicts") or [] if h["date"] != v["date"]][-59:] + [{"date": v["date"], "at": v["at"], "formal": [o["code"] for o in v["formal"]]}]
+        except Exception as e:
+            out.append(f"(3시 10분 판정 실패: {type(e).__name__} {e})")
 
     # 감시 목록 장중 돌파·근접 (전날 확정 감시 목록의 기준가 기준, 규칙만으로 판단)
     try:
@@ -277,7 +294,7 @@ def check(state, now):
     return out, ev
 
 
-KINDS = [("hold", "🚨 [보유 종목 알림]", ("🚨", "⚠️", "🔵", "🔴")), ("brk", "🔔 [돌파 알림]", ("🔔",)), ("near", "👀 [기준가 근접]", ("👀",)),
+KINDS = [("call", "🎯 [3시 10분 판정]", ("🎯",)), ("hold", "🚨 [보유 종목 알림]", ("🚨", "⚠️", "🔵", "🔴")), ("brk", "🔔 [돌파 알림]", ("🔔",)), ("near", "👀 [기준가 근접]", ("👀",)),
          ("addon", "🧩 [부록 알림]", ("🧩",)), ("post", "📡 [보유 종목 소식]", ("📡",)), ("sys", "🛠 [점검 알림]", ("(",))]
 
 
@@ -306,12 +323,14 @@ def live_snapshot(state, ev, now):
     except Exception as e:
         out["markets_error"] = type(e).__name__
     out["risk"] = {k: ev.get(k) for k in ("at", "E_pct", "invested_won", "CR_won", "CR_pct", "CR_limit_pct", "room_for_new_risk_won")}
-    out["positions"] = [{k: p.get(k) for k in ("code", "name", "price", "price_at", "pnl_won", "r_multiple", "to_stop_pct", "to_3r_pct", "value_won", "phase")} for p in ev["positions"]]
+    out["positions"] = [{k: p.get(k) for k in ("code", "name", "price", "price_at", "pnl_won", "r_multiple", "to_stop_pct", "to_3r_pct", "value_won", "phase", "todo", "alert")} for p in ev["positions"]]
     pool = []
     for th in (load_toml("watch_pool.toml") or {}).get("themes", []):
         pool += [s.get("code") for s in th.get("stocks", []) if s.get("code")]
     out["quotes"] = _timed("live.quotes", lambda: live_prices(pool + [p["code"] for p in ev["positions"]]))
     out["alerts"] = (state.get("log") or {}).get(now.strftime("%Y-%m-%d"), [])
+    if (state.get("verdict") or {}).get("date") == now.strftime("%Y-%m-%d"):
+        out["verdict"] = state["verdict"]   # 3시 10분 판정 (화면 '오늘'·종목 페이지의 결정 카드)
     if state.get("futflow"):
         out["futflow"] = state["futflow"]   # 코스피200 선물 수급 점들 (화면이 배포 때 값·1분 값과 합쳐 그림)
     try:                                   # 주목 탭 '오늘 급등 테마' 줄 (2026-11-26, 토큰 0 · 10초쯤)
@@ -375,10 +394,15 @@ def main():
         state["log"] = log_before
     sent = False
     # 2026-11-24 사용자 확정: 하루 상한을 없애고, 종류별로 제목을 단 메시지를 따로 보낸다 (제목만 보고 무슨 알림인지 알 수 있게)
-    groups = [g for g in group_msgs(msgs) if g[2] != "post"]   # 보유 종목 소식(채널 글)은 텔레그램으로 보내지 않고 웹 알림 센터에만 남긴다 (2026-11-24 사용자 확정)
+    # 텔레그램으로 보내지 않고 웹 알림 센터에만 남기는 것: 보유 종목 소식(2026-11-24) · 장중 돌파·기준가 근접(2026-12-24 — 9시대 예상 거래량은 뜻이 없고 종가까지 지킨 것이 적어 3시 10분 판정 한 통으로 모음, features.toml intraday_breakout)
+    from common import load_toml
+    web_only = {"post"} | (set() if ((load_toml("features.toml") or {}).get("telegram") or {}).get("intraday_breakout") else {"brk", "near"})
+    groups = [g for g in group_msgs(msgs) if g[2] not in web_only]
     if groups and not a.dry:
         from telegram_send import send
         for title, lines, kind in groups:
+            if kind == "call":   # 제목과 출처가 글 안에 이미 있음
+                send("\n".join(lines)); continue
             foot = f"\n\n리스크: E {ev['E_pct']}% · CR {ev['CR_pct']}% (한도 {ev['CR_limit_pct']}%)" if kind == "hold" else ""
             send(f"{title} · {now.strftime('%m/%d %H:%M')} · {len(lines)}건\n" + "\n".join(lines) + foot + "\n출처: 네이버 현재가(비공식) · 판단은 본인이 합니다")
         sent = True

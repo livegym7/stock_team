@@ -252,11 +252,13 @@ def briefs(days=21):
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) or day < since or p.stem.endswith(("_test", "_tg")):   # 날짜 폴더만 (reports/review·outlook 제외, 2026-12-22)   # _tg = 텔레그램으로 보낸 요약본(본문과 중복)
             continue
         kind = next((k for k in KIND if p.stem.startswith(k)), "etc")
+        if kind == "etc":   # 화면에 이름을 정해 두지 않은 작업용 글(memo_check 등)은 싣지 않는다 (2026-12-24 — 파일 이름이 탭 이름으로 보였음)
+            continue
         text = p.read_text(encoding="utf-8")
         rel = f"reports/{day}/{p.name}"
         m = re.search(r"_(\d{2})(\d{2})$", p.stem)  # channels_1130 처럼 이름에 시각이 있으면 그걸 쓴다
         tm = f"{m.group(1)}:{m.group(2)}" if m else times.get(rel) or (file_time(p) or "")[11:]
-        rows.append({"date": day, "time": tm, "kind": kind, "kind_name": KIND.get(kind, p.stem), "file": rel,
+        rows.append({"date": day, "time": tm, "kind": kind, "kind_name": KIND[kind], "file": rel,
                      "title": text.splitlines()[0].strip() if text else p.stem, "text": text,
                      "opinion": section(text, "💡") or section(text, "🧭")})
     rows += research_digest_rows(since, {r["date"] for r in rows if r["kind"] == "deep_research"})
@@ -1588,8 +1590,13 @@ def write_html(data, only=None, light=False):
         subprocess.run(["git", "fetch", "-q", "origin", "alert-state"], cwd=ROOT, capture_output=True, timeout=30)
         st = json.loads(subprocess.run(["git", "show", "origin/alert-state:state.json"], cwd=ROOT, capture_output=True, text=True, timeout=15).stdout or "{}")
         data["alerts"] = {"last_check": (st.get("last_check") or "")[:16].replace("T", " "), "log": st.get("log") or {}}
+        data["verdict"] = st.get("verdict")   # 3시 10분 판정 (2026-12-24): 마지막 판정 + 지난 판정이 확정 목록과 맞은 수
+        import close_call
+        data["verdict_score"] = safe(lambda: close_call.score(st.get("verdicts")), {})
     except Exception:
         pass
+    import close_call   # 코스피 120일선 위·아래 + 그때 뜬 정식 신호의 10년 평균 R (2026-12-24, 표시만)
+    data["gate120"] = safe(close_call.market, {})
     # 차트 데이터 (2026-11-13): 코스피·코스닥 일봉 260개 + 종목별 일봉 파일(web/c/코드.json, 마우스오버 팝업·종목 페이지용, 웹에서만 필요할 때 받음)
     if not (light and data.get("index_daily")): data["index_daily"] = safe(index_daily, {})
     import strategy_tf   # 핵심 후보 매일 갱신(2026-11-14 1차): 감시 목록 × 실적 → D.tf_core + web/core.json(장중 알림이 읽음)
