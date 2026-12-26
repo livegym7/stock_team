@@ -73,6 +73,13 @@ def live_prices(codes):
     return out
 
 
+def traded_today(now, quotes=None):
+    """오늘 거래가 있었나 — 삼성전자 시세의 날짜로 본다. 휴장일·개장 전이면 False, 시세를 못 받아 모르면 None.
+    (2026-12-26: 휴장일에도 네이버는 전 거래일 가격을 주므로, 날짜를 안 보면 어제 가격을 '오늘'이라고 말하게 됨)"""
+    at = ((quotes if quotes is not None else live_prices(["005930"])).get("005930") or {}).get("at") or ""
+    return at[:10] == now.strftime("%Y-%m-%d") if at else None
+
+
 def month_view(rs):
     afters = [r["after"] for r in rs if r.get("after")]
     return {"n": len(rs), "up": sum(r.get("direction") == "상향" for r in rs),

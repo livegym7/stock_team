@@ -61,12 +61,18 @@ def _num(s):
         return None
 
 
+def fut_raw():
+    """네이버가 주는 코스피200 선물 투자자 값 그대로 (쉬는 날·장 전에는 마지막 거래일 값, bizdate가 그 날짜)."""
+    ua = {"Referer": "https://m.stock.naver.com/"}
+    return json.loads(http_get("https://m.stock.naver.com/api/index/FUT/integration", timeout=15, headers=ua)).get("dealTrendInfo") or {}
+
+
 def fut_now():
     """코스피200 선물의 지금 값 한 점: 개인·외국인·기관 누적 순매수(억 원) + 선물 가격. 출처: 네이버(비공식). 장 전·쉬는 날은 None."""
     now = datetime.now(KST)
     hm = now.strftime("%H:%M")
     ua = {"Referer": "https://m.stock.naver.com/"}
-    d = json.loads(http_get("https://m.stock.naver.com/api/index/FUT/integration", timeout=15, headers=ua)).get("dealTrendInfo") or {}
+    d = fut_raw()
     if d.get("bizdate") != now.strftime("%Y%m%d") or hm < "08:45":
         return None
     px = {}

@@ -230,6 +230,19 @@ def sources(send=False, limit=40):
         n = datetime.now(KST)
         return CH._one("005930", n.year, 12, n.strftime("%Y%m%d"))
 
+    def _fut():   # 쉬는 날·장 전의 '오늘 값 없음'은 고장이 아님 (2026-12-26: 성탄절·주말에 15회 연속 실패로 잘못 알림)
+        import intraday_flow as IF
+        from report_digest import traded_today
+        n = datetime.now(KST)
+        d = IF.fut_raw()
+        if not d.get("bizdate") or IF._num(d.get("foreignValue")) is None:
+            return None
+        if d["bizdate"] == n.strftime("%Y%m%d"):
+            return d
+        if n.strftime("%H:%M") >= "09:10" and traded_today(n):
+            raise RuntimeError(f"장이 열렸는데 오늘 값이 없음(마지막 {d['bizdate']})")
+        return f"장 밖(마지막 {d['bizdate']})"
+
     probes = [
         ("네이버 현재가", lambda: NQ.price_all([("005930", "삼성전자")])),
         ("네이버 일봉", lambda: NQ.daily("005930", "삼성전자", 5)["rows"]),
@@ -238,7 +251,7 @@ def sources(send=False, limit=40):
         ("컨센서스 추이(와이즈리포트)", _cons),
         ("DART 공시", _dart),
         ("장중 수급(다음 금융)", lambda: __import__("intraday_flow").market("KOSPI")["t"] or "장 밖(빈 값)"),
-        ("선물 수급(네이버)", lambda: __import__("intraday_flow").fut_now()),
+        ("선물 수급(네이버)", _fut),
         ("해외 일봉(야후)", lambda: __import__("us_quote").daily("^GSPC", 5)),
         ("거래대금 상위", lambda: __import__("value_top").fetch(10)),
         ("검색 상위(네이버)", lambda: __import__("hot_now").hot()),

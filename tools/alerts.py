@@ -184,10 +184,11 @@ def addon_signals():
 
 def check(state, now):
     import risk
-    from report_digest import live_prices
+    from report_digest import live_prices, traded_today
     pos = positions()
     ev = _timed("check.risk", lambda: risk.evaluate(pos))
-    quotes = _timed("check.quotes", lambda: live_prices([p["code"] for p in pos]))
+    quotes = _timed("check.quotes", lambda: live_prices(["005930"] + [p["code"] for p in pos]))
+    closed = traded_today(now, quotes) is False   # 휴장일·개장 전: 시세가 전 거래일 값이라 가격 알림을 만들지 않는다 (2026-12-26 — 12/25 휴장일에 전날 가격으로 "오늘 손절가 도달"이 나감)
     today = now.strftime("%Y-%m-%d")
     sent = set(state.get("sent", {}).get(today, []))
     out = []
@@ -196,7 +197,7 @@ def check(state, now):
         if key not in sent:
             out.append(text); sent.add(key)
 
-    for p in ev["positions"]:
+    for p in [] if closed else ev["positions"]:
         if p.get("price") is None:
             continue
         name, q = p["name"], quotes.get(p["code"], {})
@@ -238,7 +239,7 @@ def check(state, now):
     # 감시 목록 장중 돌파·근접 (전날 확정 감시 목록의 기준가 기준, 규칙만으로 판단)
     try:
         from common import load_toml
-        out_b = _timed("check.breakout", lambda: breakout_watch(now, sent)) if (load_toml("features.toml") or {}).get("monitoring", True) else []   # 모니터링 중단 중엔 돌파 알림 끔
+        out_b = _timed("check.breakout", lambda: breakout_watch(now, sent)) if not closed and (load_toml("features.toml") or {}).get("monitoring", True) else []   # 모니터링 중단 중엔 돌파 알림 끔
         for key, text in out_b:
             if key not in sent and text in out:   # 같은 줄(기준가·매물대·규칙 충족 동시)은 한 번만
                 sent.add(key)
@@ -248,14 +249,14 @@ def check(state, now):
         out.append(f"(감시 목록 확인 실패: {type(e).__name__})")
 
     for p in pos:   # 부록 · 지수 되돌림 보유 (본 계좌 계산엔 안 들어감): 다음 날 '오늘 종가 매도 차례' (2026-11-18)
-        if p.get("book") != "addon":
+        if closed or p.get("book") != "addon":
             continue
         px = (quotes.get(p["code"]) or {}).get("price")
         if px and (p.get("bought") or today) < today and now.strftime("%H:%M") >= "14:50":
             add(f"{p['code']}:addon_exit", f"🧩 부록 {p['name']} {px:,.0f}원 ({(px / p['avg_price'] - 1) * 100:+.2f}%) — 오늘 종가 매도 차례 (최대 하루 보유 규칙)")
 
     # 부록 · 지수 되돌림 신호 (2026-11-18 사용자 요청): 14:50~15:25에 조건 3개가 모두 맞으면 (웹 현황판과 같은 계산)
-    if "14:50" <= now.strftime("%H:%M") <= "15:25":
+    if not closed and "14:50" <= now.strftime("%H:%M") <= "15:25":
         try:
             for key, text in addon_signals():
                 add(key, text)
