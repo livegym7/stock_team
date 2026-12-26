@@ -2800,12 +2800,14 @@ def run_lab_deep(years=10):
 
 
 def run_align(years=10):
-    """주봉 정배열(4·13·26·52주선)이 '된' 모든 종목의 그 뒤 (2026-12-26 사용자 요청 — 책 원고 「주도주 교체의 법칙」 1~3장 확인, 비교 자료 · 매매 규칙 그대로).
-    책은 연 100%↑ 오른 60종목을 먼저 고른 뒤 정배열을 거쳤다고 했다. 여기서는 거꾸로, 정배열이 새로 완성된 모든 종목(시총 2천억↑, 상장폐지 포함)을 모아 그 뒤를 본다.
-    사건 = 주봉 종가의 4주 > 13주 > 26주 > 52주 평균이 된 주(앞 13주 동안은 한 번도 정배열이 아니었음). 다음 거래일 시가에 산 것으로 보고 65·130·250거래일 뒤 수익률, 코스피 대비, 1년 안에 2배가 된 비율.
-    견줄 기준 = 같은 조건의 모든 종목·주(4주에 한 번 뽑음). 나눠 보기: 준비 기간(앞 52주 최저가 주 → 정배열 주) · 업종 순위(13주 수익률 가운데값, 3종목↑ 업종 가운데 10위 안) · 시총 · 코스피 120일선 ·
-    4주 유지 확인 뒤(책의 '곧바로 깨진 것은 소음' — 미래를 보지 않게 4주 뒤에 삼) · 그때 발표돼 있던 분기 영업이익(1년 전 대비, 2022-06 뒤 사건만 — data/fin/quarters.json) · 미래를 안다면(그 뒤 4분기 합 ÷ 앞 4분기 합).
-    매매 모양: 정배열에 사서 주봉 종가가 26주선을 깨면 다음 날 시가에 팔기(비용 왕복 0.23%)."""
+    """이익이 받쳐 주는 종목 가운데 주봉 정배열(4·13·26·52주선)이 완성된 종목 (2026-12-26 사용자 요청 — 책 원고 「주도주 교체의 법칙」 1~3장 확인, 비교 자료 · 매매 규칙 그대로).
+    책은 연 100%↑ 오른 60종목을 먼저 고른 뒤 정배열·이익을 봤다. 여기서는 그때 알 수 있던 값으로 앞에서부터 본다(시총 2천억↑, 상장폐지 포함).
+    이익 ○ = 그날까지 발표된 가장 최근 분기 영업이익이 1년 전 같은 분기보다 +20%↑이거나 흑자 전환(DART 분기·반기·사업보고서, 받아 둔 것 data/cache/dart_fin — 접수일부터 앎, 늦은 정정은 법정 기한으로).
+    정배열 ○ = 주봉 종가의 4주 > 13주 > 26주 > 52주 평균.
+    ① 네 칸(4주에 한 번 뽑은 모든 종목·주): 이익 ○✕ × 정배열 ○✕ ② 사건 = 두 조건이 처음 함께 갖춰진 주(앞 13주 동안 함께인 적 없음) → 다음 거래일 시가에 산 것으로 보고 65·130·250거래일 뒤, 코스피 대비, 1년 안에 2배 비율
+    ③ 그 위에: 이익 세기(+50%↑ · 가속 · 2분기 연속) · 업종 13주 수익률 10위 안 · 준비 기간(앞 52주 최저가 주 → 정배열 주) · 코스피 120일선 · 시총 ④ 미래를 안다면(그 뒤 4분기 영업이익 합 ÷ 1년 전 합)
+    ⑤ 계좌: 같은 비중 10종목, 주봉 종가가 26주선을 깨면 다음 날 시가 매도, 비용 한쪽 0.115%, 주마다 평가, 같은 주 후보 순서 무작위 15번의 가운데값."""
+    import random
     import statistics as stt
     import sector_etf
     from sector_map import custom_map
@@ -2815,33 +2817,54 @@ def run_align(years=10):
     bench = sector_etf.daily("KOSPI", "코스피", 250 * 30)["rows"]
     bcl = {r["date"]: r["close"] for r in bench}; bds = [r["date"] for r in bench]; bix = {d: i for i, d in enumerate(bds)}; bcs = [r["close"] for r in bench]
     k120 = lambda d: d in bix and bcs[bix[d]] > sum(bcs[bix[d] - 119:bix[d] + 1]) / 120  # noqa: E731
-    try:
-        fin = json.loads((DATA / "fin" / "quarters.json").read_text())["items"]
-    except Exception:
-        fin = {}
-    def pub_day(q):                       # 분기 'YYYY.MM' → 법정 제출 기한(그날부터 알 수 있음)
-        y, m = int(q[:4]), q[5:]
-        return {"03": f"{y}0515", "06": f"{y}0814", "09": f"{y}1114", "12": f"{y + 1}0331"}[m]
+    # 분기 실적 줄 세우기: 종목 → [(알 수 있게 된 날, 분기, 영업이익, 1년 전 영업이익)]
+    FD = CACHE / "dart_fin"
+    rep = {f.stem: json.loads(f.read_text()) for f in FD.glob("*_*.json")}
+    DL = {"11013": lambda y: f"{y}0515", "11012": lambda y: f"{y}0814", "11014": lambda y: f"{y}1114", "11011": lambda y: f"{y + 1}0331"}
+    QN = {"11013": 1, "11012": 2, "11014": 3, "11011": 4}
+    tl = defaultdict(list)
+    for key, m in rep.items():
+        y, rc = key.split("_"); y = int(y)
+        for code, r in (m or {}).items():
+            if not r or r.get("o") is None or r.get("po") is None:
+                continue
+            if rc == "11011":
+                q3 = (rep.get(f"{y}_11014") or {}).get(code) or {}
+                if q3.get("oa") is None or q3.get("poa") is None:
+                    continue
+                o_, po_ = r["o"] - q3["oa"], r["po"] - q3["poa"]
+            else:
+                o_, po_ = r["o"], r["po"]
+            dl = DL[rc](y); late = (datetime.strptime(dl, "%Y%m%d") + timedelta(days=10)).strftime("%Y%m%d")
+            known = r["filed"] if r.get("filed") and r["filed"] <= late else dl
+            tl[code].append((known, y * 10 + QN[rc], o_, po_))
+    for c in tl:
+        tl[c].sort(key=lambda x: (x[1], x[0]))
+    def cls(o_, po_):
+        return "흑자 전환" if po_ <= 0 < o_ else "적자" if o_ <= 0 else "+20%↑" if o_ >= po_ * 1.2 else "+20% 미만"
     def fin_at(code, day):
-        """그날 이미 발표돼 있던 가장 최근 분기의 영업이익 1년 전 대비 + (미래) 그 뒤 4분기 합 ÷ 앞 4분기 합"""
-        qs = fin.get(code)
-        if not qs:
-            return None, None
-        k = max((i for i, q in enumerate(qs) if pub_day(q[0]) <= day), default=None)
-        known = fut = None
-        if k is not None and k >= 4 and qs[k][2] is not None and qs[k - 4][2] is not None:
-            a, b = qs[k][2], qs[k - 4][2]
-            known = "흑자 전환" if b <= 0 < a else "적자" if a <= 0 else "+20%↑" if a >= b * 1.2 else "+20% 미만"
-        if k is not None and k >= 3 and k + 4 < len(qs):
-            p4 = [q[2] for q in qs[k - 3:k + 1]]; n4 = [q[2] for q in qs[k + 1:k + 5]]
-            if None not in p4 and None not in n4:
-                a, b = sum(n4), sum(p4)
-                fut = "흑자 전환" if b <= 0 < a else "적자" if a <= 0 else "+50%↑" if a >= b * 1.5 else "0~+50%" if a >= b else "감소"
-        return known, fut
-    # 주봉 만들기
+        """그날 알 수 있던 가장 최근 분기: (분류, 이익 ○?, +50%↑·흑전?, 가속?, 2분기 연속?, 미래 분류). 자료 없으면 None."""
+        q = tl.get(code)
+        if not q:
+            return None
+        k = max((i for i, x in enumerate(q) if x[0] <= day), default=None)
+        if k is None or (datetime.strptime(day, "%Y%m%d") - datetime.strptime(q[k][0], "%Y%m%d")).days > 200:
+            return None
+        _, _, o_, po_ = q[k]; c_ = cls(o_, po_); ok = c_ in ("+20%↑", "흑자 전환")
+        strong = c_ == "흑자 전환" or (po_ > 0 and o_ >= po_ * 1.5)
+        prev = q[k - 1] if k and q[k - 1][1] in (q[k][1] - 1, q[k][1] - 7) else None
+        pok = bool(prev) and cls(prev[2], prev[3]) in ("+20%↑", "흑자 전환")
+        accel = ok and (c_ == "흑자 전환" or (prev is not None and prev[3] > 0 and po_ > 0 and o_ / po_ > prev[2] / prev[3]))
+        fut = None
+        nx = q[k + 1:k + 5]
+        if len(nx) == 4:
+            a_, b_ = sum(x[2] for x in nx), sum(x[3] for x in nx)
+            fut = "흑자 전환" if b_ <= 0 < a_ else "적자" if a_ <= 0 else "+50%↑" if a_ >= b_ * 1.5 else "0~+50%" if a_ >= b_ else "감소"
+        return c_, ok, strong, accel, ok and pok, fut
+    # 주봉
     W = {}
     for s_, rows in data:
-        if len(rows) < 400:
+        if len(rows) < 400 or not shares.get(s_["code"]):
             continue
         wk, cur = [], None
         for i, r in enumerate(rows):
@@ -2856,12 +2879,13 @@ def run_align(years=10):
             pre.append(pre[-1] + v)
         ma = lambda j, n: (pre[j + 1] - pre[j + 1 - n]) / n  # noqa: E731
         al = [j >= 51 and ma(j, 4) > ma(j, 13) > ma(j, 26) > ma(j, 52) for j in range(len(wk))]
-        W[s_["code"]] = {"wk": wk, "cl": cl, "al": al, "ma26": [ma(j, 26) if j >= 25 else None for j in range(len(wk))], "rows": rows, "sh": shares.get(s_["code"]), "name": s_["name"],
-                         "sec": None if s_.get("delisted") else (cmap.get(s_["code"]) or s_.get("industry") or None)}
-    # 주마다 업종 13주 수익률 순위
+        code = s_["code"]
+        fa = [fin_at(code, rows[w[2]]["date"]) if j >= 51 else None for j, w in enumerate(wk)]
+        W[code] = {"wk": wk, "cl": cl, "al": al, "fa": fa, "ma26": [ma(j, 26) if j >= 25 else None for j in range(len(wk))], "rows": rows, "sh": shares[code], "name": s_["name"],
+                   "wix": {w[0]: j for j, w in enumerate(wk)}, "sec": None if s_.get("delisted") else (cmap.get(code) or s_.get("industry") or None)}
     secw = defaultdict(lambda: defaultdict(list))
     for c, a in W.items():
-        if not a["sec"] or not a["sh"]:
+        if not a["sec"]:
             continue
         for j in range(13, len(a["wk"])):
             if a["sh"] * a["cl"][j] / 1e8 >= 2000:
@@ -2871,64 +2895,60 @@ def run_align(years=10):
         med = {g: stt.median(v) for g, v in m.items() if len(v) >= 3}
         secrank[wkey] = {g: k + 1 for k, g in enumerate(sorted(med, key=lambda g: -med[g]))}
     del secw
+    print(f"[정배열] 준비 {round(time.time() - t0)}초 · 종목 {len(W)} · 실적 있는 종목 {len(tl)} · 보고서 파일 {len(rep)}", flush=True)
 
     def outcome(a, j):
         rows = a["rows"]; i = a["wk"][j][2]; e = i + 1
         if e >= len(rows):
             return None
         P = rows[e]["open"] or rows[e]["close"]; d0 = rows[e]["date"]
-        o = {"date": d0}
+        o = {"date": d0, "P": P, "j": j}
+        gone = rows[-1]["date"] < bds[-6]
         for nm, h in (("r3", 65), ("r6", 130), ("r12", 250)):
             x = e + h
-            last = rows[-1]["date"] < bds[-6]      # 상장폐지 종목은 마지막 종가로
-            if x < len(rows) or last:
+            if x < len(rows) or gone:
                 x = min(x, len(rows) - 1); d1 = rows[x]["date"]
                 o[nm] = rows[x]["close"] / P - 1
                 if d0 in bcl and d1 in bcl:
                     o[nm + "x"] = o[nm] - (bcl[d1] / bcl[d0] - 1)
         if "r12" in o:
-            seg_ = rows[e:min(e + 251, len(rows))]
-            o["dbl"] = max(r["close"] for r in seg_) >= 2 * P
-            o["dd20"] = min(r["close"] for r in seg_) <= 0.8 * P
-        # 매매 모양: 주봉 종가 < 26주선이면 다음 날 시가 매도
+            sg = rows[e:min(e + 251, len(rows))]
+            o["dbl"] = max(r["close"] for r in sg) >= 2 * P; o["dd20"] = min(r["close"] for r in sg) <= 0.8 * P
         jj = j + 1
         while jj < len(a["wk"]) and not (a["cl"][jj] < a["ma26"][jj]):
             jj += 1
         if jj < len(a["wk"]):
             x = a["wk"][jj][2] + 1
-            px = (rows[x]["open"] or rows[x]["close"]) if x < len(rows) else rows[-1]["close"]
-            o["tr"] = px / P - 1 - 0.0023; o["tr_w"] = jj - j
+            o["xp"] = (rows[x]["open"] or rows[x]["close"]) if x < len(rows) else rows[-1]["close"]; o["xj"] = min(jj + 1, len(a["wk"]) - 1)
+            o["tr"] = o["xp"] / P - 1 - 0.0023; o["tr_w"] = jj - j
         return o
 
-    ev, base, held = [], [], []
+    cells = defaultdict(list); ev = []
     for c, a in W.items():
-        if not a["sh"]:
-            continue
-        wk, al, cl = a["wk"], a["al"], a["cl"]
+        wk, al, cl, fa = a["wk"], a["al"], a["cl"], a["fa"]
+        both = [al[j] and bool(fa[j]) and fa[j][1] for j in range(len(wk))]
         for j in range(65, len(wk)):
             cap = a["sh"] * cl[j] / 1e8
             if cap < 2000:
                 continue
-            fresh = al[j] and not any(al[j - 13:j])
-            conf = al[j] and all(al[j - 3:j + 1]) and not any(al[j - 16:j - 3]) if j >= 16 else False
+            f = fa[j]
+            fresh_al = al[j] and not any(al[j - 13:j])
+            fresh_both = both[j] and not any(both[j - 13:j])
             samp = j % 4 == 0
-            if not (fresh or conf or samp):
+            if not (fresh_al or fresh_both or samp):
                 continue
             o = outcome(a, j)
             if not o:
                 continue
             if samp:
-                (held if al[j] else base).append(o)
-            if fresh or conf:
-                lows = [w[3] for w in wk[j - 51:j + 1]]; prep = 51 - lows.index(min(lows))
-                kn, fu = fin_at(c, o["date"]) if o["date"] >= "20220601" else (None, None)
-                o2 = {**o, "code": c, "name": a["name"], "prep": prep, "cap": cap, "sec_rank": (secrank.get(wk[j][0]) or {}).get(a["sec"]), "k120": k120(o["date"]), "fin": kn, "fut": fu, "rise": cl[j] / min(lows) - 1}
-                if fresh:
-                    ev.append({**o2, "kind": "fresh"})
-                if conf:
-                    ev.append({**o2, "kind": "conf"})
-    fresh = [e for e in ev if e["kind"] == "fresh"]; conf = [e for e in ev if e["kind"] == "conf"]
-    dts = sorted(e["date"] for e in fresh); split = dts[len(dts) // 2]
+                cells["자료 없음" if not f else f"이익 {'○' if f[1] else '✕'} · 정배열 {'○' if al[j] else '✕'}"].append(o)
+            if fresh_al or fresh_both:
+                lows = [w[3] for w in wk[j - 51:j + 1]]
+                since = next((n for n in range(1, 53) if j - n < 0 or not al[j - n]), 52)      # 정배열이 이어진 주 수(이익이 뒤에 확인된 경우)
+                ev.append({**o, "code": c, "name": a["name"], "wkey": wk[j][0], "prep": 51 - lows.index(min(lows)), "rise": cl[j] / min(lows) - 1, "cap": cap, "sec_rank": (secrank.get(wk[j][0]) or {}).get(a["sec"]),
+                           "k120": k120(o["date"]), "f": f, "fresh_al": fresh_al, "fresh_both": fresh_both, "al_weeks": since})
+    main = [e for e in ev if e["fresh_both"]]
+    dts = sorted(e["date"] for e in main); split = dts[len(dts) // 2]
 
     def st(xs):
         o = {"n": len(xs)}
@@ -2943,42 +2963,110 @@ def run_align(years=10):
         if t:
             o["trade"] = {"n": len(t), "avg": round(stt.mean(t) * 100, 1), "median": round(stt.median(t) * 100, 1), "win_pct": round(sum(1 for z in t if z > 0) / len(t) * 100), "hold_weeks_median": stt.median([x["tr_w"] for x in xs if "tr" in x])}
         return o
-    def halves(xs):
-        return {**st(xs), "old": st([x for x in xs if x["date"] < split]), "recent": st([x for x in xs if x["date"] >= split])}
-    def line(nm, o):
-        g = lambda h, k, f: ((o.get(h) or {}).get(k) or {}).get(f) if h else (o.get(k) or {}).get(f)  # noqa: E731
-        print(f"[정배열] {nm} · n {o['n']} · 1년 가운데 {g(None, 'r12', 'median')}% (코스피 대비 {g(None, 'r12', 'vs_kospi_median')} · 옛 {g('old', 'r12', 'vs_kospi_median')} · 최근 {g('recent', 'r12', 'vs_kospi_median')}) 평균 {g(None, 'r12', 'mean')}% · 2배 {o.get('doubled_1y_pct')}% · −20% {o.get('down20_1y_pct')}% · 매매 평균 {(o.get('trade') or {}).get('avg')}% 승 {(o.get('trade') or {}).get('win_pct')}%", flush=True)
     out = {}
     def add(group, nm, xs):
-        o = halves(xs); out.setdefault(group, {})[nm] = o; line(nm, o)
-    add("기준", "모든 종목·주(정배열 아님)", base); add("기준", "정배열인 모든 주(새로 된 것이 아니어도)", held)
-    add("기준", "정배열이 새로 완성된 주", fresh); add("기준", "4주 유지 확인 뒤", conf)
-    for lo, hi, nm in ((0, 10, "10주 미만"), (10, 15, "10~15주"), (15, 25, "15~25주"), (25, 45, "25~45주(책이 말한 자리)"), (45, 99, "45주↑")):
-        add("준비 기간", nm, [e for e in fresh if lo <= e["prep"] < hi])
-    for lo, hi, nm in ((0, 0.3, "저점에서 +30% 미만"), (0.3, 0.6, "+30~60%"), (0.6, 1.0, "+60~100%"), (1.0, 99, "+100%↑(이미 2배)")):
-        add("저점 대비 오른 폭", nm, [e for e in fresh if lo <= e["rise"] < hi])
-    add("업종 순위", "10위 안", [e for e in fresh if e["sec_rank"] and e["sec_rank"] <= 10]); add("업종 순위", "5위 안", [e for e in fresh if e["sec_rank"] and e["sec_rank"] <= 5]); add("업종 순위", "11위 밖", [e for e in fresh if e["sec_rank"] and e["sec_rank"] > 10])
-    add("시총", "1조↑", [e for e in fresh if e["cap"] >= 10000]); add("시총", "2천억~1조", [e for e in fresh if e["cap"] < 10000])
-    add("시장", "코스피 120일선 위", [e for e in fresh if e["k120"]]); add("시장", "코스피 120일선 아래", [e for e in fresh if not e["k120"]])
-    for v in ("+20%↑", "흑자 전환", "+20% 미만", "적자"):
-        add("그때 발표돼 있던 분기 영업이익(2022-06 뒤)", v, [e for e in fresh if e["fin"] == v])
-    add("그때 발표돼 있던 분기 영업이익(2022-06 뒤)", "실적 자료 없음", [e for e in fresh if e["date"] >= "20220601" and e["fin"] is None])
+        o = {**st(xs), "old": st([x for x in xs if x["date"] < split]), "recent": st([x for x in xs if x["date"] >= split])}
+        out.setdefault(group, {})[nm] = o
+        g = lambda h, k, f: ((o.get(h) or {}).get(k) or {}).get(f) if h else (o.get(k) or {}).get(f)  # noqa: E731
+        print(f"[정배열] {group} | {nm} · n {o['n']} · 1년 코스피 대비 가운데 {g(None, 'r12', 'vs_kospi_median')}%p (옛 {g('old', 'r12', 'vs_kospi_median')} · 최근 {g('recent', 'r12', 'vs_kospi_median')}) 평균 {g(None, 'r12', 'vs_kospi_mean')}%p (옛 {g('old', 'r12', 'vs_kospi_mean')} · 최근 {g('recent', 'r12', 'vs_kospi_mean')}) · 2배 {o.get('doubled_1y_pct')}% · −20% {o.get('down20_1y_pct')}% · 매매 평균 {(o.get('trade') or {}).get('avg')}% 승 {(o.get('trade') or {}).get('win_pct')}%", flush=True)
+    for k in ("이익 ○ · 정배열 ○", "이익 ○ · 정배열 ✕", "이익 ✕ · 정배열 ○", "이익 ✕ · 정배열 ✕", "자료 없음"):
+        add("① 네 칸(모든 종목·주)", k, cells[k])
+    fa_ = [e for e in ev if e["fresh_al"]]
+    add("② 사건", "이익 ○ + 정배열이 처음 함께 갖춰진 주 (책의 전략)", main)
+    add("② 사건", "└ 정배열이 새로 된 주에 이익이 이미 ○", [e for e in main if e["fresh_al"]])
+    add("② 사건", "└ 정배열이 먼저, 이익 확인이 뒤에(정배열 12주 안)", [e for e in main if not e["fresh_al"] and e["al_weeks"] <= 12])
+    add("② 사건", "└ 정배열이 먼저, 이익 확인이 뒤에(정배열 13주↑)", [e for e in main if not e["fresh_al"] and e["al_weeks"] > 12])
+    add("② 사건", "견줄 것: 정배열이 새로 됐는데 이익 ✕", [e for e in fa_ if e["f"] and not e["f"][1]])
+    add("② 사건", "견줄 것: 정배열이 새로 됨(이익 안 봄)", fa_)
+    add("③ 이익 세기", "+50%↑·흑자 전환", [e for e in main if e["f"][2]]); add("③ 이익 세기", "가속(성장률이 앞 분기보다 높음)", [e for e in main if e["f"][3]])
+    add("③ 이익 세기", "2분기 연속 이익 ○", [e for e in main if e["f"][4]]); add("③ 이익 세기", "흑자 전환만", [e for e in main if e["f"][0] == "흑자 전환"])
+    add("③ 업종", "13주 수익률 10위 안", [e for e in main if e["sec_rank"] and e["sec_rank"] <= 10]); add("③ 업종", "11위 밖", [e for e in main if e["sec_rank"] and e["sec_rank"] > 10])
+    for lo, hi, nm in ((0, 15, "15주 미만"), (15, 25, "15~25주"), (25, 45, "25~45주(책이 말한 자리)"), (45, 99, "45주↑")):
+        add("③ 준비 기간", nm, [e for e in main if lo <= e["prep"] < hi])
+    for lo, hi, nm in ((0, 0.4, "저점에서 +40% 미만"), (0.4, 0.8, "+40~80%"), (0.8, 99, "+80%↑")):
+        add("③ 저점 대비 오른 폭", nm, [e for e in main if lo <= e["rise"] < hi])
+    add("③ 시장", "코스피 120일선 위", [e for e in main if e["k120"]]); add("③ 시장", "코스피 120일선 아래", [e for e in main if not e["k120"]])
+    add("③ 시총", "1조↑", [e for e in main if e["cap"] >= 10000]); add("③ 시총", "2천억~1조", [e for e in main if e["cap"] < 10000])
+    add("③ 겹치기", "업종 10위 안 + 코스피 120일선 위", [e for e in main if e["sec_rank"] and e["sec_rank"] <= 10 and e["k120"]])
+    add("③ 겹치기", "업종 10위 안 + 준비 25~45주", [e for e in main if e["sec_rank"] and e["sec_rank"] <= 10 and 25 <= e["prep"] < 45])
+    add("③ 겹치기", "가속 + 업종 10위 안 + 코스피 120일선 위", [e for e in main if e["f"][3] and e["sec_rank"] and e["sec_rank"] <= 10 and e["k120"]])
     for v in ("+50%↑", "흑자 전환", "0~+50%", "감소", "적자"):
-        add("미래를 안다면: 그 뒤 4분기 영업이익(2022-06 뒤)", v, [e for e in fresh if e["fut"] == v])
-    add("책의 조합", "준비 25~45주 + 업종 10위 안", [e for e in fresh if 25 <= e["prep"] < 45 and e["sec_rank"] and e["sec_rank"] <= 10])
-    add("책의 조합", "준비 15주↑ + 업종 10위 안 + 발표 실적 +20%↑·흑전(2022-06 뒤)", [e for e in fresh if e["prep"] >= 15 and e["sec_rank"] and e["sec_rank"] <= 10 and e["fin"] in ("+20%↑", "흑자 전환")])
-    add("책의 조합", "업종 10위 안 + 코스피 120일선 위", [e for e in fresh if e["sec_rank"] and e["sec_rank"] <= 10 and e["k120"]])
-    # 거꾸로: 1년 안에 2배가 된 것 가운데 준비 기간 분포(책의 30.6주와 견줌)
-    win = [e for e in fresh if e.get("dbl")]; lose = [e for e in fresh if "dbl" in e and not e["dbl"]]
+        add("④ 미래를 안다면(정배열이 새로 된 주, 그 뒤 4분기 영업이익)", v, [e for e in fa_ if e["f"] and e["f"][5] == v])
+    # ⑤ 계좌
+    wkeys = sorted({w[0] for a in W.values() for w in a["wk"]}); wpos = {k: n for n, k in enumerate(wkeys)}
+    wend = {}
+    for d in bds:
+        wend[datetime.strptime(d, "%Y%m%d").isocalendar()[:2]] = d
+    kw = [bcl.get(wend.get(k)) for k in wkeys]
+    def acct(xs, N=10, seed=0):
+        rnd = random.Random(seed)
+        by = defaultdict(list)
+        for e in xs:
+            if "xp" in e or True:
+                by[wpos[e["wkey"]] + 1].append(e)
+        cash, pos, eq, equity, n_tr = 1.0, {}, [], 1.0, 0
+        for n, k in enumerate(wkeys):
+            for c in list(pos):
+                p_ = pos[c]; a = W[c]
+                if p_["xw"] is not None and a["wk"][p_["xw"]][0] <= k:
+                    cash += p_["sh"] * p_["xp"] * (1 - 0.00115); del pos[c]
+            cand = by.get(n, [])
+            rnd.shuffle(cand)
+            for e in cand:
+                if len(pos) >= N or e["code"] in pos:
+                    continue
+                amt = min(equity / N, cash)
+                if amt <= 0:
+                    break
+                pos[e["code"]] = {"sh": amt / (e["P"] * 1.00115), "xw": e.get("xj"), "xp": e.get("xp")}; cash -= amt; n_tr += 1
+            v = cash
+            for c, p_ in pos.items():
+                a = W[c]; j = a["wix"].get(k)
+                if j is None:
+                    j = max((jj for kk, jj in a["wix"].items() if kk <= k), default=0)
+                v += p_["sh"] * a["cl"][j]
+            equity = v; eq.append(v)
+        return eq, n_tr
+    first = wpos[min(e["wkey"] for e in main)]; mid = wpos[min((e["wkey"] for e in main if e["date"] >= split))]
+    def summ(eq):
+        def sg(a_, b_):
+            yrs = max(0.3, (b_ - a_) / 52); base_ = eq[a_ - 1] if a_ else 1.0
+            peak, mdd = base_, 0.0
+            for v in eq[a_:b_]:
+                peak = max(peak, v); mdd = min(mdd, v / peak - 1)
+            return round(((eq[b_ - 1] / base_) ** (1 / yrs) - 1) * 100, 1), round(mdd * 100, 1)
+        return {"cagr": sg(first, len(eq))[0], "mdd": sg(first, len(eq))[1], "old": sg(first, mid)[0], "recent": sg(mid, len(eq))[0]}
+    kk = [v for v in kw]
+    for n in range(len(kk)):
+        if kk[n] is None:
+            kk[n] = kk[n - 1] if n else next(v for v in kk if v)
+    keq = [v / kk[first] for v in kk]
+    acc = {"kospi": summ(keq)}
+    def addacct(nm, xs, N=10):
+        rs = [acct(xs, N, sd) for sd in range(15)]
+        sm = [summ(r[0]) for r in rs]
+        md = lambda key: sorted(x[key] for x in sm)[7]  # noqa: E731
+        acc[nm] = {"n_events": len(xs), "trades_median": sorted(r[1] for r in rs)[7], "cagr": md("cagr"), "old": md("old"), "recent": md("recent"), "mdd": md("mdd"), "cagr_min": min(x["cagr"] for x in sm), "cagr_max": max(x["cagr"] for x in sm)}
+        print(f"[계좌] {nm} · 사건 {len(xs)} · 연 {acc[nm]['cagr']}% (옛 {acc[nm]['old']} · 최근 {acc[nm]['recent']}) 낙폭 {acc[nm]['mdd']}% [{acc[nm]['cagr_min']}~{acc[nm]['cagr_max']}]", flush=True)
+    print(f"[계좌] 코스피 {acc['kospi']}", flush=True)
+    addacct("책의 전략(이익 ○ + 정배열 처음 함께) · 10종목", main)
+    addacct("+ 코스피 120일선 위에서만", [e for e in main if e["k120"]])
+    addacct("+ 업종 10위 안", [e for e in main if e["sec_rank"] and e["sec_rank"] <= 10])
+    addacct("+ 업종 10위 안 + 코스피 120일선 위", [e for e in main if e["sec_rank"] and e["sec_rank"] <= 10 and e["k120"]])
+    addacct("+ 가속", [e for e in main if e["f"][3]])
+    addacct("견줄 것: 정배열이 새로 됨(이익 안 봄)", fa_)
+    addacct("견줄 것: 정배열이 새로 됐는데 이익 ✕", [e for e in fa_ if e["f"] and not e["f"][1]])
+    addacct("책의 전략 · 5종목", main, 5); addacct("책의 전략 · 20종목", main, 20)
+    win = [e for e in main if e.get("dbl")]; lose = [e for e in main if "dbl" in e and not e["dbl"]]
     rev = {"doubled": {"n": len(win), "prep_mean": round(stt.mean(e["prep"] for e in win), 1), "prep_median": stt.median(e["prep"] for e in win)},
-           "not_doubled": {"n": len(lose), "prep_mean": round(stt.mean(e["prep"] for e in lose), 1), "prep_median": stt.median(e["prep"] for e in lose)}}
-    print("[정배열] 거꾸로 보기", rev, flush=True)
-    recent = sorted(({"date": e["date"], "stock": e["name"], "prep_weeks": e["prep"], "sec_rank": e["sec_rank"]} for e in fresh if e["date"] >= bds[-30]), key=lambda x: x["date"])
-    res = {"years": years, "period": [dts[0], dts[-1]], "split": split, "groups": out, "reverse": rev, "recent_events": recent,
-           "note": "비교 자료 — 매매 규칙 그대로. 주봉 52주선이 필요해 첫 1년은 사건이 없음. 1년 수익률은 250거래일이 지난 사건만. 업종 분류는 지금 것을 과거에도 씀 · 과거 시총은 어림값 · 분기 실적은 2021년부터라 2022-06 뒤 사건만(표본 적음) · '미래를 안다면'은 그때 알 수 없던 값.",
+           "not_doubled": {"n": len(lose), "prep_mean": round(stt.mean(e["prep"] for e in lose), 1), "prep_median": stt.median(e["prep"] for e in lose)}} if win and lose else {}
+    print("[정배열] 2배가 된 것 / 안 된 것의 준비 기간", rev, flush=True)
+    recent = sorted(({"date": e["date"], "stock": e["name"], "fin": e["f"][0], "prep_weeks": e["prep"], "sec_rank": e["sec_rank"], "kospi_above_120": e["k120"]} for e in main if e["date"] >= bds[-45]), key=lambda x: x["date"])
+    res = {"years": years, "period": [dts[0], dts[-1]], "split": split, "groups": out, "account": acc, "reverse": rev, "recent_events": recent,
+           "note": "비교 자료 — 매매 규칙 그대로. 주봉 52주선이 필요해 첫 1년은 사건이 없음. 1년 수익률은 250거래일이 지난 사건만. 실적은 DART 발표값(추정치 아님), 시총 2천억↑였던 해의 종목만 받음. 업종 분류는 지금 것을 과거에도 씀 · 과거 시총은 어림값 · '미래를 안다면'은 그때 알 수 없던 값 · 계좌는 주마다 평가(주중 낙폭은 더 큼).",
            "elapsed_sec": round(time.time() - t0)}
     (DATA / "backtest" / f"long_align{_sfx(years)}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(json.dumps({"period": res["period"], "split": split, "recent_events": recent[-12:], "elapsed_sec": res["elapsed_sec"]}, ensure_ascii=False))
+    print(json.dumps({"period": res["period"], "split": split, "recent_events": recent[-15:], "elapsed_sec": res["elapsed_sec"]}, ensure_ascii=False))
     return res
 
 
