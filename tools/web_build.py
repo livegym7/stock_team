@@ -1618,6 +1618,7 @@ def write_html(data, only=None, light=False):
     # 신고가 모아보기 (2026-11-13): 마감 확정 목록 + 장중 비교용 기준선 web/highs_base.json (깃허브 알림 작업이 20분마다 site/highs_live.json)
     import new_highs
     if not (light and data.get("highs")): data["highs"] = safe(new_highs.eod)
+    if not (light and data.get("earn_align")): data["earn_align"] = safe(lambda: __import__("earn_align").build())   # 부록 · 이익 + 주봉 정배열 목록 (2026-12-26, 토큰 0 — 일봉 캐시 재사용)
     if not (light and data.get("vtop")): data["vtop"] = safe(lambda: vtop_enrich(__import__("value_top").fetch()))   # 거래대금 상위 100 (2026-11-13)
     if not (light and data.get("etfb")): data["etfb"] = safe(lambda: __import__("etf_board").fetch())   # ETF 시세판 (2026-11-13)
     safe(lambda: (WEB / "highs_base.json").write_text(json.dumps(new_highs.base(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8"))
