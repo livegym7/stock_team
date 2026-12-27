@@ -2799,7 +2799,7 @@ def run_lab_deep(years=10):
     return out
 
 
-def run_align(years=10):
+def run_align(years=10, earn="q"):
     """이익이 받쳐 주는 종목 가운데 주봉 정배열(4·13·26·52주선)이 완성된 종목 (2026-12-26 사용자 요청 — 책 원고 「주도주 교체의 법칙」 1~3장 확인, 비교 자료 · 매매 규칙 그대로).
     책은 연 100%↑ 오른 60종목을 먼저 고른 뒤 정배열·이익을 봤다. 여기서는 그때 알 수 있던 값으로 앞에서부터 본다(시총 2천억↑, 상장폐지 포함).
     이익 ○ = 그날까지 발표된 가장 최근 분기 영업이익이 1년 전 같은 분기보다 +20%↑이거나 흑자 전환(DART 분기·반기·사업보고서, 받아 둔 것 data/cache/dart_fin — 접수일부터 앎, 늦은 정정은 법정 기한으로).
@@ -2850,11 +2850,25 @@ def run_align(years=10):
         k = max((i for i, x in enumerate(q) if x[0] <= day), default=None)
         if k is None or (datetime.strptime(day, "%Y%m%d") - datetime.strptime(q[k][0], "%Y%m%d")).days > 200:
             return None
-        _, _, o_, po_ = q[k]; c_ = cls(o_, po_); ok = c_ in ("+20%↑", "흑자 전환")
-        strong = c_ == "흑자 전환" or (po_ > 0 and o_ >= po_ * 1.5)
-        prev = q[k - 1] if k and q[k - 1][1] in (q[k][1] - 1, q[k][1] - 7) else None
-        pok = bool(prev) and cls(prev[2], prev[3]) in ("+20%↑", "흑자 전환")
-        accel = ok and (c_ == "흑자 전환" or (prev is not None and prev[3] > 0 and po_ > 0 and o_ / po_ > prev[2] / prev[3]))
+        if earn == "ttm":      # 최근 4분기 합 ÷ 그 1년 전 4분기 합 (2026-12-27 사용자 요청 — 책은 연간 이익을 봄). 분기가 이어져 있어야 함
+            def ttm(e):
+                if e < 3 or any(q[i][1] - q[i - 1][1] not in (1, 7) for i in range(e - 2, e + 1)):
+                    return None
+                return sum(x[2] for x in q[e - 3:e + 1]), sum(x[3] for x in q[e - 3:e + 1])
+            t_ = ttm(k)
+            if not t_:
+                return None
+            o_, po_ = t_; c_ = cls(o_, po_); ok = c_ in ("+20%↑", "흑자 전환")
+            strong = c_ == "흑자 전환" or (po_ > 0 and o_ >= po_ * 1.5)
+            pt = ttm(k - 1) if q[k][1] - q[k - 1][1] in (1, 7) else None
+            pok = bool(pt) and cls(*pt) in ("+20%↑", "흑자 전환")
+            accel = ok and (c_ == "흑자 전환" or (pt is not None and pt[1] > 0 and po_ > 0 and o_ / po_ > pt[0] / pt[1]))
+        else:
+            _, _, o_, po_ = q[k]; c_ = cls(o_, po_); ok = c_ in ("+20%↑", "흑자 전환")
+            strong = c_ == "흑자 전환" or (po_ > 0 and o_ >= po_ * 1.5)
+            prev = q[k - 1] if k and q[k - 1][1] in (q[k][1] - 1, q[k][1] - 7) else None
+            pok = bool(prev) and cls(prev[2], prev[3]) in ("+20%↑", "흑자 전환")
+            accel = ok and (c_ == "흑자 전환" or (prev is not None and prev[3] > 0 and po_ > 0 and o_ / po_ > prev[2] / prev[3]))
         fut = None
         nx = q[k + 1:k + 5]
         if len(nx) == 4:
@@ -3062,10 +3076,10 @@ def run_align(years=10):
            "not_doubled": {"n": len(lose), "prep_mean": round(stt.mean(e["prep"] for e in lose), 1), "prep_median": stt.median(e["prep"] for e in lose)}} if win and lose else {}
     print("[정배열] 2배가 된 것 / 안 된 것의 준비 기간", rev, flush=True)
     recent = sorted(({"date": e["date"], "stock": e["name"], "fin": e["f"][0], "prep_weeks": e["prep"], "sec_rank": e["sec_rank"], "kospi_above_120": e["k120"]} for e in main if e["date"] >= bds[-45]), key=lambda x: x["date"])
-    res = {"years": years, "period": [dts[0], dts[-1]], "split": split, "groups": out, "account": acc, "reverse": rev, "recent_events": recent,
+    res = {"years": years, "earn": "최근 4분기 합 ÷ 1년 전 4분기 합" if earn == "ttm" else "최근 한 분기 ÷ 1년 전 같은 분기", "period": [dts[0], dts[-1]], "split": split, "groups": out, "account": acc, "reverse": rev, "recent_events": recent,
            "note": "비교 자료 — 매매 규칙 그대로. 주봉 52주선이 필요해 첫 1년은 사건이 없음. 1년 수익률은 250거래일이 지난 사건만. 실적은 DART 발표값(추정치 아님), 시총 2천억↑였던 해의 종목만 받음. 업종 분류는 지금 것을 과거에도 씀 · 과거 시총은 어림값 · '미래를 안다면'은 그때 알 수 없던 값 · 계좌는 주마다 평가(주중 낙폭은 더 큼).",
            "elapsed_sec": round(time.time() - t0)}
-    (DATA / "backtest" / f"long_align{_sfx(years)}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    (DATA / "backtest" / f"long_align{'_ttm' if earn == 'ttm' else ''}{_sfx(years)}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"period": res["period"], "split": split, "recent_events": recent[-15:], "elapsed_sec": res["elapsed_sec"]}, ensure_ascii=False))
     return res
 
@@ -4430,6 +4444,7 @@ if __name__ == "__main__":
     ap.add_argument("--sector", action="store_true", help="업종 단위 압축(돈이 몰린 업종의 정식 돌파 신호만) 시험 → data/backtest/long_sector.json")
     ap.add_argument("--lab", action="store_true", help="처음부터 다시 찾기: 전황식 종목 선정 x 추세추종 매수·매도 2,400가지 조립 → data/backtest/long_lab.json")
     ap.add_argument("--lab-deep", action="store_true", help="--lab에서 좋았던 무리(돈이 몰린 날의 신고가)를 흔들어 보기 → data/backtest/long_lab_deep.json")
+    ap.add_argument("--earn", default="q", choices=["q", "ttm"], help="--align의 이익 정의: q = 최근 한 분기, ttm = 최근 4분기 합")
     ap.add_argument("--align", action="store_true", help="주봉 정배열(4·13·26·52주)이 된 모든 종목의 그 뒤 → data/backtest/long_align.json")
     ap.add_argument("--focus", action="store_true", help="전황식 종목 압축(관심 10종목 ∩ 거래대금 상위) 시험 + 베타 가르기 → data/backtest/long_focus.json")
     ap.add_argument("--anatomy", action="store_true", help="실패한 돌파 해부: 신호일 특징별 성적 → data/backtest/long_anatomy.json")
@@ -4441,5 +4456,5 @@ if __name__ == "__main__":
     ap.add_argument("--zone", action="store_true", help="기준가 돌파와 매물대 돌파 비교 → data/backtest/long_zone.json")
     ap.add_argument("--review", action="store_true", help="1월 말 규칙 재검토: 바꿀 후보를 앞·뒤 절반으로 나눠 지금 규칙과 견줌 → data/backtest/review.json")
     a = ap.parse_args()
-    res = run_align(a.years) if a.align else run_lab_deep(a.years) if a.lab_deep else run_lab(a.years) if a.lab else run_sector(a.years) if a.sector else run_focus(a.years) if a.focus else run_stage(a.years) if a.stage else run_edge(a.years) if a.edge else run_review(a.years) if a.review else run_pyr_trig(a.years) if a.pyr_trig else run_supply(a.years) if a.supply else run_alba(a.years) if a.alba else run_anatomy(a.years) if a.anatomy else run_pyramid(a.years) if a.pyramid else run_adr(a.years) if a.adr else run_kq(a.years) if a.kq else run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
+    res = run_align(a.years, a.earn) if a.align else run_lab_deep(a.years) if a.lab_deep else run_lab(a.years) if a.lab else run_sector(a.years) if a.sector else run_focus(a.years) if a.focus else run_stage(a.years) if a.stage else run_edge(a.years) if a.edge else run_review(a.years) if a.review else run_pyr_trig(a.years) if a.pyr_trig else run_supply(a.years) if a.supply else run_alba(a.years) if a.alba else run_anatomy(a.years) if a.anatomy else run_pyramid(a.years) if a.pyramid else run_adr(a.years) if a.adr else run_kq(a.years) if a.kq else run_atr(a.years) if a.atr else run_gap(a.years, not a.no_delisted) if a.gap else run_flow(a.years) if a.flow else run_leader_exit(a.years) if a.leader_exit else run_leader(a.years, not a.no_delisted, a.limit) if a.leader else run_clx(a.years, not a.no_delisted) if a.clx else run_ext(a.years, not a.no_delisted) if a.ext else run_run(a.years, not a.no_delisted) if a.run else run_cons(10) if a.cons else run_fwd(a.years, not a.no_delisted) if a.fwd else run_ia(a.years, not a.no_delisted) if a.ia else run_vol(a.years, not a.no_delisted) if a.vol else run_fund(a.years, not a.no_delisted) if a.fund else run_zone(a.years, not a.no_delisted) if a.zone else run_portfolio(a.years, not a.no_delisted) if a.portfolio else run(a.years, a.limit, not a.no_delisted)
     print(json.dumps(res, ensure_ascii=False, indent=1))
