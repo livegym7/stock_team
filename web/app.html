@@ -2895,40 +2895,46 @@ function addonTab(){const B=D.ibs_board;if(!B)return `<div class="empty">부록 
    ${addonBook()}
    ${src("검증실 부록(tools/backtest_ibs.py) · 깡토 '지수이지' 공개 설명을 재구성(조건 숫자 비공개라 IBS 0.2·ATR 상위 30%로 고정) · 백테스트는 종가 진입이라 실제(15:00~15:20)보다 조금 좋게 나옴 · 수익이 2026년에 쏠림(2026 제외 +288%) · 레버리지라 하루 손실이 큼 · 본 매매 규칙과 별개, 표시만 · 출처: 네이버 일봉·현재가(비공식)")}`}
 /* 부록 전략 모음 (2026-12-26 사용자 요청): 본 매매 규칙(기준가 돌파)과 별개인 '표시만' 전략을 한곳에. ① 지수 되돌림(ETF 4종, addonTab) ② 이익 + 주봉 정배열 목록(eaTab, tools/earn_align.py → D.earn_align) */
-function addonHub(){const t=ui.ad=="ea"?"ea":"ibs",E=D.earn_align||{},n=(E.items||[]).length;
+function addonHub(){const t=ui.ad=="ea"?"ea":"ibs",E=D.earn_align||{},ek=ui.eam=="y"?"ey":"eq",n=(E.items||[]).filter(x=>x[ek]&&x[ek].ok).length;
   const chip=(v,nm)=>`<button class="chip ${t==v?"on":""}" data-hk="ad" data-hv="${v}">${nm}</button>`;
   return `<div class="chips" style="margin:0 0 12px">${chip("ibs","지수 되돌림")}${chip("ea",`이익 + 주봉 정배열${n?` <small class="num">${n}</small>`:""}`)}<span class="muted" style="font-size:12px;margin-left:8px">부록 = 본 매매 규칙(기준가 돌파)과 별개 · 표시만</span></div>${t=="ea"?eaTab():addonTab()}`}
 function eaTab(){const E=D.earn_align;if(!E||!E.items)return `<div class="empty">목록이 아직 없습니다 (다음 웹 갱신 때 생깁니다 · tools/earn_align.py)</div>`;
-  const R=E.rule||{grow:20,top:10,new_weeks:4},K=E.kospi,f=ui.eaf||"all",S=ui.eas||{k:"weeks",d:"asc"};
+  // 이익을 보는 법 두 가지를 버튼으로 (2026-12-27 사용자 요청): 분기 = 최근 한 분기 ÷ 1년 전 같은 분기 · 연간 = 최근 4분기 합 ÷ 1년 전 4분기 합(책이 보는 쪽)
+  const R=E.rule||{grow:20,top:10,new_weeks:4},K=E.kospi,yr=ui.eam=="y",ek=yr?"ey":"eq",f=ui.eaf||"all",S=ui.eas||{k:"weeks",d:"asc"};
   const fe=v=>v==null?"-":Math.abs(v)>=1e4?(v/1e4).toFixed(Math.abs(v)>=1e5?0:1)+"조":Math.round(v).toLocaleString("en-US")+"억";
-  const gx=x=>x.turn?'<b class="up">흑자 전환</b>':`<b class="up">${x.g>=100?((x.g/100+1)>=10?Math.round(x.g/100+1):(x.g/100+1).toFixed(1))+"배":"+"+x.g+"%"}</b>`;
-  const all=E.items.map(x=>{const q=liveQuote(x.code);return {...x,px:(q&&q.price)||x.close,ch:q&&q.change_pct!=null?q.change_pct:x.chg}});
-  const top=all.filter(x=>x.sec_ok),fresh=all.filter(x=>x.new),mine=all.filter(x=>x.pool||x.held);
+  const gx=e=>e.turn?'<b class="up">흑자 전환</b>':`<b class="up">${e.g>=100?((e.g/100+1)>=10?Math.round(e.g/100+1):(e.g/100+1).toFixed(1))+"배":"+"+e.g+"%"}</b>`;
+  const all=E.items.filter(x=>x[ek]&&x[ek].ok).map(x=>{const q=liveQuote(x.code);return {...x,e:x[ek],o:x[yr?"eq":"ey"],px:(q&&q.price)||x.close,ch:q&&q.change_pct!=null?q.change_pct:x.chg}});
+  const top=all.filter(x=>x.sec_ok),fresh=all.filter(x=>x.new),mine=all.filter(x=>x.pool||x.held),both=E.items.filter(x=>x.eq&&x.eq.ok&&x.ey&&x.ey.ok).length;
   let it=f=="top"?top:f=="new"?fresh:f=="mine"?mine:all;
-  const val=(x,k)=>k=="name"?x.name:k=="sec"?(x.sec_rank??999)*1000+x.weeks:k=="g"?(x.turn?1e9:x.g??-1e9):(x[k]??-1e9);
+  const val=(x,k)=>k=="name"?x.name:k=="g"?(x.e.turn?1e9:x.e.g??-1e9):(x[k]??-1e9);
   it=[...it].sort((a,b)=>{const va=val(a,S.k),vb=val(b,S.k);return (typeof va=="string"?va.localeCompare(vb):va-vb)*(S.d=="asc"?1:-1)});
   const th=(k,n,l,h)=>`<th class="sortable${l?" l":""}${S.k==k?" on":""}" data-easort="${k}"${h?` title="${h}"`:""}>${n}<span class="sar">${S.k==k?(S.d=="asc"?"▲":"▼"):"↕"}</span></th>`;
   const chip=(v,n,c)=>`<button class="chip ${f==v?"on":""}" data-hk="eaf" data-hv="${v}">${n} <small class="num">${c}</small></button>`;
+  const mode=(v,n,on)=>`<button class="chip ${on?"on":""}" data-hk="eam" data-hv="${v}">${n}</button>`;
   const tile=(k,v,sm)=>`<div class="tile"><span>${k}</span><b>${v}</b>${sm?`<small class="muted">${sm}</small>`:""}</div>`;
   const kT=K?`<span class="${K.above120?"up":"down"}">${K.above120?"위":"아래"}</span> <small class="muted num">${K.gap>0?"+":""}${K.gap}%</small>`:"-";
-  // 업종별 묶음 (2026-12-27 사용자 요청): 업종 13주 순위가 높은 업종부터, 묶음 머리에 순위·업종 수익률·종목 수. 묶음 안은 고른 정렬 그대로
-  const row=x=>`<tr class="click" data-cq="${esc(x.name)}"><td class="l"><b class="stk">${esc(x.name)}</b>${x.held?" ⭐":""}${x.pool?" 🎯":""}${x.new?' <span class="pill">새로</span>':""}</td>
+  const qn=p=>`${p.slice(2,4)}년 ${+p.slice(5)/3}분기`;
+  const row=x=>`<tr class="click" data-cq="${esc(x.name)}"><td class="l"><b class="stk">${esc(x.name)}</b>${x.held?" ⭐":""}${x.pool?" 🎯":""}${x.new?' <span class="pill">새로</span>':""}${x.o&&x.o.ok?"":` <small class="muted" title="${yr?"최근 한 분기만 보면":"최근 4분기 합으로 보면"} 조건에 못 미침">${yr?"분기 ✕":"연간 ✕"}</small>`}</td>
     <td class="num"><b>${w(x.px)}</b></td><td class="num ${cls(x.ch)}">${pc(x.ch,2)}</td><td class="num">${x.rs??"-"}</td>
-    <td class="num">${gx(x)}<br><small class="muted">${esc(x.q.slice(2,4))}년 ${+x.q.slice(5)/3}분기 ${fe(x.op)} ← ${fe(x.pop)}</small></td>
+    <td class="num">${gx(x.e)}<br><small class="muted">${yr?`${qn(x.e.p)}까지 4분기 `:`${qn(x.e.p)} `}${fe(x.e.op)} ← ${fe(x.e.pop)}</small></td>
     <td class="num"><b>${x.weeks}${x.weeks_cap?"+":""}주째</b></td><td class="num ${cls(x.r13)}">${pc(x.r13,1)}</td></tr>`;
+  // 업종별 묶음: 종목이 많은 업종부터(같으면 업종 13주 순위가 높은 쪽) · 묶음 안은 고른 정렬 그대로
   const G={};it.forEach(x=>(G[x.group]=G[x.group]||[]).push(x));
-  const rows=Object.keys(G).sort((a,b)=>(G[a][0].sec_rank??999)-(G[b][0].sec_rank??999)||G[b].length-G[a].length).map(g=>{const x=G[g][0];
+  const rows=Object.keys(G).sort((a,b)=>G[b].length-G[a].length||(G[a][0].sec_rank??999)-(G[b][0].sec_rank??999)).map(g=>{const x=G[g][0];
     return `<tr class="eagh"><td class="l" colspan="7"><b>${esc(g)}</b> <span class="num">${G[g].length}</span>${x.sec_rank?` <small class="${x.sec_ok?"":"muted"}">업종 13주 ${x.sec_rank}위 · <span class="${cls(x.sec_r13)}">${x.sec_r13>0?"+":""}${x.sec_r13}%</span></small>${x.sec_ok?' <span class="pill">10위 안</span>':""}`:' <small class="muted">업종 순위 없음(3종목 미만)</small>'}</td></tr>${G[g].map(row).join("")}`}).join("");
+  const BT=yr?[["10년 비교 · 이 조건을 처음 갖춘 주에 샀다면","1년 뒤 가운데 −7.3%","평균 +11.1% · 2,565건 · 2배가 된 것 17.0%"],["업종 10위 안 + 코스피 120일선 위","1년 뒤 가운데 −1.7%","평균 +25.2% · 405건 · 2배 23.6%"],["계좌로 돌리면 (10종목 · 26주선 이탈 매도)","연 15.4%","사는 순서에 따라 5.5~28.6% · 코스피 9.5%"],["정배열인데 이익이 안 받쳐 주면","연 −9.7%","이익은 갈랐고 정배열은 거의 못 갈랐음"]]
+    :[["10년 비교 · 이 조건을 처음 갖춘 주에 샀다면","1년 뒤 가운데 −8.0%","평균 +10.6% · 3,212건 · 2배가 된 것 16.9%"],["업종 10위 안 + 코스피 120일선 위","1년 뒤 가운데 −1.3%","평균 +25.4% · 520건 · 2배 25.2%"],["계좌로 돌리면 (10종목 · 26주선 이탈 매도)","연 8.0%","사는 순서에 따라 −5.4~15.7% · 코스피 9.9%"],["정배열인데 이익이 안 받쳐 주면","연 −12.5%","이익은 갈랐고 정배열은 거의 못 갈랐음"]];
   return `<div class="adban ${K&&!K.above120?"off":"wait"}"><div class="adt">${K&&!K.above120?"⛔ 코스피가 120일선 아래입니다":"⚪ 코스피가 120일선 위입니다"} · 조건을 갖춘 종목 ${all.length}개</div>
-    <div class="adst">발표 이익이 늘고(1년 전 대비 +${R.grow}%↑·흑자 전환) 주봉이 정배열(4 › 13 › 26 › 52주선)인 종목을 모았습니다. ${K&&!K.above120?"10년 비교 자료에서 코스피가 120일선 아래일 때 산 것은 성적이 나빴습니다.":"10년 비교 자료에서는 업종 순위 10위 안일 때가 나았습니다."}</div>
+    <div class="adst">발표 이익이 늘고(${yr?"최근 4분기 합이 1년 전 4분기 합보다":"최근 분기가 1년 전 같은 분기보다"} +${R.grow}%↑·흑자 전환) 주봉이 정배열(4 › 13 › 26 › 52주선)인 종목을 모았습니다. ${K&&!K.above120?"10년 비교 자료에서 코스피가 120일선 아래일 때 산 것은 성적이 나빴습니다.":"10년 비교 자료에서는 업종 순위 10위 안일 때가 나았습니다."}</div>
     <div class="adtm muted">${esc(fmtYmd(E.as_of))} 마감 기준 · 대상 ${E.n_universe}종목(시총 2천억↑) · 표시만 · 판단은 본인 · 본 매매 규칙(돌파)과 별개</div></div>
-   <div class="grid g4" style="margin:12px 0">${tile("조건을 갖춘 종목",`${all.length}개`,`이익 ○ ${E.n_earn} · 정배열 ○ ${E.n_align}`)}${tile(`업종 13주 수익률 ${R.top}위 안`,`${top.length}개`,`${E.n_sectors}개 업종 가운데`)}${tile(`새로 갖춤 (${R.new_weeks}주 안)`,`${fresh.length}개`,"정배열이 된 지 얼마 안 됨")}${tile("코스피 120일선",kT,K?`${w(K.close)} · 120일선 ${w(K.ma120)}`:"")}</div>
-   <div class="panel"><h3>종목 목록 <small class="muted">업종별 묶음 · 업종 13주 수익률 순위가 높은 업종부터 · 줄을 누르면 종목 페이지</small></h3>
+   <div class="chips" style="margin:12px 0 0;align-items:center"><span class="muted" style="font-size:12px;margin-right:2px">이익을 보는 법</span>${mode("q","분기 <small>최근 한 분기</small>",!yr)}${mode("y","연간 <small>최근 4분기 합</small>",yr)}<span class="muted" style="font-size:12px;margin-left:8px">${yr?"한 분기만 반짝한 종목이 빠집니다 · 책이 보는 쪽":"가장 빨리 바뀝니다 · 한 분기만 좋아도 들어옵니다"} · 두 쪽 모두 ○ ${both}개</span></div>
+   <div class="grid g4" style="margin:12px 0">${tile("조건을 갖춘 종목",`${all.length}개`,`이익 ○ ${yr?E.n_earn_y:E.n_earn} · 정배열 ○ ${E.n_align}`)}${tile(`업종 13주 수익률 ${R.top}위 안`,`${top.length}개`,`${E.n_sectors}개 업종 가운데`)}${tile(`새로 갖춤 (${R.new_weeks}주 안)`,`${fresh.length}개`,"정배열이 된 지 얼마 안 됨")}${tile("코스피 120일선",kT,K?`${w(K.close)} · 120일선 ${w(K.ma120)}`:"")}</div>
+   <div class="panel"><h3>종목 목록 <small class="muted">업종별 묶음 · 종목이 많은 업종부터 · 줄을 누르면 종목 페이지</small></h3>
     <div class="chips" style="margin-bottom:8px">${chip("all","전체",all.length)}${chip("top",`업종 ${R.top}위 안`,top.length)}${chip("new","새로 갖춤",fresh.length)}${chip("mine","보유 · 관찰 풀",mine.length)}</div>
-    ${it.length?`<div class="tw"><table class="slist"><tr>${th("name","종목",1)}${th("px","현재가")}${th("ch","오늘")}${th("rs","RS")}${th("g","발표 이익",0,"발표된 최근 분기 영업이익 · 1년 전 같은 분기 대비")}${th("weeks","주봉 정배열",0,"4 › 13 › 26 › 52주선이 이어진 주 수 (약 30주까지 셈)")}${th("r13","13주 수익률")}</tr>${rows}</table></div>`:`<div class="empty">조건에 맞는 종목이 없습니다</div>`}</div>
+    ${it.length?`<div class="tw"><table class="slist"><tr>${th("name","종목",1)}${th("px","현재가")}${th("ch","오늘")}${th("rs","RS")}${th("g",yr?"발표 이익 (4분기 합)":"발표 이익 (분기)",0,yr?"발표된 최근 4개 분기 영업이익 합 · 1년 전 4개 분기 합 대비":"발표된 최근 분기 영업이익 · 1년 전 같은 분기 대비")}${th("weeks","주봉 정배열",0,"4 › 13 › 26 › 52주선이 이어진 주 수 (약 30주까지 셈)")}${th("r13","13주 수익률")}</tr>${rows}</table></div>`:`<div class="empty">조건에 맞는 종목이 없습니다</div>`}</div>
    <div class="panel" style="margin-top:12px"><h3>업종 13주 수익률 1~${R.top}위 <small class="muted">시총 2천억↑ · 3종목 이상인 업종의 가운데값</small></h3><div class="chips">${(E.sectors||[]).map(([g,r,v])=>`<span class="pill">${r}위 ${esc(g)} <b class="${cls(v)} num">${v>0?"+":""}${v}%</b></span>`).join("")}</div></div>
-   <div class="grid g4" style="margin-top:12px">${tile("10년 비교 · 이 조건을 처음 갖춘 주에 샀다면","1년 뒤 가운데 −8.0%","평균 +10.6% · 3,212건 · 2배가 된 것 16.9%")}${tile("업종 10위 안 + 코스피 120일선 위","1년 뒤 가운데 −1.3%","평균 +25.4% · 520건 · 2배 25.2%")}${tile("계좌로 돌리면 (10종목 · 26주선 이탈 매도)","연 8.0%","코스피 9.9% · 업종 10위 + 120일선은 15.4%")}${tile("정배열인데 이익이 안 받쳐 주면","연 −12.5%","이익은 갈랐고 정배열은 거의 못 갈랐음")}</div>
-   ${src("검증실 backtest_long.py --align(2017-01~2026-12, 상장폐지 종목 포함, 비교 자료) · 책 원고 「주도주 교체의 법칙」의 조건을 그때 알 수 있는 값으로 옮김(2차 자료) · 가운데값이 마이너스 = 대부분은 내리고 몇 종목이 크게 올라 평균을 끌어올림 · 발표 이익 = DART 분기 보고서·네이버 재무(추정 분기 제외, 비공식) · 주봉 = 네이버 일봉으로 만든 굳은 봉 · 펀더 점수(추정치 기준)와는 다른 값 · 본 매매 규칙과 별개, 표시만")}`}
+   <div class="grid g4" style="margin-top:12px">${BT.map(t=>tile(...t)).join("")}</div>
+   ${src(`검증실 backtest_long.py --align${yr?" --earn ttm":""}(2017~2026-12, 상장폐지 종목 포함, 비교 자료) · 책 원고 「주도주 교체의 법칙」의 조건을 그때 알 수 있는 값으로 옮김(2차 자료) · 가운데값이 마이너스 = 대부분은 내리고 몇 종목이 크게 올라 평균을 끌어올림 · 분기와 연간은 1년 뒤 수익률이 거의 같았고 계좌 숫자 차이는 사는 순서에 따른 흔들림 안 · 발표 이익 = DART 분기 보고서·네이버 재무(추정 분기 제외, 비공식) · 주봉 = 네이버 일봉으로 만든 굳은 봉 · 펀더 점수(추정치 기준)와는 다른 값 · 본 매매 규칙과 별개, 표시만`)}`}
 function viewStrategy2(){
   const tabs=[["report","보고서"],["research","자료실"],["addon","🧩 부록"]];   // 감시 목록은 종목 › 셋업 보드로(2026-11-14), 관찰 풀은 종목 › 매매 보드로(2026-11-24 사용자 확정) 합침
   let t=ui.st||"report"; if(t=="pool"){ui.st="report";ui.kt="setup";ui.sc=null;save();setTimeout(()=>{location.hash="stock"},0)}   // 옛 주소(전략 › 관찰 풀)는 새 자리로
