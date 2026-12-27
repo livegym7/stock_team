@@ -2964,7 +2964,7 @@ def run_align(years=10, earn="q"):
     main = [e for e in ev if e["fresh_both"]]
     dts = sorted(e["date"] for e in main); split = dts[len(dts) // 2]
     # 사건 전부를 캐시에 남김(커밋 안 함) — "그때 그 종목이 목록에 떴나"를 찾아볼 때 씀
-    (CACHE / f"long_align_events{'_ttm' if earn == 'ttm' else ''}_{years}y.json").write_text(json.dumps(
+    (CACHE / f"long_align_events{'_ttm' if earn == 'ttm' else ''}_{years:g}y.json").write_text(json.dumps(
         [{k: (round(e[k], 4) if isinstance(e.get(k), float) else e.get(k)) for k in ("date", "code", "name", "P", "r3", "r6", "r12", "tr", "tr_w", "prep", "rise", "cap", "sec_rank", "k120")}
          for e in sorted(main, key=lambda e: e["date"])], ensure_ascii=False), encoding="utf-8")
 
