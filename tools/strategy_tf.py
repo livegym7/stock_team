@@ -284,6 +284,11 @@ def prep():
     P["screener"] = {"as_of": sc.get("as_of"), "count": sc.get("count"), "signals": len(sc.get("signals", [])), "file": scf[-1].split("data/")[-1] if scf else None}
     # 보유 · 성적
     from common import positions
+    try:   # 손절가·3R·20일선·이익선에 닿았는데 처리 기록이 없는 것 — '지금 할 일'과 같은 계산 (2026-12-28)
+        import risk, todo
+        todos = {x["code"]: [todo.line(x, o).split(": ", 1)[1] for o in x.get("todo") or []] for x in risk.evaluate()["positions"]}
+    except Exception as e:
+        todos = {}; print(f"보유 할 일 계산 실패: {type(e).__name__}", file=sys.stderr)
     pos = []
     for p in positions():
         cl = [q["close"] for q in daily.get(p["code"], [])]
@@ -293,7 +298,7 @@ def prep():
         pos.append({"name": p["name"], "code": p["code"], "qty": p["qty"], "avg": p["avg_price"], "stop": p.get("stop"), "price": cl[-1],
                     "r": round((cl[-1] - p["avg_price"]) / risk, 2) if risk > 0 else None, "r3": p["avg_price"] + 3 * risk,
                     "to3": round((p["avg_price"] + 3 * risk) / cl[-1] * 100 - 100, 1), "ma20": round(m20), "to_ma20": round((m20 / cl[-1] - 1) * 100, 1),
-                    "to_stop": round((p["stop"] / cl[-1] - 1) * 100, 1)})
+                    "to_stop": round((p["stop"] / cl[-1] - 1) * 100, 1), "todo": todos.get(p["code"]) or []})
     P["positions"] = pos
     try:
         P["review"] = json.loads(subprocess.run([sys.executable, str(ROOT / "tools" / "trades.py"), "review"], capture_output=True, text=True, timeout=60).stdout)
@@ -1159,7 +1164,7 @@ def body(P, N):
         deep_html += (f'<h3 style="font-size:14px;margin:14px 0 4px">기술은 좋지만 펀더가 받쳐 주지 않는 종목 — 주의</h3><div class="tw"><table><thead><tr><th class="l">종목</th><th>최근 분기</th><th>올해(E)</th><th class="l">왜 주의하나</th></tr></thead><tbody>{"".join(wrow)}</tbody></table></div>'
                       '<div class="src">규칙상 진입은 가능해도, 테크노펀더 기준으로는 펀더가 확인될 때까지 우선순위를 낮춥니다(규칙 변경 아님, 순서만)</div>' if wrow else "") + "</div></section>"
     pos_rows = "".join(f'<tr><td class="l"><b class="stk">{E(p["name"])}</b></td><td class="{cls(p["r"])}"><b>{p["r"]:+.2f}R</b></td><td>{w(p["price"])}</td><td>{w(p["stop"])} <small>({pc(p["to_stop"])})</small></td><td>{w(p["r3"])} <small>({pc(p["to3"])})</small></td><td>{w(p["ma20"])} <small>({pc(p["to_ma20"])})</small></td>'
-                       f'<td class="l wrap"><small>{"3R 도달 시 절반 익절 + 손절가 본전, 이후 20일선 종가 이탈까지 보유" if (p["r"] or 0) > 0 else "손절가 유지"}</small></td></tr>' for p in P["positions"])
+                       f'<td class="l wrap"><small>{"<br>".join(E(t) for t in p.get("todo") or []) or ("3R 도달 시 절반 익절 + 손절가 본전, 이후 20일선 종가 이탈까지 보유" if (p["r"] or 0) > 0 else "손절가 유지")}</small></td></tr>' for p in P["positions"])
     RV = P.get("review") or {}
     avgL = abs(RV.get("expectancy_r") or 1) if not RV.get("win_rate") else 1.0
     scen = "".join(f'<li><b class="{"up" if s.get("name") == "강세" else "dn" if s.get("name") == "약세" else ""}">{E(s.get("name", ""))} {E(str(s.get("prob", "")))}</b> {E(s.get("trigger", ""))} → {E(s.get("implication", ""))}</li>' for s in N.get("scenarios") or [])
@@ -1467,7 +1472,9 @@ def tg(date=None):
         nm = {b["code"]: b["name"] for b in P["board"]}
         L += ["", "⚠️ 기술만 좋고 펀더 미확인: " + ", ".join(nm.get(c, c) for c in warns)]
     if P["positions"]:
-        L += ["", "💼 보유"] + [f"- ⭐{p['name']} {p['r']:+.2f}R · 3R {w(p['r3'])}원({pc(p['to3'])}) · 손절 {w(p['stop'])}원" for p in P["positions"]]
+        L += ["", "💼 보유"]
+        for p in P["positions"]:
+            L += [f"- ⭐{p['name']} {p['r']:+.2f}R · 3R {w(p['r3'])}원({pc(p['to3'])}) · 손절 {w(p['stop'])}원"] + [f"   ⚠️ {t}" for t in p.get("todo") or []]
     if N.get("events"):
         L += ["", "📅 " + " / ".join(N["events"][:3])]
     L += ["", "자세히: Balance Lab › 전략 › 보고서", "출처: 네이버(비공식)·Yahoo·감시 목록 · 매수·매도 권유 아님 · 매매 규칙 2027-01-31까지 고정"]
