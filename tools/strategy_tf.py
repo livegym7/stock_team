@@ -10,7 +10,7 @@
   python3 tools/strategy_tf.py tg                # 토요일 텔레그램 요약 → reports/날짜/strategy_tg.md
   python3 tools/strategy_tf.py render            # prep + narr → reports/날짜/strategy_tf.html + data/strategy/tf/latest.json(웹 조각)
 
-펀더 점수(2026-11-24): 이익(다음 분기 영업이익 추정 +20%↑/흑자전환) · EPS(올해 추정 증가) · 기대(올해 영업이익 추정치 한 달 전보다 상향) = 추정 점수 3점. 컨센서스 없으면 발표 점수 2점. 핵심 후보에서 빼는 것은 펀더 0점(추정·발표 모두)
+펀더 점수(2026-11-24 · 12-28 이익도 올해 기준): 이익(올해 영업이익 추정 +20%↑/흑자전환) · EPS(올해 추정 증가) · 기대(올해 영업이익 추정치 한 달 전보다 상향) = 추정 점수 3점. 컨센서스 없으면 발표 점수 2점. 핵심 후보에서 빼는 것은 펀더 0점(추정·발표 모두)
 기술 점수(3): RS 80↑ · 기준가 10% 안 + 빠진 조건 없음 · 업종 동행(인더스트리 액션)
 펀더 점수는 순서를 정하는 참고다. 매매 규칙(docs/rules.md)은 2027-01-31까지 고정. 주문 기능 없음.
 """
@@ -132,21 +132,29 @@ def _rev(code, fa):
                 base = (f"{d[:4]}-{d[4:6]}-{d[6:]}", s["op"][k[-1]])
     if not base or base[1] <= 0 or base[0] < (now - timedelta(days=70)).strftime("%Y-%m-%d"):
         return None
-    return {"from": base[0], "pct": round((fa["op"] / base[1] - 1) * 100, 1)}
+    return {"from": base[0], "pct": round((fa["op"] / base[1] - 1) * 100, 1) + 0.0}
+
+
+def _gv(b, c):
+    """목록에 적는 짧은 증감 글자: +48% · 12배 · 흑전 · 적전 · 적자."""
+    if c <= 0:
+        return "적전" if b > 0 else "적자"
+    if b <= 0:
+        return "흑전"
+    return f"{c / b:.0f}배" if c / b >= 10 else f"{(c / b - 1) * 100:+.0f}%"
 
 
 def fscore(d, px):
     """펀더 점수 (2026-11-24 사용자 확정, 표시·순서용 — 매매 규칙 아님). 서로 다른 것을 묻는 세 항목:
-      이익 = 다음 분기 영업이익 추정치가 1년 전 같은 분기보다 +20%↑(또는 흑자 전환)
+      이익 = 올해 영업이익 추정치가 작년보다 +20%↑(또는 흑자 전환) — 2026-12-28 사용자 확정: 다음 분기 → 올해(EPS·기대와 같은 기준)
       EPS  = 올해 EPS 추정치가 작년보다 증가
       기대 = 올해 영업이익 추정치가 한 달 전보다 상향(+0.5%↑)
-    type "E"(추정 점수, 3점 만점) = 다음 분기 컨센서스가 있는 종목. 없으면 type "A"(발표 점수, 2점 만점: 최근 발표 분기의 영업이익 +20%↑ · EPS 증가) — 참고용이고 감점하지 않는다.
+    type "E"(추정 점수, 3점 만점) = 올해 영업이익 컨센서스가 있는 종목. 없으면 type "A"(발표 점수, 2점 만점: 최근 발표 분기의 영업이익 +20%↑ · EPS 증가) — 참고용이고 감점하지 않는다.
     근거(10년·21개월 비교 자료, docs/decisions.md 2026-11-24): 지난 실적 점수는 신호 성적을 못 가름 · 진짜 컨센서스로는 0점만 뚜렷이 나쁨 · 컨센서스 없는 종목은 나쁘지 않음 → 점수 높낮이로 줄 세우지 않고, 핵심 후보에서 빼는 것은 펀더 0점뿐(fok — 추정·발표 모두, 2026-11-24 사용자 확정)."""
     if not d:
         return None
     Qa = [q for q in d.get("quarter") or [] if q.get("op") is not None]
     Q = [q for q in Qa if not q["e"]]
-    est = next((q for q in Qa if q["e"]), None)
     fa, la = _fa_la(d)
     yago = lambda q: next((x for x in Qa if x["p"] == str(int(q["p"][:4]) - 1) + q["p"][4:]), None)  # noqa: E731
 
@@ -156,6 +164,8 @@ def fscore(d, px):
             return None, "1년 전 분기 자료 없음", None
         if base["op"] <= 0 < cur["op"]:
             return True, f"{cur['p']} 영업이익 흑자 전환 ({tag})", "흑전"
+        if cur["op"] <= 0 < base["op"]:
+            return False, f"{cur['p']} 영업이익 적자 전환 ({tag})", round((cur["op"] / base["op"] - 1) * 100)
         if base["op"] > 0:
             g = round((cur["op"] / base["op"] - 1) * 100)
             return g >= 20, f"{cur['p']} 영업이익 {g:+d}% ({tag})", g
@@ -165,16 +175,17 @@ def fscore(d, px):
         _, _, yoy = grow(Q[-1], "발표")
     if fa and la and fa.get("op") is not None and la.get("op") is not None:
         opg = "흑전" if la["op"] <= 0 < fa["op"] else round((fa["op"] / la["op"] - 1) * 100) if la["op"] > 0 else None
-    if est:
-        ok, t, _ = grow(est, "추정")
-        items.append({"k": "이익", "ok": ok, "t": t})
-        if fa and la and fa.get("eps") is not None and la.get("eps") is not None:
-            items.append({"k": "EPS", "ok": bool(fa["eps"] > la["eps"] and fa["eps"] > 0), "t": f"올해 EPS {la['eps']:,.0f} → {fa['eps']:,.0f}원 (추정)"})
+    if fa and la and fa.get("op") is not None and la.get("op") is not None:
+        b, c = la["op"], fa["op"]
+        v = _gv(b, c)
+        items.append({"k": "이익", "ok": c > 0 and (b <= 0 or c / b - 1 >= 0.2), "v": v, "t": f"올해 영업이익 {b:,.0f} → {c:,.0f}억 · {v} (추정)"})
+        if fa.get("eps") is not None and la.get("eps") is not None:
+            items.append({"k": "EPS", "ok": bool(fa["eps"] > la["eps"] and fa["eps"] > 0), "v": _gv(la["eps"], fa["eps"]), "t": f"올해 EPS {la['eps']:,.0f} → {fa['eps']:,.0f}원 (추정)"})
         else:
             items.append({"k": "EPS", "ok": None, "t": "올해 EPS 추정치 없음"})
         rv = _rev(d.get("code"), fa)
         if rv:
-            items.append({"k": "기대", "ok": rv["pct"] >= 0.5, "t": f"올해 영업이익 추정치 {rv['from'][5:].replace('-', '/')}보다 {rv['pct']:+.1f}%"})
+            items.append({"k": "기대", "ok": rv["pct"] >= 0.5, "v": f"{rv['pct']:+.1f}%", "t": f"올해 영업이익 추정치 {rv['from'][5:].replace('-', '/')}보다 {rv['pct']:+.1f}%"})
         else:
             items.append({"k": "기대", "ok": None, "t": "추정치 변화 기록 없음"})
         typ = "E"
@@ -182,10 +193,10 @@ def fscore(d, px):
         typ = "A"
         if Q:
             ok, t, _ = grow(Q[-1], "발표")
-            items.append({"k": "이익", "ok": ok, "t": t})
             b = yago(Q[-1])
+            items.append({"k": "이익", "ok": ok, "v": _gv(b["op"], Q[-1]["op"]) if b else None, "t": t})
             if b and Q[-1].get("eps") is not None and b.get("eps") is not None:
-                items.append({"k": "EPS", "ok": bool(Q[-1]["eps"] > b["eps"] and Q[-1]["eps"] > 0), "t": f"{Q[-1]['p']} 분기 EPS {b['eps']:,.0f} → {Q[-1]['eps']:,.0f}원 (발표)"})
+                items.append({"k": "EPS", "ok": bool(Q[-1]["eps"] > b["eps"] and Q[-1]["eps"] > 0), "v": _gv(b["eps"], Q[-1]["eps"]), "t": f"{Q[-1]['p']} 분기 EPS {b['eps']:,.0f} → {Q[-1]['eps']:,.0f}원 (발표)"})
             else:
                 items.append({"k": "EPS", "ok": None, "t": "EPS 자료 없음"})
         else:
@@ -1229,7 +1240,7 @@ def body(P, N):
 </article>
 <article class="page">
  <div class="mast"><h2 data-tl="🎯 종목"><i>STEP 5</i>종목 — 펀더 필터 → 기술 트리거</h2><span>감시 목록 {P["screener"].get("count") or "-"}종목 훑기 · 확정 신호 {P["screener"].get("signals", 0)}건 · {md(P["screener"].get("as_of") or asof)}</span></div>
- <p style="margin:0 0 6px;font-size:13px"><b>펀더 점수</b>(추정 3): ① 다음 분기 영업이익 추정치가 1년 전 같은 분기보다 +20%↑ 또는 흑자전환 ② 올해 EPS 추정치가 작년보다 증가 ③ 올해 영업이익 추정치가 한 달 전보다 상향. 증권사 추정치가 없는 종목은 발표된 실적(분기 영업이익·EPS)으로 본 참고 점수 2점이고 감점하지 않습니다. 핵심 후보에서 빼는 것은 펀더 0점(추정·발표 모두)입니다. <b>기술 점수</b>(3): ① RS 80↑ ② 기준가 10% 안 + 빠진 조건 없음 ③ 업종 동행. 점에 마우스를 올리면 근거가 보입니다.</p>
+ <p style="margin:0 0 6px;font-size:13px"><b>펀더 점수</b>(추정 3): ① 올해 영업이익 추정치가 작년보다 +20%↑ 또는 흑자전환 ② 올해 EPS 추정치가 작년보다 증가 ③ 올해 영업이익 추정치가 한 달 전보다 상향. 증권사 추정치가 없는 종목은 발표된 실적(분기 영업이익·EPS)으로 본 참고 점수 2점이고 감점하지 않습니다. 핵심 후보에서 빼는 것은 펀더 0점(추정·발표 모두)입니다. <b>기술 점수</b>(3): ① RS 80↑ ② 기준가 10% 안 + 빠진 조건 없음 ③ 업종 동행. 점에 마우스를 올리면 근거가 보입니다.</p>
  <div class="tw"><table><thead><tr><th class="l">종목 <small>업종·순위</small></th><th>분류</th><th>펀더</th><th>기술</th><th>최근 분기</th><th>올해(E)</th><th>PER(E)</th><th>RS</th><th>기준가</th><th>거리</th><th>손절가</th><th>1R 수량</th><th>베이스</th><th>업종</th><th class="l">일정·빠진 조건</th></tr></thead><tbody>{"".join(brow)}</tbody></table></div>
  <div class="src">최근 분기·올해(E) = 영업이익 증가율 · 손절가 = 기준가 −8% · 1R 수량 = 30만 원 ÷ (기준가 − 손절가) · 🎯 관찰 풀 · 출처: 감시 목록(screener.py), 네이버 재무·컨센서스(비공식)</div>
  {counter_html(N, [(b["code"], b["name"], f'펀더 {(b["fs"] or {}).get("pts", 0)} · 기술 {b["tech"]}') for b in core], "핵심 후보 반론")}

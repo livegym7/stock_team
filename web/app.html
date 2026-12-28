@@ -870,13 +870,18 @@ html body .tbh{font-size:13px;font-weight:700;border-bottom:1px solid var(--fg);
 @media(min-width:821px){html body .view .tw:has(table.tbt){border:0;border-radius:0;background:none}html body .view table.tbt th{padding:4px 8px!important;background:none!important}html body .view table.tbt td{padding:3px 8px!important;line-height:1.3;vertical-align:middle}
  html body .view table.tbt td br{display:none}html body .view table.tbt .tbg{margin-left:6px;font-size:11px}html body .view table.tbt td:last-child>*{display:inline-block;vertical-align:middle}
  html body .view table.tbt td.l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body .view table.tbt td:first-child,html body .view table.tbt th:first-child{padding-left:0!important}
- .tbbo{white-space:nowrap}.tbbo .bb{display:inline-block;width:52px;vertical-align:middle;margin-right:8px}}
-@media(max-width:820px){.tbbo .bb{display:none}}
+}
 @media(min-width:1101px){html body .view table.tbt tr.tbsel>td,html body .view .tbL tr.tbsel>td{background:var(--accent-soft)!important}}
-/* 거래대금 표 (2026-12-28 사용자 확정): 오른쪽 차트를 켜면 시총·52주 위치를 빼고 종목명·등락 막대를 좁힘 — 20·60일선·펀더까지 잘리지 않게. 창이 1400px보다 좁으면 등락 막대·수급, 1180px보다 좁으면 고점 대비도 뺌 */
+/* 거래대금 표 (2026-12-28 사용자 확정): 오른쪽 차트를 켜면 시총·52주 위치를 빼고 남는 폭을 종목명에 줌. 창이 1400px보다 좁으면 등락 막대, 1300px보다 좁으면 고점 대비도 뺌 */
 @media(min-width:1101px){.tb2:not(.off) .vtc :is(th,td):is(:nth-child(8),:nth-child(10)){display:none}html body .view .tb2:not(.off) .vtc{table-layout:fixed;width:100%}html body .view .tb2:not(.off) .vtc :is(th,td){padding-left:5px;padding-right:5px;overflow:hidden}html body .view .tb2:not(.off) .vtc td:nth-child(2){white-space:nowrap;text-overflow:ellipsis}.tb2:not(.off) .vtc .vbw>*{width:100%!important;min-width:0!important}
-.tb2:not(.off) .vtc th:nth-child(1){width:32px}.tb2:not(.off) .vtc th:nth-child(3){width:78px}.tb2:not(.off) .vtc th:nth-child(4){width:74px}.tb2:not(.off) .vtc th:nth-child(5){width:78px}.tb2:not(.off) .vtc th:nth-child(6){width:42px}.tb2:not(.off) .vtc th:nth-child(7){width:92px}.tb2:not(.off) .vtc th:nth-child(9){width:78px}.tb2:not(.off) .vtc th:nth-child(11){width:74px}.tb2:not(.off) .vtc th:nth-child(12){width:36px}.tb2:not(.off) .vtc th:nth-child(13){width:52px}}
-@media(min-width:1101px) and (max-width:1400px){.tb2:not(.off) .vtc :is(th,td):is(:nth-child(5),:nth-child(12)){display:none}}@media(min-width:1101px) and (max-width:1180px){.tb2:not(.off) .vtc :is(th,td):nth-child(11){display:none}}
+.tb2:not(.off) .vtc th:nth-child(1){width:32px}.tb2:not(.off) .vtc th:nth-child(3){width:78px}.tb2:not(.off) .vtc th:nth-child(4){width:74px}.tb2:not(.off) .vtc th:nth-child(5){width:70px}.tb2:not(.off) .vtc th:nth-child(6){width:42px}.tb2:not(.off) .vtc th:nth-child(7){width:88px}.tb2:not(.off) .vtc th:nth-child(9){width:58px}.tb2:not(.off) .vtc th:nth-child(11){width:72px}.tb2:not(.off) .vtc th:nth-child(12){width:152px}}
+@media(min-width:1101px) and (max-width:1400px){.tb2:not(.off) .vtc :is(th,td):nth-child(5){display:none}}@media(min-width:1101px) and (max-width:1300px){.tb2:not(.off) .vtc :is(th,td):nth-child(11){display:none}}
+/* 펀더 숫자 세 칸 · 20·60일선 화살표 (2026-12-28 사용자 확정) */
+.fx{display:inline-grid!important;grid-template-columns:46px 48px 42px;font-size:11px;line-height:1.35;vertical-align:middle}.fx i{display:block!important;font-style:normal;text-align:right;white-space:nowrap;color:#8a92a0;font-variant-numeric:tabular-nums}.fx i.y{color:var(--text,#1d2330);font-weight:600}.fxh i{color:inherit}.fxh small{display:block!important;font-size:10.5px;font-weight:400;color:#8a92a0}.fxc{width:152px}
+.aws{display:inline-grid!important;grid-template-columns:20px 20px}.aws i{font-style:normal;text-align:center}td .aws i{font-size:10.5px}
+@media(min-width:1101px) and (max-width:1300px){.tb2:not(.off) .tbt .fx{grid-template-columns:30px 30px 30px}.tb2:not(.off) .tbt td .fx i:not(.pub){font-size:0}.tb2:not(.off) .tbt td .fx i:not(.pub)::after{content:"○";font-size:11px}.tb2:not(.off) .tbt td .fx i.y::after{content:"●"!important}.tb2:not(.off) .fxc{width:106px}}
+@media(min-width:1101px) and (max-width:1180px){.tb2:not(.off) .vtc th:nth-child(6),.tb2:not(.off) .vtc td:nth-child(6){display:none}}
+@media(max-width:820px){.fx{display:inline!important}.fx i{display:inline!important}.fx i[data-k]::before{content:attr(data-k) " ";font-weight:400;color:var(--muted)}.fx i+i{margin-left:7px}.aws{grid-template-columns:auto auto}}
 .tbdc{padding-top:6px}.tbdc svg{display:block;width:100%;height:auto}
 .tbkv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;padding:8px 0 0}.tbkv span{display:block;font-size:11px;color:var(--muted)}.tbkv b{font-size:13px}
 .tbck{display:flex;flex-wrap:wrap;gap:4px 6px;padding-top:8px}.tbck span{font-size:11px;border:1px solid var(--line);border-radius:3px;padding:1px 6px}.tbck .ok{color:var(--ok,#15803d)}.tbck .ok:before{content:"✓ "}.tbck .no{color:var(--up);border-color:currentColor}.tbck .no:before{content:"✗ "}
@@ -998,8 +1003,8 @@ html body .hdb .tdh{position:static}.tbn{margin-top:8px}.hct{display:inline-flex
 
 /* 메뉴 머리 기준 시각 (2026-12-03) */
 html body .view h1 .h1t{font-size:11px;font-weight:500;color:var(--muted);margin-left:8px;letter-spacing:0;vertical-align:middle}html body .view h1 .h1t *{font-size:inherit}
-/* 2026-12-03 사용자 요청: 저울 막대는 오늘 등락률에만 — 보유 종목 R은 내 매매와 같은 진행 막대(rbar), 매매 보드 기준가 칸은 파랑→빨강 그라데이션 + 지금 위치(rngb) */
-html body .h3 td.bc .rbar{width:100%;min-width:60px;margin:0}html body .tbbo .pvb{width:56px;margin-right:6px}
+/* 2026-12-03 사용자 요청: 저울 막대는 오늘 등락률에만 — 보유 종목 R은 내 매매와 같은 진행 막대(rbar), 파랑→빨강 그라데이션(rngb)은 52주 위치에만 */
+html body .h3 td.bc .rbar{width:100%;min-width:60px;margin:0}
 /* 업종 지도 사분면 색 (2026-12-03 사용자 확정 시안 B) — 리더 청록 · 기다림 주황 · 모멘텀만 연보라 · 회피 연회색 (strategy_tf.py 지면 css와 같음) */
 .chart .dot.ql{fill:#1f8fb8!important;fill-opacity:.85!important;stroke:#1f8fb8!important}.chart .dot.qw{fill:#f08c00!important;fill-opacity:.55!important;stroke:#f08c00!important}.chart .dot.qm{fill:#9b7be0!important;fill-opacity:.6!important;stroke:#9b7be0!important}.chart .dot.qa{fill:#c4c9d2!important;fill-opacity:.35!important;stroke:#aab1bd!important}.chart .lbl.ql{fill:#1d2330!important;font-weight:700!important}.chart .lbl.qw{fill:#b86a00!important}.chart .lbl.qm{fill:#7c5cdb!important}
 /* 2026-12-03 휴대폰 고침: 종목 목록 팝업의 '내 목록' 딱지가 줄 아래로 떨어지던 것 · 소식 주제 카드 제목이 '양자암호·…'로 잘리던 것 */
@@ -1017,7 +1022,7 @@ html body .ifv{display:grid;grid-template-columns:1fr auto;gap:7px 6px;font-size
 html body .h3 .ifh{gap:22px!important}html body .h3 .ifh .ifc .bh{padding-top:10px!important;border-top:1px solid var(--line)!important}
 /* 저울 막대 */
 .bb u{position:absolute;top:3.5px;height:1px}.bb u.p{background:var(--up)}.bb u.m{background:var(--down)}.bb u:after{content:"";position:absolute;top:-2px;width:1px;height:5px;background:inherit}.bb u.p:after{right:0}.bb u.m:after{left:0}
-html body .view table.tbt{table-layout:fixed!important;width:100%}.tbbo{text-align:right!important}.tbbo>span{display:inline-block;min-width:58px;text-align:right}   /* 2026-12-14 사용자 지적: 왼쪽 정렬이라 숫자가 칸 머리·'쉬는 구간 없음'·다른 칸과 오른쪽 끝이 안 맞았음 → 막대+숫자 묶음을 오른쪽 끝에 붙임 */.tbbo .bb{margin-right:6px!important}
+html body .view table.tbt{table-layout:fixed!important;width:100%}
 .bb{position:relative;height:8px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat;min-width:40px}.bb:before{content:"";position:absolute;left:var(--z,50%);top:-2px;bottom:-2px;width:1px;background:var(--fg)}
 .bb i{position:absolute;top:1px;bottom:1px;border-radius:1px}.bb i.p{left:var(--z,50%);background:var(--up)}.bb i.m{right:calc(100% - var(--z,50%));background:var(--down)}
 /* 시장 상태 8칸: 상자 대신 위 굵은 줄 + 아래 가는 줄 */
@@ -1066,7 +1071,7 @@ html body .view table.slist.cmp td.k1{order:1;flex:1 1 0;min-width:0;font-size:1
 html body .view table.slist.cmp td.k2{order:2;font-size:13px!important;color:var(--fg)}html body .view table.slist.cmp td.k3{order:3;flex:0 0 64px;font-size:13px!important;text-align:right!important;font-weight:600}
 html body .view table.slist.cmp td.k0::before,html body .view table.slist.cmp td.k1::before,html body .view table.slist.cmp td.k2::before,html body .view table.slist.cmp td.k3::before{display:none!important}
 html body .view table.slist.cmp td.kx{display:none!important}html body .view table.slist.cmp td.vbw{display:block!important;flex:0 0 52px;align-self:center;margin-left:24px}html body .view table.slist.cmp td.vbw .bb{min-width:0;width:52px}
-html body .view table.slist.cmp td .pvb,html body .view table.slist.cmp td .rngb{width:40px!important;margin-right:4px!important}html body .view table.slist.cmp td .pill{font-size:10.5px;padding:0 5px}html body .view table.slist.cmp td:has(>.vnone:only-child){display:none!important}}
+html body .view table.slist.cmp td .rngb{width:40px!important;margin-right:4px!important}html body .view table.slist.cmp td .pill{font-size:10.5px;padding:0 5px}html body .view table.slist.cmp td:has(>.vnone:only-child){display:none!important}}
 /* 오늘의 화제 · 해석 (2026-12-18 시안 — 여러 채널이 같이 다루거나 조회가 평소보다 크게 튄 이야기를 해석과 함께, 숫자로 확인) */
 .bz{border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:var(--shadow);padding:14px 16px;margin:0 0 12px}
 .bzh{display:flex;align-items:center;gap:8px;margin:0 0 10px}.bzh b{font-size:15px;font-weight:600}.bzh small{color:var(--muted);font-size:11px}
@@ -2374,7 +2379,7 @@ function epsBars(A,price){const W=400,H=170,L=10,R=10,T=20,B=24,n=A.length,bw=(W
    <line x1="${L}" x2="${W-R}" y1="${y0}" y2="${y0}" stroke="var(--line)"/></svg>
    <div class="epsper">${A.map(a=>`<span>PER <b>${a.e?(price&&a.eps>0?f1(price/a.eps):"-"):f1(a.per)}</b></span>`).join("")}</div>
    <div class="src">막대 = 주당순이익(원) · 점선 = 컨센서스 · PER = 그해 EPS 기준(E는 현재가 ÷ 컨센서스)</div>`}
-/* 펀더 점수 (2026-11-24 사용자 확정, 계산은 strategy_tf.fscore): 추정 점수 = 이익(다음 분기 영업이익 추정 +20%↑) · EPS(올해 추정 증가) · 기대(추정치 한 달 전보다 상향), 컨센서스가 없으면 발표 점수(분기 영업이익·EPS, 회색 2개)
+/* 펀더 점수 (2026-11-24 사용자 확정, 계산은 strategy_tf.fscore): 추정 점수 = 이익(올해 영업이익 추정 +20%↑, 2026-12-28 다음 분기 → 올해) · EPS(올해 추정 증가) · 기대(추정치 한 달 전보다 상향), 컨센서스가 없으면 발표 점수(분기 영업이익·EPS, 회색 2개)
    ● 통과 ○ 미달 ◌ 확인 불가 · 핵심 후보에서 빼는 것은 펀더 0점(추정·발표 모두) */
 function fdots(x,col){const I=x.fitems;if(!I)return `<span class="sdots">${"●".repeat(x.fp||0)}${"○".repeat(3-(x.fp||0))}</span>`;
   const A=x.ftype=="A";
@@ -2383,6 +2388,10 @@ function fdots(x,col){const I=x.fitems;if(!I)return `<span class="sdots">${"●"
 /* 펀더 칸 한 곳 (2026-12-22): 매매 보드 · 이번 주 매매 대상 · 거래대금 탭 · 종목 팝업이 같은 표시 — 마우스를 올리면 항목별 근거 */
 function fsCell(code,col){const s=(D.fscore||{})[code];if(!s||!s.i)return '<span class="muted">-</span>';
   return `<span class="fsc" title="${esc((s.t=="A"?"발표 점수":"추정 점수")+" "+s.p+"/"+s.i.length+"\n"+s.i.map(([k,ok,t])=>(ok?"● ":ok===false?"○ ":"◌ ")+k+" — "+t).join("\n"))}">${fdots({ftype:s.t,fitems:s.i.map(([k,ok,t])=>({k,ok,t}))},col)}</span>`}
+/* 목록용 펀더 칸 (2026-12-28 사용자 확정): 거래대금·매매 보드에서는 점 대신 이익 · EPS · 기대 숫자 세 칸 — 진하게 = 통과, 흐리게 = 미달, – = 확인 불가. 추정치가 없는 종목은 최근 분기 숫자 + '발표' */
+function fsNums(code){const s=(D.fscore||{})[code];if(!s||!s.i)return '<span class="vnone">-</span>';
+  return `<span class="fx" title="${esc((s.t=="A"?"증권사 추정치가 없어 최근 발표 분기를 1년 전과 비교\n":"")+s.i.map(([k,ok,t])=>`${k} ${ok?"통과":ok===false?"미달":"확인 불가"} — ${t}`).join("\n"))}">${s.i.map(([k,ok,t,v])=>`<i class="${ok?"y":""}" data-k="${k}">${esc(v||"–")}</i>`).join("")}${s.t=="A"?'<i class="pub">발표</i>':""}</span>`}
+const FXH=`<span class="fx fxh"><i title="올해 영업이익 추정치가 작년보다 — +20%↑ 또는 흑자 전환이면 통과">이익<small>올해</small></i><i title="올해 주당순이익(EPS) 추정치가 작년보다 — 늘면 통과">EPS<small>올해</small></i><i title="올해 영업이익 추정치가 한 달 전보다 — +0.5%↑면 통과. 추정치는 실적 발표 철(2·4·5·7·8·10·11월)에 몰려 바뀌어 3·6·9·12월에는 0에 가까운 것이 보통입니다">기대<small>한 달</small></i></span>`;
 function fsPop(code){const s=(D.fscore||{})[code];if(!s||!s.i)return "";
   return `<div class="ppfs">펀더 ${fsCell(code)}<br><small class="muted">${s.i.map(([k,ok])=>`${k} ${ok?"●":ok===false?"○":"◌"}`).join(" · ")}</small></div>`}
 function fscoreBox(code){const s=(D.fscore||{})[code];if(!s||!s.i)return "";
@@ -2753,15 +2762,15 @@ function vtopTab(){
   const v=(r,k)=>k=="name"?r.name:(r[k]??-1e9);R.sort((a,b)=>{const x=v(a,S.k),y=v(b,S.k);return (typeof x=="string"?x.localeCompare(y,"ko"):x-y)*(S.d=="asc"?1:-1)});
   const th=(k,n,l)=>`<th class="sortable${l?" l":""}${S.k==k?" on":""}" data-vsort="${k}">${n}<span class="sar">${S.k==k?(S.d=="asc"?"▲":"▼"):"↕"}</span></th>`;
   const F=[["all","전체"],["up","상승"],["down","하락"],["trend","20·60일선 위"],["mine","⭐ 보유·관찰 풀"]];
-  const ma=b=>b==null?"-":b?'<span class="up">위</span>':'<span class="down">아래</span>';
+  const ma=(b,n)=>b==null?"<i>-</i>":`<i class="${b?"up":"down"}" title="${n}일선 ${b?"위":"아래"}">${b?"▲":"▼"}</i>`;
   const bar=r=>r.rng==null?"-":`<span class="rngb" title="52주 범위에서 지금 위치 ${r.rng.toFixed(0)}% (저가 ${w(r.lo)} ~ 고가 ${w(r.hi)})"><i style="left:${r.rng.toFixed(0)}%"></i></span>`;
   return `<!--bar--><div class="chips">${F.map(([k,n])=>`<button class="chip ${f==k?"on":""}" data-vf="${k}">${n}</button>`).join("")}</div><!--/bar-->
   <div class="sub" style="margin-top:-4px">${live?`<b>장중 ${esc(String(L.made_at).slice(11))}</b> 1분마다 갱신`:`<b>${esc(B.made_at||"")}</b> 기준 (장중엔 웹이 1분마다 새로 받습니다)`} · ${esc(B.rule||"코스피·코스닥 합산 · ETF·ETN·스팩·우선주·리츠 제외")} · ${R.length}종목</div>
-  <div class="tw"><table class="slist vtc"><tr>${th("rank","#")}${th("name","종목",1)}${th("price","현재가")}${th("chg","오늘")}<th class="bw" title="0 가운데 · 오른쪽 빨강 오름 · 왼쪽 파랑 내림 · 끝 = ±30%(상·하한가) · 가는 선 = 오늘 움직인 범위">등락</th>${th("rs","RS")}${th("value_eok","거래대금(억)")}${th("cap_eok","시총(억)")}<th>20·60일선</th>${th("rng","52주 위치")}${th("off","고점 대비")}<th>수급</th>${th("fp","펀더")}</tr>
+  <div class="tw"><table class="slist vtc"><tr>${th("rank","#")}${th("name","종목",1)}${th("price","현재가")}${th("chg","오늘")}<th class="bw" title="0 가운데 · 오른쪽 빨강 오름 · 왼쪽 파랑 내림 · 끝 = ±30%(상·하한가) · 가는 선 = 오늘 움직인 범위">등락</th>${th("rs","RS")}${th("value_eok","거래대금(억)")}${th("cap_eok","시총(억)")}<th data-lb="20·60" title="20일선 · 60일선 위(빨강 ▲) / 아래(파랑 ▼)"><span class="aws"><i>20</i><i>60</i></span></th>${th("rng","52주 위치")}${th("off","고점 대비")}<th class="sortable${S.k=="fp"?" on":""}" data-vsort="fp" data-lb="펀더" title="누르면 통과 개수 순으로 정렬">${FXH}</th></tr>
   ${R.map(r=>`<tr class="click" data-go-s="${r.code}"><td class="num muted">${r.rank}</td><td class="l"><b class="stk">${esc(r.name)}</b> ${pos.has(r.code)?"⭐":""}${pool.has(r.code)?"🎯":""}${H.has(r.code)?"🏔":""}${(r.cap_eok!=null&&r.cap_eok<2000)||!r.grp?' <span class="pill sm" title="시총 2천억 미만이라 관리 대상(관문) 밖 — RS·이평선·수급 같은 계산값이 없고 매매 규칙상 진입 대상도 아님">소형</span>':""}<br><small class="muted">${esc(r.grp||((r.market||"")+(r.cap_eok?" · 시총 "+w(r.cap_eok)+"억":"")))}</small></td>
    <td class="num"><b>${w(r.price)}</b></td><td class="num ${cls(r.chg)}">${pc(r.chg,2)}</td><td class="bw vbw">${(dr=>bbar(r.chg||0,30,50,dr?{lo:dr.lo,hi:dr.hi,t:`오늘 저가 ${pc(dr.lo,2)} · 고가 ${pc(dr.hi,2)} · 지금 ${pc(r.chg,2)}`}:{}))(dayRange(r.code))}</td><td class="num">${r.rs??"-"}</td><td class="num"><b>${w(r.value_eok)}</b></td><td class="num">${w(r.cap_eok)}</td>
-   <td>${ma(r.a20)} · ${ma(r.a60)}</td><td>${bar(r)}</td><td class="num">${pc(r.off)}</td><td>${flowTag(r.code)||'<span class="vnone">-</span>'}</td><td>${fsCell(r.code,1)}</td></tr>`).join("")}</table></div>
-  ${src("소형 = 시총 2천억 미만(관리 대상 밖이라 RS·이평선·수급 칸이 비어 있음, 매매 규칙상 진입 대상 아님) · 52주 위치 = 1년 저가(왼쪽)~고가(오른쪽) 사이 지금 가격 · 20·60일선 = 마지막 일봉 기준 이동평균 위/아래 · 펀더 = 매매 보드와 같은 점수(● 통과 ○ 미달 ◌ 확인 불가, 추정/발표 — 마우스를 올리면 근거, 표시만) · ⭐ 보유 🎯 관찰 풀 🏔 오늘 신고가 · 종목에 마우스를 올리면 차트, 누르면 종목 페이지 · 출처: 네이버 거래대금 상위(비공식)")}`}
+   <td><span class="aws">${ma(r.a20,20)}${ma(r.a60,60)}</span></td><td>${bar(r)}</td><td class="num">${pc(r.off)}</td><td>${fsNums(r.code)}</td></tr>`).join("")}</table></div>
+  ${src("소형 = 시총 2천억 미만(관리 대상 밖이라 RS·이평선 칸이 비어 있음, 매매 규칙상 진입 대상 아님) · 52주 위치 = 1년 저가(왼쪽)~고가(오른쪽) 사이 지금 가격 · 20·60 = 마지막 일봉 기준 20일선·60일선 위 ▲ / 아래 ▼ · 이익·EPS = 올해 추정치 ÷ 작년, 기대 = 올해 이익 추정치의 한 달 변화(진하게 = 통과, 흐리게 = 미달, 발표 = 추정치가 없어 최근 분기로 봄 — 마우스를 올리면 근거, 표시만) · ⭐ 보유 🎯 관찰 풀 🏔 오늘 신고가 · 종목에 마우스를 올리면 차트, 누르면 종목 페이지 · 출처: 네이버 거래대금 상위(비공식)")}`}
 /* ---------- 신고가 모아보기 (2026-11-13): 60·240일, 고가 기준, 시총 2천억↑ · 마감 확정 + 장중 20분 참고 ---------- */
 function highsData(){const E=D.highs,L=D.highsLive,today=kstNow().toISOString().slice(0,10);
   const liveOk=L&&String(L.made_at||"").slice(0,10)==today&&(!E||E.as_of!=today.replace(/-/g,""));
@@ -3328,12 +3337,11 @@ function tbStrip(R){const S=R.filter(r=>r.sg);   // 신호 줄 (2026-11-24 사�
   const top=S.length?`🔔 <b>${sigDayName()} ${S.length}</b> ${S.map(nm).join("")}`:`<span class="muted">🔔 오늘 선을 넘은 종목이 없습니다</span>`;
   return `<div class="tbnm${S.length||yd?"":" none"}${yd?" two":""}"><div class="tbl1">${top}</div>${yd}</div>`}   // 이름에 마우스를 올리면(휴대폰은 한 번 누르면) 종목 팝업, 한 번 더 누르면 종목 페이지 (2026-11-26)
 function tradeBoard(){const all=tbRows(),ths=((D.watch_pool||{}).themes||[]),f=ui.tbf||"all",R=all.filter(r=>f=="all"||(f=="out"?!r.pl:r.pl&&r.pl.th==f));let sel=ui.tbsel;
-  const fd=c=>fsCell(c,1);
   const row=r=>`<tr class="${r.sg?"sgrow":r.yd?"ydrow":""}${sel==r.code?" tbsel":""}" data-go-s="${r.code}" data-tbrow="${r.code}"><td class="l"><b data-pop="${esc(r.name)}" class="stk">${esc(r.name)}</b>${r.two?' <span class="sgt t2" title="어제 넘은 종목이 오늘 또 선을 넘음 (어제 넘음 묶음에서 이리로 옮김)">이틀 연속</span>':""}${r.yd&&r.yd.formal?' <span class="sgt t1" title="정식 신호: 기준가 돌파 + 거래량 1.5배 + 업종 동행">정식</span>':""}${r.yd?` <small class="muted">${r.yd.k.join(" · ")}</small>`:""}<br><small class="muted tbg">${esc(r.group)}${r.pl?` · ${esc(r.pl.th)} ${esc(r.pl.thn)}`:""}</small></td>${pxCells(r.code)}<td class="num">${r.rs??"-"}</td>
     ${[["기준가","bo","t1"],["매물대","zb","t2"],["60일 신고가","nh","t6"]].map(([n,k,c])=>{const l=r.lines.find(x=>x.n==n);if(!l)return n=="기준가"&&r.norest?`<td class="num muted" title="쉬는 구간 없이 오르는 중입니다. 쉬는 구간이 생기면 기준가가 정해집니다"><small>쉬는 구간 없음</small></td>`:`<td class="num muted">-</td>`;const g=-l.d,hit=r.sg&&r.sg[k];
-      return `<td class="num${n=="기준가"?" tbbo":""}" title="${n} ${w(l.v)}">${n=="기준가"?`<span class="rngb pvb" title="기준가 대비 지금 위치 · 가운데 = 기준가, 왼쪽 끝 −25% · 오른쪽 끝 +25%"><i style="left:${(50+Math.max(-25,Math.min(25,g))*2).toFixed(1)}%"></i></span>`:""}${hit?`<span class="sgt ${c}">${g>=0?"+":""}${g.toFixed(1)}%</span>`:`<span class="${g>=0?"up":"down"}">${g>=0?"+":""}${g.toFixed(1)}%</span>`}</td>`}).join("")}
-    <td class="num ${r.vr!=null&&r.vr>=RU().vol?"up":""}">${r.vr!=null?r.vr.toFixed(1)+"배":"-"}</td><td>${secTag(r.group,1)||'<span class="muted">-</span>'}${r.ia==null?"":` <small class="${r.ia?"up":"down"}">${r.ia?"동행":"나 홀로"}</small>`}</td><td>${fd(r.code)}</td></tr>`;
-  const head=`<colgroup>${[24,9,8,5,14,8,9,7,8,8].map(x=>`<col style="width:${x}%">`).join("")}</colgroup><tr><th class="l">종목</th><th>현재가</th><th>오늘</th><th>RS</th><th title="기준가 대비 현재가 · 넘으면 +빨강, 남았으면 −파랑">기준가</th><th title="최대 매물대(차트 빨간 막대) 상단 대비">매물대</th><th title="최근 60거래일 고점 대비">60일 신고가</th><th title="오늘 예상 거래량 ÷ 50일 평균">거래량</th><th>업종</th><th>펀더</th></tr>`;
+      return `<td class="num" title="${n} ${w(l.v)}">${hit?`<span class="sgt ${c}">${g>=0?"+":""}${g.toFixed(1)}%</span>`:`<span class="${g>=0?"up":"down"}">${g>=0?"+":""}${g.toFixed(1)}%</span>`}</td>`}).join("")}
+    <td class="num ${r.vr!=null&&r.vr>=RU().vol?"up":""}">${r.vr!=null?r.vr.toFixed(1)+"배":"-"}</td><td>${secTag(r.group,1)||'<span class="muted">-</span>'}${r.ia==null?"":` <small class="${r.ia?"up":"down"}">${r.ia?"동행":"나 홀로"}</small>`}</td><td>${fsNums(r.code)}</td></tr>`;
+  const head=`<colgroup>${[0,8.5,8,4.5,8.5,7.5,9,6.5,12].map(x=>`<col${x?` style="width:${x}%"`:""}>`).join("")}<col class="fxc"></colgroup><tr><th class="l">종목</th><th>현재가</th><th>오늘</th><th>RS</th><th title="기준가 대비 현재가 · 넘으면 +빨강, 남았으면 −파랑">기준가</th><th title="최대 매물대(차트 빨간 막대) 상단 대비">매물대</th><th title="최근 60거래일 고점 대비">60일 신고가</th><th title="오늘 예상 거래량 ÷ 50일 평균">거래량</th><th>업종</th><th data-lb="펀더">${FXH}</th></tr>`;
   const sec=(t,L,sub)=>L.length?`<h3 class="tbh">${t} <small class="muted">${L.length}종목${sub?" · "+sub:""}</small></h3><div class="tw"><table class="slist tbt">${head}${L.map(row).join("")}</table></div>`:"";
   const A=R.filter(r=>r.st==0),Y=R.filter(r=>r.st==0.5).sort((a,b)=>b.yd.formal-a.yd.formal),B=R.filter(r=>r.st==1),C=R.filter(r=>r.st==2);
   if(!R.some(r=>r.code==sel)){sel=([...A,...Y,...B,...C][0]||{}).code||null;ui.tbsel=sel}
@@ -3343,7 +3351,7 @@ function tradeBoard(){const all=tbRows(),ths=((D.watch_pool||{}).themes||[]),f=u
    ${!A.length&&!Y.length&&!B.length?'<div class="empty">오늘 넘었거나 가까운 종목이 없습니다</div>':""}
    ${C.length?`<details class="fold" data-fold="tbWait" ${ui.tbWait?"open":""}><summary class="foldh">⚪ 기다림 <small class="muted">${C.length}종목 · 가장 가까운 선까지 3% 넘게 남음 · 가까운 순 · 쉬는 구간 없이 오르는 종목 포함</small></summary><div class="tw"><table class="slist tbt">${head}${C.map(row).join("")}</table></div></details>`:""}</div>
    <aside class="tbR" id="tbdet">${sel?tbDetail(sel,R):""}</aside></div>
-   ${src(`감시 목록 ${fmtYmd((D.watch||{}).as_of||"")} 확정(20시 마감 가격 기준 · 선은 다음 확정 목록이 나올 때까지 그대로) · `+"기준가·매물대·60일 신고가 = 그 선 대비 지금 가격(넘었으면 +빨강, 남았으면 −파랑, 색 딱지 = 오늘 넘음, 마우스를 올리면 선의 가격) · 거래량 = 예상 거래량 ÷ 50일 평균(1.5배↑ 빨강) · 업종 = 주도 섹터 순위(1~5위 🔥)와 동행 여부 · 펀더 = ● 통과 ○ 미달 ◌ 확인 불가 · 표시만, 판단은 본인 · 출처: 네이버 일봉·현재가(비공식)")}`}
+   ${src(`감시 목록 ${fmtYmd((D.watch||{}).as_of||"")} 확정(20시 마감 가격 기준 · 선은 다음 확정 목록이 나올 때까지 그대로) · `+"기준가·매물대·60일 신고가 = 그 선 대비 지금 가격(넘었으면 +빨강, 남았으면 −파랑, 색 딱지 = 오늘 넘음, 마우스를 올리면 선의 가격) · 거래량 = 예상 거래량 ÷ 50일 평균(1.5배↑ 빨강) · 업종 = 주도 섹터 순위(1~5위 🔥)와 동행 여부 · 이익·EPS = 올해 추정치 ÷ 작년, 기대 = 올해 이익 추정치의 한 달 변화(진하게 = 통과, 흐리게 = 미달, 발표 = 추정치가 없어 최근 분기로 봄) · 표시만, 판단은 본인 · 출처: 네이버 일봉·현재가(비공식)")}`}
 /* 매매 보드 오른쪽 상세 (2026-12-03 사용자 확정 — 새 옷): 줄을 누르면 종목 페이지로 넘어가지 않고 옆에 차트·지금 자리·조건 점검·최근 소식. 넓은 화면(1100px↑)에서만, 좁으면 예전처럼 종목 페이지로 간다 */
 function tbWide(){return innerWidth>1100&&ui.tbside!==false}   // ui.tbside=false = 오른쪽 상세 칸 끔 (2026-12-03 사용자 요청 — 회사에서는 끄고 집에서는 켜서 씀, 이 기기에 기억)
 function tbTog(){const on=ui.tbside!==false;return `<div class="tbtg"><button class="tbtog" data-mini title="보유 종목 · 넘은 종목만 작은 창으로 (엑셀 같은 표 모양)">작은 창 ↗</button><button class="tbtog" data-tbside title="오른쪽 차트·상세 칸을 ${on?"끕니다":"켭니다"} (이 기기에 기억)">${on?"오른쪽 차트 끄기 ▸":"◂ 오른쪽 차트 켜기"}</button></div>`}
@@ -3818,7 +3826,7 @@ function quoteCodes(){const s=new Set(((D.risk||{}).positions||[]).map(p=>p.code
   ((D.ibs_board||{}).etfs||[]).forEach(e=>s.add(e.code));   // 부록 · 지수 되돌림 ETF 4종 (2026-11-18)   // 장중 업종 동행 판정용 같은 업종 종목 (2026-11-18)
   return [...s].filter(Boolean).slice(0,600)}   // 서버 한도(api/quote.js)와 같게 (2026-12-24: 400에서 잘려 감시 종목 48개 중 13개의 장중 업종 동행이 일부 종목만으로 계산됐음)
 /* 휴대폰 종목 목록 두 줄 카드 (2026-12-14 사용자 요청): "종목·현재가·오늘"(또는 "#·종목·현재가·오늘")로 시작하는 표에 cmp를 붙이고 칸마다 자리(k0 순위·k1 종목·k2 현재가·k3 오늘·kx 숨김)를 정한다. 짧은 이름은 CMPS */
-const CMPS={"거래대금(억)":"대금","거래대금":"대금","고점 대비":"고점","52주 고점 대비":"52주 고점","20·60일선":"20·60","60일 신고가":"60일 고점","거래량 배수":"거래량","20일 내 횟수":"20일 횟수","검색 순위":"검색","내 목록":"","등락":"","강약":"","코스피 대비":"코스피比","PER(E)":"PER","수급":""};
+const CMPS={"거래대금(억)":"대금","거래대금":"대금","고점 대비":"고점","52주 고점 대비":"52주 고점","60일 신고가":"60일 고점","거래량 배수":"거래량","20일 내 횟수":"20일 횟수","검색 순위":"검색","내 목록":"","등락":"","강약":"","코스피 대비":"코스피比","PER(E)":"PER","수급":"","펀더":""};
 function cmpTable(t,L){if(!t.classList.contains("slist"))return null;const o=L[0]=="#"&&L[1]=="종목"?1:/^(종목|ETF)$/.test(L[0])?0:-1;if(o<0||!/^(현재가|종가)$/.test(L[o+1]||"")||!/^(오늘|등락률)$/.test(L[o+2]||""))return null;
   t.classList.add("cmp");const K=L.map(x=>/^(시총\(억\)|52주 위치)$/.test(x)?"kx":"");if(o)K[0]="k0";K[o]="k1";K[o+1]="k2";K[o+2]="k3";return K}
 function busy(){if(isMini())return !!XS.ed;   // 작은 창은 입력 상자(#xled)에 늘 초점이 있어 '입력 중'으로 잘못 보고 1분 시세를 다시 그리지 않았음(2026-12-04 사용자 지적: 15분 전 값) — 작은 창은 실제로 글을 쓰는 중일 때만
@@ -3904,7 +3912,7 @@ function render(){
 function slistCards(){
   document.querySelectorAll(".view table.slist").forEach(t=>{   // 휴대폰 카드 표 (2026-11-14 2차): 머리글 이름을 칸마다 붙여 600px 아래에서 카드로
     const hr=t.querySelector("tr");if(!hr||!hr.querySelector("th"))return;hr.classList.add("mh");
-    const L=[...hr.children].map(x=>x.textContent.replace(/[↕▲▼]/g,"").trim()),K=cmpTable(t,L);
+    const L=[...hr.children].map(x=>x.dataset.lb||x.textContent.replace(/[↕▲▼]/g,"").trim()),K=cmpTable(t,L);
     t.querySelectorAll("tr").forEach(r2=>{if(r2!==hr)[...r2.children].forEach((td,i)=>{if(!td.dataset.l)td.dataset.l=L[i]||"";if(K){td.dataset.s=CMPS[L[i]]??L[i]??"";if(K[i])td.classList.add(K[i])}if(!td.textContent.trim()&&!td.querySelector("svg"))td.classList.add("emp")})})});
 }
 document.addEventListener("click",e=>{
