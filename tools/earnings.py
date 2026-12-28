@@ -27,7 +27,7 @@ def won_eok(v, unit):
 
 
 def parse(text):
-    m = re.search(r"기업명\s*[:：]\s*([^\s(]+)\((\d{6})\)", text)
+    m = re.search(r"기업명\s*[:：]\s*([^\s(]+)\(([0-9A-Z]{6})\)", text)
     if not m or "실적" not in text[:400]:
         return None
     out = {"name": m.group(1), "code": m.group(2)}

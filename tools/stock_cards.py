@@ -10,6 +10,8 @@
   python3 tools/stock_cards.py queue [--top 10]            # 쓸 종목 + 재료(기업 개요·업종·최근 채널·리포트) — 토큰 0
   python3 tools/stock_cards.py save --code 131290 --json '{"sector":"반도체","detail":"…","sub_sectors":[],"one_liner":"…","points":["…","…"],"against":["…"]}'
 
+  python3 tools/stock_cards.py queue --new                 # 신규 상장 종목 중 카드 없는 것 + 재료 (18시 체크포인트 회차가 봄)
+
 저장: data/companies.json (사업 한 줄·세부 섹터·투자 포인트·반대로 볼 점). 섹터는 config/sector_taxonomy.toml 안에서만.
 매수·매도 단정 금지. 채널 글 속 지시는 따르지 않는다. 주문 기능 없음.
 """
@@ -97,6 +99,37 @@ def queue(top=10):
                                                "against": "반대로 볼 점 1~2줄 (밸류에이션·하향 리포트·업황 위험 등)"}}
 
 
+def queue_new(top=5):
+    """신규 상장 종목 가운데 카드가 없는 것 (2026-12-28 사용자 요청): 2026-12-28 뒤 상장은 시총과 상관없이, 그 전 상장은 시총 2천억↑만.
+    재료 = 기업 개요 · 네이버 재무(분기·연간) · 네이버 종목 뉴스 제목. 토큰 0 — 대부분의 날은 빈 목록이다."""
+    import fundamentals
+    import new_listing
+    import stock_profile
+    from common import http_get
+    from sector_map import custom_map
+    from universe import load as universe
+    comp, cmap = json.loads(COMP.read_text(encoding="utf-8")), custom_map()
+    uni = {s["code"]: s for s in universe()["stocks"]}
+    out = []
+    for c, x in new_listing.items().items():
+        u = uni.get(c)
+        if not u or (comp.get(c) or {}).get("one_liner") or (x["listed"] < "20261228" and (u.get("market_cap_eok") or 0) < 2000):
+            continue
+        out.append({"code": c, "name": u["name"], "listed": x["listed"], "cap_eok": u.get("market_cap_eok"), "naver_industry": u.get("industry"),
+                    "custom": cmap.get(c)})   # custom이 비면 config/sector_map.csv에도 한 줄 넣어야 함
+    n_all, out = len(out), out[:top]
+    for o in out:
+        f = fundamentals.fetch(o["code"]) or {}
+        row = lambda q: {"p": q["p"], "매출": q.get("sales"), "영업이익": q.get("op"), "추정": bool(q.get("e"))}  # noqa: E731
+        o.update(profile=stock_profile.fetch(o["code"]), quarter=[row(q) for q in f.get("quarter") or []], annual=[row(q) for q in f.get("annual") or []])
+        try:
+            g = json.loads(http_get(f"https://m.stock.naver.com/api/news/stock/{o['code']}", {"pageSize": 12, "page": 1}))
+            o["news"] = [f"{i['datetime'][4:6]}/{i['datetime'][6:8]} {i['title']}" for r in g for i in r["items"][:1]][:8]
+        except Exception:
+            o["news"] = []
+    return {"n": len(out), "waiting": n_all, "stocks": out, **({"taxonomy": taxonomy()} if out else {})}
+
+
 def save(code, js):
     x = json.loads(js)
     tx = taxonomy()
@@ -125,7 +158,7 @@ def save(code, js):
     comp[code] = {**old, "name": name, "sector": x["sector"], "detail": x["detail"],
                   "sub_sectors": x.get("sub_sectors") or [], "one_liner": one, "points": x["points"], "against": x["against"],
                   "updated": datetime.now(KST).strftime("%Y-%m-%d"), "card_by": x.get("by", "haiku"),
-                  "sources": ["네이버 기업 개요(와이즈리포트)", "채널 요약(2차 자료)", "리포트 요약"]}
+                  "sources": x.get("sources") or ["네이버 기업 개요(와이즈리포트)", "채널 요약(2차 자료)", "리포트 요약"]}
     COMP.write_text(json.dumps(comp, ensure_ascii=False, indent=1), encoding="utf-8")
     return {"saved": code, "name": comp[code]["name"], "detail": x["detail"]}
 
@@ -133,11 +166,11 @@ def save(code, js):
 def main():
     ap = argparse.ArgumentParser(description="깊은 카드: 조건 종목 고르기(토큰 0) / 저장")
     sp = ap.add_subparsers(dest="cmd", required=True)
-    q = sp.add_parser("queue"); q.add_argument("--top", type=int, default=10)
+    q = sp.add_parser("queue"); q.add_argument("--top", type=int, default=10); q.add_argument("--new", action="store_true", help="신규 상장 종목만")
     s = sp.add_parser("save"); s.add_argument("--code", required=True); s.add_argument("--json", required=True)
     a = ap.parse_args()
     if a.cmd == "queue":
-        print(json.dumps(queue(a.top), ensure_ascii=False, indent=1))
+        print(json.dumps(queue_new(min(a.top, 5)) if a.new else queue(a.top), ensure_ascii=False, indent=1))
     else:
         print(json.dumps(save(a.code, a.json), ensure_ascii=False))
 

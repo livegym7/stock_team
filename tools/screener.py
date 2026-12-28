@@ -65,11 +65,11 @@ def industry_action(changes):
 
 
 # ---------- 데이터 ----------
-def fetch_daily(code, days=400):
-    """일봉 1년여치. 같은 날 받은 캐시가 있으면 그걸 쓴다. 거래정지일(가격 0)은 뺀다."""
+def fetch_daily(code, days=400, box="daily"):
+    """일봉 1년여치. box = 캐시 폴더 — 시총 2천억 미만 신규 상장은 "daily_new"에 따로 둔다("daily" 폴더 전체가 RS 백분위의 모집단이라 섞이면 RS가 바뀜, 2026-12-28). 같은 날 받은 캐시가 있으면 그걸 쓴다. 거래정지일(가격 0)은 뺀다."""
     now = datetime.now(KST)
     today = now.strftime("%Y%m%d")
-    path = CACHE / "daily" / f"{code}.json"
+    path = CACHE / box / f"{code}.json"
     if path.exists():
         d = json.loads(path.read_text())
         got = datetime.fromisoformat(d["fetched_at"]) if "fetched_at" in d else None

@@ -74,7 +74,7 @@ def targets(all_=False):
         pass
     if all_:
         import new_highs
-        for k, s in new_highs.universe_info().items():
+        for k, s in new_highs.universe_info(new=True).items():
             codes.setdefault(k, s["name"])
     return codes
 

@@ -57,7 +57,7 @@ def build():
 def update(years):
     import dart_fin_hist as F
     import new_highs
-    codes = set(new_highs.universe_info())
+    codes = set(new_highs.universe_info(new=True))
     try:
         codes |= set(json.loads((DATA / "companies.json").read_text(encoding="utf-8")))
     except Exception:

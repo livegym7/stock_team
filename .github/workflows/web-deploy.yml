@@ -110,6 +110,8 @@ jobs:
           # 처음(캐시 없음)엔 전부 받고, 16시 회차엔 장마감 봉으로 전부 새로 받는다 (2~4분)
           if [ "$H" = "16" ]; then N=1000000000; else N=300; fi
           python3 -c "import sys; sys.path.insert(0,'tools'); import strategy_prep as S; print('daily cache', S.ensure_daily_cache(min_n=$N))" || true
+          # 신규 상장 (2026-12-28 사용자 요청): 종목 목록에 처음 나타난 종목을 등록 → 아래 단계들이 시총과 상관없이 자료를 받는다 (토큰 0, 보통 몇 초)
+          timeout 150 python3 tools/new_listing.py update --budget 60 || echo "신규 상장 확인 실패(배포는 계속)"
           # 수급 오실레이터 (2026-11-13): 외국인·기관 순매수 받기 — 회차마다 4분 안에서 오래된 것부터(처음 채우기는 몇 회차에 나눠), 19시 회차가 저녁 확정치로 갱신
           timeout 300 python3 tools/flow_osc.py update --budget 240 || true
           timeout 150 python3 tools/stock_profile.py update --budget 100 || true   # 기본 카드: 새 상장·60일 지난 기업 개요만 (보통 몇 초)
@@ -152,6 +154,7 @@ jobs:
           timeout 400 python3 tools/selfcheck.py sources --send > /dev/null || echo "출처 점검 실패(배포는 계속)"
           if [ -f data/selfcheck/latest.json ]; then
             git add data/selfcheck/latest.json
+            [ -f data/listings.json ] && git add data/listings.json
             [ -d data/flow_intraday ] && git add data/flow_intraday
             if ! git diff --cached --quiet; then
               git -c user.name="balance-lab-bot" -c user.email="bot@users.noreply.github.com" commit -qm "매일 값 점검 · 장중 수급 기록" || true

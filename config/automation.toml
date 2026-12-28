@@ -101,3 +101,18 @@ runner = "build"
 tokens = "0"
 check = "channels"
 
+
+[[tasks]]
+name = "신규 상장 종목 등록 + 기본 정보 (개요·일봉·주봉·실적·수급, 시총과 상관없이)"
+when = "웹 갱신 때마다 — 종목 목록에 처음 나타난 종목만 (2026-12-28)"
+due = "07:20"
+runner = "actions"
+tokens = "0"
+
+[[tasks]]
+name = "신규 상장 종목 기업 카드 + 업종 분류 (있는 날만, 최대 5개)"
+when = "평일 18시 체크포인트에 이어서 (2026-12-28)"
+due = "17:47"
+runner = "claude"
+model = "Sonnet"
+tokens = "적음 (대부분의 날은 0건)"

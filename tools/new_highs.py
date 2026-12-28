@@ -23,8 +23,9 @@ MIN_CAP = 2000   # 억 원
 POLLING = "https://polling.finance.naver.com/api/realtime/domestic/stock/"
 
 
-def universe_info():
-    """{코드: {name, group, cap, rs, pool, held}} — 시총 2천억↑, ETF·스팩 제외."""
+def universe_info(new=False):
+    """{코드: {name, group, cap, rs, pool, held}} — 시총 2천억↑, ETF·스팩 제외.
+    new=True면 신규 상장 종목(new_listing.py)은 시총과 상관없이 넣는다 — 종목정보를 받는 곳만 쓴다(순위·신고가 같은 판정에는 쓰지 않음, 2026-12-28)."""
     from universe import load
     from sector_map import custom_map
     cmap = custom_map()
@@ -44,10 +45,14 @@ def universe_info():
         held = {p.get("code") for p in positions()}
     except Exception:
         pass
+    fresh = {}
+    if new:
+        import new_listing
+        fresh = new_listing.items()
     out = {}
     for s in load()["stocks"]:
         n, cap = s["name"], s.get("market_cap_eok") or 0
-        if cap < MIN_CAP or is_etf(n) or "스팩" in n:
+        if (cap < MIN_CAP and s["code"] not in fresh) or is_etf(n) or "스팩" in n:
             continue
         c = s["code"]
         out[c] = {"name": n, "group": cmap.get(c) or s.get("industry") or "기타", "cap": cap,

@@ -10,7 +10,7 @@ async function j(url) {
 }
 export async function onRequestGet({ request }) {
   const u = new URL(request.url);
-  const codes = [...new Set((u.searchParams.get("codes") || "").split(",").filter(c => /^\d{6}$/.test(c)))].slice(0, 600);   // 셋업 보드 같은 업종 종목(장중 인더스트리 액션)까지 받으려고 200 → 400 (2026-11-18)
+  const codes = [...new Set((u.searchParams.get("codes") || "").split(",").filter(c => /^[0-9A-Z]{6}$/.test(c)))].slice(0, 600);   // 셋업 보드 같은 업종 종목(장중 인더스트리 액션)까지 받으려고 200 → 400 (2026-11-18)
   const chunks = []; for (let i = 0; i < codes.length; i += 40) chunks.push(codes.slice(i, i + 40));
   const flows = u.searchParams.get("flows") === "1";
   const reqs = [j("https://polling.finance.naver.com/api/realtime/domestic/index/KOSPI,KOSDAQ"),
@@ -34,7 +34,7 @@ export async function onRequestGet({ request }) {
   st.forEach(d => ((d && d.datas) || []).forEach(x => { out.quotes[x.itemCode] = { price: num(x.closePrice), change_pct: num(x.fluctuationsRatio), at: (x.localTradedAt || "").slice(0, 16), open: num(x.openPrice), high: num(x.highPrice), low: num(x.lowPrice), vol: num(x.accumulatedTradingVolume) }; }));
   // 최근 5일 투자자별 순매수 (2026-11-13): ?trend=005930 → 외국인·기관·개인 수량 + 종가 (네이버 투자자별 매매동향)
   const tc = u.searchParams.get("trend");
-  if (tc && /^\d{6}$/.test(tc)) {
+  if (tc && /^[0-9A-Z]{6}$/.test(tc)) {
     const t = await j(`https://m.stock.naver.com/api/stock/${tc}/trend?pageSize=5`);
     out.trend = ((Array.isArray(t) ? t : []) || []).map(x => [x.bizdate, num(x.foreignerPureBuyQuant), num(x.organPureBuyQuant), num(x.individualPureBuyQuant), num(x.closePrice)]).reverse();
   }

@@ -117,7 +117,7 @@ def missed(D, day=None):
         t = p.get("text") or ""
         if p.get("type") == "report" or ("작성일:" in t and "작성자:" in t):   # 분류기가 company로 붙인 리포트 요약 글도 리포트로
             # 리포트 글 (2026-11-16): 산업·전략 리포트는 리포트 정리 몫이라 빼고, 그 종목이 주인공인 기업 리포트("NHN (181710) …")만 봄
-            m = re.match(r"\s*([^\[\]()\n]{2,20}?)\s*\((\d{6})\)", t)
+            m = re.match(r"\s*([^\[\]()\n]{2,20}?)\s*\(([0-9A-Z]{6})\)", t)
             hit = [m.group(1).strip()] if m and m.group(1).strip() in names else []
         else:
             hit = [n for n in names if n in t]   # 본문에 이름이 직접 나올 때만 (분류기가 붙인 업종 종목 꼬리표는 안 씀)

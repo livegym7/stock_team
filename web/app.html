@@ -1136,7 +1136,7 @@ function nav(){
   const cg=$("#cfgTop");if(cg)cg.classList.toggle("on",cur=="more");
 }
 function route(){let h=location.hash.slice(1);
-  if(/^s\d{6}$/.test(h)){ui.sc=h.slice(1);return "stock"}   // 종목 페이지 #s000660
+  if(/^s[0-9A-Z]{6}$/.test(h)){ui.sc=h.slice(1);return "stock"}   // 종목 페이지 #s000660
   if(h=="stock"){ui.sc=null;if(!ui.kt)ui.kt="setup"}
   if(h=="reports"){ui.rt="corp"}
   if(ALIAS[h]){const [pg,tab,sub]=ALIAS[h];if(tab){if(pg=="flow")ui.ft=tab;if(pg=="strategy")ui.st=tab;if(pg=="stock"){ui.kt=tab;ui.sc=null}}if(sub)ui.nt=sub;if(tab||sub)save();h=pg}
@@ -1658,7 +1658,7 @@ function stockPage(c){
   return `<article class="panel spage">
    <div class="sphead"><h2>${esc(c.name)} <small class="muted num">${esc(c.code)}</small></h2><div class="chips">${stockMarks(c)}${evBadge(c.code)}</div>
     ${sigCard(c.code)}
-    <div class="spmeta">${sec}${c.market_cap_eok||c.cap?` · 시총 ${w(c.market_cap_eok||c.cap)}억`:""}${(c.sub_sectors||[]).length?" · "+c.sub_sectors.map(esc).join(", "):""}</div>
+    <div class="spmeta">${sec}${(D.newl||{})[c.code]?` · ${D.newl[c.code][0].replace(/^(\d{4})(\d\d)(\d\d)$/,"$1-$2-$3")} ${D.newl[c.code][1]?esc(D.newl[c.code][1])+"에서 옮겨 상장":"상장"}`:""}${c.market_cap_eok||c.cap?` · 시총 ${w(c.market_cap_eok||c.cap)}억`:""}${(c.sub_sectors||[]).length?" · "+c.sub_sectors.map(esc).join(", "):""}</div>
     ${earnLine(c.code)}
     <p class="spone">${one?esc(one):`<span class="muted">사업 설명이 아직 없습니다 (다음 자동 갱신 때 채워짐)</span>`}${!c.one_liner&&one?` <small class="muted">· 출처: 네이버 기업 개요</small>`:""}</p>
     ${(D.stock_memos||{})[c.code]?"":(c.points||[]).length||(c.against||[]).length?`<div class="sppts">${(c.points||[]).length?`<div><b>📌 주목 이유</b>${c.points.map(x=>`<div>· ${esc(x)}</div>`).join("")}</div>`:""}${(c.against||[]).length?`<div><b>⚖️ 반대로 볼 점</b>${c.against.map(x=>`<div>· ${esc(x)}</div>`).join("")}</div>`:""}</div>`:""}
@@ -3168,11 +3168,12 @@ function cho(t){return [...String(t||"")].map(ch=>{const c=ch.charCodeAt(0)-0xAC
 function gFind(q){
   q=String(q||"").trim().toLowerCase(); if(!q)return [];
   const isCho=/^[ㄱ-ㅎ]+$/.test(q);
-  return (D.companies||[]).map(c=>{const n=c.name.toLowerCase();let sc=0;
-    if(n==q||c.code==q)sc=100;else if(n.startsWith(q)||(c.code||"").startsWith(q))sc=80;else if(n.includes(q))sc=60;
+  stockByName("");   // 카드가 없는 종목(시총 2천억↑ · 신규 상장)도 함께 찾는다 (2026-12-28 — 전에는 카드·리포트가 있는 종목만)
+  return (D.companies||[]).concat(Object.values(UNI_BY_NAME||{})).map(c=>{const n=c.name.toLowerCase();let sc=0;
+    const k=(c.code||"").toLowerCase(),al=(c.alias||"").toLowerCase();if(n==q||k==q||al==q)sc=100;else if(n.startsWith(q)||k.startsWith(q)||al&&al.startsWith(q))sc=80;else if(n.includes(q))sc=60;
     else if(isCho&&cho(c.name).startsWith(q))sc=50;else if(isCho&&cho(c.name).includes(q))sc=40;
     else if((c.group||"").toLowerCase().includes(q)||(c.detail||"").toLowerCase().includes(q))sc=20;
-    return [c,sc]}).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||(b[0].market_cap_eok||0)-(a[0].market_cap_eok||0)||(b[0].n_reports||0)-(a[0].n_reports||0)).slice(0,12).map(x=>x[0]);
+    return [c,sc]}).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||(b[0].market_cap_eok||b[0].cap||0)-(a[0].market_cap_eok||a[0].cap||0)||(b[0].n_reports||0)-(a[0].n_reports||0)).slice(0,12).map(x=>x[0]);
 }
 let gHits=[],gIdx=0;
 function gList(){
@@ -3182,7 +3183,7 @@ function gList(){
   el.hidden=false;
 }
 function gMark(){document.querySelectorAll("#gqlist .gqi").forEach((b,i)=>b.classList.toggle("on",i==gIdx));const on=document.querySelector("#gqlist .gqi.on");on&&on.scrollIntoView({block:"nearest"})}
-function gPick(name){const c=(D.companies||[]).find(x=>x.name==name);$("#gq").value="";$("#gqlist").hidden=true;$("#gq").blur();if(c){ui.recent=[c.code,...(ui.recent||[]).filter(x=>x!=c.code)].slice(0,6);save();location.hash="s"+c.code}}
+function gPick(name){const c=stockByName(name);$("#gq").value="";$("#gqlist").hidden=true;$("#gq").blur();if(c){ui.recent=[c.code,...(ui.recent||[]).filter(x=>x!=c.code)].slice(0,6);save();location.hash="s"+c.code}}
 document.addEventListener("input",e=>{if(e.target.id=="gq")gList()});
 document.addEventListener("keydown",e=>{
   if(e.target.id!="gq")return;
@@ -3471,7 +3472,7 @@ function xhDraw(sv,cx,cy){const m=CCM.get(sv.dataset.cid);if(!m||!sv.isConnected
 document.addEventListener("mousemove",e=>{const sv=e.target.closest&&e.target.closest("svg.cc[data-cid]");if(!sv){if(XH)xhClear();return}const cx=e.clientX,cy=e.clientY;cancelAnimationFrame(XHraf);XHraf=requestAnimationFrame(()=>xhDraw(sv,cx,cy))},{passive:true});
 function candleChart(all,o){
   o=Object.assign({w:640,h:220,n:240,ma:[20,60],vp:true,axis:true,dates:true,label:true,vol:true,vlab:"거래대금"},o||{});
-  if(!all||all.length<5)return `<div class="empty" style="padding:10px">차트 데이터가 없습니다</div>`;
+  if(!all||all.length<2)return `<div class="empty" style="padding:10px">${all&&all.length?"상장 첫날이라 차트는 내일부터 보입니다":"차트 데이터가 없습니다"}</div>`;   // 막 상장한 종목은 봉 2개부터 (2026-12-28)
   const mas=o.ma.map(n=>[n,maArr(all,n)]), st=Math.max(0,all.length-o.n), R=all.slice(st);
   const LONG=R.length>1&&(new Date(R[R.length-1][0].replace(/(\d{4})(\d\d)(\d\d)/,"$1-$2-$3"))-new Date(R[0][0].replace(/(\d{4})(\d\d)(\d\d)/,"$1-$2-$3")))>600*864e5;   // 주봉 5년처럼 긴 차트: 세로 격자·날짜 눈금을 해마다
   let lo=Math.min(...R.map(r=>r[3])),hi=Math.max(...R.map(r=>r[2]));
@@ -3491,7 +3492,7 @@ function candleChart(all,o){
   const LOG=!!o.log&&lo>0,LH=Math.log(hi),LL=Math.log(lo);   // 로그 눈금 (2026-12-22 주봉 5년): 같은 %가 같은 높이 — 여러 배 오른 종목도 옛 구간이 납작하지 않게
   const y=v=>LOG?PT+(LH-Math.log(Math.max(v,lo*0.5)))/(LH-LL)*ph:(PT+(hi-v)/(hi-lo)*ph), step=pw/R.length, x=i=>PL+i*step+step/2, cw=step<4?Math.max(1.6,step*0.8):Math.min(9,step*0.66),WK=step<4?0.6:1;   // 좁은 차트(팝업 240일)는 꼬리 가늘게·몸통 넓게 (2026-11-16 사용자 확정 ②안)
   let g="";
-  if(o.vp){/* 키움 MTS 방식에 맞춤(2026-11-13): 마지막 봉을 뺀 240봉(= 어제까지, 2026-11-25 사용자 확정: 오늘 봉이 어제 정해진 매물대를 넘었는지 차트에서 바로 보이게 · 매매 보드의 매물대 선과 같은 계산) · 10칸 · 거래량을 종가 칸에 · 최대 매물대 빨강(비슷하게 큰 옆 칸은 함께), 현재가 칸 노랑. 차트에 보이는 기간이 120일이어도 매물대는 늘 240봉으로 (2026-12-28 사용자 지적: 매매 보드 오른쪽 차트가 120봉으로 계산해 빨간 막대가 엉뚱한 자리였음) */
+  if(o.vp&&all.length>=20){/* 키움 MTS 방식에 맞춤(2026-11-13): 마지막 봉을 뺀 240봉(= 어제까지, 2026-11-25 사용자 확정: 오늘 봉이 어제 정해진 매물대를 넘었는지 차트에서 바로 보이게 · 매매 보드의 매물대 선과 같은 계산) · 10칸 · 거래량을 종가 칸에 · 최대 매물대 빨강(비슷하게 큰 옆 칸은 함께), 현재가 칸 노랑. 차트에 보이는 기간이 120일이어도 매물대는 늘 240봉으로 (2026-12-28 사용자 지적: 매매 보드 오른쪽 차트가 120봉으로 계산해 빨간 막대가 엉뚱한 자리였음) */
     const V=all.length>61?all.slice(-241,-1):all.slice(-240),B=10,T=LOG?Math.log:(v=>v),TI=LOG?Math.exp:(v=>v),vl=T(Math.min(...V.map(r=>r[3]))),vh=T(Math.max(...V.map(r=>r[2]))),bs=(vh-vl)/B||1,bins=new Array(B).fill(0);   // 로그 눈금이면 칸도 같은 % 폭
     const bi=p=>Math.min(B-1,Math.max(0,Math.floor((T(p)-vl)/bs)));
     V.forEach(r=>{bins[bi(r[4])]+=r[5]});

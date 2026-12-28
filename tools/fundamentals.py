@@ -67,7 +67,7 @@ def fetch(code):
 
 def targets(all_=True):
     import new_highs
-    codes = {k: v["name"] for k, v in new_highs.universe_info().items()} if all_ else {}
+    codes = {k: v["name"] for k, v in new_highs.universe_info(new=True).items()} if all_ else {}
     try:
         from common import positions
         for p in positions():

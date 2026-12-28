@@ -45,8 +45,11 @@ def update(budget=None, workers=4):
     import new_highs
     prof, now = load(), datetime.now(KST)
     old_cut = (now - timedelta(days=60)).strftime("%Y-%m-%d")
-    uni = new_highs.universe_info()
-    todo = [c for c in uni if c not in prof or prof[c].get("at", "") < old_cut]
+    uni = new_highs.universe_info(new=True)
+    import new_listing
+    fresh, today = new_listing.items(), now.strftime("%Y-%m-%d")
+    todo = [c for c in uni if c not in prof or prof[c].get("at", "") < old_cut
+            or (c in fresh and not prof[c].get("summary") and prof[c].get("at", "") < today)]   # 막 상장해 개요가 비어 있던 종목은 날마다 다시
     todo.sort(key=lambda c: prof.get(c, {}).get("at", ""))
     t0, got = time.time(), 0
 

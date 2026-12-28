@@ -616,6 +616,8 @@ def company_trends(comp_list, allp, fetch_limit=10):
         rows = None
         if code in closes:
             rows = json.loads((CACHE / "daily" / f"{code}.json").read_text())["rows"]
+        elif any((CACHE / b / f"{code}.json").exists() for b in ("daily", "daily_new")):   # 상장한 지 130일이 안 된 종목 · 시총 2천억 미만 신규 상장
+            rows = next(json.loads(p.read_text())["rows"] for p in (CACHE / b / f"{code}.json" for b in ("daily", "daily_new")) if p.exists())
         elif fetch_limit > 0:   # 캐시에 없는 종목(주로 시총 2천억 미만)은 몇 개만 새로 받는다
             fetch_limit -= 1
             rows = safe(lambda: S.fetch_daily(code)) or []
@@ -623,6 +625,8 @@ def company_trends(comp_list, allp, fetch_limit=10):
             rows = []
         cl = [r["close"] for r in rows]
         tr = {"held": code in held, "watch": code in watch, "mentions_7d": mention[code]}
+        if 0 < len(cl) < 30:   # 막 상장한 종목: 있는 숫자만 (2026-12-28)
+            tr.update({"price": cl[-1], "date": rows[-1]["date"], "off_high": round((cl[-1] / max(r["high"] for r in rows) - 1) * 100, 1)})
         if len(cl) >= 30:
             ret = lambda n: round((cl[-1] / cl[-1 - n] - 1) * 100, 1) if len(cl) > n else None
             ma = lambda n: sum(cl[-n:]) / n if len(cl) >= n else None
@@ -1448,16 +1452,25 @@ def write_ohlc(data):
             c["profile"] = prof[c["code"]]["summary"]
     try:
         import new_highs
+        import new_listing
+        import screener
+        from concurrent.futures import ThreadPoolExecutor
+        fresh = new_listing.items()   # 신규 상장: 시총과 상관없이 일봉을 받아 종목 페이지·팝업·검색에 (2026-12-28 사용자 요청)
+        data["newl"] = {c: [x["listed"], x.get("from")] for c, x in fresh.items()}
+        info = new_highs.universe_info(new=True)
+        box = {c: "daily" if info[c]["cap"] >= new_highs.MIN_CAP else "daily_new" for c in fresh if c in info}
+        with ThreadPoolExecutor(4) as ex:
+            list(ex.map(lambda c: screener.fetch_daily(c, box=box[c]), box))
         b = json.loads((WEB / "highs_base.json").read_text(encoding="utf-8"))["stocks"] if (WEB / "highs_base.json").exists() else {}
-        for code, s in new_highs.universe_info().items():
-            if code not in comp and (CACHE / "daily" / f"{code}.json").exists():
+        for code, s in info.items():
+            if code not in comp and any((CACHE / b / f"{code}.json").exists() for b in ("daily", "daily_new")):
                 uni[code] = [s["name"], s["group"], (b.get(code) or {}).get("rs"), (prof.get(code) or {}).get("summary") or "", s["cap"]]
     except Exception:
         pass
     data["uni"] = uni
     for c in list(data.get("companies") or []) + [{"code": k} for k in uni]:
-        f = CACHE / "daily" / f"{c.get('code')}.json"
-        if not f.exists():
+        f = next((p for p in (CACHE / b / f"{c.get('code')}.json" for b in ("daily", "daily_new")) if p.exists()), None)
+        if not f:
             continue
         try:
             rows = json.loads(f.read_text())["rows"][-400:]   # 1년 표시 + 120일선 계산용 (2026-11-13)
@@ -1470,9 +1483,9 @@ def write_ohlc(data):
             embed[c["code"]] = arr[-380:]
         if isinstance(c.get("trend"), dict) and c["trend"].get("live_chg") is None and len(arr) > 1:   # 목록 '오늘' 칸: 마지막 종가 기준 등락
             c["trend"]["live_chg"] = round((arr[-1][4] / arr[-2][4] - 1) * 100, 2)
-        if c["code"] in uni and len(arr) > 22:   # 목록용 숫자 (2026-11-13): 종가 · 오늘 등락 · 1개월 · 52주 고점 대비
+        if c["code"] in uni and arr:   # 목록용 숫자 (2026-11-13): 종가 · 오늘 등락 · 1개월 · 52주 고점 대비 (막 상장한 종목은 있는 것만)
             cl, hi = arr[-1][4], max(r[2] for r in arr[-250:])
-            uni[c["code"]] += [cl, round((cl / arr[-2][4] - 1) * 100, 2), round((cl / arr[-22][4] - 1) * 100, 1), round((cl / hi - 1) * 100, 1), arr[-1][0]]
+            uni[c["code"]] += [cl, round((cl / arr[-2][4] - 1) * 100, 2) if len(arr) > 1 else None, round((cl / arr[-22][4] - 1) * 100, 1) if len(arr) > 22 else None, round((cl / hi - 1) * 100, 1), arr[-1][0]]
     return embed
 
 
