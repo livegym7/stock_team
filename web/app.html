@@ -877,7 +877,7 @@ html body .tbh{font-size:13px;font-weight:700;border-bottom:1px solid var(--fg);
 .tb2:not(.off) .vtc th:nth-child(1){width:32px}.tb2:not(.off) .vtc th:nth-child(3){width:78px}.tb2:not(.off) .vtc th:nth-child(4){width:74px}.tb2:not(.off) .vtc th:nth-child(5){width:70px}.tb2:not(.off) .vtc th:nth-child(6){width:42px}.tb2:not(.off) .vtc th:nth-child(7){width:88px}.tb2:not(.off) .vtc th:nth-child(9){width:58px}.tb2:not(.off) .vtc th:nth-child(11){width:72px}.tb2:not(.off) .vtc th:nth-child(12){width:157px}}
 @media(min-width:1101px) and (max-width:1400px){.tb2:not(.off) .vtc :is(th,td):nth-child(5){display:none}}@media(min-width:1101px) and (max-width:1300px){.tb2:not(.off) .vtc :is(th,td):nth-child(11){display:none}}
 /* 이익·기대 꺾은선 · 20·60일선 화살표 (2026-12-28 사용자 확정) */
-.efx{display:inline-grid!important;grid-template-columns:66px 74px;align-items:center;vertical-align:middle;font-size:11px}.efx i{display:block!important;font-style:normal;text-align:right;white-space:nowrap}.efx svg{display:inline-block;vertical-align:middle;overflow:visible}.efx b{font-weight:500;color:#8a92a0}.efx b.up{color:var(--up);font-weight:600}.efh{font-size:inherit}.fxc{width:156px}
+.efx{display:inline-grid!important;grid-template-columns:66px 74px;align-items:center;vertical-align:middle;font-size:11px}.efx i{display:block!important;font-style:normal;text-align:right;white-space:nowrap}.efx svg{display:inline-block;vertical-align:middle;overflow:visible}.efx b{font-weight:500;color:#8a92a0}.efx b.up{color:var(--up);font-weight:600}.efx b.pb{color:var(--text,#1d2330);font-weight:600}.efh{font-size:inherit}.fxc{width:156px}
 @media(min-width:1101px) and (max-width:1300px){.tb2:not(.off) .tbt .efx{grid-template-columns:46px 48px}.tb2:not(.off) .tbt .efx svg{width:42px;height:auto}.tb2:not(.off) .tbt .efh span{display:none!important}.tb2:not(.off) .fxc{width:110px}}
 .aws{display:inline-grid!important;grid-template-columns:20px 20px}.aws i{font-style:normal;text-align:center}td .aws i{font-size:10.5px}
 @media(min-width:1101px) and (max-width:1180px){.tb2:not(.off) .vtc th:nth-child(6),.tb2:not(.off) .vtc td:nth-child(6){display:none}}
@@ -2388,21 +2388,24 @@ function fdots(x,col){const I=x.fitems;if(!I)return `<span class="sdots">${"●"
 /* 펀더 칸 한 곳 (2026-12-22): 매매 보드 · 이번 주 매매 대상 · 거래대금 탭 · 종목 팝업이 같은 표시 — 마우스를 올리면 항목별 근거 */
 function fsCell(code,col){const s=(D.fscore||{})[code];if(!s||!s.i)return '<span class="muted">-</span>';
   return `<span class="fsc" title="${esc((s.t=="A"?"발표 점수":"추정 점수")+" "+s.p+"/"+s.i.length+"\n"+s.i.map(([k,ok,t])=>(ok?"● ":ok===false?"○ ":"◌ ")+k+" — "+t).join("\n"))}">${fdots({ftype:s.t,fitems:s.i.map(([k,ok,t])=>({k,ok,t}))},col)}</span>`}
-/* 목록용 이익·기대 칸 (2026-12-28 사용자 확정): 거래대금·매매 보드는 숫자 없이 꺾은선만 — 빨강 = 기준에 맞음, 흐린 회색 = 아님, 흑전·적전·적자는 글자. 재료·기준은 strategy_tf.spark, 숫자는 종목 페이지 '펀더 점수' 상자 */
-function spkL(V,W,mr,est,on){const H=20,n=V.length-1,K=V.filter(v=>v!=null);if(K.length<3||V[n]==null||V[n-1]==null)return "";
+/* 목록용 이익·기대 칸 (2026-12-28 사용자 확정): 거래대금·매매 보드는 숫자 없이 꺾은선만 — 빨강 = 기준에 맞음(발표 실적뿐이면 검정), 흐린 회색 = 아님, 흑전·적전·적자는 글자. 재료·기준은 strategy_tf.spark, 숫자는 종목 페이지 '펀더 점수' 상자 */
+function spkL(V,W,mr,est,on,off){const H=20,ax=off!=null;if(ax&&V.length>7-off)V=V.slice(V.length-7+off);const n=V.length-1,K=V.filter(v=>v!=null);if(K.length<3||V[n]==null||V[n-1]==null)return "";
   let lo=Math.min(...K),hi=Math.max(...K);if(hi-lo<mr){const m=(hi+lo)/2;lo=m-mr/2;hi=m+mr/2}   // mr = 최소 폭(아주 작은 움직임이 크게 보이지 않게)
-  const X=i=>(3+i*(W-7)/n).toFixed(1),Y=v=>(H-3.5-(v-lo)/(hi-lo)*(H-7)).toFixed(1),c=on?"var(--up)":"var(--spk,#c3c8d2)";let g="";
+  const X=i=>(ax?3+(6-off-n+i)*(W-7)/6:3+i*(W-7)/n).toFixed(1),Y=v=>(H-3.5-(v-lo)/(hi-lo)*(H-7)).toFixed(1),c=on?(ax&&!est?"var(--text,#1d2330)":"var(--up)"):"var(--spk,#c3c8d2)";   // ax = 이익 칸: 분기마다 자리 고정, 맨 오른쪽 회색 칸 = 다음 분기 예상 자리(off = 그 자리에서 몇 분기 앞에 멈추나)
+  let g=ax?`<rect x="${W-11}" y="0" width="11" height="${H}" rx="2" fill="var(--line)" opacity=".45"/>`:"";
   if(lo<0&&hi>0)g+=`<line x1="2" x2="${W-2}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)" stroke-dasharray="1.5 2"/>`;
   for(let i=1;i<=n;i++)if(V[i]!=null&&V[i-1]!=null)g+=`<line x1="${X(i-1)}" y1="${Y(V[i-1])}" x2="${X(i)}" y2="${Y(V[i])}" stroke="${c}" stroke-width="${on?1.8:1.3}" stroke-linecap="round"${i==n&&est?' stroke-dasharray="2.5 2.8"':""}/>`;
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}<circle cx="${X(n)}" cy="${Y(V[n])}" r="2.4" fill="${est?"var(--panel,#fff)":c}" stroke="${c}" stroke-width="1.4"/></svg>`}
 const qNm=p=>p?`${p.slice(2,4)}년 ${+p.slice(5)/3}분기`:"";
 function spdTxt(s){if(!s||!s.gl)return "";const g=s.g||[],n=g.length-1,f=v=>v==null?"비교 불가":v>=999?"10배 이상":(v>0?"+":"")+v+"%";   // 이익 속도 한 줄: 앞 분기 → 마지막 분기(추정)
   return `${s.gp[0]?`${qNm(s.gp[0])} ${f(g[n-1])} → `:""}${qNm(s.gp[1])} ${s.gl}${s.ge?"(추정)":"(발표)"}${s.ga==null?"":s.ga?" · 가속":" · 둔화"}`}
+const qN=p=>+p.slice(0,4)*4+ +p.slice(5)/3;let QEND=0;   // 이익 칸의 마지막 자리 = 예상치가 있는 종목의 5% 넘게가 닿은 가장 늦은 분기 (몇 종목만 먼저 다음 분기로 넘어가도 전체가 밀리지 않게)
+function qOff(p){if(!QEND){const C={},L=Object.values(D.fscore||{}).filter(s=>s.ge);L.forEach(s=>{const q=qN(s.gp[1]);C[q]=(C[q]||0)+1});QEND=Math.max(0,...Object.keys(C).filter(q=>C[q]>=L.length*.05).map(Number))}return p&&QEND?Math.min(5,Math.max(0,QEND-qN(p))):0}
 function fsLines(code){const s=(D.fscore||{})[code];if(!s||!s.i)return '<span class="vnone">-</span>';const r=s.i.find(x=>x[0]=="기대"),w=/흑전|적전|적자/.test(s.gl||"");
-  const a=w?`<b class="${s.gl=="흑전"?"up":""}">${s.gl}</b>`:spkL(s.g||[],56,20,s.ge,s.gk)||"<b>–</b>",b=spkL(s.r||[],56,4,0,r&&r[1])||"<b>–</b>";
+  const a=w?`<b class="${s.gl=="흑전"?(s.ge?"up":"pb"):""}">${s.gl}${s.ge?" 예상":""}</b>`:spkL(s.g||[],60,20,s.ge,s.gk,qOff(s.gp&&s.gp[1]))||"<b>–</b>",b=spkL(s.r||[],56,4,0,r&&r[1])||"<b>–</b>";
   return `<span class="efx" title="${esc(`이익(분기) — ${spdTxt(s)||"자료 없음"}\n기대 — ${r?r[2]:"증권사 추정치 없음"}`)}"><i data-k="이익">${a}</i><i data-k="기대">${b}</i></span>`}
-const fsOn=code=>{const s=(D.fscore||{})[code];if(!s)return -1;const r=(s.i||[]).find(x=>x[0]=="기대");return (s.gk?1:0)+(r&&r[1]?1:0)};
-const EXT={a:"분기 영업이익이 1년 전보다 몇 % 늘었는지를 이은 선입니다. 빨강 = 마지막 분기가 +20%↑이면서 앞 분기보다 빨라짐(가속), 또는 흑자 전환 · 빈 점과 점선 = 다음 분기 증권사 추정치 · 찬 점 = 발표된 실적 · 높낮이는 종목마다 따로 맞춤",b:"올해 영업이익 추정치의 최근 6개월 흐름입니다. 빨강 = 한 달 전보다 +0.5%↑ · 추정치는 실적 발표 철(2·4·5·7·8·10·11월)에 몰려 바뀌어 3·6·9·12월에는 흐린 것이 보통입니다"};
+const fsOn=code=>{const s=(D.fscore||{})[code];if(!s)return -1;const r=(s.i||[]).find(x=>x[0]=="기대");return (s.gk?(s.ge?1:.1):0)+(r&&r[1]?1:0)};
+const EXT={a:"분기 영업이익이 1년 전보다 몇 % 늘었는지를 이은 선입니다. 같은 자리 = 같은 분기, 맨 오른쪽 회색 칸 = 다음 분기 예상 자리 · 빨강 = 다음 분기 예상이 +20%↑이면서 앞 분기보다 빨라짐(가속), 또는 흑자 전환 예상 · 검정 = 예상치 없이 발표된 실적만으로 같은 기준에 맞음 · 빈 점과 점선 = 증권사 추정치, 찬 점 = 발표된 실적 · 높낮이는 종목마다 따로 맞춤",b:"올해 영업이익 추정치의 최근 6개월 흐름입니다. 빨강 = 한 달 전보다 +0.5%↑ · 추정치는 실적 발표 철(2·4·5·7·8·10·11월)에 몰려 바뀌어 3·6·9·12월에는 흐린 것이 보통입니다"};
 const EXH=`<span class="efx efh"><i title="${EXT.a}">이익<span>(분기)</span></i><i title="${EXT.b}">기대<span>(6개월)</span></i></span>`;
 function fsPop(code){const s=(D.fscore||{})[code];if(!s||!s.i)return "";
   return `<div class="ppfs">펀더 ${fsCell(code)}<br><small class="muted">${s.i.map(([k,ok])=>`${k} ${ok?"●":ok===false?"○":"◌"}`).join(" · ")}</small></div>`}
@@ -2782,7 +2785,7 @@ function vtopTab(){
   ${R.map(r=>`<tr class="click" data-go-s="${r.code}"><td class="num muted">${r.rank}</td><td class="l"><b class="stk">${esc(r.name)}</b> ${pos.has(r.code)?"⭐":""}${pool.has(r.code)?"🎯":""}${H.has(r.code)?"🏔":""}${(r.cap_eok!=null&&r.cap_eok<2000)||!r.grp?' <span class="pill sm" title="시총 2천억 미만이라 관리 대상(관문) 밖 — RS·이평선·수급 같은 계산값이 없고 매매 규칙상 진입 대상도 아님">소형</span>':""}<br><small class="muted">${esc(r.grp||((r.market||"")+(r.cap_eok?" · 시총 "+w(r.cap_eok)+"억":"")))}</small></td>
    <td class="num"><b>${w(r.price)}</b></td><td class="num ${cls(r.chg)}">${pc(r.chg,2)}</td><td class="bw vbw">${(dr=>bbar(r.chg||0,30,50,dr?{lo:dr.lo,hi:dr.hi,t:`오늘 저가 ${pc(dr.lo,2)} · 고가 ${pc(dr.hi,2)} · 지금 ${pc(r.chg,2)}`}:{}))(dayRange(r.code))}</td><td class="num">${r.rs??"-"}</td><td class="num"><b>${w(r.value_eok)}</b></td><td class="num">${w(r.cap_eok)}</td>
    <td><span class="aws">${ma(r.a20,20)}${ma(r.a60,60)}</span></td><td>${bar(r)}</td><td class="num">${pc(r.off)}</td><td>${fsLines(r.code)}</td></tr>`).join("")}</table></div>
-  ${src("소형 = 시총 2천억 미만(관리 대상 밖이라 RS·이평선 칸이 비어 있음, 매매 규칙상 진입 대상 아님) · 52주 위치 = 1년 저가(왼쪽)~고가(오른쪽) 사이 지금 가격 · 20·60 = 마지막 일봉 기준 20일선·60일선 위 ▲ / 아래 ▼ · 이익(분기) = 분기 영업이익 증가율 선(빨강 = +20%↑이면서 가속 · 빈 점 = 추정치, 찬 점 = 발표), 기대(6개월) = 올해 이익 추정치 흐름(빨강 = 한 달 새 +0.5%↑) — 숫자는 마우스를 올리거나 종목 페이지에서, 표시만 · ⭐ 보유 🎯 관찰 풀 🏔 오늘 신고가 · 종목에 마우스를 올리면 차트, 누르면 종목 페이지 · 출처: 네이버 거래대금 상위(비공식)")}`}
+  ${src("소형 = 시총 2천억 미만(관리 대상 밖이라 RS·이평선 칸이 비어 있음, 매매 규칙상 진입 대상 아님) · 52주 위치 = 1년 저가(왼쪽)~고가(오른쪽) 사이 지금 가격 · 20·60 = 마지막 일봉 기준 20일선·60일선 위 ▲ / 아래 ▼ · 이익(분기) = 분기 영업이익 증가율 선(회색 칸 = 다음 분기 예상 자리 · 빨강 = 예상이 +20%↑이면서 가속, 검정 = 발표 실적만으로 그런 종목 · 빈 점 = 추정치, 찬 점 = 발표), 기대(6개월) = 올해 이익 추정치 흐름(빨강 = 한 달 새 +0.5%↑) — 숫자는 마우스를 올리거나 종목 페이지에서, 표시만 · ⭐ 보유 🎯 관찰 풀 🏔 오늘 신고가 · 종목에 마우스를 올리면 차트, 누르면 종목 페이지 · 출처: 네이버 거래대금 상위(비공식)")}`}
 /* ---------- 신고가 모아보기 (2026-11-13): 60·240일, 고가 기준, 시총 2천억↑ · 마감 확정 + 장중 20분 참고 ---------- */
 function highsData(){const E=D.highs,L=D.highsLive,today=kstNow().toISOString().slice(0,10);
   const liveOk=L&&String(L.made_at||"").slice(0,10)==today&&(!E||E.as_of!=today.replace(/-/g,""));
@@ -3363,7 +3366,7 @@ function tradeBoard(){const all=tbRows(),ths=((D.watch_pool||{}).themes||[]),f=u
    ${!A.length&&!Y.length&&!B.length?'<div class="empty">오늘 넘었거나 가까운 종목이 없습니다</div>':""}
    ${C.length?`<details class="fold" data-fold="tbWait" ${ui.tbWait?"open":""}><summary class="foldh">⚪ 기다림 <small class="muted">${C.length}종목 · 가장 가까운 선까지 3% 넘게 남음 · 가까운 순 · 쉬는 구간 없이 오르는 종목 포함</small></summary><div class="tw"><table class="slist tbt">${head}${C.map(row).join("")}</table></div></details>`:""}</div>
    <aside class="tbR" id="tbdet">${sel?tbDetail(sel,R):""}</aside></div>
-   ${src(`감시 목록 ${fmtYmd((D.watch||{}).as_of||"")} 확정(20시 마감 가격 기준 · 선은 다음 확정 목록이 나올 때까지 그대로) · `+"기준가·매물대·60일 신고가 = 그 선 대비 지금 가격(넘었으면 +빨강, 남았으면 −파랑, 색 딱지 = 오늘 넘음, 마우스를 올리면 선의 가격) · 거래량 = 예상 거래량 ÷ 50일 평균(1.5배↑ 빨강) · 업종 = 주도 섹터 순위(1~5위 🔥)와 동행 여부 · 이익(분기) = 분기 영업이익 증가율 선(빨강 = +20%↑이면서 가속 · 빈 점 = 추정치, 찬 점 = 발표), 기대(6개월) = 올해 이익 추정치 흐름(빨강 = 한 달 새 +0.5%↑) · 표시만, 판단은 본인 · 출처: 네이버 일봉·현재가(비공식)")}`}
+   ${src(`감시 목록 ${fmtYmd((D.watch||{}).as_of||"")} 확정(20시 마감 가격 기준 · 선은 다음 확정 목록이 나올 때까지 그대로) · `+"기준가·매물대·60일 신고가 = 그 선 대비 지금 가격(넘었으면 +빨강, 남았으면 −파랑, 색 딱지 = 오늘 넘음, 마우스를 올리면 선의 가격) · 거래량 = 예상 거래량 ÷ 50일 평균(1.5배↑ 빨강) · 업종 = 주도 섹터 순위(1~5위 🔥)와 동행 여부 · 이익(분기) = 분기 영업이익 증가율 선(회색 칸 = 다음 분기 예상 자리 · 빨강 = 예상이 +20%↑이면서 가속, 검정 = 발표 실적만으로 그런 종목 · 빈 점 = 추정치, 찬 점 = 발표), 기대(6개월) = 올해 이익 추정치 흐름(빨강 = 한 달 새 +0.5%↑) · 표시만, 판단은 본인 · 출처: 네이버 일봉·현재가(비공식)")}`}
 /* 매매 보드 오른쪽 상세 (2026-12-03 사용자 확정 — 새 옷): 줄을 누르면 종목 페이지로 넘어가지 않고 옆에 차트·지금 자리·조건 점검·최근 소식. 넓은 화면(1100px↑)에서만, 좁으면 예전처럼 종목 페이지로 간다 */
 function tbWide(){return innerWidth>1100&&ui.tbside!==false}   // ui.tbside=false = 오른쪽 상세 칸 끔 (2026-12-03 사용자 요청 — 회사에서는 끄고 집에서는 켜서 씀, 이 기기에 기억)
 function tbTog(){const on=ui.tbside!==false;return `<div class="tbtg"><button class="tbtog" data-mini title="보유 종목 · 넘은 종목만 작은 창으로 (엑셀 같은 표 모양)">작은 창 ↗</button><button class="tbtog" data-tbside title="오른쪽 차트·상세 칸을 ${on?"끕니다":"켭니다"} (이 기기에 기억)">${on?"오른쪽 차트 끄기 ▸":"◂ 오른쪽 차트 켜기"}</button></div>`}
