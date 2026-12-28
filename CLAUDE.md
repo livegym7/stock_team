@@ -157,6 +157,6 @@
 - **값이 맞는지를 먼저 본다**(2026-11-30): 감시 목록·백테스트 계산(`screener`·`backtest`)을 고치면 `python3 tools/selfcheck.py fixtures`가 모두 통과하는지 확인하고 올린다. 사용자가 찾은 계산 오류는 고친 뒤 `selfcheck.py add-fixture`로 그 날·그 종목을 시험 문제로 남긴다. 🛠 [점검 알림]이 오면 두 계산이 왜 다른지부터 찾는다.
 - 화면을 고쳤으면 로컬에서 화면을 직접 찍어 보고 푸시한다. 푸시 뒤 웹 배포가 시작됐는지 확인한다.
 - 새 기능을 덧붙일 때는 **같은 일을 하던 옛 코드·문구를 그 자리에서 지운다**(옛것을 남겨 두고 덮지 않는다).
-- 기업 카드의 섹터는 `config/sector_taxonomy.toml`의 세부 섹터 안에서만 고른다. 기업 카드 정보는 `data/companies.json`.
+- 기업 카드의 섹터는 `config/sector_taxonomy.toml`의 세부 섹터 안에서만 고른다. 기업 카드 정보는 `data/companies.json`. **이름 칸에 종목코드를 넣지 않는다**(화면이 이름으로 종목을 찾음 — 2026-12-28, 이름이 바뀐 회사는 `web_build`가 새 이름을 `alias`로 실음).
 - 신규 상장 종목의 업종은 Claude가 추론해 `sector_map.csv`에 채우고, 애매하면 '확인 필요'로 표시한 뒤 묻는다.
 - 일정(`config/calendar.toml`)은 공식 일정을 확인한 뒤 출처와 함께 추가한다.

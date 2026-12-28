@@ -2803,7 +2803,7 @@ function highsTab(){
    <span style="width:10px"></span>${chip("hp",pool?"":"1","🎯 관찰 풀·보유만",pool)}
    ${L&&E?`<span style="width:10px"></span>${chip("hm",live?"eod":"live",live?"직전 마감 보기":"장중 보기",false)}`:""}</div>
   ${it.length?`<div class="tw"><table class="slist"><tr>${th("name","종목",1)}${th("close",live?"현재가":"종가")}${th("chg","오늘")}${th("rs","RS")}${th("vol_x",live?"거래량 배수*":"거래량 배수")}${live?th("hold","상태"):th("c20","20일 내 횟수")}${th("to_52w","52주 고점 대비")}</tr>
-   ${it.map(x=>`<tr class="click" data-cq="${esc(x.name)}"><td class="l"><b class="stk">${esc(x.name)}</b>${x.held?" ⭐":""}${x.pool?" 🎯":""}${x.new?" 🆕":""}${(x.today||[]).includes(240)?' <span class="pill">240일</span>':""}<br><small class="muted">${esc(x.group||"")}</small></td><td class="num"><b>${w(x.close)}</b></td><td class="num ${cls(x.chg)}">${pc(x.chg,2)}</td><td class="num">${x.rs??"-"}</td><td class="num">${x.vol_x!=null?x.vol_x.toFixed(1)+"배":"-"}</td><td>${live?(x.hold?'🟢 버팀':'⚪ 밀림'):`<span class="num">${(x.count20||{})[win]??"-"}</span>${(x.count20||{})[win]==1?' <small class="muted">처음</small>':""}`}</td><td class="num">${x.to_52w<0?x.to_52w.toFixed(1)+"%":"고점"}</td></tr>`).join("")}</table></div>`:`<div class="empty">조건에 맞는 종목이 없습니다</div>`}
+   ${it.map(x=>`<tr class="click" data-go-s="${x.code}"><td class="l"><b class="stk">${esc(x.name)}</b>${x.held?" ⭐":""}${x.pool?" 🎯":""}${x.new?" 🆕":""}${(x.today||[]).includes(240)?' <span class="pill">240일</span>':""}<br><small class="muted">${esc(x.group||"")}</small></td><td class="num"><b>${w(x.close)}</b></td><td class="num ${cls(x.chg)}">${pc(x.chg,2)}</td><td class="num">${x.rs??"-"}</td><td class="num">${x.vol_x!=null?x.vol_x.toFixed(1)+"배":"-"}</td><td>${live?(x.hold?'🟢 버팀':'⚪ 밀림'):`<span class="num">${(x.count20||{})[win]??"-"}</span>${(x.count20||{})[win]==1?' <small class="muted">처음</small>':""}`}</td><td class="num">${x.to_52w<0?x.to_52w.toFixed(1)+"%":"고점"}</td></tr>`).join("")}</table></div>`:`<div class="empty">조건에 맞는 종목이 없습니다</div>`}
   ${src((live?"* 거래량 배수 = 지금까지 거래량 ÷ (50일 평균 × 장 경과 비율), 시간 보정 추정 · 🟢 버팀 = 현재가도 직전 60일 최고가 위, ⚪ 밀림 = 고가만 넘고 내려옴 · 🆕 = 직전 20분 회차 이후 새로 들어옴 · ":"20일 내 횟수 = 최근 20거래일 동안 이 신고가가 몇 번 나왔나(1 = 처음) · ")+"⭐ 보유 🎯 관찰 풀 · 종목에 마우스를 올리면 차트 · 출처: 네이버 일봉·현재가(비공식) · 판단은 본인")}`;
 }
 
@@ -2939,7 +2939,7 @@ function eaTab(){const E=D.earn_align;if(!E||!E.items)return `<div class="empty"
   const tile=(k,v,sm)=>`<div class="tile"><span>${k}</span><b>${v}</b>${sm?`<small class="muted">${sm}</small>`:""}</div>`;
   const kT=K?`<span class="${K.above120?"up":"down"}">${K.above120?"위":"아래"}</span> <small class="muted num">${K.gap>0?"+":""}${K.gap}%</small>`:"-";
   const qn=p=>`${p.slice(2,4)}년 ${+p.slice(5)/3}분기`;
-  const row=x=>`<tr class="click" data-cq="${esc(x.name)}"><td class="l"><b class="stk">${esc(x.name)}</b>${x.held?" ⭐":""}${x.pool?" 🎯":""}${x.new?' <span class="pill">새로</span>':""}${x.o&&x.o.ok?"":` <small class="muted" title="${yr?"최근 한 분기만 보면":"최근 4분기 합으로 보면"} 조건에 못 미침">${yr?"분기 ✕":"연간 ✕"}</small>`}</td>
+  const row=x=>`<tr class="click" data-go-s="${x.code}"><td class="l"><b class="stk">${esc(x.name)}</b>${x.held?" ⭐":""}${x.pool?" 🎯":""}${x.new?' <span class="pill">새로</span>':""}${x.o&&x.o.ok?"":` <small class="muted" title="${yr?"최근 한 분기만 보면":"최근 4분기 합으로 보면"} 조건에 못 미침">${yr?"분기 ✕":"연간 ✕"}</small>`}</td>
     <td class="num"><b>${w(x.px)}</b></td><td class="num ${cls(x.ch)}">${pc(x.ch,2)}</td><td class="num">${x.rs??"-"}</td>
     <td class="num" title="${qn(x.e.p)}${yr?"까지 4분기 합":""} 영업이익 ← 1년 전">${gx(x.e)}<br><small class="muted">${fe(x.e.op)} ← ${fe(x.e.pop)}</small></td>
     <td class="num"><b>${x.weeks}${x.weeks_cap?"+":""}주째</b></td><td class="num ${cls(x.r13)}">${pc(x.r13,1)}</td></tr>`;
@@ -3358,7 +3358,8 @@ function tbSide(body){const s=ui.tbsel;setTimeout(()=>{if(s&&$("#tbdet"))documen
   return `<div class="tb2${ui.tbside===false?" off":""}">${tbTog()}<div class="tbL">${body}</div><aside class="tbR" id="tbdet">${s?tbDetail(s):`<div class="h3h"><h2>종목 상세</h2><span></span></div><div class="muted" style="font-size:12.5px;padding:16px 0">왼쪽 표에서 종목 줄을 누르면 여기에 차트 · 지금 자리 · 조건 점검 · 최근 소식이 뜹니다.</div>`}</aside></div>`}
 document.addEventListener("keydown",e=>{if(e.key!="ArrowDown"&&e.key!="ArrowUp")return;const t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName)))return;if(e.altKey||e.ctrlKey||e.metaKey||!$("#tbdet")||!tbWide())return;   // ↑↓ 키로 종목 옮기기 (2026-12-04): 오른쪽 상세가 따라 바뀜
   const R=[...document.querySelectorAll(".tbL tr")].filter(r=>r.offsetParent&&(r.dataset.goS||r.dataset.tbrow||r.dataset.cq)),code=r=>r.dataset.tbrow||r.dataset.goS||((stockByName(r.dataset.cq)||{}).code);if(!R.length)return;
-  let i=R.findIndex(r=>r.classList.contains("tbsel"));i=i<0?(e.key=="ArrowDown"?0:R.length-1):Math.max(0,Math.min(R.length-1,i+(e.key=="ArrowDown"?1:-1)));const k=code(R[i]);if(!k)return;e.preventDefault();tbSelect(k);R[i].scrollIntoView({block:"nearest"})});
+  e.preventDefault();const d=e.key=="ArrowDown"?1:-1;let i=R.findIndex(r=>r.classList.contains("tbsel"));i=i<0?(d>0?0:R.length-1):i+d;while(R[i]&&!code(R[i]))i+=d;if(!R[i])return;const k=code(R[i]);   // 못 찾는 줄은 건너뜀 (2026-12-28 — 그 줄에서 멈춰 화면만 스크롤됐음)
+  tbSelect(k);R[i].scrollIntoView({block:"nearest"})});
 function viewStock(){
   const c=ui.sc&&stockByCode(ui.sc);
   if(!c&&ui.kt&&ui.kt!="list"){   // 종목 = 매매 보드·신고가·거래대금·실적·ETF·전체 목록
@@ -3689,7 +3690,7 @@ function stockChartBox(c){
 const HOVER=matchMedia("(hover:hover)").matches;
 let popT=null,popFor=null;
 let UNI_BY_NAME=null;
-function stockByName(n){const c=(D.companies||[]).find(x=>x.name==n);if(c)return c;   // 기업 카드 없으면 시총 2천억↑ 간이 종목 (2026-11-13)
+function stockByName(n){const c=(D.companies||[]).find(x=>x.name==n)||(D.companies||[]).find(x=>x.alias&&x.alias==n);if(c)return c;   // alias = 회사 이름이 바뀐 종목의 새 이름 (2026-12-28) · 기업 카드 없으면 시총 2천억↑ 간이 종목 (2026-11-13)
   if(!UNI_BY_NAME){UNI_BY_NAME={};Object.entries(D.uni||{}).forEach(([k,v])=>{UNI_BY_NAME[v[0]]={code:k,name:v[0],group:v[1],pseudo:true,trend:{rs:v[2]},summary:v[3]||"",cap:v[4]}})}
   return UNI_BY_NAME[n]||null}
 function stockByCode(k){const c=(D.companies||[]).find(x=>x.code==k);if(c)return c;const v=(D.uni||{})[k];return v?stockByName(v[0]):null}

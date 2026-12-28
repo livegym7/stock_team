@@ -668,11 +668,13 @@ def build_companies(allp, uni, companies, by_stock, fetch_limit=10):
     cmap = custom_map()
     out = {}
     names = {c["name"]: code for code, c in companies.items()}
-    for name in set(names) | set(by_stock):
+    now_name = {u["code"]: n for n, u in uni.items()}   # 지금 상장 이름: 회사 이름이 바뀌면(동국제약 → DK센텔리안) 화면이 새 이름으로도 찾게 alias로 싣는다 (2026-12-28)
+    for name in sorted(set(names) | set(by_stock), key=lambda n: n not in names):
         code = names.get(name) or uni.get(name, {}).get("code")
         if not code or code in out:
             continue
-        rs = by_stock.get(name, [])
+        alias = now_name.get(code) if now_name.get(code) != name else None
+        rs = sorted(by_stock.get(name, []) + (by_stock.get(alias, []) if alias else []), key=lambda r: r["time"])
         card = companies.get(code)
         u = uni.get(name, {})
         grp = cmap.get(code) or u.get("industry") or "기타"
@@ -687,7 +689,7 @@ def build_companies(allp, uni, companies, by_stock, fetch_limit=10):
         rev = {"net": sum(r.get("direction") == "상향" for r in rs) - sum(r.get("direction") == "하향" for r in rs),
                "avg_chg": round(statistics.mean(chg) * 100, 1) if chg else None,
                "brokers": sorted(latest.values(), key=lambda x: x["time"], reverse=True)[:10]}
-        out[code] = {**base, "rev": rev, "group": grp, "code": code, "market_cap_eok": u.get("market_cap_eok"),
+        out[code] = {**base, **({"alias": alias} if alias else {}), "rev": rev, "group": grp, "code": code, "market_cap_eok": u.get("market_cap_eok"),
                      "reports": [{**r, "points": [x[:180] for x in r.get("points", [])][:3 if card else 2]} for r in rs[-(8 if card else 4):][::-1]],
                      "n_reports": len(rs), "_all_reports": rs,
                      "last_report": rs[-1]["time"] if rs else None,

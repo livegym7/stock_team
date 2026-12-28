@@ -25,6 +25,18 @@ COMP = DATA / "companies.json"
 BAD = ("매수 추천", "매도 추천", "사세요", "파세요", "강력 매수", "적극 매수")
 
 
+_UNI = None
+
+
+def uni_names():
+    """전체 상장 종목의 코드 → 이름 (universe.py)."""
+    global _UNI
+    if _UNI is None:
+        import universe
+        _UNI = {x["code"]: x["name"] for x in universe.load()["stocks"]}
+    return _UNI
+
+
 def taxonomy():
     return load_toml("sector_taxonomy.toml").get("sectors", {})
 
@@ -46,7 +58,7 @@ def queue(top=10):
 
     def add(code, why, pri):
         if code and code not in cand:
-            cand[code] = {"code": code, "name": names.get(code) or (prof.get(code) or {}).get("name") or code, "why": why, "pri": pri}
+            cand[code] = {"code": code, "name": names.get(code) or (prof.get(code) or {}).get("name") or uni_names().get(code) or code, "why": why, "pri": pri}
     held = [p.get("code") for p in ((d.get("risk") or {}).get("positions") or [])]
     pool = [s.get("code") for th in (load_toml("watch_pool.toml") or {}).get("themes", []) for s in th.get("stocks", [])]
     for c in held + pool:
@@ -107,7 +119,10 @@ def save(code, js):
     comp = json.loads(COMP.read_text(encoding="utf-8"))
     prof = json.loads((DATA / "stock_profiles.json").read_text(encoding="utf-8")) if (DATA / "stock_profiles.json").exists() else {}
     old = comp.get(code, {})
-    comp[code] = {**old, "name": old.get("name") or (prof.get(code) or {}).get("name") or code, "sector": x["sector"], "detail": x["detail"],
+    name = next((n for n in (old.get("name"), (prof.get(code) or {}).get("name"), uni_names().get(code)) if n and n != code), None)
+    if not name:   # 2026-12-28: 이름을 못 찾으면 코드를 이름으로 저장해 화면이 그 종목을 못 찾았음(큐리오시스 등 6종목)
+        raise SystemExit(f"{code}: 종목 이름을 찾지 못해 저장하지 않습니다")
+    comp[code] = {**old, "name": name, "sector": x["sector"], "detail": x["detail"],
                   "sub_sectors": x.get("sub_sectors") or [], "one_liner": one, "points": x["points"], "against": x["against"],
                   "updated": datetime.now(KST).strftime("%Y-%m-%d"), "card_by": x.get("by", "haiku"),
                   "sources": ["네이버 기업 개요(와이즈리포트)", "채널 요약(2차 자료)", "리포트 요약"]}
