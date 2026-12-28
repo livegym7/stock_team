@@ -2121,12 +2121,12 @@ function sigCard(code){const V=verdictNow(),o=V&&(V.formal||[]).find(x=>x.code==
    <div class="pn"><div class="${o.earn?o.earn.ok?"p":"m":""}">${esc(o.earn?o.earn.text:"이익 자료 없음")}</div>${o.rank&&o.rank<=5?`<div class="p">${esc(o.group)} 업종 순위 ${o.rank}위 (주도)</div>`:o.rank?`<div>${esc(o.group)} 업종 순위 ${o.rank}위</div>`:""}${g.x120!=null&&g.x120<0?`<div class="m">코스피 120일선 아래에서 뜬 신호입니다${g.r_below!=null?` (10년 평균 ${g.r_below.toFixed(2)}R)`:""}</div>`:""}<div class="m">정식 신호도 10번에 7번은 손실로 끝났습니다 (10년)</div></div>
    <div class="sgb"><button class="btn2 k" data-copy="${esc(buy)}">샀으면 기록 문장 복사</button><button class="btn2" data-copy="${esc(`${o.name} ${d} 정식 신호 건너뛸게. 이유: `)}">건너뛴 이유</button></div></section>`}
 /* 보유 차트 모아보기 (2026-12-28 사용자 확정 A안 — 표시만): 보유 카드의 '표 | 차트' 전환(ui.hcv, 이 기기에 기억). 처리할 일이 있는 종목 먼저, 그다음 R 낮은 순.
-   차트는 산 뒤 움직임이 보이게 일봉 120일 · 매물대는 다른 화면과 같은 240일 기준(vp240) · 매수가·손절가·3R 선 이름은 최근 캔들을 가리지 않게 왼쪽(hlL) */
+   차트는 산 뒤 움직임이 보이게 일봉 120일 · 매물대는 다른 화면과 같은 240일 기준 · 매수가·손절가·3R 선 이름은 최근 캔들을 가리지 않게 왼쪽(hlL) */
 function hcCards(){const T=((D.trades||{}).log)||[],TD={};todoNow().forEach(({p,o})=>{if(!o.why)(TD[p.code]=TD[p.code]||[]).push(o)});
   const ps=((D.risk&&D.risk.positions)||[]).slice().sort((a,b)=>!!TD[b.code]-!!TD[a.code]||(a.r_multiple??0)-(b.r_multiple??0)),ph=innerWidth<=820;
   setTimeout(()=>ps.forEach(p=>ohlcGet(p.code).then(rows=>{const el=document.getElementById("hc"+p.code),mel=document.getElementById("hm"+p.code);if(!el)return;if(!rows){el.innerHTML='<div class="empty">차트 없음</div>';return}
     const R=liveRow(rows,liveQuote(p.code)),one=p.avg_price-p.initial_stop,be=p.stop==p.avg_price,m=maArr(R,20)[R.length-1],k=m?(R[R.length-1][4]/m-1)*100:null;
-    el.innerHTML=candleChart(R,{w:ph?360:420,h:ph?230:250,n:120,vp:true,vp240:true,ma:[20,60],nh:false,tr:T.filter(x=>x.code==p.code),tr_mini:true,axis:true,dates:true,label:true,fs:11,hlL:true,
+    el.innerHTML=candleChart(R,{w:ph?360:420,h:ph?230:250,n:120,vp:true,ma:[20,60],nh:false,tr:T.filter(x=>x.code==p.code),tr_mini:true,axis:true,dates:true,label:true,fs:11,hlL:true,
       hl:[{v:p.avg_price,t:be?"매수·손절":"매수",c:"var(--fg)"},be?null:{v:p.stop,t:"손절",c:"var(--down)",dn:p.stop<p.avg_price},one>0?{v:p.avg_price+3*one,t:"3R",c:"var(--up)"}:null]});
     if(mel&&k!=null){mel.textContent=`${k>=0?"위":"아래"} ${Math.abs(k).toFixed(1)}%`;mel.className=k>=0?"up":"down"}})),0);
   const TG={stop:"손절가 닿음",r3:"3R 닿음",ma:"20일선 이탈",earn:"이익선 잠정"};
@@ -3347,7 +3347,7 @@ function tbDetail(code,R){const c=stockByCode(code),x=nowPx(code);let r=(R||tbRo
     r={code,name:(c&&c.name)||code,group:(D.grp||{})[code]||(c&&(c.group||c.sector))||u[1]||"",lines:L,vr:n5&&!n5.live?n5.vr:null,ia:null,rs:u[2]??((c||{}).trend||{}).rs??null}}
   const W=["signals","watch","candidates","running","near_miss"].map(k=>((D.watch||{})[k]||[]).find(i=>i.code==code)).find(Boolean)||{},ck=Object.entries(W.checks||{}),pass=ck.filter(e=>e[1]).length;
   const tr=(c||{}).trend||{},ln=n=>{const l=r.lines.find(i=>i.n==n);if(!l)return ["-",""];const g=-l.d;return [`${g>=0?"+":""}${g.toFixed(1)}%`,g>=0?"up":"down",w(l.v)]},kv=(n,v,c2,t)=>`<div title="${esc(t||"")}"><span>${n}</span><b class="num ${c2||""}">${v}</b></div>`,bo=ln("기준가"),zb=ln("매물대"),nh=ln("60일 신고가"),rk=secRank(r.group);
-  setTimeout(()=>ohlcGet(code).then(rows=>{const el=$("#tbdc");if(!el||el.dataset.code!=code)return;el.innerHTML=rows?candleChart(liveRow(rows,liveQuote(code)),{w:420,h:250,n:120,ma:[20,60],vp:true,pv:pivotOf(code),tr:((D.trades||{}).log||[]).filter(t=>t.code==code),tr_mini:true,axis:true,dates:true,label:true}):`<div class="muted" style="font-size:12px;padding:40px 0;text-align:center">차트 없음</div>`}),0);
+  setTimeout(()=>ohlcGet(code).then(rows=>{const el=$("#tbdc");if(!el||el.dataset.code!=code)return;el.innerHTML=rows?candleChart(liveRow(rows,liveQuote(code)),{w:420,h:250,n:240,ma:[20,60],vp:true,pv:pivotOf(code),tr:((D.trades||{}).log||[]).filter(t=>t.code==code),tr_mini:true,axis:true,dates:true,label:true}):`<div class="muted" style="font-size:12px;padding:40px 0;text-align:center">차트 없음</div>`}),0);
   return `<div class="h3h"><h2>${esc(r.name)} <small class="muted num">${esc(code)} · ${esc(r.group||"")}</small></h2><span><b class="num" style="color:var(--fg);font-size:13px">${x.p?w(x.p):"-"}</b> <b class="num ${cls(x.chg)}">${x.chg!=null?pc(x.chg,2):""}</b> · <a href="#s${code}">종목 페이지 ›</a></span></div>
    <div id="tbdc" data-code="${code}" class="tbdc"><div class="muted" style="font-size:12px;padding:40px 0;text-align:center">차트 불러오는 중…</div></div>
    <div class="tbkv">${r.lines.length||r.norest?kv("기준가 대비",r.norest?"쉬는 구간 없음":bo[0],bo[1],bo[2]?"기준가 "+bo[2]:"")+kv("매물대",zb[0],zb[1],zb[2]?"최대 매물대 상단 "+zb[2]:"")+kv("60일 신고가",nh[0],nh[1],nh[2]?"60일 고점 "+nh[2]:""):kv("1개월",pc(tr.r1m),cls(tr.r1m))+kv("고점 대비",pc(tr.off_high),"","52주 고점 대비")+kv("20일선",tr.above20==null?"-":tr.above20?"위":"아래",tr.above20==null?"":tr.above20?"up":"down")}${kv("거래량",r.vr!=null?r.vr.toFixed(1)+"배":"-",r.vr!=null&&r.vr>=RU().vol?"up":"","예상 거래량 ÷ 50일 평균")}${kv("업종",`${rk!=null?rk+"위":"-"}${r.ia==null?"":r.ia?" · 동행":" · 나 홀로"}`,"","주도 섹터 순위와 업종 동행")}${kv("RS",r.rs??"-")}</div>
@@ -3490,8 +3490,8 @@ function candleChart(all,o){
   const LOG=!!o.log&&lo>0,LH=Math.log(hi),LL=Math.log(lo);   // 로그 눈금 (2026-12-22 주봉 5년): 같은 %가 같은 높이 — 여러 배 오른 종목도 옛 구간이 납작하지 않게
   const y=v=>LOG?PT+(LH-Math.log(Math.max(v,lo*0.5)))/(LH-LL)*ph:(PT+(hi-v)/(hi-lo)*ph), step=pw/R.length, x=i=>PL+i*step+step/2, cw=step<4?Math.max(1.6,step*0.8):Math.min(9,step*0.66),WK=step<4?0.6:1;   // 좁은 차트(팝업 240일)는 꼬리 가늘게·몸통 넓게 (2026-11-16 사용자 확정 ②안)
   let g="";
-  if(o.vp){/* 키움 MTS 방식에 맞춤(2026-11-13): 마지막 봉을 뺀 240봉(= 어제까지, 2026-11-25 사용자 확정: 오늘 봉이 어제 정해진 매물대를 넘었는지 차트에서 바로 보이게 · 매매 보드의 매물대 선과 같은 계산) · 10칸 · 거래량을 종가 칸에 · 최대 매물대 빨강(비슷하게 큰 옆 칸은 함께), 현재가 칸 노랑 */
-    const V=o.vp240?all.slice(-241,-1):R.length>61?R.slice(-241,-1):R.slice(-240),B=10,T=LOG?Math.log:(v=>v),TI=LOG?Math.exp:(v=>v),vl=T(Math.min(...V.map(r=>r[3]))),vh=T(Math.max(...V.map(r=>r[2]))),bs=(vh-vl)/B||1,bins=new Array(B).fill(0);   // 로그 눈금이면 칸도 같은 % 폭
+  if(o.vp){/* 키움 MTS 방식에 맞춤(2026-11-13): 마지막 봉을 뺀 240봉(= 어제까지, 2026-11-25 사용자 확정: 오늘 봉이 어제 정해진 매물대를 넘었는지 차트에서 바로 보이게 · 매매 보드의 매물대 선과 같은 계산) · 10칸 · 거래량을 종가 칸에 · 최대 매물대 빨강(비슷하게 큰 옆 칸은 함께), 현재가 칸 노랑. 차트에 보이는 기간이 120일이어도 매물대는 늘 240봉으로 (2026-12-28 사용자 지적: 매매 보드 오른쪽 차트가 120봉으로 계산해 빨간 막대가 엉뚱한 자리였음) */
+    const V=all.length>61?all.slice(-241,-1):all.slice(-240),B=10,T=LOG?Math.log:(v=>v),TI=LOG?Math.exp:(v=>v),vl=T(Math.min(...V.map(r=>r[3]))),vh=T(Math.max(...V.map(r=>r[2]))),bs=(vh-vl)/B||1,bins=new Array(B).fill(0);   // 로그 눈금이면 칸도 같은 % 폭
     const bi=p=>Math.min(B-1,Math.max(0,Math.floor((T(p)-vl)/bs)));
     V.forEach(r=>{bins[bi(r[4])]+=r[5]});
     const mx=Math.max(...bins)||1,poc=bins.indexOf(mx),cur=bi(R[R.length-1][4]);
