@@ -2,6 +2,7 @@
 """컨센서스 추이 (토큰 0, 주문 기능 없음, 2026-11-24 사용자 요청): 증권사 추정치 평균이 달마다 어떻게 바뀌어 왔는지.
 
   python3 tools/consensus_hist.py fetch [--codes 192820,005930] [--signals] [--workers 3]   # 받아서 data/consensus/hist.json에 합침
+  python3 tools/consensus_hist.py roll                                                        # 달마다 한 번 재무 캐시의 추정치를 덧붙임(웹 배포가 부름, 네트워크 0)
   python3 tools/consensus_hist.py show --stock 192820
   python3 tools/consensus_hist.py at --stock 192820 --day 20260615                            # 그날 알 수 있었던 추정치와 1·3개월 변화
 
@@ -126,10 +127,47 @@ def at(code, day, H=None):
     return out
 
 
+def roll(force=False):
+    """달마다 한 번(27일 뒤 첫 배포 회차) 네이버 재무 캐시의 올해·내년 추정치를 월말 점으로 덧붙인다 (2026-12-28 — fetch를 사람이 돌려야 해서 11월에 멈춘 종목이 있었음. 네트워크·토큰 0).
+    다음 분기 추정치도 data/consensus/quarter.json에 쌓는다(분기 추정 '가속'이 실제로 신호를 가르는지 나중에 비교할 재료)."""
+    now = datetime.now(KST)
+    qf = DATA / "consensus" / "quarter.json"
+    try:
+        R = json.loads(qf.read_text(encoding="utf-8"))
+    except Exception:
+        R = {"rolled": "", "items": {}}
+    ym, day = now.strftime("%Y-%m"), now.strftime("%Y%m%d")
+    if not force and (now.day < 27 or R["rolled"] == ym):
+        return {"rolled": R["rolled"], "added": 0}
+    H, n = load(), 0
+    for f in sorted((CACHE / "fund").glob("[0-9A-Z]*.json")):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if (now.date() - datetime.fromisoformat((d.get("at") or "2000-01-01")[:10]).date()).days > 14:
+            continue
+        for a in d.get("annual") or []:
+            if a.get("e") and a.get("op") is not None:
+                cur = H.setdefault(f.stem, {"fy_month": int(a["p"][5:7])})
+                cur[a["p"][:4]] = _merge(cur.get(a["p"][:4]), {"d": [day], "op": [a["op"]], "eps": [a.get("eps")]})
+                n += 1
+        q = next((q for q in d.get("quarter") or [] if q.get("e") and q.get("op") is not None), None)
+        if q:
+            R["items"].setdefault(f.stem, {}).setdefault(q["p"], []).append([day, q["op"], q.get("eps")])
+    if n < 100:   # 재무 캐시가 없는 곳(새 컨테이너)에서는 기록하지 않는다
+        return {"rolled": R["rolled"], "added": 0, "skip": f"재무 캐시 {n}건"}
+    R["rolled"] = ym
+    FILE.write_text(json.dumps(H, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    qf.write_text(json.dumps(R, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return {"rolled": ym, "added": n, "quarter": len(R["items"])}
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="컨센서스 추이 (네이버 증권·와이즈리포트, 비공식)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("fetch"); f.add_argument("--codes"); f.add_argument("--signals", action="store_true", help="백테스트 신호 종목(최근 2년)도 함께"); f.add_argument("--workers", type=int, default=3)
+    sub.add_parser("roll", help="달마다 한 번 재무 캐시의 추정치를 월말 점으로 덧붙임(배포가 부름)")
     s = sub.add_parser("show"); s.add_argument("--stock", required=True)
     a = sub.add_parser("at"); a.add_argument("--stock", required=True); a.add_argument("--day", required=True)
     g = ap.parse_args()
@@ -146,6 +184,8 @@ if __name__ == "__main__":
                         pass
             codes = sorted(codes)
         print(json.dumps(fetch(codes, g.workers), ensure_ascii=False))
+    elif g.cmd == "roll":
+        print(json.dumps(roll(), ensure_ascii=False))
     elif g.cmd == "show":
         print(json.dumps(load().get(g.stock), ensure_ascii=False, indent=1))
     else:

@@ -208,6 +208,40 @@ def fscore(d, px):
             "q": [[q["p"], q["sales"], q["op"], q["opm"]] for q in Q[-6:]], "consensus": bool(fa and fa.get("op") is not None)}
 
 
+def spark(code, d, fq):
+    """목록의 이익·기대 꺾은선 재료 (2026-12-28 사용자 확정, 표시만 — 펀더 점수·매매 규칙과 별개). fq = quarters.json items, d = 네이버 재무.
+      이익(분기): 발표된 최근 6분기 + 다음 분기 추정의 영업이익 1년 전 대비 증가율(%). 강조 = 마지막 값 +20%↑ 그리고 앞 분기보다 높음(가속), 또는 흑자 전환
+      기대(6개월): 올해 영업이익 추정치의 달마다 마지막 기록 + 오늘 값, 첫 점 대비 %. 강조 여부는 fscore의 '기대'(한 달 +0.5%↑)를 그대로 쓴다
+      근거: docs/decisions.md 2026-12-28 (돌파 신호 997건, 다음 분기 실제 실적으로 +20%↑·가속 +0.95R / +20%↑·둔화 +0.09R — 미래를 안 최대치)."""
+    by = {q[0]: q[2] for q in (fq or {}).get(code) or []}
+    Q = [q for q in (d or {}).get("quarter") or [] if q.get("op") is not None]
+    by.update({q["p"]: q["op"] for q in Q})
+    est = sorted(q["p"] for q in Q if q["e"])[:1]
+    ps = sorted(p for p in by if p not in {q["p"] for q in Q if q["e"]})[-6:] + est
+    yago = lambda p: by.get(str(int(p[:4]) - 1) + p[4:])  # noqa: E731
+    g = [None if by[p] is None or not (yago(p) or 0) > 0 else max(-999, min(999, round((by[p] / yago(p) - 1) * 100))) for p in ps]
+    out = {}
+    if ps and by[ps[-1]] is not None and yago(ps[-1]) is not None:
+        b, c = yago(ps[-1]), by[ps[-1]]
+        lab, acc = _gv(b, c), None if len(g) < 2 or g[-1] is None or g[-2] is None else g[-1] > g[-2]
+        out = {"g": g, "gp": [ps[-2] if len(ps) > 1 else None, ps[-1]], "ge": bool(est), "gl": lab, "ga": acc, "gk": bool(c > 0 and (b <= 0 or (c / b >= 1.2 and acc)))}
+    fa, _ = _fa_la(d)
+    if fa and fa.get("op"):
+        _rev(code, fa)   # 추정치 기록을 한 번 읽어 둠
+        s, m = (_REV["hist"].get(code) or {}).get(fa["p"][:4]) or {}, {}
+        for x, y in zip(s.get("d") or [], s.get("op") or []):
+            if y:
+                m[x[:6]] = y
+        for x, v in sorted((_REV["est"].get(code) or {}).items()):
+            if v[0] == fa["p"] and v[2]:
+                m[x[:7].replace("-", "")] = v[2]
+        m[datetime.now(KST).strftime("%Y%m")] = fa["op"]
+        v = [m[k] for k in sorted(m)][-7:]
+        if len(v) >= 3:
+            out["r"] = [round((x - v[0]) / abs(v[0]) * 100, 1) for x in v]
+    return out
+
+
 def fok(f):
     """핵심 후보에서 빼지 않는가 (2026-11-24 사용자 확정): 펀더 0점(추정·발표 모두)이면 뺀다. 실적 자료가 아예 없는 종목은 중립(통과). 옛 형식(type 없음)은 예전 기준 2점↑."""
     if not f:

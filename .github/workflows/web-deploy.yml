@@ -155,6 +155,7 @@ jobs:
           if [ -f data/selfcheck/latest.json ]; then
             git add data/selfcheck/latest.json
             [ -f data/listings.json ] && git add data/listings.json
+            python3 tools/consensus_hist.py roll && git add data/consensus || echo "월말 추정치 기록 실패(배포는 계속)"   # 27일 뒤 첫 회차에 한 번 (2026-12-28)
             [ -d data/flow_intraday ] && git add data/flow_intraday
             if ! git diff --cached --quiet; then
               git -c user.name="balance-lab-bot" -c user.email="bot@users.noreply.github.com" commit -qm "매일 값 점검 · 장중 수급 기록" || true
