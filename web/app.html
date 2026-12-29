@@ -2300,7 +2300,7 @@ function flowTimeline(){
   cards.sort((a,b)=>String(b[0]).localeCompare(String(a[0])));
   return `<!--bar--><div class="chips">${F.map(([v,n])=>`<button class="chip ${k==v?"on":""}" data-bk="${v}">${n}</button>`).join("")}</div>${datePicker(Object.keys(byDay),"")}<!--/bar-->
   ${cards.map(c=>c[1]).join("")||`<div class="empty">이 날 글이 없습니다</div>`}
-  ${src("하루에 나온 글은 한 장에 시각순 버튼으로 모입니다(누르면 그 글만 아래에, 처음엔 최신 글) · 체크포인트 07·10·12·15·18시(18시는 마감 리뷰 겸함, 소식 = 그날 최신 주제 카드 한 장(주제별 종합 + 개별 소식 + 리포트, 줄마다 들어온 회차 표시) · 체크포인트 글은 아래 접힌 칸) · 주간(금) · 전략(토) · 자료 = 그날 딥리서치 깊이 읽기 묶음")}`;
+  ${src("하루에 나온 글은 한 장에 시각순 버튼으로 모입니다(누르면 그 글만 아래에, 처음엔 최신 글) · 체크포인트 07·10·12·15·18시 · 소식 정리는 09·13시에도(18시는 마감 리뷰 겸함, 소식 = 그날 최신 주제 카드 한 장(주제별 종합 + 개별 소식 + 리포트, 줄마다 들어온 회차 표시) · 체크포인트 글은 아래 접힌 칸) · 주간(금) · 전략(토) · 자료 = 그날 딥리서치 깊이 읽기 묶음")}`;
 }
 /* 네이버 원본 종목 리포트 (2026-11-17 시안): 자료실 '오늘의 리포트' 탭을 소식 › 리포트로 옮김 · 1차 자료 · 규칙 점수 */
 function dayReports(){
@@ -3174,7 +3174,7 @@ function viewMore(){
   const MORE_T=[["alert","🔔 알림"],["cal","📅 일정"],["auto","⚙️ 자동 작업"],["src","출처·채널"]],mt=ui.mt=="ch"?"src":MORE_T.some(([k])=>k==ui.mt)?ui.mt:"alert";
   return `<h1>더보기</h1>
   <div class="chips tabs">${MORE_T.map(([k,n])=>`<button class="chip ${mt==k?"on":""}" data-mt="${k}">${n}</button>`).join("")}<span class="tabgap"></span><button class="chip themeb" data-theme-t="1">${isDark()?"☀ 밝은 화면":"☾ 어두운 화면"}</button></div>
-  <div class="src morenote">데이터 ${esc(D.built_at)} · 체크포인트·정리 평일 07·10·12·15·18시 · 주말 정리 12·20시 · 웹 갱신 평일 07:20·10:20·12:20·15:20·16:40·18:20·21:10 · 주말 12:40·20:40(글이 써진 뒤 약 20분) · 장중 가격 20분마다(화면은 1분 시세)</div>
+  <div class="src morenote">데이터 ${esc(D.built_at)} · 체크포인트·정리 평일 07·10·12·15·18시 · 정리만 09·13시 · 주말 정리 12·20시 · 웹 갱신 평일 07:20·10:20·12:20·15:20·16:40·18:20·21:10 · 주말 12:40·20:40(글이 써진 뒤 약 20분) · 장중 가격 20분마다(화면은 1분 시세)</div>
   ${mt=="alert"?alertCenter():""}
   ${mt=="cal"?`<div class="panel" style="margin-bottom:16px"><h2>📅 일정 달력</h2>${calMonth()}</div>
   <div class="panel" style="margin-bottom:16px"><h2>📡 채널 일정 글 (최근 3일)</h2>${((D.calendar||{}).channel_posts||[]).map(p=>`<div class="post"><div class="meta"><span class="num">${esc(p.time)}</span><b>${esc(p.channel)}</b><a href="${esc(p.url)}" target="_blank" rel="noopener">원문</a></div><div>${tint(p.text||"")}</div></div>`).join("")||`<div class="muted">없음</div>`}</div>`:""}
