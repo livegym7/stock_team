@@ -109,15 +109,86 @@ def carry_check(d, day):
     return E
 
 
+CHIP = r"하이닉스|반도체|메모리|HBM|D램|DRAM|낸드|AI 칩|수출통제|수출규제|CXMT"   # 메모리·반도체·수출규제는 한 이야기로 본다
+INDS = ("보안", "로봇", "자동차", "원전", "전력기기", "조선", "방산", "우주", "바이오", "건설", "화장품", "태양광", "ESS", "2차전지", "희토류", "보험", "은행", "증권")
+STATE = r"손절가|이익선|처리 기록|[+\-−]\d+(?:\.\d+)?R(?![A-Za-z])"
+
+
+def title_keys(name, stocks):
+    """카드 제목이 다루는 종목·업종."""
+    s, K = str(name or ""), set()
+    if re.search(CHIP, s):
+        K.add("반도체·메모리")
+        s = re.sub(r"(SK)?하이닉스", " ", s)   # '이닉스'(다른 회사)로 세지 않게
+    K |= {w for w in INDS if w in s}
+    for n in sorted(stocks, key=len, reverse=True):   # 긴 이름부터 — '한화시스템'이 '한화'로도 세어지지 않게
+        if n in s:
+            K.add(n)
+            s = s.replace(n, " ")
+    return K
+
+
+def my_names():
+    from common import load_toml
+    H = [x["name"] for x in (load_toml("positions.toml") or {}).get("positions", [])]
+    P = [x["name"] for th in (load_toml("watch_pool.toml") or {}).get("themes", []) for x in th.get("stocks", [])]
+    U = [v.get("name") or "" for v in json.loads((ROOT / "data" / "companies.json").read_text(encoding="utf-8")).values() if isinstance(v, dict)]
+    f = ROOT / "data" / "cache" / "universe.json"   # 새로 받지 않고 저장된 목록만 (받으면 수 분)
+    if f.exists():
+        U += [x["name"] for x in json.loads(f.read_text(encoding="utf-8"))["stocks"]]
+    U = [n for n in U if len(n) >= 3]
+    return H, set(H) | set(P) | set(U)
+
+
+def focus_check(d, H, stocks):
+    """한 종목·업종이 정리를 차지하지 않게 막는다 (2026-12-29 사용자 확정 — 하이닉스가 채널 글의 6%인데 카드 7장 중 4장에 나왔음)."""
+    T, E, seen = d.get("topics") or [], [], {}
+    al = {h: re.sub(r"^SK(?=하이닉스)", "", h) for h in H}
+    mine = lambda t: str(t.get("name") or "").startswith("내 종목")  # noqa: E731
+    for t in T:
+        for k in title_keys(t.get("name"), stocks):
+            if k in seen:
+                E.append(f"'{k}'가 카드 제목 두 곳에 있습니다: '{seen[k]}' · '{t.get('name')}' — 한 장으로 묶으세요('내 종목' 카드 제목에는 종목 이름을 쓰지 않음)")
+            seen.setdefault(k, t.get("name"))
+    op = d.get("opinion") or {}
+    bad = [("Claude 의견", x) for x in [op.get("title")] + (op.get("lines") or [])]
+    for t in T:
+        L = (t.get("pro") or []) + (t.get("con") or []) + [x.get("text") for x in t.get("items") or []]
+        if not mine(t):
+            bad += [(t.get("name"), x) for x in L + [t.get("one"), t.get("so")]]
+            continue
+        for h, a in al.items():
+            n = sum(a in str(x) and bool(re.search(STATE, str(x))) for x in L)
+            if n > 1:
+                E.append(f"내 종목: {h}의 손절가·손익이 {n}줄입니다 — 가장 최근 값 한 줄만")
+    for w, x in bad:
+        if re.search(STATE, str(x or "")) and any(a in str(x) for a in al.values()):
+            E.append(f"{w}: 보유 종목의 손절가·손익은 '내 종목' 카드에만 씁니다 — {str(x)[:40]}")
+    return E
+
+
+def first_card(d, at, stocks):
+    """첫 카드가 앞 회차와 같은 종목·업종이면 다시 보라고 알린다 (막지는 않음 — 그날 지수를 움직였으면 맞는 배치)."""
+    F = sorted(f for f in (ROOT / "reports" / at[:10]).glob("topics_*.json") if f.stem[-4:] < at[11:16].replace(":", ""))
+    T = d.get("topics") or []
+    if not F or not T:
+        return []
+    P = (json.loads(F[-1].read_text(encoding="utf-8")).get("topics") or [{}])[0]
+    k = title_keys(T[0].get("name"), stocks) & title_keys(P.get("name"), stocks)
+    return [f"첫 카드가 앞 회차와 같은 {'·'.join(sorted(k))}입니다 — 오늘 지수를 가장 크게 움직였거나 이번 회차에 큰 새 소식이 있을 때만 맨 앞에 두고, 아니면 다른 카드를 앞으로 옮기세요"] if k else []
+
+
 def dup_check(d):
     """같은 소식이 두 카드에 들어가면 막는다 (2026-12-29: 12시 정리에서 대만 해킹·서진시스템·카운터포인트가 두 카드씩)."""
     from difflib import SequenceMatcher
     nz = lambda x: re.sub(r"[\s.·,()]+", "", str(x or ""))  # noqa: E731
+    words = lambda x: {w[:3] for w in re.findall(r"[가-힣A-Za-z]{2,}", str(x.get("text") or ""))}  # noqa: E731
     L = [(t.get("name"), x) for t in d.get("topics") or [] for x in t.get("items") or []] + [("그 밖의 소식", x) for g in d.get("others") or [] for x in g.get("items") or []]
     E = []
     for i, (a, x) in enumerate(L):
         for b, y in L[:i]:
-            if a != b and (x.get("t"), x.get("src")) == (y.get("t"), y.get("src")) and SequenceMatcher(None, nz(x.get("text")), nz(y.get("text"))).ratio() > 0.6:
+            if a != b and (x.get("t"), x.get("src")) == (y.get("t"), y.get("src")) and (
+                    SequenceMatcher(None, nz(x.get("text")), nz(y.get("text"))).ratio() > 0.6 or len(words(x) & words(y)) >= 4):   # 말만 바꾼 것도 (12/29 메리츠 서버 D램 가격)
                 E.append(f"같은 소식이 두 곳에 있습니다: '{b}' · '{a}' — {x.get('t')} {str(x.get('text'))[:30]} (한 곳에만)")
     return E
 
@@ -344,6 +415,7 @@ def prep():
 - **같은 날 안에서는 매 회차 주제를 다시 묶는다**: 오늘의 이전 주제 카드(아래 JSON)를 바탕으로, 새 글을 알맞은 주제의 items에 넣고(시간 최신이 위), 그 주제의 one·pro·con을 고쳐 쓴다. 새 주제가 생기면 카드를 추가하고, 오늘 더 볼 것 없는 주제는 뒤로 보낸다. '오전 이후 새 소식' 같은 시간 묶음 카드는 만들지 않는다.
 - **주제는 고정이 아니다**(2026-11-25 사용자 지적: 보안주가 집단 상한가였는데 카드가 없고 개별 줄 두 개로만 묻힘 — 이틀째 같은 카드 5장이 이어지고 있었음): 매 회차 '오늘 가장 중요한 3~7개'를 다시 정한다. 위 **[오늘 급등 테마]에 나온 테마는 반드시 카드로 다룬다** — 카드 이름에 테마 이름을 쓰고, 왜 올랐는지(채널 글에서 원인을 찾아 출처와 함께) · 대표 종목과 등락 · 내 목록 종목 여부 · 이어질 근거와 꺾일 근거를 적는다. 원인을 채널 글에서 못 찾으면 "원인 확인 안 됨"이라고 쓴다(지어내지 않는다). 내 스트림이 아니어도 다룬다. 새 소식이 하루 넘게 없는 카드는 내리고, 이름이 내용과 안 맞게 된 카드는 이름을 고친다.
 - **pro·con은 쌓지 않고 매 회차 새로 고른다**(2026-11-25 사용자 지적: 회차마다 수급 숫자가 한 줄씩 쌓여 15줄이 됨): 각각 **최대 4줄**. 이전 회차의 줄을 그대로 두고 덧붙이지 않는다. 수급·등락·오른/내린 종목 수 같은 **시각이 붙은 숫자는 가장 최근 것 한 줄만** 남기고 앞선 시각·지난 날의 숫자는 지운다(숫자 자체는 시장 메뉴에 있다 — 여기에는 그 숫자가 뜻하는 바를 쓴다). 지금도 유효한 근거·견해만 남기고, 결론(one)과 어긋나게 된 줄은 뺀다.
+- **한 종목·한 업종은 카드 한 장**(2026-12-29 사용자 확정 — 하이닉스가 채널 글의 6%인데 카드 7장 중 4장에 나왔음): 하이닉스·메모리·반도체·수출규제는 한 장으로 묶고, 남는 자리는 다른 업종·정책·실적에 쓴다. **보유 종목의 손절가·손익(R)은 '내 종목' 카드에 종목마다 한 줄만**(의견·다른 카드에는 쓰지 않음, 제목은 종목 이름 없이 '내 종목'으로 시작). **첫 카드는 회차마다 새로 정한다**: 오늘 지수를 가장 크게 움직인 것이나 이번 회차의 가장 큰 새 소식. 어제·앞 회차에 맨 앞이었다는 이유로 두지 않는다. 저장 도구가 제목 겹침·손절가 반복·말만 바꾼 같은 소식을 막는다.
 - 이번 회차에 새로 넣은 item·sector·pick에는 "new": true, 이번에 내용이 바뀐 주제 카드에도 "new": true (이전 회차의 new는 모두 false로 되돌린다).
 - **개별 소식은 줄이지 않는다**: 주제에 속하는 글은 그 카드의 items에 한 줄씩(한 주제 최대 12줄, 넘치면 덜 중요한 것부터 뺌), 어느 주제에도 안 묶이는 것은 others에 종류별로(계약·수주 / 정책 / 기업 / 일정).
 - **전망·견해의 비중을 높인다**(2026-11-30 사용자 요청: 확인된 사실 소식만이 아니라 시장에서 인정받은 투자자·애널리스트·증권사 시황의 앞으로의 전망이 더 중요한 역할을 할 수 있다). 아래 '[(A) 🗣 전문가 견해 후보]'에서 **건수를 정하지 않고 중요한 것을 직접 판단해** 고른다(2026-11-30 사용자 확정 — 많은 날은 많이, 별것 없는 날은 적게. 채우려고 약한 견해를 넣지 않는다). 중요한 견해 = 시장 방향·내 스트림·보유·관찰 풀 종목에 대한 앞으로의 전망이 근거와 함께 있는 것, 여러 사람이 같은 방향이거나 컨센서스와 다른 시각을 낸 것. 고른 것은:
@@ -354,7 +426,7 @@ def prep():
 
 JSON 형식 (키 이름 그대로):
 {{"at": "{day} {hm}",
- "opinion": {{"title": "한 줄 제목(지금 가장 중요한 것)", "lines": ["핵심 …입니다.", "내 종목: …입니다.", "반대 근거: …입니다."], "delta": "오늘 이전 정리 대비 달라진 점 1~2문장 (첫 정리면 '오늘 첫 정리입니다.')"}},
+ "opinion": {{"title": "한 줄 제목(지금 가장 중요한 것)", "lines": ["핵심 …입니다.", "보유·스트림에 주는 뜻(손절가·손익 숫자 없이) …입니다.", "반대 근거: …입니다."], "delta": "오늘 이전 정리 대비 달라진 점 1~2문장 (첫 정리면 '오늘 첫 정리입니다.')"}},
  "topics": [  // 3~7개, 중요한 순
   {{"name": "메모리·반도체", "stance": "긍정|부정|엇갈림|중립", "scope": "메인 스트림 · AI 인프라 | 서브 스트림 · … | 시장 전체 | 내 종목 | 관심 주제",
     "mine": true,   // 보유·관찰 풀·스트림과 관련이면 true
@@ -713,7 +785,8 @@ def save(kind, file, at=None):
     folder.mkdir(parents=True, exist_ok=True)
     if kind == "topics":   # 주제 카드 (2026-11-20 사용자 확정): JSON 하나 → 웹 '소식 › 정리' + 옛 형식 글 두 개 자동 생성 + 전문가 견해 저장
         d = json.loads(Path(file).read_text(encoding="utf-8"))
-        err = carry_check(d, at[:10]) + dup_check(d) + check_topics(d)
+        held, stocks = my_names()
+        err = carry_check(d, at[:10]) + dup_check(d) + focus_check(d, held, stocks) + check_topics(d)
         if err:
             raise SystemExit("주제 카드 형식 오류:\n- " + "\n- ".join(err[:12]))
         d["at"] = at
@@ -734,7 +807,7 @@ def save(kind, file, at=None):
                 res["views"] = views.add(str(f))
             except SystemExit as e:
                 res["views_warn"] = str(e)[:160]
-        dw = depth_check(d, at) + buzz_check(d) + report_gap(d, at)
+        dw = depth_check(d, at) + buzz_check(d) + report_gap(d, at) + first_card(d, at, stocks)
         if dw:
             res["depth_warn"] = dw   # 깊이 최소 기준 미달 — 스킬 문서대로 보강해서 한 번 다시 저장 (2026-12-14)
         print(json.dumps(res, ensure_ascii=False)); return
