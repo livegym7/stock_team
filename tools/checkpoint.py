@@ -112,7 +112,7 @@ def md_prep(o):
     if p:
         L.append(f"## 지난 체크포인트 {p.get('made_at')} ({SLOTS.get(p.get('slot'), '')}): {p.get('title')}")
         L += [f"- 볼 것(채점 대상): {x}" for x in p.get("watch", [])]
-    L.append("## 보유·계좌")
+    L.append("## 보유·계좌 (손절가·손익은 mine 칸에 종목마다 한 줄만 — 제목·바뀐 것·지금 상태에는 쓰지 않는다. '이유 적고 두는 중'인 종목은 뒤로 보내거나 뺀다)")
     for h in o.get("holdings") or []:
         L.append(f"- {h['name']} {h['price']} (평단 {h['avg_price']}, 손절 {h['stop']}, 손절까지 {h['to_stop_pct']}%, {h['r_multiple']}R, {h['phase']}) {h.get('alert') or ''}")
     import todo   # 산 뒤 고가·저가로 센 것 (2026-12-24): 지금 가격이 돌아왔어도 닿은 적이 있으면 "도달 없음"이라고 쓰지 않게
@@ -161,6 +161,34 @@ def md_prep(o):
     return "\n".join(L)
 
 
+def focus_check(d, prev, held=None):
+    """한 종목이 체크포인트를 차지하지 않게 막는다 (2026-12-29 사용자 확정, 소식 정리와 같은 규칙 — 12/28~29 열 회차 가운데 여덟 번 제목에 하이닉스가 나왔음).
+    (막을 것, 다시 볼 것) 두 목록을 돌려준다. graded는 지난 '볼 것' 원문이라 보지 않는다."""
+    import re
+    from live_brief import STATE
+    if held is None:
+        from common import positions
+        held = [p["name"] for p in positions()]
+    E, W, prev = [], [], prev or {}
+    st = lambda x: bool(re.search(STATE, str(x)))  # noqa: E731
+    for h in held:
+        a = re.sub(r"^SK(?=하이닉스)", "", h)
+        body = [(k, x) for k in ("changed", "today", "now", "mine", "watch") for x in d.get(k) or [] if a in x]
+        for k, x in [("title", d.get("title") or "")] + [b for b in body if b[0] in ("changed", "today", "now")]:
+            hit = st(x) or (k == "title" and re.search(r"아래|위 복귀", x))   # "하이닉스는 아래" 같은 제목도
+            if a in x and hit and not re.search(r"체결|매도 기록|매수 기록", x):   # 실제로 사고판 소식은 바뀐 것에 쓴다
+                E.append(f"{k}: {h}의 손절가·손익은 mine 칸에만 씁니다 — {x[:36]}")
+        if sum(k == "mine" and st(x) for k, x in body) > 1:
+            E.append(f"mine: {h}의 손절가·손익은 한 줄만")
+        if len(body) > 2:
+            E.append(f"{h}이(가) {len(body)}줄에 나옵니다 — 채점을 뺀 모든 칸을 합쳐 2줄까지, 남는 자리는 다른 업종·종목에")
+        if any(k == "watch" and st(x) for k, x in body) and any(a in x and st(x) for x in prev.get("watch") or []):
+            E.append(f"watch: {h} 손절가는 지난 회차에도 '볼 것'이었습니다 — 채점만 하고 다른 확인할 것을 쓰세요")
+        if a in (d.get("title") or "") and a in (prev.get("title") or ""):
+            W.append(f"제목이 지난 회차에 이어 {h}입니다 — 이번에 지수를 가장 크게 움직였을 때만 두고, 아니면 가장 크게 바뀐 것으로 고치세요")
+    return E, W
+
+
 def save(path):
     d = json.loads(Path(path).read_text(encoding="utf-8"))
     for k in ("made_at", "slot", "title", "changed", "now", "watch"):
@@ -188,6 +216,14 @@ def save(path):
     bad = [w for w in ("매수 추천", "매도 추천", "사세요", "파세요", "비중 확대 추천") if w in json.dumps(d, ensure_ascii=False)]
     if bad:
         raise SystemExit(f"매수·매도 단정 표현: {bad}")
+    pf = DATA / "latest.json"
+    prev = json.loads(pf.read_text(encoding="utf-8")) if pf.exists() else {}
+    if prev.get("made_at") == d["made_at"]:   # 같은 회차를 고쳐 저장할 때는 그 앞 회차와 견준다
+        H = [f for f in sorted((DATA / "history").glob("*.json")) if f.stem < d["made_at"].replace(":", "").replace(" ", "_").replace("-", "")]
+        prev = json.loads(H[-1].read_text(encoding="utf-8")) if H else {}
+    err, warn = focus_check(d, prev)
+    if err:
+        raise SystemExit("한 종목 쏠림:\n- " + "\n- ".join(err))
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "history").mkdir(exist_ok=True)
     txt = json.dumps(d, ensure_ascii=False, indent=1)
@@ -198,7 +234,7 @@ def save(path):
     rep = ROOT / "reports" / day / f"checkpoint_{hm}.md"
     rep.parent.mkdir(parents=True, exist_ok=True)
     rep.write_text(to_md(d), encoding="utf-8")
-    return {"saved": "data/checkpoint/latest.json", "report": str(rep.relative_to(ROOT)), "title": d["title"]}
+    return {"saved": "data/checkpoint/latest.json", "report": str(rep.relative_to(ROOT)), "title": d["title"], **({"warn": warn} if warn else {})}
 
 
 def to_md(d):
