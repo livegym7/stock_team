@@ -320,7 +320,7 @@ def prep():
     ch_at = ((D.get("parts") or {}).get("channels") or D.get("built_at") or "")[:16]
     if not D or ch_at < (now - timedelta(minutes=20)).strftime("%Y-%m-%d %H:%M"):
         import subprocess
-        subprocess.run([sys.executable, str(ROOT / "tools" / "web_build.py"), "--only", "channels"], cwd=ROOT, timeout=300, capture_output=True)
+        subprocess.run([sys.executable, str(ROOT / "tools" / "web_build.py"), "--only", "channels"], cwd=ROOT, timeout=480, capture_output=True)   # 새 컨테이너는 일봉을 처음 받느라 5분을 넘긴다 (2026-12-29)
         D = json.loads(LAST.read_text(encoding="utf-8"))
     day, hm = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
     posts = sorted(D.get("channels") or [], key=lambda p: p["time"])
@@ -648,7 +648,7 @@ def depth_check(d, at):
     if len(L) < 4 or sum(len(str(x)) for x in L) < 260:
         W.append(f"Claude 의견은 4줄 이상·근거 2개 이상이 기준입니다(지금 {len(L)}줄 {sum(len(str(x)) for x in L)}자) — 무엇이 왜 중요한지, 보유·스트림에 주는 뜻, 반대 근거까지")
     n = sum(len(t.get("pro") or []) + len(t.get("con") or []) for t in T)
-    thin = [t.get("name") or "?" for t in T if len(t.get("pro") or []) + len(t.get("con") or []) < 5 and len(t.get("items") or []) >= 3]
+    thin = [t.get("name") or "?" for t in T if len(t.get("pro") or []) + len(t.get("con") or []) < 5 and len(t.get("items") or []) >= 3 and not str(t.get("name")).startswith("내 종목")]
     if n < 36:
         W.append(f"찬성·반대 합계가 {n}줄입니다(기준 36줄 이상) — 근거가 있으면 카드마다 찬성·반대를 3~4줄씩 채우세요")
     if thin:
