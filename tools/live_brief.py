@@ -100,7 +100,52 @@ def carry_check(d, day):
     ob = {nz(b.get("title")) for b in (Y.get("buzz") or {}).get("items") or []}
     if any(nz(b.get("title")) in ob for b in (d.get("buzz") or {}).get("items") or []):
         E.append("buzz: 지난 정리의 화제를 그대로 옮겼습니다 — 오늘 새로 돈 이야기로 고르세요")
+    R, YR = d.get("reports") or {}, Y.get("reports") or {}   # 리포트 카드도 (2026-12-29: 12시 정리의 리포트 카드가 어제 것 그대로였고 그날 아침 29건이 빠졌음)
+    key = lambda x: nz(f"{x.get('name')}{x.get('broker')}{x.get('change')}{x.get('text')}")  # noqa: E731
+    op = {key(x) for x in (YR.get("picks") or []) + (YR.get("sectors") or [])}
+    n = sum(key(x) in op for x in (R.get("picks") or []) + (R.get("sectors") or []))
+    if n or (R.get("one") and nz(R.get("one")) == nz(YR.get("one"))):
+        E.append(f"리포트 카드: 지난 정리({md})에서 옮긴 {n}줄 — 재료 '(B)용 리포트·실적 글'로 건수·업종 묶음·눈여겨볼 리포트를 새로 쓰세요(오늘 새 리포트가 없으면 reports를 빼세요)")
     return E
+
+
+def dup_check(d):
+    """같은 소식이 두 카드에 들어가면 막는다 (2026-12-29: 12시 정리에서 대만 해킹·서진시스템·카운터포인트가 두 카드씩)."""
+    from difflib import SequenceMatcher
+    nz = lambda x: re.sub(r"[\s.·,()]+", "", str(x or ""))  # noqa: E731
+    L = [(t.get("name"), x) for t in d.get("topics") or [] for x in t.get("items") or []] + [("그 밖의 소식", x) for g in d.get("others") or [] for x in g.get("items") or []]
+    E = []
+    for i, (a, x) in enumerate(L):
+        for b, y in L[:i]:
+            if a != b and (x.get("t"), x.get("src")) == (y.get("t"), y.get("src")) and SequenceMatcher(None, nz(x.get("text")), nz(y.get("text"))).ratio() > 0.6:
+                E.append(f"같은 소식이 두 곳에 있습니다: '{b}' · '{a}' — {x.get('t')} {str(x.get('text'))[:30]} (한 곳에만)")
+    return E
+
+
+def report_gap(d, at):
+    """오늘 들어온 목표가 상향·하향, 같은 업종 리포트 3건↑이 정리에 없으면 알려 준다 (2026-12-29, 토큰 0)."""
+    since = last_day(at[:10])[0]
+    if not since:
+        return []
+    js, chg, sec = json.dumps(d, ensure_ascii=False), {}, {}
+    for f in (ROOT / "data" / "telegram").glob("*.jsonl"):
+        for ln in open(f, encoding="utf-8"):
+            p = json.loads(ln)
+            tm = str(p.get("time") or "")[:16].replace("T", " ")
+            if not since < tm <= at[:16] or p.get("dup_of"):
+                continue
+            if p.get("type") == "report" and p.get("stock") and p.get("direction") in ("상향", "하향") and p["stock"] not in js:
+                chg[p["stock"]] = f"{p['stock']} {p['direction']}({p.get('broker')})"
+            m = re.match(r"\s*\[산업\]\s*([^\n]{2,16}?)\s*\n", p.get("text") or "")
+            if m:
+                sec.setdefault(m.group(1).strip(), []).append(tm)
+    W = []
+    if chg:
+        W.append(f"오늘 나온 목표가 변경이 정리에 없습니다: {', '.join(list(chg.values())[:8])} — 리포트 카드에 넣으세요")
+    miss = [f"{k} {len(v)}건" for k, v in sec.items() if len(v) >= 3 and k not in js]
+    if miss:
+        W.append(f"여러 증권사가 같은 업종을 다뤘는데 정리에 없습니다: {', '.join(miss)} — 무슨 일인지 카드나 리포트 묶음에 쓰세요")
+    return W
 
 
 def cross_check(since):
@@ -668,7 +713,7 @@ def save(kind, file, at=None):
     folder.mkdir(parents=True, exist_ok=True)
     if kind == "topics":   # 주제 카드 (2026-11-20 사용자 확정): JSON 하나 → 웹 '소식 › 정리' + 옛 형식 글 두 개 자동 생성 + 전문가 견해 저장
         d = json.loads(Path(file).read_text(encoding="utf-8"))
-        err = carry_check(d, at[:10]) + check_topics(d)
+        err = carry_check(d, at[:10]) + dup_check(d) + check_topics(d)
         if err:
             raise SystemExit("주제 카드 형식 오류:\n- " + "\n- ".join(err[:12]))
         d["at"] = at
@@ -689,7 +734,7 @@ def save(kind, file, at=None):
                 res["views"] = views.add(str(f))
             except SystemExit as e:
                 res["views_warn"] = str(e)[:160]
-        dw = depth_check(d, at) + buzz_check(d)
+        dw = depth_check(d, at) + buzz_check(d) + report_gap(d, at)
         if dw:
             res["depth_warn"] = dw   # 깊이 최소 기준 미달 — 스킬 문서대로 보강해서 한 번 다시 저장 (2026-12-14)
         print(json.dumps(res, ensure_ascii=False)); return
