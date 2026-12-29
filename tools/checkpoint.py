@@ -114,7 +114,7 @@ def md_prep(o):
         L += [f"- 볼 것(채점 대상): {x}" for x in p.get("watch", [])]
     L.append("## 보유·계좌 (손절가·손익은 mine 칸에 종목마다 한 줄만 — 제목·바뀐 것·지금 상태에는 쓰지 않는다. '이유 적고 두는 중'인 종목은 뒤로 보내거나 뺀다)")
     for h in o.get("holdings") or []:
-        L.append(f"- {h['name']} {h['price']} (평단 {h['avg_price']}, 손절 {h['stop']}, 손절까지 {h['to_stop_pct']}%, {h['r_multiple']}R, {h['phase']}) {h.get('alert') or ''}")
+        L.append(f"- {h['name']} {h['price']} (평단 {h['avg_price']}, 손절 {h['stop']}, {'손절가까지 ' + str(abs(h['to_stop_pct'])) + '% 남음' if (h.get('to_stop_pct') or 0) <= 0 else '이미 손절가 아래(손절가까지 다시 +' + str(h['to_stop_pct']) + '% 올라야 함)'}, {h['r_multiple']}R, {h['phase']}) {h.get('alert') or ''}")
     import todo   # 산 뒤 고가·저가로 센 것 (2026-12-24): 지금 가격이 돌아왔어도 닿은 적이 있으면 "도달 없음"이라고 쓰지 않게
     T0 = [todo.line(h, t) for h in o.get("holdings") or [] for t in h.get("todo") or []]
     L.append("- 손절가·3R에 닿은 적(산 뒤 고가·저가 기준 — '도달 없음'은 이 줄이 '없음'일 때만 쓴다): " + (" / ".join(T0) or "없음"))
