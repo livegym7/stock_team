@@ -165,11 +165,12 @@ def focus_check(d, prev, held=None):
     """한 종목이 체크포인트를 차지하지 않게 막는다 (2026-12-29 사용자 확정, 소식 정리와 같은 규칙 — 12/28~29 열 회차 가운데 여덟 번 제목에 하이닉스가 나왔음).
     (막을 것, 다시 볼 것) 두 목록을 돌려준다. graded는 지난 '볼 것' 원문이라 보지 않는다."""
     import re
-    from live_brief import STATE
+    from live_brief import STATE, held_facts
     if held is None:
         from common import positions
         held = [p["name"] for p in positions()]
-    E, W, prev = [], [], prev or {}
+    W, prev = [], prev or {}
+    E = held_facts([d.get("title")] + [x for k in ("changed", "today", "now", "mine", "watch") for x in d.get(k) or []], held)
     st = lambda x: bool(re.search(STATE, str(x)))  # noqa: E731
     for h in held:
         a = re.sub(r"^SK(?=하이닉스)", "", h)

@@ -161,10 +161,43 @@ def focus_check(d, H, stocks):
             n = sum(a in str(x) and bool(re.search(STATE, str(x))) for x in L)
             if n > 1:
                 E.append(f"내 종목: {h}의 손절가·손익이 {n}줄입니다 — 가장 최근 값 한 줄만")
+    for t in T:   # 보유 종목이 나온 카드에 '내 목록 해당 없음'
+        L = [t.get("one"), t.get("so")] + (t.get("pro") or []) + (t.get("con") or [])
+        in_card = [h for h, a in al.items() if a in json.dumps(t, ensure_ascii=False)]
+        if in_card and any(re.search(r"(내 목록|보유)[^.]{0,12}해당 ?(종목 ?)?(없음|없)", str(x)) for x in L):
+            E.append(f"{t.get('name')}: 보유 종목 {', '.join(in_card)}이(가) 이 카드에 있는데 '내 목록 해당 없음'이라고 적혀 있습니다")
+    E += held_facts([x for _, x in bad] + [y for t in T if mine(t) for y in [t.get("one"), t.get("so")] + (t.get("pro") or []) + (t.get("con") or []) + [i.get("text") for i in t.get("items") or []]], H)
     for w, x in bad:
         if re.search(STATE, str(x or "")) and any(a in str(x) for a in al.values()):
             E.append(f"{w}: 보유 종목의 손절가·손익은 '내 종목' 카드에만 씁니다 — {str(x)[:40]}")
     return E
+
+
+def held_facts(texts, held):
+    """보유 종목 사실이 기록과 다르면 막는다 (2026-12-29 18시: 두는 이유가 기록된 하이닉스를 '처리 기록 없음', 보유 중인 스피어가 든 테마를 '내 목록 해당 없음'이라 씀)."""
+    f, E, why = ROOT / "data" / "trades" / "holds.jsonl", [], set()
+    if f.exists():
+        why = {json.loads(x)["name"] for x in f.read_text(encoding="utf-8").splitlines() if x.strip()} & set(held)
+    for x in texts:
+        for h in why:
+            if re.sub(r"^SK(?=하이닉스)", "", h) in str(x) and re.search(r"처리 기록[이은]? ?없", str(x)):
+                E.append(f"{h}은(는) 두는 이유가 기록돼 있습니다(python3 tools/todo.py list) — '처리 기록 없음'을 빼세요: {str(x)[:40]}")
+    return E
+
+
+def day_loss(d, at):
+    """같은 날 앞 회차 소식이 절반 넘게 사라졌으면 막는다 (2026-12-29 18시: 16:51 파일을 읽지 않고 대화에 남은 14:50 것을 이어 써 51건 중 31건이 빠졌음)."""
+    F = sorted(f for f in (ROOT / "reports" / at[:10]).glob("topics_*.json") if f.stem[-4:] < at[11:16].replace(":", ""))
+    if not F:
+        return []
+    I = lambda j: [x for t in j.get("topics") or [] for x in t.get("items") or []] + [x for g in j.get("others") or [] for x in g.get("items") or []]  # noqa: E731
+    now = I(d)
+    txt, key = {x.get("text") for x in now}, {(x.get("t"), x.get("src")) for x in now}
+    old = [x for x in I(json.loads(F[-1].read_text(encoding="utf-8")))]
+    lost = [x for x in old if x.get("text") not in txt and (x.get("t"), x.get("src")) not in key]
+    if len(old) >= 10 and len(lost) > len(old) * 0.5:
+        return [f"앞 회차({F[-1].name})의 소식 {len(old)}건 중 {len(lost)}건이 빠졌습니다 — 이 대화의 기억이 아니라 재료의 '이전 주제 카드 JSON'(파일)을 이어 쓰세요. 빠진 예: " + " / ".join(str(x.get("text"))[:24] for x in lost[:3])]
+    return []
 
 
 def first_card(d, at, stocks):
@@ -786,7 +819,7 @@ def save(kind, file, at=None):
     if kind == "topics":   # 주제 카드 (2026-11-20 사용자 확정): JSON 하나 → 웹 '소식 › 정리' + 옛 형식 글 두 개 자동 생성 + 전문가 견해 저장
         d = json.loads(Path(file).read_text(encoding="utf-8"))
         held, stocks = my_names()
-        err = carry_check(d, at[:10]) + dup_check(d) + focus_check(d, held, stocks) + check_topics(d)
+        err = carry_check(d, at[:10]) + dup_check(d) + focus_check(d, held, stocks) + day_loss(d, at) + check_topics(d)
         if err:
             raise SystemExit("주제 카드 형식 오류:\n- " + "\n- ".join(err[:12]))
         d["at"] = at
