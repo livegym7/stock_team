@@ -253,7 +253,7 @@
    "days": 5
   }
  ],
- "made_at": "2026-12-29 15:38",
+ "made_at": "2026-12-29 15:41",
  "source": "네이버 증권 일봉·투자자 동향(비공식) · 계산은 감시 목록과 같은 함수",
  "limits": [
   "일봉만 사용(산 시각의 장중 흐름 없음)",
@@ -261,7 +261,7 @@
   "수급은 장 마감 확정치",
   "표본이 적어 패턴은 가설일 뿐 — 매매 규칙 아님"
  ],
- "n": 20,
+ "n": 21,
  "rows": [
   {
    "decision": {},
@@ -4521,7 +4521,175 @@
     "has_theme": true,
     "has_thesis": true,
     "has_invalid": true,
-    "same_day_buys": 1,
+    "same_day_buys": 2,
+    "tags": []
+   }
+  },
+  {
+   "decision": {
+    "theme": "우주 (스페이스X 공급망)",
+    "thesis": "스페이스X 공급 공시와 스타십 회수 성공에 따른 양산·발사 횟수 증가 기대. 실적 흑자 전환 전망. 관련 종목이 함께 오르는 가운데 거래대금을 동반해 매물대와 최근 고점을 넘음",
+    "invalid": "-1R 도달 시 깨짐. 3R 원칙 대응"
+   },
+   "exit": null,
+   "mfe_day": null,
+   "stops": [],
+   "name": "스피어",
+   "code": "347700",
+   "buy_date": "2026-12-29",
+   "bar_date": "20261229",
+   "seed": false,
+   "note": null,
+   "result": {
+    "status": "보유 중",
+    "r": 0.04,
+    "win": true,
+    "exit_date": null,
+    "hold_days": 0
+   },
+   "price": {
+    "buy": 31150,
+    "close": 31250.0,
+    "day_chg": 24.0,
+    "gap": 2.8,
+    "buy_pos_in_range": 96,
+    "dcr": 97,
+    "x5": 16.1,
+    "x10": 17.2,
+    "x20": 22.9,
+    "x60": 44.7,
+    "x120": 46.7,
+    "ma20_slope5": 6.5,
+    "ma60_slope10": 3.3,
+    "aligned_day": true,
+    "aligned_week": false,
+    "above_ma_n": 5,
+    "pre5": -6.7,
+    "pre20": 3.3,
+    "pre60": 14.8,
+    "off_52w_high": -45.6,
+    "from_52w_low": 178.1,
+    "atr14_pct": 8.9,
+    "stop_in_atr": 0.9
+   },
+   "levels": {
+    "pivot": 45300,
+    "buy_vs_pivot": -31.2,
+    "close_vs_pivot": -31.0,
+    "base_days": 134,
+    "base_depth": 73.5,
+    "giveback": 87,
+    "stage1": 543,
+    "no_base": false,
+    "setups": [],
+    "gate_miss": [
+     "정배열(주봉)"
+    ],
+    "rs": 95,
+    "zone_low": 16530,
+    "zone_top": 25590,
+    "buy_vs_zone_top": 21.7,
+    "zone_pos": "위",
+    "buy_vs_hi60": 7.6,
+    "close_over_hi60": true,
+    "buy_vs_hi240": -45.6,
+    "close_over_hi250": false,
+    "signal": "매물대 돌파",
+    "events": [
+     "H"
+    ]
+   },
+   "volume": {
+    "ratio": 3.54,
+    "value_eok": 1342,
+    "value20_eok": 420,
+    "dryup": 0.86,
+    "pre5_ratio": 1.19
+   },
+   "flow": {
+    "osc_p_prev": 6.7,
+    "osc_p_day": 6.7,
+    "osc_rising": true,
+    "f5_pct": -0.68,
+    "i5_pct": 0.827,
+    "p5_pct": -0.143,
+    "fi5_pct": 0.147,
+    "fi_buy_days5": 3,
+    "fi_streak": 1,
+    "day_f_pct": null,
+    "day_i_pct": null
+   },
+   "market": {
+    "kospi": {
+     "close": 5238.44,
+     "x20": 0.3,
+     "x60": -3.8,
+     "x120": -14.3,
+     "light": "yellow",
+     "day_chg": 1.9,
+     "ret5": -1.0,
+     "ret20": 0.3,
+     "off_60d_high": -25.6,
+     "after1": null,
+     "after3": null,
+     "after5": null
+    },
+    "kosdaq": {
+     "close": 761.8,
+     "x20": 3.6,
+     "x60": 3.3,
+     "x120": -1.4,
+     "light": "yellow",
+     "day_chg": 3.3,
+     "ret5": 0.3,
+     "ret20": 3.4,
+     "off_60d_high": -17.4,
+     "after1": null,
+     "after3": null,
+     "after5": null
+    },
+    "above20_pct": 67,
+    "new_high60_n": 32
+   },
+   "sector": {
+    "group": "우주/방산",
+    "ia": "동반 상승",
+    "ia_up_share": 70,
+    "ia_median": 4.1,
+    "radar_rank": 1,
+    "radar_score": 88,
+    "radar_rank_5d_ago": 7,
+    "radar_n": 50
+   },
+   "fund": {
+    "op_m1": -11.9,
+    "op_m3": -34.5,
+    "eps_growth": null
+   },
+   "after": {
+    "d1": null,
+    "d3": null,
+    "d5": null,
+    "d10": null,
+    "excess5_vs_kospi": null,
+    "mfe_hold_pct": 0.0,
+    "mae_hold_pct": 0.0,
+    "mfe_hold_r": 0.0,
+    "mfe_all_pct": 0.0,
+    "mae_all_pct": 0.0,
+    "post_exit10_high_vs_buy": null,
+    "post_exit10_low_vs_exit": null,
+    "now_vs_buy": 0.3
+   },
+   "record": {
+    "qty": 32,
+    "stop": 28658,
+    "risk_won": 79744,
+    "risk_pct": 0.53,
+    "has_theme": true,
+    "has_thesis": true,
+    "has_invalid": true,
+    "same_day_buys": 2,
     "tags": []
    }
   }
