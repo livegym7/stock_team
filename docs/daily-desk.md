@@ -19,7 +19,7 @@
 
 지난 날의 일은 모두 파일에 있다(`reports/`, `data/checkpoint/`). 지난 대화를 열어 읽지 않는다.
 
-## 여는 역할 (평일 06:44, Haiku 대기 방의 예약)
+## 여는 역할 (평일 06:44, Haiku 대기 방의 예약 `trig_01Ny6DVDDUA73Gh5wAAqFABn`)
 1. `create_session`으로 하루 대화를 연다(제목 `소식 데스크 M/D`, Sonnet, 저장소 main, 꼬리표 `desk-daily`).
 2. `list_sessions(children=true)`에서 꼬리표 `desk-daily`인 **지난 날** 대화를 보고, 정상으로 끝났으면 `archive_session`으로 보관한다. 실패했거나 아직 도는 것은 남긴다. 삭제는 하지 않는다.
 
