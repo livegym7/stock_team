@@ -12,7 +12,6 @@ const tone = v => (v > 0 ? UP : v < 0 ? DOWN : GRAY);
 const sign = v => (v > 0 ? "+" : v < 0 ? "−" : "");
 const won = v => sign(v) + Math.abs(Math.round(v)).toLocaleString("en-US") + "원";
 const pct = (v, k = 1) => { const r = +v.toFixed(k); return sign(r) + Math.abs(r).toFixed(k) + "%"; };
-const move = v => pct(v, Math.abs(v) >= 9.95 ? 0 : 1);   // 두 자리 등락은 소수점 없이
 const mult = v => { const r = +v.toFixed(1); return sign(r) + Math.abs(r).toFixed(1) + "R"; };
 
 // [[positions]] 묶음을 읽음
@@ -50,7 +49,7 @@ const sums = ctx => {
 const secret = { privacy: true }, digits = { monospacedDigit: true };
 const site = (x, ...kids) => Link("https://balance-lab.pages.dev/#s" + x.code, ...kids);
 const again = (o = {}) => Button({ action: "refresh", label: "새로고침", ...o }, Icon("arrow-clockwise", { font: 17, color: GRAY, width: 32, height: 32, frameAlign: "trailing", label: "새로고침" }));
-const warn = n => HStack({ spacing: 4 }, Icon("warning-circle", { font: 17, style: "fill", color: INK, label: "주의" }), t("손절가 아래 " + n, 13, "semibold"));
+const warn = n => HStack({ spacing: 4 }, Icon("warning-circle", { font: 13, style: "fill", color: INK, label: "주의" }), t("손절가 아래 " + n, 11, "semibold"));
 // R 막대: 왼쪽 끝 −1R · 세로선 매수가 · 오른쪽 끝 3R
 const ruler = (r, w) => {
   const zero = w / 4, at = Math.max(0, Math.min(w, zero + (r ?? 0) * w / 4)), a = Math.min(zero, at), b = Math.max(zero, at);
@@ -59,31 +58,30 @@ const ruler = (r, w) => {
     r == null ? null : Rectangle({ fill: tone(+r.toFixed(1)), width: Math.max(1, b - a), height: 8, offset: { x: a, y: 0 }, privacy: true }),
     Rectangle({ fill: INK, width: 2, height: 14, offset: { x: zero - 1, y: 0 } }));
 };
-const change = (x, w) => t(move(x.chg), 13, "semibold", { color: tone(x.chg), ...digits, width: w, frameAlign: "trailing" });
-const multiple = (x, w) => t(x.r == null ? "–" : mult(x.r), 13, "semibold", { color: tone(x.r == null ? 0 : +x.r.toFixed(1)), ...digits, width: w, frameAlign: "trailing", ...secret });
-const nameOf = (x, o = {}) => HStack({ spacing: 3, ...LEFT }, t(x.name, 13, "semibold"), x.under ? Icon("warning-circle", { font: 17, style: "fill", color: INK, label: "손절가 아래" }) : null, o.after ?? null);
-const cells = (x, h, W) => HStack({ spacing: 6, height: h, ...WIDE }, nameOf(x), change(x, 50), ruler(x.r, W), multiple(x, 44));
-const line = (x, h, W) => site(x, cells(x, h, W));
-const tall = (x, h, W) => site(x, HStack({ spacing: 6, height: h, ...WIDE },
-  VStack({ align: "leading", spacing: 4, ...LEFT }, nameOf(x), t(x.price.toLocaleString("en-US") + "원", 13, "regular", { color: GRAY, ...digits })), change(x, 50), ruler(x.r, W), multiple(x, 44)));
+const change = (x, w, font = 12) => t(pct(x.chg), font, "semibold", { color: tone(x.chg), ...digits, width: w, frameAlign: "trailing" });
+const multiple = (x, w) => t(x.r == null ? "–" : mult(x.r), 12, "semibold", { color: tone(x.r == null ? 0 : +x.r.toFixed(1)), ...digits, width: w, frameAlign: "trailing", ...secret });
+const nameOf = (x, o = {}) => HStack({ spacing: 3, ...LEFT }, t(x.name, o.font ?? 12, "semibold"), x.under ? Icon("warning-circle", { font: 13, style: "fill", color: INK, label: "손절가 아래" }) : null, o.after ?? null);
+const tall = (x, h, W) => site(x, HStack({ spacing: 8, height: h, ...WIDE },
+  VStack({ align: "leading", spacing: 1, ...LEFT }, nameOf(x), t(x.price.toLocaleString("en-US"), 11, "regular", { color: GRAY, ...digits })), change(x, 50), ruler(x.r, W), multiple(x, 41)));
+const half = (x, h) => HStack({ spacing: 2, height: h, ...WIDE }, nameOf(x, { font: 11 }), change(x, 46, 11));
 
-const root = { containerBackground: { linear: [GROUND, GROUND] }, tint: INK, color: INK, lineGap: 3, padding: 4, align: "leading", spacing: 0, ...FULL };
+const root = { containerBackground: { linear: [GROUND, GROUND] }, tint: INK, color: INK, lineGap: 2, padding: 4, align: "leading", spacing: 0, ...FULL };
 const hero = (ctx, s, font) => settingsOf(ctx).showAmounts
-  ? HStack({ align: "baseline", spacing: 8 }, t(won(s.pnl), font, "bold", { color: tone(s.pnl), accentable: true, contentTransition: "numericText", minScale: 0.6, ...secret }), t(pct(s.rate, 2), 15, "semibold", { color: tone(s.rate), fixedSize: true, ...secret }))
+  ? HStack({ align: "baseline", spacing: 8 }, t(won(s.pnl), font, "bold", { color: tone(s.pnl), accentable: true, contentTransition: "numericText", minScale: 0.6, ...secret }), t(pct(s.rate, 2), 12, "semibold", { color: tone(s.rate), fixedSize: true, ...secret }))
   : t(pct(s.rate, 2), font, "bold", { color: tone(s.rate), accentable: true, contentTransition: "numericText", minScale: 0.6, ...secret });
-const today = (ctx, s, font = 13) => settingsOf(ctx).showAmounts
+const today = (ctx, s, font = 12) => settingsOf(ctx).showAmounts
   ? HStack({ spacing: 4 }, t(s.dayWord, font, "regular", { color: GRAY }), t(won(s.day), font, "semibold", { color: tone(s.day), minScale: 0.7, ...secret }))
   : t(s.dayWord + " 오름 " + s.list.filter(x => x.chg > 0).length + " · 내림 " + s.list.filter(x => x.chg < 0).length, font, "regular", { color: GRAY });
-const basis = s => t(s.dayWord === "오늘" ? s.clock + " 기준" : s.dayWord + " " + s.clock + " 기준", 13, "regular", { color: GRAY });
+const basis = s => t(s.dayWord === "오늘" ? s.clock + " 기준" : s.dayWord + " " + s.clock + " 기준", 11, "regular", { color: GRAY });
 const empty = ctx => VStack({ ...root, spacing: 8, align: "center" }, Icon("chart-line", { font: 48, style: "duotone", color: INK, fill: UP, label: "보유 종목" }),
   t(ctx.loadError ? "값을 받지 못했습니다" : ctx.state.at === undefined || ctx.state.at === null ? "값을 받는 중" : "보유 종목 없음", 15, "semibold", { minScale: 0.8 }), Button({ action: "refresh" }, t("새로고침", 13, "semibold", { height: 36, padding: { horizontal: 16 }, background: TRACK, clip: "capsule" })));
 
 const top = (ctx, s) => HStack({ align: "top", spacing: 8, height: 56, ...WIDE },
-  VStack({ align: "leading", spacing: 2, ...LEFT }, t("보유 " + s.list.length + "종목 평가손익", 15, "regular", { color: GRAY }), hero(ctx, s, 28)),
+  VStack({ align: "leading", spacing: 2, ...LEFT }, t("보유 " + s.list.length + "종목 평가손익", 12, "regular", { color: GRAY }), hero(ctx, s, 22)),
   VStack({ align: "trailing", spacing: 8 }, today(ctx, s), s.under ? warn(s.under) : basis(s)));
 const facts = (ctx, s) => {
   const near = s.list.filter(x => x.stop > 0 && !x.under).sort((a, b) => a.price / a.stop - b.price / b.stop)[0], far = s.list.filter(x => x.r != null).sort((a, b) => b.r - a.r)[0];
-  const fact = (k, v, o = {}) => HStack({ spacing: 8, height: 28, ...WIDE }, t(k, 13, "regular", { color: GRAY, ...LEFT }), t(v, 13, "semibold", { minScale: 0.8, ...o }));
+  const fact = (k, v, o = {}) => HStack({ spacing: 8, height: 28, ...WIDE }, t(k, 12, "regular", { color: GRAY, ...LEFT }), t(v, 12, "semibold", { minScale: 0.8, ...o }));
   return VStack({ spacing: 0, ...WIDE }, fact("손절가에 가장 가까움", near ? near.name + " " + pct((near.stop / near.price - 1) * 100) : "없음"), fact("3R에 가장 가까움", far ? far.name + " " + mult(far.r) : "없음"),
     settingsOf(ctx).showAmounts ? fact("모두 손절가까지 내리면", won(s.fall), { color: tone(s.fall), ...secret }) : fact("가격 기준", s.dayWord + " " + s.clock));
 };
@@ -121,20 +119,23 @@ widget = {
   render(ctx) {
     const s = sums(ctx), f = ctx.family, H = ctx.height, n = s.list.length;
     if (!n) return empty(ctx);
-    if (f === "small") return VStack(root, t(settingsOf(ctx).showAmounts ? "평가 " + pct(s.rate, 2) : "평가손익", 15, "semibold", { color: settingsOf(ctx).showAmounts ? tone(s.rate) : GRAY, ...secret }),
-      t(settingsOf(ctx).showAmounts ? won(s.pnl) : pct(s.rate, 2), 28, "bold", { color: tone(s.pnl), accentable: true, contentTransition: "numericText", minScale: 0.5, height: 34, ...secret }), Spacer({ height: 4 }),
-      List({ id: "all", spacing: 0 }, [...s.list].sort((a, b) => b.under - a.under).map(x => site(x, VStack({ align: "leading", spacing: 4, height: 38, ...LEFT }, nameOf(x),
-        HStack({ spacing: 6 }, t(move(x.chg), 13, "semibold", { color: tone(x.chg), ...digits }), t(x.r == null ? "" : mult(x.r), 13, "semibold", { color: tone(x.r == null ? 0 : +x.r.toFixed(1)), ...digits, ...secret })))))));
-    if (f === "medium") return ZStack({ ...root, padding: { leading: 4, trailing: 4, bottom: 4 }, align: "topTrailing" }, List({ id: "all", spacing: 0 },
-      Header({ height: 32, padding: { trailing: 32 } }, t(settingsOf(ctx).showAmounts ? "평가 " + won(s.pnl) : "평가 " + pct(s.rate, 2), 17, "bold", { ...LEFT, color: tone(s.pnl), minScale: 0.76, ...secret })),
-      s.list.map(x => cells(x, (H - 68) / 4, 52))), again());
+    if (f === "small") return VStack(root, t("평가손익", 12, "regular", { color: GRAY }),
+      t(settingsOf(ctx).showAmounts ? won(s.pnl) : pct(s.rate, 2), 20, "bold", { color: tone(s.pnl), accentable: true, contentTransition: "numericText", minScale: 0.6, height: 25, ...secret }), VStack({ align: "leading", height: 16, ...LEFT }, today(ctx, s)), Spacer({ height: 5 }),
+      List({ id: "all", spacing: 0 }, [...s.list].sort((a, b) => b.under - a.under).map(x => site(x, VStack({ align: "leading", spacing: 1, height: 32, ...LEFT }, nameOf(x),
+        HStack({ spacing: 6 }, t(pct(x.chg), 11, "semibold", { color: tone(x.chg), ...digits }), t(x.r == null ? "" : mult(x.r), 11, "semibold", { color: tone(x.r == null ? 0 : +x.r.toFixed(1)), ...digits, ...secret })))))));
+    if (f === "medium") {
+      const pairs = s.list.reduce((a, x, i) => (i % 2 ? a[a.length - 1].push(x) : a.push([x]), a), []), h = (H - 68) / 4;
+      return ZStack({ ...root, padding: { leading: 4, trailing: 4, bottom: 4 }, align: "topTrailing" }, List({ id: "all", spacing: 0 },
+        Header({ height: 32, padding: { trailing: 32 } }, HStack({ align: "baseline", spacing: 10, ...LEFT }, t(settingsOf(ctx).showAmounts ? won(s.pnl) : pct(s.rate, 2), 17, "bold", { color: tone(s.pnl), minScale: 0.7, ...secret }), today(ctx, s))),
+        pairs.map(p => HStack({ spacing: 12, height: h, ...WIDE }, half(p[0], h), p[1] ? half(p[1], h) : HStack({ height: h, ...WIDE }, Spacer())))), again());
+    }
     if (f === "extraWide") return ZStack({ ...root, padding: { leading: 4, trailing: 4, bottom: 4 }, align: "topTrailing" }, HStack({ align: "top", spacing: 32, ...FULL },
-      VStack({ align: "leading", spacing: 0, ...FULL, padding: { top: 20 } }, t("보유 " + n + "종목 평가손익", 15, "regular", { color: GRAY }), Spacer({ height: 4 }), hero(ctx, s, 48), Spacer({ height: 12 }), today(ctx, s, 17), Spacer({ height: 12 }), s.under ? warn(s.under) : null, Spacer({ minLength: 8 }), facts(ctx, s), HStack({ height: 28 }, basis(s))),
-      List({ id: "all", spacing: 0, ...FULL }, Header({ height: 32, padding: { trailing: 32 } }, t("종목", 15, "semibold", LEFT)), s.list.map(x => tall(x, (H - 68) / 6, 52)))), again());
-    if (f === "extraLarge") return VStack(root, top(ctx, s), Spacer({ height: 8 }), List({ id: "all", spacing: 0 }, s.list.map(x => tall(x, (H - 40 - 64 - 120 - 26) / 6, 52))), HStack({ height: 36, ...WIDE }, HStack({ ...LEFT }, basis(s)), again()), facts(ctx, s));
-    return VStack(root, HStack({ spacing: 6, height: 28, ...WIDE }, t("평가손익 · " + (s.dayWord === "오늘" ? "" : s.dayWord + " ") + s.clock, 13, "regular", { color: GRAY, ...LEFT }), today(ctx, s), again({ margin: { vertical: -2 } })),
-      HStack({ spacing: 8, height: 34, ...WIDE }, HStack(LEFT, hero(ctx, s, 28)), s.under ? warn(s.under) : null),
-      List({ id: "all", spacing: 0 }, s.list.map(x => line(x, (H - 40 - 62) / 8, 52))));
+      VStack({ align: "leading", spacing: 0, ...FULL, padding: { top: 20 } }, t("보유 " + n + "종목 평가손익", 13, "regular", { color: GRAY }), Spacer({ height: 4 }), hero(ctx, s, 34), Spacer({ height: 12 }), today(ctx, s, 13), Spacer({ height: 12 }), s.under ? warn(s.under) : null, Spacer({ minLength: 8 }), facts(ctx, s), HStack({ height: 28 }, basis(s))),
+      List({ id: "all", spacing: 0, ...FULL }, Header({ height: 32, padding: { trailing: 32 } }, t("종목", 13, "semibold", LEFT)), s.list.map(x => tall(x, (H - 68) / 6, 60)))), again());
+    if (f === "extraLarge") return VStack(root, top(ctx, s), Spacer({ height: 8 }), List({ id: "all", spacing: 0 }, s.list.map(x => tall(x, (H - 40 - 64 - 120 - 26) / 6, 60))), HStack({ height: 36, ...WIDE }, HStack({ ...LEFT }, basis(s)), again()), facts(ctx, s));
+    return VStack(root, HStack({ spacing: 6, height: 28, ...WIDE }, t("평가손익 · " + (s.dayWord === "오늘" ? "" : s.dayWord + " ") + s.clock, 12, "regular", { color: GRAY, ...LEFT }), today(ctx, s), again({ margin: { vertical: -2 } })),
+      HStack({ spacing: 8, height: 34, ...WIDE }, HStack(LEFT, hero(ctx, s, 22)), s.under ? warn(s.under) : null),
+      List({ id: "all", spacing: 0 }, s.list.map(x => tall(x, (H - 40 - 62) / 8, 60))));
   },
   extraWide: ctx => widget.render(ctx),
   lockScreen: {
