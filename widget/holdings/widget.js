@@ -1,6 +1,6 @@
 // Balance Lab 보유 종목 위젯 (보기 전용). 보유 목록 = 저장소의 config/positions.toml, 오늘 산 수량 = data/trades/trades.jsonl, 가격 = 야후 파이낸스(정규장, 약 20분 지연. 네이버 주소는 위젯에서 쓸 수 없음).
 const REPO = "https://raw.githubusercontent.com/livegym7/stock_team/main/";
-const QUOTE = "https://query1.finance.yahoo.com/v8/finance/spark?interval=1d&range=1d&symbols=";
+const QUOTE = "https://query1.finance.yahoo.com/v8/finance/spark?interval=1d&range=";
 const COST = 0.0023;   // 세금+수수료: 산 순간부터 평가손익에서 뺌 (config/account.toml cost_rate와 같게)
 const UP = { light: "#CF3322", dark: "#FF8578" }, DOWN = { light: "#1F5BD0", dark: "#86AEFF" };
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" }, WIDE = { maxWidth: "infinity" }, LEFT = { ...WIDE, frameAlign: "leading" };
@@ -33,6 +33,19 @@ const boughtOn = (text, day) => {
   }
   return by;
 };
+// 지금 들고 있는 것을 처음 산 날: 코드 → 날짜 (다 판 뒤 다시 샀으면 다시 산 날)
+const heldSince = text => {
+  const held = {}, since = {};
+  for (const line of text.split("\n")) {
+    try {
+      const x = JSON.parse(line);
+      if (x.addon || (x.type !== "buy" && x.type !== "sell")) continue;
+      if (x.type === "buy" && !(held[x.code] > 0)) since[x.code] = x.date;
+      held[x.code] = (held[x.code] ?? 0) + (x.type === "buy" ? x.qty : -x.qty);
+    } catch { /* 못 읽는 줄은 건너뜀 */ }
+  }
+  return since;
+};
 const kst = ms => new Date(ms + 9 * 3600000).toISOString();
 
 // 합계와 줄: 전부 저장된 값에서 계산
@@ -63,6 +76,23 @@ const multiple = (x, w) => t(x.r == null ? "–" : mult(x.r), 12, "semibold", { 
 const nameOf = (x, o = {}) => HStack({ spacing: 3, ...LEFT }, t(x.name, o.font ?? 12, "semibold"), x.under ? Icon("warning-circle", { font: 13, style: "fill", color: INK, label: "손절가 아래" }) : null, o.after ?? null);
 const tall = (x, h, W) => site(x, HStack({ spacing: 8, height: h, ...WIDE },
   VStack({ align: "leading", spacing: 1, ...LEFT }, nameOf(x), t(x.price.toLocaleString("en-US"), 11, "regular", { color: GRAY, ...digits })), change(x, 50), ruler(x.r, W), multiple(x, 41)));
+// 60일 흐름: 사기 전은 회색, 산 뒤는 색 + 매수가와 벌어진 면 (2026-12-30 사용자 확정 A)
+const flow = (x, w, h) => {
+  const v = x.flow?.v ?? [];
+  if (v.length < 2) return HStack({ width: w, height: h }, Spacer());
+  const lo = Math.min(...v, x.avg), hi = Math.max(...v, x.avg), Y = p => 0.1 + (hi - p) / (hi - lo || 1) * 0.8, n = v.length, step = 0.94 / 59, X = i => 0.96 - (n - 1 - i) * step, from = x.flow.from;
+  const cut = Math.max(0, from), color = tone(x.price - x.avg), mine = from < 0 ? v.map((p, i) => [X(i), Y(p)]) : [[X(cut), Y(x.avg)], ...v.slice(cut + 1).map((p, i) => [X(cut + 1 + i), Y(p)])];
+  if (mine.length < 2) mine.push([0.99, Y(x.price)]);
+  const path = a => a.map((p, i) => [i ? "L" : "M", +p[0].toFixed(4), +p[1].toFixed(4)]), start = mine[0][0], end = mine[mine.length - 1][0], base = +Y(x.avg).toFixed(4), box = { width: w, height: h };
+  return ZStack({ ...box, label: from < 0 ? "60일 흐름" : "60일 흐름, 색은 산 뒤" },
+    cut > 0 ? Path({ d: path([...v.slice(0, cut).map((p, i) => [X(i), Y(p)]), mine[0]]), stroke: { light: "#1D233047", dark: "#F0F2F64D" }, lineWidth: 1.3, ...box }) : null,
+    Path({ d: [...path(mine), ["L", end, base], ["L", start, base], ["Z"]], fill: { color, opacity: 0.3 }, ...box }),
+    Path({ d: [["M", start, base], ["L", end, base]], stroke: { color, opacity: 0.6 }, lineWidth: 0.8, ...box }),
+    Path({ d: path(mine), stroke: color, lineWidth: 1.7, lineCap: "round", ...box }));
+};
+const trend = (x, h) => site(x, HStack({ spacing: 6, height: h, ...WIDE },
+  VStack({ align: "leading", spacing: 1, ...LEFT }, nameOf(x), t(x.price.toLocaleString("en-US"), 11, "regular", { color: GRAY, ...digits })), flow(x, 74, 26), change(x, 50), multiple(x, 41)));
+const head = (s, w, align = "trailing") => t(s, 10, "regular", { color: GRAY, width: w, frameAlign: align });
 const half = (x, h) => HStack({ spacing: 2, height: h, ...WIDE }, nameOf(x, { font: 11 }), change(x, 46, 11));
 
 const root = { containerBackground: { linear: [GROUND, GROUND] }, tint: INK, color: INK, lineGap: 2, padding: 4, align: "leading", spacing: 0, ...FULL };
@@ -99,17 +129,32 @@ widget = {
     const groups = [];
     for (let i = 0; i < mine.length; i += 10) groups.push(mine.slice(i, i + 10).flatMap(x => [x.code + ".KS", x.code + ".KQ"]).join(","));   // 코스피·코스닥을 함께 물어 시세가 있는 쪽을 씀 (한 번에 20개까지)
     const [log, ...parts] = await Promise.all([fetch(REPO + "data/trades/trades.jsonl").then(r => (r.ok ? r.text() : ""), () => ""),
-      ...groups.map(async g => { const q = await fetch(QUOTE + g); if (!q.ok) throw new Error("quotes " + q.status); return q.json(); })]);
+      ...groups.map(async g => { const q = await fetch(QUOTE + "1d&symbols=" + g); if (!q.ok) throw new Error("quotes " + q.status); return q.json(); })]);
     const all = Object.assign({}, ...parts), kept = ctx.state.market ?? {}, market = {}, by = {};
     for (const x of mine) {
       const live = [".KS", ".KQ"].map(k => all[x.code + k]).find(q => q?.timestamp?.length && q.close?.some(v => v > 0)) ?? all[kept[x.code]];
       if (live?.fulldayPrice > 0) { by[x.code] = live; market[x.code] = live.symbol; }
     }
     const last = Math.max(0, ...Object.values(by).map(q => q.timestamp?.at(-1) ?? 0)), at = last ? kst(last * 1000) : ctx.state.at ?? kst(ctx.now), bought = boughtOn(log, at.slice(0, 10));
+    // 최근 60거래일 종가. 못 받으면 지난번 것을 그대로 둠
+    const past = {}, old = Object.fromEntries((ctx.state.rows ?? []).map(x => [x.code, x])), since = heldSince(log), names = Object.values(market);
+    try {
+      const sets = [];
+      for (let i = 0; i < names.length; i += 20) sets.push(names.slice(i, i + 20).join(","));
+      Object.assign(past, ...(await Promise.all(sets.map(async g => { const q = await fetch(QUOTE + "3mo&symbols=" + g); if (!q.ok) throw new Error("history " + q.status); return q.json(); }))));
+    } catch { /* 흐름 그림만 지난 값 */ }
+    const flowOf = (code, price) => {
+      const q = past[market[code]], days = new Map();
+      if (!q?.timestamp?.length) return old[code]?.flow ?? null;
+      q.timestamp.forEach((ts, i) => { if (q.close?.[i] > 0) days.set(kst(ts * 1000).slice(0, 10), q.close[i]); });
+      days.set(at.slice(0, 10), price);
+      const list = [...days].sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-60), day = since[code];
+      return { v: list.map(d => d[1]), from: day ? list.findLastIndex(d => d[0] <= day) : -1 };   // from = 산 날의 자리(휴일 기록이면 바로 앞 거래일), 창보다 오래됐으면 -1
+    };
     const rows = mine.filter(x => by[x.code]).map(x => {
       const q = by[x.code], price = q.fulldayPrice, before = price - (q.fulldayChange ?? 0), chg = before > 0 ? (price / before - 1) * 100 : 0, b = bought[x.code];
       const fresh = b ? Math.min(b[0], x.qty) : 0, paid = b ? b[1] / b[0] : 0;   // 그날 산 수량은 어제 종가가 아니라 산 가격부터 셈
-      return { code: x.code, name: x.name, qty: x.qty, avg: x.avg_price, first: x.initial_stop ?? 0, stop: x.stop ?? 0, price, chg, day: (price - before) * (x.qty - fresh) + (price - paid - paid * COST) * fresh };
+      return { code: x.code, name: x.name, qty: x.qty, avg: x.avg_price, first: x.initial_stop ?? 0, stop: x.stop ?? 0, price, chg, flow: flowOf(x.code, price), day: (price - before) * (x.qty - fresh) + (price - paid - paid * COST) * fresh };
     });
     if (!rows.length) throw new Error("no quotes");
     ctx.state.rows = rows; ctx.state.at = at; ctx.state.market = market;
@@ -133,9 +178,10 @@ widget = {
       VStack({ align: "leading", spacing: 0, ...FULL, padding: { top: 20 } }, t("보유 " + n + "종목 평가손익", 13, "regular", { color: GRAY }), Spacer({ height: 4 }), hero(ctx, s, 34), Spacer({ height: 12 }), today(ctx, s, 13), Spacer({ height: 12 }), s.under ? warn(s.under) : null, Spacer({ minLength: 8 }), facts(ctx, s), HStack({ height: 28 }, basis(s))),
       List({ id: "all", spacing: 0, ...FULL }, Header({ height: 32, padding: { trailing: 32 } }, t("종목", 13, "semibold", LEFT)), s.list.map(x => tall(x, (H - 68) / 6, 60)))), again());
     if (f === "extraLarge") return VStack(root, top(ctx, s), Spacer({ height: 8 }), List({ id: "all", spacing: 0 }, s.list.map(x => tall(x, (H - 40 - 64 - 120 - 26) / 6, 60))), HStack({ height: 36, ...WIDE }, HStack({ ...LEFT }, basis(s)), again()), facts(ctx, s));
-    return VStack(root, HStack({ spacing: 6, height: 28, ...WIDE }, t("평가손익 · " + (s.dayWord === "오늘" ? "" : s.dayWord + " ") + s.clock, 12, "regular", { color: GRAY, ...LEFT }), today(ctx, s), again({ margin: { vertical: -2 } })),
-      HStack({ spacing: 8, height: 34, ...WIDE }, HStack(LEFT, hero(ctx, s, 22)), s.under ? warn(s.under) : null),
-      List({ id: "all", spacing: 0 }, s.list.map(x => tall(x, (H - 40 - 62) / 8, 60))));
+    return VStack(root, HStack({ spacing: 6, height: 20, ...WIDE }, t("평가손익 · " + (s.dayWord === "오늘" ? "" : s.dayWord + " ") + s.clock, 12, "regular", { color: GRAY, ...LEFT }), today(ctx, s), again({ margin: { vertical: -6 } })),
+      HStack({ spacing: 8, height: 28, ...WIDE }, HStack(LEFT, hero(ctx, s, 22)), s.under ? warn(s.under) : null),
+      HStack({ spacing: 6, height: 14, ...WIDE }, t("종목", 10, "regular", { color: GRAY, ...LEFT }), head("60일 흐름", 74, "center"), head(s.dayWord, 50), head("지금", 41)),
+      List({ id: "all", spacing: 0 }, s.list.map(x => trend(x, (H - 40 - 62) / 8))));
   },
   extraWide: ctx => widget.render(ctx),
   lockScreen: {

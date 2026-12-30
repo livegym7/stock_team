@@ -857,3 +857,4 @@
 - 2026-12-30 app.html stockPage 새 짜임(npPos·npEarn·npBars·npLines), 옛 함수(spPos·spNow·fundBox·fscoreBox·consBox·earnDetail·qBars·epsBars·rsLine·consPx·consChart·jrStock)와 꾸밈 삭제. 확인: 보유·적자·은행·신규 상장 등 9종목 PC/휴대폰, 묶음 버튼·주봉·크게 보기·일지 링크·팝업, 시세가 바뀔 때 숫자와 스크롤 위치, UI 91곳 문제 0. PC 길이 셀트리온 3,877 → 3,500px.
 - 2026-12-30 widget/holdings(아이폰 위젯) 작성, 검사 도구 통과, 비공개 아티팩트로 만듦. 확인: 평가손익 −32,703원·오늘 +53,607원을 따로 계산해 일치. 못 한 것: 실제 아이폰에서 보기.
 - 2026-12-30 widget/holdings 글자 축소, 검사 통과(줄 간격 알림 1건 남김), 같은 아티팩트에 새 버전. 못 한 것: 실제 아이폰에서 보기.
+- 2026-12-30 widget/holdings 60일 흐름 추가(야후 3개월 일봉), 칸 이름 줄 추가, 검사 통과(글자 10pt·줄 간격 알림 2건 남김). 못 한 것: 실제 아이폰에서 보기.
