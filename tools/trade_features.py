@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import flow_osc as FO  # noqa: E402
 import naver_quote as NQ  # noqa: E402
 import screener as S  # noqa: E402
+from sector_map import custom_map  # noqa: E402
 import sector_radar as SR  # noqa: E402
 from common import DATA, load_toml, net_sell  # noqa: E402
 
@@ -172,17 +173,18 @@ def main():
         rs = rs_on(day).get(code)
         info = {"market_cap_eok": 99999}
         checks, extra = S.gate(hist, info, rs)
-        g = data[code]["group"] if code in data else None
+        g = data[code]["group"] if code in data else custom_map().get(code)     # 일봉 80개 미만(신규 상장)은 업종 분류표에서
         xs = [data[x]["rows"][data[x]["idx"][day]]["close"] / data[x]["rows"][data[x]["idx"][day] - 1]["close"] - 1
               for x in members.get(g, []) if x != code and data[x]["idx"].get(day, 0) > 0]
         ia, share, med = S.industry_action(xs) if xs else ("확인 불가", None, None)
         zb = zone_band(prevrows) if len(prevrows) >= 60 else (None, None)
-        hi60, hi240, hi250 = max(h[i - 60:i]), max(h[max(0, i - 240):i]), max(h[max(0, i - 250):i])
-        tr = [max(h[k], c[k - 1]) - min(lo[k], c[k - 1]) for k in range(i - 14, i)]
-        atr = sum(tr) / 14 / c[i - 1] * 100
+        at = lambda k: c[k] if k >= 0 else None  # noqa: E731  상장 초기 종목은 봉이 모자라면 빈칸 (2026-12-30, 인터엑스)
+        hi60, hi240, hi250 = (max(h[i - 60:i]), max(h[max(0, i - 240):i]), max(h[max(0, i - 250):i])) if i >= 60 else (None, None, None)
+        tr = [max(h[k], c[k - 1]) - min(lo[k], c[k - 1]) for k in range(i - 14, i)] if i >= 15 else []
+        atr = sum(tr) / 14 / c[i - 1] * 100 if tr else None
         rng = t["high"] - t["low"]
         m = {n: ma(c, n, i - 1) for n in (5, 10, 20, 60, 120)}          # 이평선은 어제까지의 봉
-        vol50 = sum(v[i - 50:i]) / 50
+        vol50 = sum(v[i - 50:i]) / 50 if i >= 50 else None
         brk = bool(base and t["close"] > base["pivot"] and vr and vr >= S.RULES["breakout_vol"])
         setups = [s for s in prev.get("setups", []) if s in "ABCDEF"]
         miss = [k for k, ok in {**checks, "1stage 상승": (base.get("stage1_pct") if base else prev.get("run_pct", 0)) >= S.RULES["min_stage1"]}.items() if not ok]
@@ -228,7 +230,7 @@ def main():
             exitf = {"date": sold["date"], "price": xp, "reason": sold.get("reason") or sold.get("note"), "sells": [{"date": x["date"], "qty": x["qty"], "price": x["price"], "r": x.get("r"), "pnl_won": x.get("pnl_won"), "reason": x.get("reason") or x.get("note")} for x in acc],
                      "pnl_won": sum((x.get("pnl_won") or 0) for x in acc), "ret_pct": round(sum((x.get("pnl_won") or 0) for x in acc) / max(1, p * sum(x["qty"] for x in acc)) * 100, 2),   # 비용 뺀 수익률 (2026-12-10)
                      "day_chg": pct(c[xi], c[xi - 1]), "x20": pct(xp, ma(c, 20, xi - 1)), "x60": pct(xp, ma(c, 60, xi - 1)), "vs_buy_pivot": pct(xp, base.get("pivot")),
-                     "pivot_then": xb.get("pivot"), "vs_hi60": pct(xp, max(h[xi - 60:xi])), "vol_ratio": round(v[xi] / (sum(v[xi - 50:xi]) / 50), 2) if sum(v[xi - 50:xi]) else None,
+                     "pivot_then": xb.get("pivot"), "vs_hi60": pct(xp, max(h[xi - 60:xi])) if xi >= 60 else None, "vol_ratio": round(v[xi] / (sum(v[xi - 50:xi]) / 50), 2) if xi >= 50 and sum(v[xi - 50:xi]) else None,
                      "flow": flows(code, ds[xi], ds[xi]), "kospi": index_feat(kospi, ds[xi]),
                      "post": {"d5": pe(5), "d20": pe(20), "high20_vs_exit": pct(max(x["high"] for x in post20), xp) if post20 else None,
                               "low20_vs_exit": pct(min(x["low"] for x in post20), xp) if post20 else None,
@@ -246,15 +248,15 @@ def main():
                       "ma20_slope5": pct(m[20], ma(c, 20, i - 6)), "ma60_slope10": pct(m[60], ma(c, 60, i - 11)),
                       "aligned_day": checks["정배열(일봉)"], "aligned_week": checks["정배열(주봉)"],
                       "above_ma_n": sum(1 for n in (5, 10, 20, 60, 120) if m[n] and p > m[n]),
-                      "pre5": pct(c[i - 1], c[i - 6]), "pre20": pct(c[i - 1], c[i - 21]), "pre60": pct(c[i - 1], c[i - 61]),
+                      "pre5": pct(c[i - 1], at(i - 6)), "pre20": pct(c[i - 1], at(i - 21)), "pre60": pct(c[i - 1], at(i - 61)),
                       "off_52w_high": pct(p, hi250), "from_52w_low": pct(p, min(lo[max(0, i - 250):i])),
-                      "atr14_pct": r1(atr), "stop_in_atr": round((risk / p * 100) / atr, 2)},
+                      "atr14_pct": r1(atr), "stop_in_atr": round((risk / p * 100) / atr, 2) if atr else None},
             "levels": {"pivot": base.get("pivot"), "buy_vs_pivot": pct(p, base.get("pivot")), "close_vs_pivot": pct(t["close"], base.get("pivot")),
                        "base_days": base.get("days"), "base_depth": base.get("depth_pct"), "giveback": base.get("giveback_pct"), "stage1": base.get("stage1_pct", prev.get("run_pct")),
                        "no_base": not base, "setups": setups, "gate_miss": miss, "rs": rs,
                        "zone_low": zb[0], "zone_top": zb[1], "buy_vs_zone_top": pct(p, zb[1]),
                        "zone_pos": None if not zb[1] else "위" if p > zb[1] else "안" if p >= zb[0] else "아래",
-                       "buy_vs_hi60": pct(p, hi60), "close_over_hi60": t["close"] > hi60, "buy_vs_hi240": pct(p, hi240), "close_over_hi250": t["close"] > hi250,
+                       "buy_vs_hi60": pct(p, hi60), "close_over_hi60": t["close"] > hi60 if hi60 else None, "buy_vs_hi240": pct(p, hi240), "close_over_hi250": t["close"] > hi250 if hi250 else None,
                        "signal": kind, "events": ev},
             "volume": {"ratio": vr, "value_eok": round(t["close"] * t["volume"] / 1e8), "value20_eok": extra["value20_eok"], "dryup": base.get("vol_dryup"),
                        "pre5_ratio": round(sum(v[i - 5:i]) / 5 / vol50, 2) if vol50 else None},
