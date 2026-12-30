@@ -854,3 +854,4 @@
 - 2026-12-30 하루 대화 첫날 확인: 06:34 열림 → 여섯 회차 스스로 예약 → 체크포인트 06:38 푸시·정리 06:53 푸시, 검사 모두 통과. 07시 회차 사용량(정가 환산) 1.30달러(+여는 역할 0.28) vs 옛 15시 회차 3.21달러. 체크포인트 재료의 손절가 거리 표현을 '남음/이미 아래'로 구분.
 - 2026-12-30 app.html quoteFresh(팝업·오른쪽 상세·일지 공용), 팝업 가격 글자도 함께 갱신. 확인: 12/29 자료 + 가짜 시세 응답으로 고치기 전 14,980 → 후 18,080, UI 91곳 문제 0.
 - 2026-12-30 app.html earnDetail 연간 순서, peerTable 등 5곳 data-pop. 확인: 기아·유한양행 표 순서, 비교표 팝업, 매매 표 15/15·5/5, UI 91곳 문제 0.
+- 2026-12-30 app.html stockPage 새 짜임(npPos·npEarn·npBars·npLines), 옛 함수(spPos·spNow·fundBox·fscoreBox·consBox·earnDetail·qBars·epsBars·rsLine·consPx·consChart·jrStock)와 꾸밈 삭제. 확인: 보유·적자·은행·신규 상장 등 9종목 PC/휴대폰, 묶음 버튼·주봉·크게 보기·일지 링크·팝업, 시세가 바뀔 때 숫자와 스크롤 위치, UI 91곳 문제 0. PC 길이 셀트리온 3,877 → 3,500px.
