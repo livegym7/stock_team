@@ -3370,13 +3370,15 @@ function tradeBoard(){const all=tbRows(),ths=((D.watch_pool||{}).themes||[]),f=u
 /* 매매 보드 오른쪽 상세 (2026-12-03 사용자 확정 — 새 옷): 줄을 누르면 종목 페이지로 넘어가지 않고 옆에 차트·지금 자리·조건 점검·최근 소식. 넓은 화면(1100px↑)에서만, 좁으면 예전처럼 종목 페이지로 간다 */
 function tbWide(){return innerWidth>1100&&ui.tbside!==false}   // ui.tbside=false = 오른쪽 상세 칸 끔 (2026-12-03 사용자 요청 — 회사에서는 끄고 집에서는 켜서 씀, 이 기기에 기억)
 function tbTog(){const on=ui.tbside!==false;return `<div class="tbtg"><button class="tbtog" data-mini title="보유 종목 · 넘은 종목만 작은 창으로 (엑셀 같은 표 모양)">작은 창 ↗</button><button class="tbtog" data-tbside title="오른쪽 차트·상세 칸을 ${on?"끕니다":"켭니다"} (이 기기에 기억)">${on?"오른쪽 차트 끄기 ▸":"◂ 오른쪽 차트 켜기"}</button></div>`}
+function tbPx(code){const x=nowPx(code);return `<b class="num" style="color:var(--fg);font-size:13px">${x.p?w(x.p):"-"}</b> <b class="num ${cls(x.chg)}">${x.chg!=null?pc(x.chg,2):""}</b>`}
 function tbDetail(code,R){const c=stockByCode(code),x=nowPx(code);let r=(R||tbRows()).find(i=>i.code==code);
   if(!r){const u=(D.uni||{})[code]||[],n5=p55(code),pv=pivotOf(code),L=[];if(pv&&x.p)L.push({n:"기준가",v:pv,d:(pv/x.p-1)*100});if(n5&&n5.base&&x.p)L.push({n:"60일 신고가",v:n5.base,d:(n5.base/x.p-1)*100});   // 매매 보드에 없는 종목(거래대금·신고가·주목 탭): 있는 자료만으로
     r={code,name:(c&&c.name)||code,group:(D.grp||{})[code]||(c&&(c.group||c.sector))||u[1]||"",lines:L,vr:n5&&!n5.live?n5.vr:null,ia:null,rs:u[2]??((c||{}).trend||{}).rs??null}}
   const W=["signals","watch","candidates","running","near_miss"].map(k=>((D.watch||{})[k]||[]).find(i=>i.code==code)).find(Boolean)||{},ck=Object.entries(W.checks||{}),pass=ck.filter(e=>e[1]).length;
   const tr=(c||{}).trend||{},ln=n=>{const l=r.lines.find(i=>i.n==n);if(!l)return ["-",""];const g=-l.d;return [`${g>=0?"+":""}${g.toFixed(1)}%`,g>=0?"up":"down",w(l.v)]},kv=(n,v,c2,t)=>`<div title="${esc(t||"")}"><span>${n}</span><b class="num ${c2||""}">${v}</b></div>`,bo=ln("기준가"),zb=ln("매물대"),nh=ln("60일 신고가"),rk=secRank(r.group);
-  setTimeout(()=>ohlcGet(code).then(rows=>{const el=$("#tbdc");if(!el||el.dataset.code!=code)return;el.innerHTML=rows?candleChart(liveRow(rows,liveQuote(code)),{w:560,h:330,n:ui.tbn==120?120:240,ma:[20,60],vp:true,pv:pivotOf(code),tr:((D.trades||{}).log||[]).filter(t=>t.code==code),tr_mini:true,axis:true,dates:true,label:true}):`<div class="muted" style="font-size:12px;padding:40px 0;text-align:center">차트 없음</div>`}),0);
-  return `<div class="h3h"><h2>${esc(r.name)} <small class="muted num">${esc(code)} · ${esc(r.group||"")}</small></h2><span><b class="num" style="color:var(--fg);font-size:13px">${x.p?w(x.p):"-"}</b> <b class="num ${cls(x.chg)}">${x.chg!=null?pc(x.chg,2):""}</b> · <a href="#s${code}">종목 페이지 ›</a></span></div>
+  setTimeout(()=>ohlcGet(code).then(rows=>{const draw=()=>{const el=$("#tbdc");if(!el||el.dataset.code!=code)return;el.innerHTML=rows?candleChart(liveRow(rows,liveQuote(code)),{w:560,h:330,n:ui.tbn==120?120:240,ma:[20,60],vp:true,pv:pivotOf(code),tr:((D.trades||{}).log||[]).filter(t=>t.code==code),tr_mini:true,axis:true,dates:true,label:true}):`<div class="muted" style="font-size:12px;padding:40px 0;text-align:center">차트 없음</div>`};draw();
+    if(rows)quoteFresh(code).then(q=>{if(!q)return;draw();const h=$("#tbpx"),d=$("#tbdc");if(h&&d&&d.dataset.code==code)h.innerHTML=tbPx(code)})}),0);
+  return `<div class="h3h"><h2>${esc(r.name)} <small class="muted num">${esc(code)} · ${esc(r.group||"")}</small></h2><span><span id="tbpx">${tbPx(code)}</span> · <a href="#s${code}">종목 페이지 ›</a></span></div>
    <div class="hct tbn">${[[120,"120일"],[240,"240일"]].map(([k,n])=>`<button class="${(ui.tbn==120?120:240)==k?"on":""}" data-tbn="${k}">${n}</button>`).join("")}</div>
    <div id="tbdc" data-code="${code}" class="tbdc"><div class="muted" style="font-size:12px;padding:40px 0;text-align:center">차트 불러오는 중…</div></div>
    <div class="tbkv">${r.lines.length||r.norest?kv("기준가 대비",r.norest?"쉬는 구간 없음":bo[0],bo[1],bo[2]?"기준가 "+bo[2]:"")+kv("매물대",zb[0],zb[1],zb[2]?"최대 매물대 상단 "+zb[2]:"")+kv("60일 신고가",nh[0],nh[1],nh[2]?"60일 고점 "+nh[2]:""):kv("1개월",pc(tr.r1m),cls(tr.r1m))+kv("고점 대비",pc(tr.off_high),"","52주 고점 대비")+kv("20일선",tr.above20==null?"-":tr.above20?"위":"아래",tr.above20==null?"":tr.above20?"up":"down")}${kv("거래량",r.vr!=null?r.vr.toFixed(1)+"배":"-",r.vr!=null&&r.vr>=RU().vol?"up":"","예상 거래량 ÷ 50일 평균")}${kv("업종",`${rk!=null?rk+"위":"-"}${r.ia==null?"":r.ia?" · 동행":" · 나 홀로"}`,"","주도 섹터 순위와 업종 동행")}${kv("RS",r.rs??"-")}</div>
@@ -3433,8 +3435,8 @@ function jrWide(){return innerWidth>1100&&ui.tbside!==false}
 function jrNotes(t){return t.rows.map((e,i)=>({date:e.date,n:i+1,tip:`${e.date.slice(5).replace("-","/")} ${(JRK[e.kind]||"").replace(" 생각","")} — ${e.text.slice(0,60)}`}))}
 function jrChartFill(id,t,W,H){setTimeout(()=>{const el=document.getElementById(id);if(!el||el.dataset.k!=t.key)return;const none=`<div class="muted" style="font-size:12px;padding:40px 0;text-align:center">차트 없음</div>`;
   if(!t.code){const k=(D.index_daily||{}).KOSPI;try{el.innerHTML=k?candleChart(k,{w:W,h:H,n:120,ma:[20,60],vp:false,axis:true,dates:true,label:true,nt:jrNotes(t)}):none}catch(_){el.innerHTML=none}return}
-  ohlcGet(t.code).then(rows=>{const e2=document.getElementById(id);if(!e2||e2.dataset.k!=t.key)return;const p=t.state=="보유 중"?t.pos:null,one=p?p.avg_price-p.initial_stop:0;
-    e2.innerHTML=rows?candleChart(liveRow(rows,liveQuote(t.code)),{w:W,h:H,n:120,ma:[20,60],vp:true,pv:pivotOf(t.code),tr:((D.trades||{}).log||[]).filter(x=>x.code==t.code),nt:jrNotes(t),hl:p&&one>0?[{v:p.stop,t:"손절가",c:"var(--down)"},{v:p.avg_price+3*one,t:"3R",c:"var(--up)"}]:null,axis:true,dates:true,label:true}):none})},0)}
+  ohlcGet(t.code).then(rows=>{const draw=()=>{const e2=document.getElementById(id);if(!e2||e2.dataset.k!=t.key)return;const p=t.state=="보유 중"?t.pos:null,one=p?p.avg_price-p.initial_stop:0;
+    e2.innerHTML=rows?candleChart(liveRow(rows,liveQuote(t.code)),{w:W,h:H,n:120,ma:[20,60],vp:true,pv:pivotOf(t.code),tr:((D.trades||{}).log||[]).filter(x=>x.code==t.code),nt:jrNotes(t),hl:p&&one>0?[{v:p.stop,t:"손절가",c:"var(--down)"},{v:p.avg_price+3*one,t:"3R",c:"var(--up)"}]:null,axis:true,dates:true,label:true}):none};draw();if(rows)quoteFresh(t.code).then(q=>{if(q)draw()})})},0)}
 function jrInsBrief(t){const I=t.ins;if(!I)return `<div class="muted" style="font-size:12px;padding:8px 0">인사이트는 아직 없습니다.</div>`;return `<div class="jrib"><b>Claude 인사이트</b> <small class="muted">${esc(I.stage||"")}</small><div>${esc(I.summary||"")}</div><small class="muted">잘한 점 ${(I.good||[]).length} · 아쉬운 점 ${(I.bad||[]).length} · 확인할 것 ${(I.check||[]).length}</small></div>`}
 function jrSide(t){if(!t)return `<div class="muted" style="font-size:12.5px;padding:16px 0">왼쪽에서 줄을 누르면 여기에 차트가 뜹니다.</div>`;const q=t.code?nowPx(t.code):null;
   jrChartFill("jrsc",t,420,260);
@@ -3656,6 +3658,10 @@ function liveRow(rows,q){if(!rows||!rows.length||!q||!q.price||!q.open)return ro
 /* 지금 가격·오늘 등락 (2026-11-16): 1분 시세 → 기업 카드 → 종목 목록(마지막 종가) 순 */
 function nowPx(code){const q=liveQuote(code);if(q&&q.price)return{p:q.price,chg:q.change_pct};const c=(D.companies||[]).find(x=>x.code==code),t=c&&c.trend;if(t&&t.price)return{p:t.price,chg:t.live_chg};const u=(D.uni||{})[code];return u&&u[5]!=null?{p:u[5],chg:u[6]}:{p:null,chg:null}}
 function pxCells(code){const x=nowPx(code);return `<td class="num"><b>${x.p?w(x.p):"-"}</b></td><td class="num ${cls(x.chg)}">${x.chg!=null?pc(x.chg,2):"-"}</td>`}
+/* 그 종목의 시가·고가·저가가 있는 새 시세 (2026-12-30 사용자 지적 — 인터엑스: 1분 시세 목록에 없는 종목은 오른쪽 차트에 오늘 봉이 빠져 종목 페이지와 달랐음).
+   90초 안의 값이 있으면 null, 없으면 받아서 D.live에 넣고 돌려준다. 팝업·오른쪽 상세·일지 차트가 함께 씀 */
+function quoteFresh(code){const q0=liveQuote(code);if(!HTTP||(q0&&q0.open&&q0.at&&(Date.now()-new Date(String(q0.at).slice(0,16)+":00+09:00"))<90000))return Promise.resolve(null);
+  return fetch("api/quote?codes="+code,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const q=j&&(j.quotes||{})[code];if(!q)return null;D.live=D.live||{};D.live.quotes=Object.assign(D.live.quotes||{},{[code]:q});return q}).catch(()=>null)}
 function liveQuote(code){const q=(D.live||{}).quotes||{};return q[code]}
 function todayChg(code){const q=liveQuote(code);if(q&&q.change_pct!=null)return q.change_pct;const c=(D.companies||[]).find(x=>x.code==code);if(c&&(c.trend||{}).live_chg!=null)return c.trend.live_chg;const u=(D.uni||{})[code];return u&&u[6]!=null?u[6]:null}
 /* ---------- 수급 오실레이터 (2026-11-13, 후보 B: (외국인+기관 순매수 ÷ 상장주식수) 6일−22일 평균 → 3일 평활, P = 최근 60개 중 위치) ---------- */
@@ -3752,7 +3758,7 @@ function showPop(t,sub){   // sub = ETF 팝업 안에서 띄우는 두 번째 �
   const P=$(sub?"#pop2":"#pop"),CID=sub?"ppc2":"ppc";if(sub)pop2For=c.code;else popFor=c.code;
   P.innerHTML=`<div class="pph"><b>${pos?"⭐ ":""}${esc(c.name)}</b> <small class="muted">${esc(c.group||c.sector||"")}</small><span class="ppw">${[["d","일"],["w","주"]].map(([k,n])=>`<button class="${(ui.ppw||"d")==k?"on":""}" data-ppw="${k}" title="${k=="d"?"일봉 240일":"주봉 5년"}">${n}</button>`).join("")}</span><a class="ppl" href="#s${c.code}">종목 페이지 ›</a>${HOVER?"":`<span class="ppx muted">✕</span>`}</div>
    <div class="ppb"><div class="ppc" id="${CID}"><div class="muted" style="font-size:12px;padding:30px 0;text-align:center">차트 불러오는 중…</div></div>
-   <div class="ppi"><div><b class="num">${w(price)}</b> <span class="num ${cls(chg)}">${chg!=null?pc(chg,2):""}</span></div>
+   <div class="ppi"><div class="pppx"><b class="num">${w(price)}</b> <span class="num ${cls(chg)}">${chg!=null?pc(chg,2):""}</span></div>
     <div>1개월 <span class="num ${cls(x.r1m)}">${pc(x.r1m)}</span></div><div>고점 대비 <span class="num">${pc(x.off_high)}</span></div>
     <div>RS <b class="num">${x.rs??"-"}</b>${x.rs_chg4w?` <small class="${x.rs_chg4w>0?"up":"down"}">${x.rs_chg4w>0?"▲":"▼"}${Math.abs(x.rs_chg4w)}</small>`:""}</div>
     <div>20일선 ${x.above20==null?"-":x.above20?'<span class="up">위</span>':'<span class="down">아래</span>'}</div>${flowP(c.code)!=null?`<div>${flowTag(c.code)}</div>`:""}${invShort(c.code)?`<div class="ppinv">${invShort(c.code)}</div>`:""}
@@ -3771,8 +3777,7 @@ function showPop(t,sub){   // sub = ETF 팝업 안에서 띄우는 두 번째 �
   top=Math.max(8,Math.min(top,innerHeight-ph-8));P.style.left=left+"px";P.style.top=top+"px"};
   place();
   ohlcGet(c.code).then(rows=>{if((sub?pop2For:popFor)!=c.code)return;if(c.pseudo&&rows&&rows.length&&!c.trend.price){c.trend=trendFrom(rows,c.trend.rs);if(sub)pop2For=null;else popFor=null;showPop(t,sub);return}const el=$("#"+CID);if(!el)return;const draw=()=>popChart(c.code,CID,P,rows);
-   if(rows&&HTTP){const q0=liveQuote(c.code),fresh=q0&&q0.open&&q0.at&&(Date.now()-new Date(String(q0.at).slice(0,16)+":00+09:00"))<90000;
-     if(!fresh)fetch("api/quote?codes="+c.code,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const q=j&&(j.quotes||{})[c.code];if(!q||(sub?pop2For:popFor)!=c.code)return;D.live=D.live||{};D.live.quotes=Object.assign(D.live.quotes||{},{[c.code]:q});draw();place()}).catch(()=>{})}
+   if(rows)quoteFresh(c.code).then(q=>{if(q&&(sub?pop2For:popFor)==c.code){draw();const h=P.querySelector(".pppx");if(h)h.innerHTML=`<b class="num">${w(q.price)}</b> <span class="num ${cls(q.change_pct)}">${q.change_pct!=null?pc(q.change_pct,2):""}</span>`;place()}});
    if(!rows){el.innerHTML=`<div class="muted" style="font-size:12px;padding:30px 0;text-align:center">차트 없음</div>`;place();return}draw().then(place)});
 }
 /* 팝업 차트 (일봉 240일 / 주봉 5년 — 2026-12-22 사용자 요청, 고른 것은 기억 ui.ppw) */
@@ -3829,7 +3834,8 @@ document.addEventListener("click",e=>{
 window.addEventListener("scroll",()=>{if(!HOVER)return;hidePop()},{passive:true});
 /* ---------- 화면이 열려 있는 동안 1분마다 시세 (웹에서만, /api/quote) ---------- */
 let LIST_CODES=[];
-function quoteCodes(){const s=new Set(((D.risk||{}).positions||[]).map(p=>p.code));((D.watch_pool||{}).themes||[]).forEach(th=>(th.stocks||[]).forEach(x=>s.add(x.code)));((D.tf_core||{}).items||[]).forEach(x=>s.add(x.code));((D.watch||{}).crossed||[]).forEach(x=>s.add(x.code));if(ui.sc)s.add(ui.sc);   // 오늘 핵심 후보도 1분 시세 (2026-11-16)
+function quoteCodes(){const s=new Set(((D.risk||{}).positions||[]).map(p=>p.code));((D.watch_pool||{}).themes||[]).forEach(th=>(th.stocks||[]).forEach(x=>s.add(x.code)));((D.tf_core||{}).items||[]).forEach(x=>s.add(x.code));((D.watch||{}).crossed||[]).forEach(x=>s.add(x.code));if(ui.sc)s.add(ui.sc);if(route()=="stock"&&ui.tbsel&&tbWide())s.add(ui.tbsel);   // 오른쪽 상세에 보이는 종목도 (2026-12-30)
+    // 오늘 핵심 후보도 1분 시세 (2026-11-16)
   if(route()=="stock"&&!ui.sc&&(!ui.kt||ui.kt=="list"))LIST_CODES.forEach(c=>s.add(c));
   if(isMini()||route()=="stock"&&ui.kt=="etf")((D.etfb||{}).items||[]).forEach(x=>s.add(x.code));
   if(isMini())((((D.live||{}).vtop||{}).items)||((D.vtop||{}).items)||[]).slice(0,20).forEach(x=>s.add(x.code));   // 작은 창 둘째 묶음: ETF·거래대금 상위 20 (2026-12-07)
