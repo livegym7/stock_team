@@ -855,3 +855,4 @@
 - 2026-12-30 app.html quoteFresh(팝업·오른쪽 상세·일지 공용), 팝업 가격 글자도 함께 갱신. 확인: 12/29 자료 + 가짜 시세 응답으로 고치기 전 14,980 → 후 18,080, UI 91곳 문제 0.
 - 2026-12-30 app.html earnDetail 연간 순서, peerTable 등 5곳 data-pop. 확인: 기아·유한양행 표 순서, 비교표 팝업, 매매 표 15/15·5/5, UI 91곳 문제 0.
 - 2026-12-30 app.html stockPage 새 짜임(npPos·npEarn·npBars·npLines), 옛 함수(spPos·spNow·fundBox·fscoreBox·consBox·earnDetail·qBars·epsBars·rsLine·consPx·consChart·jrStock)와 꾸밈 삭제. 확인: 보유·적자·은행·신규 상장 등 9종목 PC/휴대폰, 묶음 버튼·주봉·크게 보기·일지 링크·팝업, 시세가 바뀔 때 숫자와 스크롤 위치, UI 91곳 문제 0. PC 길이 셀트리온 3,877 → 3,500px.
+- 2026-12-30 widget/holdings(아이폰 위젯) 작성, 검사 도구 통과, 비공개 아티팩트로 만듦. 확인: 평가손익 −32,703원·오늘 +53,607원을 따로 계산해 일치. 못 한 것: 실제 아이폰에서 보기.

@@ -1,0 +1,148 @@
+// Balance Lab 보유 종목 위젯 (보기 전용). 보유 목록 = 저장소의 config/positions.toml, 오늘 산 수량 = data/trades/trades.jsonl, 가격 = 야후 파이낸스(정규장, 약 20분 지연. 네이버 주소는 위젯에서 쓸 수 없음).
+const REPO = "https://raw.githubusercontent.com/livegym7/stock_team/main/";
+const QUOTE = "https://query1.finance.yahoo.com/v8/finance/spark?interval=1d&range=1d&symbols=";
+const COST = 0.0023;   // 세금+수수료: 산 순간부터 평가손익에서 뺌 (config/account.toml cost_rate와 같게)
+const UP = { light: "#CF3322", dark: "#FF8578" }, DOWN = { light: "#1F5BD0", dark: "#86AEFF" };
+const FULL = { maxWidth: "infinity", maxHeight: "infinity" }, WIDE = { maxWidth: "infinity" }, LEFT = { ...WIDE, frameAlign: "leading" };
+const INK = { light: "#1D2330", dark: "#F0F2F6" }, GRAY = { light: "#1D2330B8", dark: "#F0F2F6B8" }, TRACK = { light: "#1D233024", dark: "#F0F2F62E" }, GROUND = { light: "#FFFFFF", dark: "#171A21" };
+const settingsOf = ctx => ctx.settings ?? Object.fromEntries(Object.entries(widget.settings).map(([key, s]) => [key, s.default]));
+
+const t = (s, font, weight, o = {}) => Text(String(s), { font, weight, color: INK, lineLimit: 1, ...o });
+const tone = v => (v > 0 ? UP : v < 0 ? DOWN : GRAY);
+const sign = v => (v > 0 ? "+" : v < 0 ? "−" : "");
+const won = v => sign(v) + Math.abs(Math.round(v)).toLocaleString("en-US") + "원";
+const pct = (v, k = 1) => { const r = +v.toFixed(k); return sign(r) + Math.abs(r).toFixed(k) + "%"; };
+const move = v => pct(v, Math.abs(v) >= 9.95 ? 0 : 1);   // 두 자리 등락은 소수점 없이
+const mult = v => { const r = +v.toFixed(1); return sign(r) + Math.abs(r).toFixed(1) + "R"; };
+
+// [[positions]] 묶음을 읽음
+const holdings = text => text.split(/^\s*\[\[positions\]\]\s*$/m).slice(1).map(part => {
+  const o = {};
+  for (const line of part.split("\n")) {
+    if (/^\s*\[/.test(line)) break;
+    const m = line.match(/^\s*(\w+)\s*=\s*(?:"([^"]*)"|([\d._]+))/);
+    if (m) o[m[1]] = m[2] ?? Number(m[3].replace(/_/g, ""));
+  }
+  return o;
+}).filter(o => o.code && o.qty > 0 && o.avg_price > 0);
+// 그날 산 것: 코드 → [수량, 금액]
+const boughtOn = (text, day) => {
+  const by = {};
+  for (const line of text.split("\n")) {
+    if (!line.includes(day)) continue;
+    try { const x = JSON.parse(line); if (x.type === "buy" && x.date === day && !x.addon) { const b = by[x.code] ?? (by[x.code] = [0, 0]); b[0] += x.qty; b[1] += x.qty * x.price; } } catch { /* 못 읽는 줄은 건너뜀 */ }
+  }
+  return by;
+};
+const kst = ms => new Date(ms + 9 * 3600000).toISOString();
+
+// 합계와 줄: 전부 저장된 값에서 계산
+const sums = ctx => {
+  const rows = ctx.state.rows ?? [], add = f => rows.reduce((a, x) => a + f(x), 0);
+  const cost = add(x => x.avg * x.qty), pnl = add(x => Math.round((x.price - x.avg) * x.qty) - Math.round(x.avg * x.qty * COST)), day = add(x => Math.round(x.day));
+  const list = rows.map(x => ({ ...x, r: x.avg > x.first ? (x.price - x.avg) / (x.avg - x.first) : null, under: x.stop > 0 && x.price <= x.stop })).sort((a, b) => b.chg - a.chg);
+  const at = ctx.state.at ?? "", now = kst(ctx.now);
+  return { list, pnl, day, rate: cost ? pnl / cost * 100 : 0, under: list.filter(x => x.under).length,
+    dayWord: at.slice(0, 10) === now.slice(0, 10) ? "오늘" : at ? +at.slice(5, 7) + "/" + +at.slice(8, 10) : "오늘", clock: at.slice(11, 16),
+    fall: add(x => (x.stop > 0 ? Math.min(0, x.stop - x.price) * x.qty : 0)) };
+};
+
+const secret = { privacy: true }, digits = { monospacedDigit: true };
+const site = (x, ...kids) => Link("https://balance-lab.pages.dev/#s" + x.code, ...kids);
+const again = (o = {}) => Button({ action: "refresh", label: "새로고침", ...o }, Icon("arrow-clockwise", { font: 17, color: GRAY, width: 32, height: 32, frameAlign: "trailing", label: "새로고침" }));
+const warn = n => HStack({ spacing: 4 }, Icon("warning-circle", { font: 17, style: "fill", color: INK, label: "주의" }), t("손절가 아래 " + n, 13, "semibold"));
+// R 막대: 왼쪽 끝 −1R · 세로선 매수가 · 오른쪽 끝 3R
+const ruler = (r, w) => {
+  const zero = w / 4, at = Math.max(0, Math.min(w, zero + (r ?? 0) * w / 4)), a = Math.min(zero, at), b = Math.max(zero, at);
+  return ZStack({ align: "leading", width: w, height: 14, label: r == null ? "R 없음" : "매수가 대비 " + mult(r) },
+    Capsule({ fill: TRACK, width: w, height: 8 }),
+    r == null ? null : Rectangle({ fill: tone(+r.toFixed(1)), width: Math.max(1, b - a), height: 8, offset: { x: a, y: 0 }, privacy: true }),
+    Rectangle({ fill: INK, width: 2, height: 14, offset: { x: zero - 1, y: 0 } }));
+};
+const change = (x, w) => t(move(x.chg), 13, "semibold", { color: tone(x.chg), ...digits, width: w, frameAlign: "trailing" });
+const multiple = (x, w) => t(x.r == null ? "–" : mult(x.r), 13, "semibold", { color: tone(x.r == null ? 0 : +x.r.toFixed(1)), ...digits, width: w, frameAlign: "trailing", ...secret });
+const nameOf = (x, o = {}) => HStack({ spacing: 3, ...LEFT }, t(x.name, 13, "semibold"), x.under ? Icon("warning-circle", { font: 17, style: "fill", color: INK, label: "손절가 아래" }) : null, o.after ?? null);
+const cells = (x, h, W) => HStack({ spacing: 6, height: h, ...WIDE }, nameOf(x), change(x, 50), ruler(x.r, W), multiple(x, 44));
+const line = (x, h, W) => site(x, cells(x, h, W));
+const tall = (x, h, W) => site(x, HStack({ spacing: 6, height: h, ...WIDE },
+  VStack({ align: "leading", spacing: 4, ...LEFT }, nameOf(x), t(x.price.toLocaleString("en-US") + "원", 13, "regular", { color: GRAY, ...digits })), change(x, 50), ruler(x.r, W), multiple(x, 44)));
+
+const root = { containerBackground: { linear: [GROUND, GROUND] }, tint: INK, color: INK, lineGap: 3, padding: 4, align: "leading", spacing: 0, ...FULL };
+const hero = (ctx, s, font) => settingsOf(ctx).showAmounts
+  ? HStack({ align: "baseline", spacing: 8 }, t(won(s.pnl), font, "bold", { color: tone(s.pnl), accentable: true, contentTransition: "numericText", minScale: 0.6, ...secret }), t(pct(s.rate, 2), 15, "semibold", { color: tone(s.rate), fixedSize: true, ...secret }))
+  : t(pct(s.rate, 2), font, "bold", { color: tone(s.rate), accentable: true, contentTransition: "numericText", minScale: 0.6, ...secret });
+const today = (ctx, s, font = 13) => settingsOf(ctx).showAmounts
+  ? HStack({ spacing: 4 }, t(s.dayWord, font, "regular", { color: GRAY }), t(won(s.day), font, "semibold", { color: tone(s.day), minScale: 0.7, ...secret }))
+  : t(s.dayWord + " 오름 " + s.list.filter(x => x.chg > 0).length + " · 내림 " + s.list.filter(x => x.chg < 0).length, font, "regular", { color: GRAY });
+const basis = s => t(s.dayWord === "오늘" ? s.clock + " 기준" : s.dayWord + " " + s.clock + " 기준", 13, "regular", { color: GRAY });
+const empty = ctx => VStack({ ...root, spacing: 8, align: "center" }, Icon("chart-line", { font: 48, style: "duotone", color: INK, fill: UP, label: "보유 종목" }),
+  t(ctx.loadError ? "값을 받지 못했습니다" : ctx.state.at === undefined || ctx.state.at === null ? "값을 받는 중" : "보유 종목 없음", 15, "semibold", { minScale: 0.8 }), Button({ action: "refresh" }, t("새로고침", 13, "semibold", { height: 36, padding: { horizontal: 16 }, background: TRACK, clip: "capsule" })));
+
+const top = (ctx, s) => HStack({ align: "top", spacing: 8, height: 56, ...WIDE },
+  VStack({ align: "leading", spacing: 2, ...LEFT }, t("보유 " + s.list.length + "종목 평가손익", 15, "regular", { color: GRAY }), hero(ctx, s, 28)),
+  VStack({ align: "trailing", spacing: 8 }, today(ctx, s), s.under ? warn(s.under) : basis(s)));
+const facts = (ctx, s) => {
+  const near = s.list.filter(x => x.stop > 0 && !x.under).sort((a, b) => a.price / a.stop - b.price / b.stop)[0], far = s.list.filter(x => x.r != null).sort((a, b) => b.r - a.r)[0];
+  const fact = (k, v, o = {}) => HStack({ spacing: 8, height: 28, ...WIDE }, t(k, 13, "regular", { color: GRAY, ...LEFT }), t(v, 13, "semibold", { minScale: 0.8, ...o }));
+  return VStack({ spacing: 0, ...WIDE }, fact("손절가에 가장 가까움", near ? near.name + " " + pct((near.stop / near.price - 1) * 100) : "없음"), fact("3R에 가장 가까움", far ? far.name + " " + mult(far.r) : "없음"),
+    settingsOf(ctx).showAmounts ? fact("모두 손절가까지 내리면", won(s.fall), { color: tone(s.fall), ...secret }) : fact("가격 기준", s.dayWord + " " + s.clock));
+};
+
+widget = {
+  layout: 2,
+  settings: { showAmounts: { title: "금액 보기", type: "toggle", default: true } },
+  initialState: { rows: [], at: null, market: {} },
+  refreshMinutes: 15,
+  async load(ctx) {
+    const res = await fetch(REPO + "config/positions.toml");
+    if (!res.ok) throw new Error("positions " + res.status);
+    const mine = holdings(await res.text());
+    if (!mine.length) { ctx.state.rows = []; ctx.state.at = kst(ctx.now); return; }
+    const groups = [];
+    for (let i = 0; i < mine.length; i += 10) groups.push(mine.slice(i, i + 10).flatMap(x => [x.code + ".KS", x.code + ".KQ"]).join(","));   // 코스피·코스닥을 함께 물어 시세가 있는 쪽을 씀 (한 번에 20개까지)
+    const [log, ...parts] = await Promise.all([fetch(REPO + "data/trades/trades.jsonl").then(r => (r.ok ? r.text() : ""), () => ""),
+      ...groups.map(async g => { const q = await fetch(QUOTE + g); if (!q.ok) throw new Error("quotes " + q.status); return q.json(); })]);
+    const all = Object.assign({}, ...parts), kept = ctx.state.market ?? {}, market = {}, by = {};
+    for (const x of mine) {
+      const live = [".KS", ".KQ"].map(k => all[x.code + k]).find(q => q?.timestamp?.length && q.close?.some(v => v > 0)) ?? all[kept[x.code]];
+      if (live?.fulldayPrice > 0) { by[x.code] = live; market[x.code] = live.symbol; }
+    }
+    const last = Math.max(0, ...Object.values(by).map(q => q.timestamp?.at(-1) ?? 0)), at = last ? kst(last * 1000) : ctx.state.at ?? kst(ctx.now), bought = boughtOn(log, at.slice(0, 10));
+    const rows = mine.filter(x => by[x.code]).map(x => {
+      const q = by[x.code], price = q.fulldayPrice, before = price - (q.fulldayChange ?? 0), chg = before > 0 ? (price / before - 1) * 100 : 0, b = bought[x.code];
+      const fresh = b ? Math.min(b[0], x.qty) : 0, paid = b ? b[1] / b[0] : 0;   // 그날 산 수량은 어제 종가가 아니라 산 가격부터 셈
+      return { code: x.code, name: x.name, qty: x.qty, avg: x.avg_price, first: x.initial_stop ?? 0, stop: x.stop ?? 0, price, chg, day: (price - before) * (x.qty - fresh) + (price - paid - paid * COST) * fresh };
+    });
+    if (!rows.length) throw new Error("no quotes");
+    ctx.state.rows = rows; ctx.state.at = at; ctx.state.market = market;
+  },
+  actions: { async refresh(ctx) { await widget.load(ctx); } },
+  leftOut: { small: ["refresh"] },
+  render(ctx) {
+    const s = sums(ctx), f = ctx.family, H = ctx.height, n = s.list.length;
+    if (!n) return empty(ctx);
+    if (f === "small") return VStack(root, t(settingsOf(ctx).showAmounts ? "평가 " + pct(s.rate, 2) : "평가손익", 15, "semibold", { color: settingsOf(ctx).showAmounts ? tone(s.rate) : GRAY, ...secret }),
+      t(settingsOf(ctx).showAmounts ? won(s.pnl) : pct(s.rate, 2), 28, "bold", { color: tone(s.pnl), accentable: true, contentTransition: "numericText", minScale: 0.5, height: 34, ...secret }), Spacer({ height: 4 }),
+      List({ id: "all", spacing: 0 }, [...s.list].sort((a, b) => b.under - a.under).map(x => site(x, VStack({ align: "leading", spacing: 4, height: 38, ...LEFT }, nameOf(x),
+        HStack({ spacing: 6 }, t(move(x.chg), 13, "semibold", { color: tone(x.chg), ...digits }), t(x.r == null ? "" : mult(x.r), 13, "semibold", { color: tone(x.r == null ? 0 : +x.r.toFixed(1)), ...digits, ...secret })))))));
+    if (f === "medium") return ZStack({ ...root, padding: { leading: 4, trailing: 4, bottom: 4 }, align: "topTrailing" }, List({ id: "all", spacing: 0 },
+      Header({ height: 32, padding: { trailing: 32 } }, t(settingsOf(ctx).showAmounts ? "평가 " + won(s.pnl) : "평가 " + pct(s.rate, 2), 17, "bold", { ...LEFT, color: tone(s.pnl), minScale: 0.76, ...secret })),
+      s.list.map(x => cells(x, (H - 68) / 4, 52))), again());
+    if (f === "extraWide") return ZStack({ ...root, padding: { leading: 4, trailing: 4, bottom: 4 }, align: "topTrailing" }, HStack({ align: "top", spacing: 32, ...FULL },
+      VStack({ align: "leading", spacing: 0, ...FULL, padding: { top: 20 } }, t("보유 " + n + "종목 평가손익", 15, "regular", { color: GRAY }), Spacer({ height: 4 }), hero(ctx, s, 48), Spacer({ height: 12 }), today(ctx, s, 17), Spacer({ height: 12 }), s.under ? warn(s.under) : null, Spacer({ minLength: 8 }), facts(ctx, s), HStack({ height: 28 }, basis(s))),
+      List({ id: "all", spacing: 0, ...FULL }, Header({ height: 32, padding: { trailing: 32 } }, t("종목", 15, "semibold", LEFT)), s.list.map(x => tall(x, (H - 68) / 6, 52)))), again());
+    if (f === "extraLarge") return VStack(root, top(ctx, s), Spacer({ height: 8 }), List({ id: "all", spacing: 0 }, s.list.map(x => tall(x, (H - 40 - 64 - 120 - 26) / 6, 52))), HStack({ height: 36, ...WIDE }, HStack({ ...LEFT }, basis(s)), again()), facts(ctx, s));
+    return VStack(root, HStack({ spacing: 6, height: 28, ...WIDE }, t("평가손익 · " + (s.dayWord === "오늘" ? "" : s.dayWord + " ") + s.clock, 13, "regular", { color: GRAY, ...LEFT }), today(ctx, s), again({ margin: { vertical: -2 } })),
+      HStack({ spacing: 8, height: 34, ...WIDE }, HStack(LEFT, hero(ctx, s, 28)), s.under ? warn(s.under) : null),
+      List({ id: "all", spacing: 0 }, s.list.map(x => line(x, (H - 40 - 62) / 8, 52))));
+  },
+  extraWide: ctx => widget.render(ctx),
+  lockScreen: {
+    circular: ctx => { const s = sums(ctx); return VStack({ spacing: 0 }, Text("평가", { font: 13 }), Text(s.list.length ? pct(s.rate) : "–", { font: 17, weight: "semibold", lineLimit: 1, minScale: 0.6, privacy: true })); },
+    rectangular: ctx => { const s = sums(ctx); return VStack({ align: "leading", spacing: 0, maxWidth: "infinity", frameAlign: "leading" },
+      Text(s.list.length ? "보유 " + s.list.length + "종목" : "보유 종목", { font: 15, weight: "semibold", lineLimit: 1 }),
+      Text(s.list.length ? "평가 " + pct(s.rate, 2) : "값 없음", { font: 15, lineLimit: 1, minScale: 0.7, privacy: true }),
+      Text(s.under ? "손절가 아래 " + s.under + "종목" : s.list.length ? "오름 " + s.list.filter(x => x.chg > 0).length + " · 내림 " + s.list.filter(x => x.chg < 0).length : "", { font: 15, lineLimit: 1, minScale: 0.7 })); },
+    inline: ctx => { const s = sums(ctx); return Text(s.list.length ? "보유 종목 " + pct(s.rate, 2) : "보유 종목 값 없음", { privacy: true }); },
+  },
+};

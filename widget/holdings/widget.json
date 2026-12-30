@@ -1,0 +1,29 @@
+{
+ "skill": "97be1c24.ced83a2b",
+ "harness": "1.1",
+ "name": "보유 종목",
+ "prompt": "보유종목 정보를 볼 수 있는 위젯. 총 평가손익과 오늘 손익, 종목마다 현재가·오늘 등락·R 막대(−1R, 매수가, 3R)·지금 R, 손절가 아래 표시. 흰 바탕 표 모양(가안).",
+ "look": {
+  "level": 2,
+  "style": "R ruler rows",
+  "idea": "내 종목이 손절가와 3R 사이 어디인지",
+  "hero": "총 평가손익",
+  "archetype": "level",
+  "palette": "white, ink, red for up, blue for down",
+  "type": "default"
+ },
+ "hosts": [
+  "raw.githubusercontent.com",
+  "query1.finance.yahoo.com"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 15
+  }
+ ]
+}
