@@ -73,7 +73,7 @@ const ruler = (r, w) => {
 };
 const change = (x, w, font = 12) => t(pct(x.chg), font, "semibold", { color: tone(x.chg), ...digits, width: w, frameAlign: "trailing" });
 const multiple = (x, w) => t(x.r == null ? "–" : mult(x.r), 12, "semibold", { color: tone(x.r == null ? 0 : +x.r.toFixed(1)), ...digits, width: w, frameAlign: "trailing", ...secret });
-const nameOf = (x, o = {}) => HStack({ spacing: 3, ...LEFT }, t(x.name, o.font ?? 12, "semibold"), x.under ? Icon("warning-circle", { font: 13, style: "fill", color: INK, label: "손절가 아래" }) : null, o.after ?? null);
+const nameOf = (x, o = {}) => HStack({ spacing: 3, ...LEFT }, t(x.name, o.font ?? 12, "semibold", { minScale: 0.7 }), x.under ? Icon("warning-circle", { font: 13, style: "fill", color: INK, label: "손절가 아래" }) : null, o.after ?? null);
 const tall = (x, h, W) => site(x, HStack({ spacing: 8, height: h, ...WIDE },
   VStack({ align: "leading", spacing: 1, ...LEFT }, nameOf(x), t(x.price.toLocaleString("en-US"), 11, "regular", { color: GRAY, ...digits })), change(x, 50), ruler(x.r, W), multiple(x, 41)));
 // 60일 흐름: 사기 전은 회색, 산 뒤는 색 + 매수가와 벌어진 면 (2026-12-30 사용자 확정 A)
@@ -91,7 +91,7 @@ const flow = (x, w, h) => {
     Path({ d: path(mine), stroke: color, lineWidth: 1.7, lineCap: "round", ...box }));
 };
 const trend = (x, h) => site(x, HStack({ spacing: 6, height: h, ...WIDE },
-  VStack({ align: "leading", spacing: 1, ...LEFT }, nameOf(x), t(x.price.toLocaleString("en-US"), 11, "regular", { color: GRAY, ...digits })), flow(x, 74, 26), change(x, 50), multiple(x, 41)));
+  VStack({ align: "leading", spacing: 1, ...LEFT }, nameOf(x), t(x.price.toLocaleString("en-US"), 11, "regular", { color: GRAY, ...digits })), flow(x, 74, Math.min(44, h - 6)), change(x, 50), multiple(x, 41)));
 const head = (s, w, align = "trailing") => t(s, 10, "regular", { color: GRAY, width: w, frameAlign: align });
 const half = (x, h) => HStack({ spacing: 2, height: h, ...WIDE }, nameOf(x, { font: 11 }), change(x, 46, 11));
 
@@ -171,17 +171,20 @@ widget = {
     if (f === "medium") {
       const pairs = s.list.reduce((a, x, i) => (i % 2 ? a[a.length - 1].push(x) : a.push([x]), a), []), h = (H - 68) / 4;
       return ZStack({ ...root, padding: { leading: 4, trailing: 4, bottom: 4 }, align: "topTrailing" }, List({ id: "all", spacing: 0 },
-        Header({ height: 32, padding: { trailing: 32 } }, HStack({ align: "baseline", spacing: 10, ...LEFT }, t(settingsOf(ctx).showAmounts ? won(s.pnl) : pct(s.rate, 2), 17, "bold", { color: tone(s.pnl), minScale: 0.7, ...secret }), today(ctx, s))),
+        Header({ height: 32, padding: { trailing: 32 } }, HStack({ align: "baseline", spacing: 10, ...LEFT }, t(settingsOf(ctx).showAmounts ? won(s.pnl) : pct(s.rate, 2), 17, "bold", { color: tone(s.pnl), minScale: 0.7, ...secret }), n > 8 ? null : today(ctx, s))),
         pairs.map(p => HStack({ spacing: 12, height: h, ...WIDE }, half(p[0], h), p[1] ? half(p[1], h) : HStack({ height: h, ...WIDE }, Spacer())))), again());
     }
     if (f === "extraWide") return ZStack({ ...root, padding: { leading: 4, trailing: 4, bottom: 4 }, align: "topTrailing" }, HStack({ align: "top", spacing: 32, ...FULL },
       VStack({ align: "leading", spacing: 0, ...FULL, padding: { top: 20 } }, t("보유 " + n + "종목 평가손익", 13, "regular", { color: GRAY }), Spacer({ height: 4 }), hero(ctx, s, 34), Spacer({ height: 12 }), today(ctx, s, 13), Spacer({ height: 12 }), s.under ? warn(s.under) : null, Spacer({ minLength: 8 }), facts(ctx, s), HStack({ height: 28 }, basis(s))),
       List({ id: "all", spacing: 0, ...FULL }, Header({ height: 32, padding: { trailing: 32 } }, t("종목", 13, "semibold", LEFT)), s.list.map(x => tall(x, (H - 68) / 6, 60)))), again());
     if (f === "extraLarge") return VStack(root, top(ctx, s), Spacer({ height: 8 }), List({ id: "all", spacing: 0 }, s.list.map(x => tall(x, (H - 40 - 64 - 120 - 26) / 6, 60))), HStack({ height: 36, ...WIDE }, HStack({ ...LEFT }, basis(s)), again()), facts(ctx, s));
-    return VStack(root, HStack({ spacing: 6, height: 20, ...WIDE }, t("평가손익 · " + (s.dayWord === "오늘" ? "" : s.dayWord + " ") + s.clock, 12, "regular", { color: GRAY, ...LEFT }), today(ctx, s), again({ margin: { vertical: -6 } })),
+    const first = HStack({ spacing: 6, height: n > 8 ? 32 : 20, ...WIDE }, t("평가손익 · " + (s.dayWord === "오늘" ? "" : s.dayWord + " ") + s.clock, 12, "regular", { color: GRAY, ...LEFT }), today(ctx, s), again(n > 8 ? {} : { margin: { vertical: -6 } }));
+    // 9종목부터: 넘기기 버튼이 손익 줄 오른쪽에 붙고 7줄씩 넘김 (칸 이름과 '손절가 아래 n'은 뺌, ! 표시는 종목 옆에 그대로)
+    if (n > 8) return VStack(root, first, List({ id: "all", spacing: 0 }, Header({ height: 32 }, HStack(LEFT, hero(ctx, s, 22))), s.list.map(x => trend(x, (H - 40 - 70) / 7))));
+    return VStack(root, first,
       HStack({ spacing: 8, height: 28, ...WIDE }, HStack(LEFT, hero(ctx, s, 22)), s.under ? warn(s.under) : null),
       HStack({ spacing: 6, height: 14, ...WIDE }, t("종목", 10, "regular", { color: GRAY, ...LEFT }), head("60일 흐름", 74, "center"), head(s.dayWord, 50), head("지금", 41)),
-      List({ id: "all", spacing: 0 }, s.list.map(x => trend(x, (H - 40 - 62) / 8))));
+      List({ id: "all", spacing: 0 }, s.list.map(x => trend(x, Math.min(60, (H - 40 - 62) / n)))));   // 종목이 적으면 줄과 그림이 커짐
   },
   extraWide: ctx => widget.render(ctx),
   lockScreen: {
