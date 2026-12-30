@@ -1,6 +1,7 @@
 // Balance Lab 보유 종목 위젯 (보기 전용). 보유 목록 = 저장소의 config/positions.toml, 오늘 산 수량 = data/trades/trades.jsonl, 가격 = 야후 파이낸스(정규장, 약 20분 지연. 네이버 주소는 위젯에서 쓸 수 없음).
 const REPO = "https://raw.githubusercontent.com/livegym7/stock_team/main/";
 const QUOTE = "https://query1.finance.yahoo.com/v8/finance/spark?interval=1d&range=";
+const INDEX = [["^KS11", "코스피"], ["^KQ11", "코스닥"], ["NQ=F", "나스닥 선물"]];
 const COST = 0.0023;   // 세금+수수료: 산 순간부터 평가손익에서 뺌 (config/account.toml cost_rate와 같게)
 const UP = { light: "#CF3322", dark: "#FF8578" }, DOWN = { light: "#1F5BD0", dark: "#86AEFF" };
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" }, WIDE = { maxWidth: "infinity" }, LEFT = { ...WIDE, frameAlign: "leading" };
@@ -45,6 +46,36 @@ const heldSince = text => {
     } catch { /* 못 읽는 줄은 건너뜀 */ }
   }
   return since;
+};
+// 야후 시세 묶음 (한 번에 20개까지)
+const quotes = async (range, symbols) => {
+  const sets = [];
+  for (let i = 0; i < symbols.length; i += 20) sets.push(symbols.slice(i, i + 20).map(encodeURIComponent).join(","));
+  return Object.assign({}, ...(await Promise.all(sets.map(async g => { const q = await fetch(QUOTE + range + "&symbols=" + g); if (!q.ok) throw new Error("quotes " + q.status); return q.json(); }))));
+};
+const both = codes => codes.flatMap(c => [c + ".KS", c + ".KQ"]);   // 코스피·코스닥을 함께 물어 시세가 있는 쪽을 씀
+const liveOf = (all, code) => [".KS", ".KQ"].map(k => all[code + k]).find(q => q?.timestamp?.length && q.fulldayPrice > 0 && q.close?.some(v => v > 0));
+const moved = q => { const before = q.fulldayPrice - (q.fulldayChange ?? 0); return before > 0 ? (q.fulldayPrice / before - 1) * 100 : 0; };
+// 최근 60거래일 [날짜, 종가], 마지막은 지금 가격
+const series = (q, day, price) => {
+  const days = new Map();
+  q.timestamp.forEach((ts, i) => { if (q.close?.[i] > 0) days.set(kst(ts * 1000).slice(0, 10), q.close[i]); });
+  days.set(day, price);
+  return [...days].sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-60);
+};
+// 종목이 적을 때 빈자리 재료 (2026-12-30 사용자 확정 가+나): 시장 지수
+const loadIndex = async () => {
+  const symbols = INDEX.map(x => x[0]), [now, past] = await Promise.all([quotes("1d", symbols), quotes("3mo", symbols)]);
+  return INDEX.filter(([k]) => now[k]?.fulldayPrice > 0 && now[k].timestamp?.length).map(([k, name]) => ({ name, price: now[k].fulldayPrice, chg: moved(now[k]),
+    v: past[k]?.timestamp?.length ? series(past[k], kst(now[k].timestamp.at(-1) * 1000).slice(0, 10), now[k].fulldayPrice).map(d => +d[1].toFixed(2)) : [] }));
+};
+// 확정 감시 목록에서 종목 조건을 통과하고 아직 기준가 아래인 종목, 가까운 순 (보유 종목은 뺌)
+const loadNear = async held => {
+  const get = async path => { const q = await fetch(REPO + "data/bus/" + path); if (!q.ok) throw new Error("list " + q.status); return q.json(); };
+  const day = String((await get("lines.json")).as_of).replace(/^(\d{4})(\d\d)(\d\d)$/, "$1-$2-$3"), book = await get(day + "/screener.json"), by = new Map();
+  for (const x of [...(book.candidates ?? []), ...(book.watch ?? [])]) if (x.gate_pass && x.base?.pivot > 0 && !held.includes(x.code)) by.set(x.code, { code: x.code, name: x.stock, pivot: x.base.pivot, close: x.close });
+  const list = [...by.values()].sort((a, b) => a.pivot / a.close - b.pivot / b.close).slice(0, 20), all = list.length ? { ...(await quotes("1d", both(list.slice(0, 10).map(x => x.code)))), ...(list.length > 10 ? await quotes("1d", both(list.slice(10).map(x => x.code))) : {}) } : {};
+  return { day, list: list.flatMap(x => { const q = liveOf(all, x.code); return q && q.fulldayPrice <= x.pivot ? [{ code: x.code, name: x.name, price: q.fulldayPrice, chg: moved(q), gap: (x.pivot / q.fulldayPrice - 1) * 100 }] : []; }).sort((a, b) => a.gap - b.gap).slice(0, 6) };
 };
 const kst = ms => new Date(ms + 9 * 3600000).toISOString();
 
@@ -92,6 +123,24 @@ const flow = (x, w, h) => {
 };
 const trend = (x, h) => site(x, HStack({ spacing: 6, height: h, ...WIDE },
   VStack({ align: "leading", spacing: 1, ...LEFT }, nameOf(x), t(x.price.toLocaleString("en-US"), 11, "regular", { color: GRAY, ...digits })), flow(x, 74, Math.min(44, h - 6)), change(x, 50), multiple(x, 41)));
+// 빈자리 채우기: 남은 높이에 맞춰 시장 지수 → 기준가에 가까운 종목
+const line = () => Rectangle({ fill: TRACK, height: 1, ...WIDE });
+const spark = (v, w, h, color) => {
+  const lo = Math.min(...v), hi = Math.max(...v), box = { width: w, height: h }, d = v.map((p, i) => [i ? "L" : "M", +(0.02 + i / (v.length - 1) * 0.95).toFixed(4), +(0.08 + (hi - p) / (hi - lo || 1) * 0.84).toFixed(4)]);
+  return ZStack({ ...box, label: "60일 흐름" }, Path({ d: [...d, ["L", 0.97, 1], ["L", 0.02, 1], ["Z"]], fill: { color, opacity: 0.14 }, ...box }), Path({ d, stroke: color, lineWidth: 1.5, ...box }));
+};
+const market = (list, h) => HStack({ align: "top", spacing: 12, height: h, ...WIDE }, list.map(x => VStack({ align: "leading", spacing: 1, ...LEFT }, t(x.name, 11, "regular", { color: GRAY }),
+  HStack({ spacing: 4, ...LEFT }, t(Math.round(x.price).toLocaleString("en-US"), 12, "semibold", digits), t(pct(x.chg), 11, "semibold", { color: tone(x.chg), ...digits })), h > 56 && x.v.length > 1 ? spark(x.v, 92, h - 33, tone(x.chg)) : null)));
+const nearRow = (x, h) => site(x, HStack({ spacing: 6, height: h, ...WIDE }, t(x.name, 12, "semibold", { ...LEFT, minScale: 0.7 }), t(x.price.toLocaleString("en-US"), 11, "regular", { color: GRAY, ...digits, width: 58, frameAlign: "trailing" }), change(x, 50), t(x.gap.toFixed(1) + "%", 11, "semibold", { ...digits, width: 50, frameAlign: "trailing" })));
+const filler = (ctx, room) => {
+  const index = ctx.state.index ?? [], near = ctx.state.near ?? { list: [] }, most = near.list.length;
+  if (!index.length && !most) return null;
+  const split = most > 0 && (room >= 134 || !index.length), top = !index.length ? 0 : !split ? Math.min(room - 8, 110) : room >= 210 ? 72 : 36;
+  const rest = split ? room - (top ? top + 8 : 0) : 0, k = Math.min(most, Math.floor((rest - 26) / 32)), gap = () => Spacer({ height: 7 });
+  return VStack({ align: "leading", spacing: 0, height: room, ...WIDE }, top ? line() : null, top ? gap() : null, top ? market(index, top) : null,
+    k > 0 ? VStack({ spacing: 0, ...WIDE }, line(), gap(), HStack({ height: 18, spacing: 6, ...WIDE }, HStack({ spacing: 5, ...LEFT }, t("기준가에 가까운 종목", 11, "semibold"), t(+near.day.slice(5, 7) + "/" + +near.day.slice(8) + " 목록", 10, "regular", { color: GRAY })), t("남은 폭", 10, "regular", { color: GRAY })),
+      near.list.slice(0, k).map(x => nearRow(x, Math.min(40, (rest - 26) / k)))) : null, Spacer({ minLength: 0 }));
+};
 const head = (s, w, align = "trailing") => t(s, 10, "regular", { color: GRAY, width: w, frameAlign: align });
 const half = (x, h) => HStack({ spacing: 2, height: h, ...WIDE }, nameOf(x, { font: 11 }), change(x, 46, 11));
 
@@ -119,40 +168,35 @@ const facts = (ctx, s) => {
 widget = {
   layout: 2,
   settings: { showAmounts: { title: "금액 보기", type: "toggle", default: true } },
-  initialState: { rows: [], at: null, market: {} },
+  initialState: { rows: [], at: null, market: {}, index: [], near: { day: "", list: [] } },
   refreshMinutes: 15,
   async load(ctx) {
     const res = await fetch(REPO + "config/positions.toml");
     if (!res.ok) throw new Error("positions " + res.status);
     const mine = holdings(await res.text());
-    if (!mine.length) { ctx.state.rows = []; ctx.state.at = kst(ctx.now); return; }
-    const groups = [];
-    for (let i = 0; i < mine.length; i += 10) groups.push(mine.slice(i, i + 10).flatMap(x => [x.code + ".KS", x.code + ".KQ"]).join(","));   // 코스피·코스닥을 함께 물어 시세가 있는 쪽을 씀 (한 번에 20개까지)
-    const [log, ...parts] = await Promise.all([fetch(REPO + "data/trades/trades.jsonl").then(r => (r.ok ? r.text() : ""), () => ""),
-      ...groups.map(async g => { const q = await fetch(QUOTE + "1d&symbols=" + g); if (!q.ok) throw new Error("quotes " + q.status); return q.json(); })]);
-    const all = Object.assign({}, ...parts), kept = ctx.state.market ?? {}, market = {}, by = {};
+    // 빈자리 재료는 5종목 이하일 때만 받고, 못 받으면 지난 값을 그대로 둠
+    const extra = Promise.all([mine.length > 5 ? null : loadIndex().then(v => { if (v.length) ctx.state.index = v; }, () => {}), mine.length > 3 ? null : loadNear(mine.map(x => x.code)).then(v => { ctx.state.near = v; }, () => {})]);
+    if (!mine.length) { await extra; ctx.state.rows = []; ctx.state.at = kst(ctx.now); return; }
+    const [log, all] = await Promise.all([fetch(REPO + "data/trades/trades.jsonl").then(r => (r.ok ? r.text() : ""), () => ""), quotes("1d", both(mine.map(x => x.code))), extra]);
+    const kept = ctx.state.market ?? {}, market = {}, by = {};
     for (const x of mine) {
-      const live = [".KS", ".KQ"].map(k => all[x.code + k]).find(q => q?.timestamp?.length && q.close?.some(v => v > 0)) ?? all[kept[x.code]];
+      const live = liveOf(all, x.code) ?? all[kept[x.code]];
       if (live?.fulldayPrice > 0) { by[x.code] = live; market[x.code] = live.symbol; }
     }
     const last = Math.max(0, ...Object.values(by).map(q => q.timestamp?.at(-1) ?? 0)), at = last ? kst(last * 1000) : ctx.state.at ?? kst(ctx.now), bought = boughtOn(log, at.slice(0, 10));
     // 최근 60거래일 종가. 못 받으면 지난번 것을 그대로 둠
     const past = {}, old = Object.fromEntries((ctx.state.rows ?? []).map(x => [x.code, x])), since = heldSince(log), names = Object.values(market);
     try {
-      const sets = [];
-      for (let i = 0; i < names.length; i += 20) sets.push(names.slice(i, i + 20).join(","));
-      Object.assign(past, ...(await Promise.all(sets.map(async g => { const q = await fetch(QUOTE + "3mo&symbols=" + g); if (!q.ok) throw new Error("history " + q.status); return q.json(); }))));
+      Object.assign(past, await quotes("3mo", names));
     } catch { /* 흐름 그림만 지난 값 */ }
     const flowOf = (code, price) => {
-      const q = past[market[code]], days = new Map();
+      const q = past[market[code]];
       if (!q?.timestamp?.length) return old[code]?.flow ?? null;
-      q.timestamp.forEach((ts, i) => { if (q.close?.[i] > 0) days.set(kst(ts * 1000).slice(0, 10), q.close[i]); });
-      days.set(at.slice(0, 10), price);
-      const list = [...days].sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-60), day = since[code];
+      const list = series(q, at.slice(0, 10), price), day = since[code];
       return { v: list.map(d => d[1]), from: day ? list.findLastIndex(d => d[0] <= day) : -1 };   // from = 산 날의 자리(휴일 기록이면 바로 앞 거래일), 창보다 오래됐으면 -1
     };
     const rows = mine.filter(x => by[x.code]).map(x => {
-      const q = by[x.code], price = q.fulldayPrice, before = price - (q.fulldayChange ?? 0), chg = before > 0 ? (price / before - 1) * 100 : 0, b = bought[x.code];
+      const q = by[x.code], price = q.fulldayPrice, before = price - (q.fulldayChange ?? 0), chg = moved(q), b = bought[x.code];
       const fresh = b ? Math.min(b[0], x.qty) : 0, paid = b ? b[1] / b[0] : 0;   // 그날 산 수량은 어제 종가가 아니라 산 가격부터 셈
       return { code: x.code, name: x.name, qty: x.qty, avg: x.avg_price, first: x.initial_stop ?? 0, stop: x.stop ?? 0, price, chg, flow: flowOf(x.code, price), day: (price - before) * (x.qty - fresh) + (price - paid - paid * COST) * fresh };
     });
@@ -163,7 +207,10 @@ widget = {
   leftOut: { small: ["refresh"] },
   render(ctx) {
     const s = sums(ctx), f = ctx.family, H = ctx.height, n = s.list.length;
-    if (!n) return empty(ctx);
+    if (!n) {
+      const fill = f === "large" && ctx.state.at && !ctx.loadError ? filler(ctx, H - 40 - 40) : null;
+      return fill ? VStack(root, HStack({ height: 32, ...WIDE }, t("보유 종목 없음", 15, "semibold", LEFT), again()), Spacer({ height: 8 }), fill) : empty(ctx);
+    }
     if (f === "small") return VStack(root, t("평가손익", 12, "regular", { color: GRAY }),
       t(settingsOf(ctx).showAmounts ? won(s.pnl) : pct(s.rate, 2), 20, "bold", { color: tone(s.pnl), accentable: true, contentTransition: "numericText", minScale: 0.6, height: 25, ...secret }), VStack({ align: "leading", height: 16, ...LEFT }, today(ctx, s)), Spacer({ height: 5 }),
       List({ id: "all", spacing: 0 }, [...s.list].sort((a, b) => b.under - a.under).map(x => site(x, VStack({ align: "leading", spacing: 1, height: 32, ...LEFT }, nameOf(x),
@@ -181,10 +228,11 @@ widget = {
     const first = HStack({ spacing: 6, height: n > 8 ? 32 : 20, ...WIDE }, t("평가손익 · " + (s.dayWord === "오늘" ? "" : s.dayWord + " ") + s.clock, 12, "regular", { color: GRAY, ...LEFT }), today(ctx, s), again(n > 8 ? {} : { margin: { vertical: -6 } }));
     // 9종목부터: 넘기기 버튼이 손익 줄 오른쪽에 붙고 7줄씩 넘김 (칸 이름과 '손절가 아래 n'은 뺌, ! 표시는 종목 옆에 그대로)
     if (n > 8) return VStack(root, first, List({ id: "all", spacing: 0 }, Header({ height: 32 }, HStack(LEFT, hero(ctx, s, 22))), s.list.map(x => trend(x, (H - 40 - 70) / 7))));
+    const each = n > 2 ? 40 : 44, fill = n <= 5 ? filler(ctx, H - 40 - 62 - n * each) : null;   // 5종목 이하면 남는 자리에 시장 지수·기준가에 가까운 종목
     return VStack(root, first,
       HStack({ spacing: 8, height: 28, ...WIDE }, HStack(LEFT, hero(ctx, s, 22)), s.under ? warn(s.under) : null),
       HStack({ spacing: 6, height: 14, ...WIDE }, t("종목", 10, "regular", { color: GRAY, ...LEFT }), head("60일 흐름", 74, "center"), head(s.dayWord, 50), head("지금", 41)),
-      List({ id: "all", spacing: 0 }, s.list.map(x => trend(x, Math.min(60, (H - 40 - 62) / n)))));   // 종목이 적으면 줄과 그림이 커짐
+      List({ id: "all", spacing: 0 }, s.list.map(x => trend(x, fill ? each : Math.min(60, (H - 40 - 62) / n)))), fill);
   },
   extraWide: ctx => widget.render(ctx),
   lockScreen: {
