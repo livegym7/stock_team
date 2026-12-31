@@ -86,12 +86,13 @@ def _fy(annual):
     return next((a for a in annual if a["e"]), None)
 
 
-def update(all_=True, budget=None, workers=4):
+def update(all_=True, budget=None, workers=4, only=None, max_days=None):
+    """only = {코드: 이름}만 받기, max_days = 이 날수보다 묵은 것만 (보고서 재료가 대표 종목만 새로 받을 때, 2026-12-31)."""
     FUND.mkdir(parents=True, exist_ok=True)
     now = datetime.now(KST)
     today = now.strftime("%Y-%m-%d")
-    cut = (now - timedelta(days=1 if in_season(now) else 7)).isoformat(timespec="seconds")
-    tg = targets(all_)
+    cut = (now - timedelta(days=max_days if max_days is not None else 1 if in_season(now) else 7)).isoformat(timespec="seconds")
+    tg = only if only is not None else targets(all_)
 
     def age(c):
         return _load(FUND / f"{c}.json", {}).get("at", "")

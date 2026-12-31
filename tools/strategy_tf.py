@@ -242,6 +242,83 @@ def spark(code, d, fq):
     return out
 
 
+CUT = -0.5   # 한 달 새 추정치가 이만큼(%) 내려가면 '하향' (fscore의 상향 +0.5%와 짝)
+
+
+def turn(sp, rv):
+    """이익의 방향 (2026-12-31 사용자 확정, 표시만 — 점수·스트림 판정에 넣지 않음): 다음 분기 '예상'이 있는 종목만.
+      up  빨라짐 = 예상 증가율 +20%↑ 이면서 앞 분기보다 높음, 또는 흑자 전환 예상
+      dn  느려짐 = 앞 분기보다 낮음(또는 +20% 아래)   cut 꺾임 = 느려짐 + 올해 추정치가 한 달 새 0.5%↑ 내려감
+    적자라 증가율을 셀 수 없는 종목과 예상이 없는 종목은 None. rv = 올해 추정치 한 달 변화 %(_rev)."""
+    if not sp.get("ge") or not sp.get("g"):
+        return None
+    if sp.get("gk"):
+        return "up"
+    if sp.get("gl") in ("적전", "적자"):
+        return "cut" if rv is not None and rv <= CUT else "dn"
+    if sp["g"][-1] is None or sp.get("ga") is None:
+        return None
+    return "cut" if rv is not None and rv <= CUT else "dn"
+
+
+def stream_dir(fund, fq, themes):
+    """스트림별 이익의 방향 (2026-12-31 사용자 확정): 대표 종목(행동이 '회피'가 아닌 회사) 합계의 영업이익 증가율 최근 4분기 + 다음 분기 예상, 올해 추정치 한 달 변화, 이익률(1년 전 → 예상).
+      판정: 빨라지는 중 / 느려지는 중 / 비슷하게 유지(앞 분기와 5%p 이내 차이 — 단 2분기 넘게 내리 낮아졌으면 느려지는 중). 표시만."""
+    out = []
+    for t in themes:
+        rows, nm, base, now_ = [], {"up": [], "dn": [], "cut": []}, 0, 0
+        for c in t.get("companies") or []:
+            d = fund.get(c.get("code"))
+            if not d or c.get("action") == "회피":
+                continue
+            sp, fa = spark(c["code"], d, fq), _fa_la(d)[0]
+            rv = (_rev(c["code"], fa) or {}).get("pct")
+            k = turn(sp, rv)
+            if k:
+                nm[k].append(c["name"])
+            if fa and (fa.get("op") or 0) > 0 and rv is not None:
+                now_ += fa["op"]
+                base += fa["op"] / (1 + rv / 100)
+            by = {q[0]: (q[2], q[1]) for q in (fq or {}).get(c["code"]) or []}
+            Q = [q for q in d.get("quarter") or [] if q.get("op") is not None]
+            by.update({q["p"]: (q["op"], q.get("sales")) for q in Q})
+            est = min((q["p"] for q in Q if q["e"]), default=None)
+            if est:
+                rows.append((c["name"], by, est))
+        if not rows:
+            continue
+        est = max({r[2] for r in rows}, key=lambda p: sum(r[2] == p for r in rows))   # 대부분이 예상하는 분기
+        y, m = int(est[:4]), int(est[5:])
+        P = [f"{y + (m - 3 * i - 1) // 12}.{(m - 3 * i - 1) % 12 + 1:02d}" for i in range(4, -1, -1)]
+        ya = lambda p: f"{int(p[:4]) - 1}{p[4:]}"  # noqa: E731
+        use = [b for _, b, e in rows if e == est and all((b.get(x) or (None,))[0] is not None for p in P for x in (p, ya(p)))]
+        if not use:
+            continue
+        tot = lambda p, i: sum(b[p][i] or 0 for b in use)  # noqa: E731
+        g = [round((tot(p, 0) / tot(ya(p), 0) - 1) * 100) if tot(ya(p), 0) > 0 else None for p in P]
+        mg = [round(tot(p, 0) / tot(p, 1) * 100, 1) if tot(p, 1) else None for p in (ya(est), est)]
+        a, b, k, run = g[-2], g[-1], None, 0
+        for i in range(len(g) - 1, 0, -1):
+            if g[i] is None or g[i - 1] is None or g[i] >= g[i - 1]:
+                break
+            run += 1
+        if a is not None and b is not None:
+            k = "dn" if run >= 2 else "flat" if abs(b - a) <= 5 else "up" if b > a and b >= 20 else "dn" if b < a else "flat"
+        out.append({"id": t.get("id"), "name": re.split(r" [(—]", t.get("name") or "")[0], "k": k, "run": run, "g": g, "q": [P[-2], est], "m": mg,
+                    "rv": round((now_ / base - 1) * 100, 1) + 0.0 if base else None, "n": len(use), "names": nm})
+    return out
+
+
+def stream_dir_now(refresh=False):
+    """지금 최신 보고서의 스트림으로 (웹 데이터 · 보고서 재료가 같은 계산을 씀). refresh = 대표 종목 재무를 먼저 새로 받음 — 보고서를 쓰는 대화에는 재무 캐시가 일부만 있어 판정이 화면과 달라지지 않게."""
+    th = (_j(DATA / "strategy" / "latest.json", {}) or {}).get("themes") or []
+    if refresh:
+        import fundamentals
+        fundamentals.update(only={c["code"]: c["name"] for t in th for c in t.get("companies") or [] if c.get("code") and c.get("action") != "회피"}, max_days=1, budget=90)
+        _REV.clear()
+    return stream_dir(_fund(), (_j(DATA / "fin" / "quarters.json", {}) or {}).get("items") or {}, th)
+
+
 def fok(f):
     """핵심 후보에서 빼지 않는가 (2026-11-24 사용자 확정): 펀더 0점(추정·발표 모두)이면 뺀다. 실적 자료가 아예 없는 종목은 중립(통과). 옛 형식(type 없음)은 예전 기준 2점↑."""
     if not f:

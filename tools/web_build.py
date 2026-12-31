@@ -1679,9 +1679,14 @@ def write_html(data, only=None, light=False):
         for code, d in T._fund().items():
             f = T.fscore(d, None)
             if f:
-                out[code] = {**T.spark(code, d, fq), "t": f["type"], "p": f["pts"], "i": [[i["k"], i["ok"], i["t"], i.get("v")] for i in f["items"]]}
+                sp = T.spark(code, d, fq)
+                w = T.turn(sp, (T._rev(code, T._fa_la(d)[0]) or {}).get("pct"))   # 이익의 방향: up 빨라짐 · dn 느려짐 · cut 꺾임 (2026-12-31)
+                out[code] = {**sp, **({"w": w} if w else {}), "t": f["type"], "p": f["pts"], "i": [[i["k"], i["ok"], i["t"], i.get("v")] for i in f["items"]]}
         return out
     data["fscore"] = safe(_fscores)
+    data["stream_dir"] = safe(lambda: __import__("strategy_tf").stream_dir_now())   # 전략 보고서 '스트림별 이익의 방향' (2026-12-31)
+    fnr = DATA / "themes" / "latest.json"   # 전략 보고서 '내러티브 스트림' (2026-12-31, tools/theme_rank.py update가 굳은 거래일마다 만듦)
+    data["narr"] = safe(lambda: json.loads(fnr.read_text(encoding="utf-8"))) if fnr.exists() else None
     def _pool55():   # 매매 보드 종목(관찰 풀 + 감시 목록)의 60일 신고가 (2026-11-24 사용자 확정, 표시·신호 줄 딱지용 — 매매 규칙 아님 · 11-25 신고가 탭과 같은 60일로 통일)
         #   h = 마지막 거래일까지 60일 고점(다음 날 장중 비교용) · hp = 그 전날까지 60일 고점 · x = 마지막 거래일에 넘었는가 · v50·vr = 거래량 · peers = 같은 업종(동행 판정)
         import tomllib

@@ -428,6 +428,8 @@ def prep(weeks=4):
         "previous": safe(previous_report),
         "pool": pool,
         "trades": safe(trades_state),
+        "stream_dir": safe(lambda: __import__("strategy_tf").stream_dir_now(refresh=True), []),   # 지난 호 스트림 기준 이익의 방향 (2026-12-31, 표시용)
+        "narrative": safe(lambda: __import__("theme_rank").md(), ""),
         "note": "모든 숫자는 위 source 기준. 채널 글은 2차 자료. 주문 기능 없음. 매매 규칙은 2027-01-31까지 고정(docs/rules.md).",
     }
     PREP.mkdir(parents=True, exist_ok=True)
@@ -503,6 +505,14 @@ def md_summary(o):
             for v in t["con"]:
                 L.append(f"  - 🔵 {v['who']} {v['date'][5:]}: {v['view']} — {v['reason']}")
         L.append("")
+    if o.get("stream_dir"):
+        KN = {"up": "빨라지는 중", "dn": "느려지는 중", "flat": "비슷하게 유지"}
+        L.append("## 스트림별 이익의 방향 (영업이익 증가율이 빨라지는가·꺾이는가 — 화면이 자동으로 그림, 점수·승격/강등 기준 아님)")
+        for s in o["stream_dir"]:
+            nm = s["names"]
+            L.append(f"- {s['id']} {s['name']}: {KN.get(s['k'], '판정 못 함')} · 증가율 {' → '.join(str(x) for x in s['g'])}% ({s['q'][1]} 예상) · 올해 추정치 한 달 {s['rv']}% · 이익률 {s['m'][0]} → {s['m'][1]}% · 빨라짐 {', '.join(nm['up']) or '없음'} / 느려짐 {', '.join(nm['dn']) or '없음'} / 꺾임 {', '.join(nm['cut']) or '없음'}")
+    if o.get("narrative"):
+        L.append(o["narrative"])
     L.append("## 앞으로 14일 일정")
     for e in o.get("calendar") or []:
         L.append(f"- {e.get('date')} {e.get('time') or ''} {e.get('name')} ({e.get('kind')})")
