@@ -1,0 +1,14 @@
+# 관심종목 저장소 (2026-12-31): 웹 화면의 /api/fav(functions/api/fav.js)만 쓰는 작은 저장 칸. 바깥 주소 없음.
+name = "balance-lab-fav"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = false
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "FAV"
+class_name = "FavStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["FavStore"]
