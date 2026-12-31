@@ -1,0 +1,25 @@
+# 관심종목 저장소(Cloudflare KV) 만들기 — 한 번만. 이미 있으면 번호만 보여 준다. Claude 토큰 0.
+name: fav-store-setup
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/fav-store-setup.yml"]
+permissions:
+  contents: read
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@3.90.0 kv namespace list > list.json || { cat list.json; exit 1; }
+          if ! grep -q '"balance-lab-fav"' list.json; then
+            curl -sS --fail-with-body -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces" \
+              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data '{"title":"balance-lab-fav"}' | python3 -c "import json,sys;d=json.load(sys.stdin);print('success',d.get('success'),d.get('errors'))"
+            npx --yes wrangler@3.90.0 kv namespace list > list.json
+          fi
+          python3 -c "import json;print('FAV_ID',[x['id'] for x in json.load(open('list.json')) if x['title']=='balance-lab-fav'])"
