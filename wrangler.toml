@@ -1,0 +1,9 @@
+# Balance Lab 화면(Cloudflare Pages) 설정 — 배포 명령(web-deploy·alerts)이 읽는다. 관심종목 저장 칸(cloudflare/fav-store)을 /api/fav 에 이어 준다 (2026-12-31).
+name = "balance-lab"
+pages_build_output_dir = "site"
+compatibility_date = "2026-01-01"
+
+[[durable_objects.bindings]]
+name = "FAV"
+class_name = "FavStore"
+script_name = "balance-lab-fav"
