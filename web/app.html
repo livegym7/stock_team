@@ -2039,7 +2039,7 @@ function calMonth(){
   <div class="cal"><div class="cw">일</div><div class="cw">월</div><div class="cw">화</div><div class="cw">수</div><div class="cw">목</div><div class="cw">금</div><div class="cw">토</div>${cells}</div>
   <h3 style="margin-top:14px">${esc(sel)} (${"일월화수목금토"[new Date(sel+"T00:00:00Z").getUTCDay()]}) 일정 ${SL.length}개</h3>
   ${SL.length?`<div class="ins">${SL.map(evRow).join("")}</div>`:`<div class="empty">이 날 일정 없음</div>`}
-  <div class="src">시각은 한국시간 · 경제지표 ForexFactory(이번 주까지, 매일 쌓임) · 국내 실적·IR = DART 기업설명회 공시(시총 2천억↑·기업 메뉴 종목) · 미국 실적 Nasdaq(빅테크·반도체·관심종목) · 금리·만기는 공식 일정 확인 · 받은 시각 ${esc(C.fetched_at||"-")}${(C.errors||[]).length?" · 일부 실패: "+esc(C.errors.join(", ")):""} · ⭐보유 ☆관심</div>`;
+  <div class="src">시각은 한국시간 · 경제지표 ForexFactory(이번 주) · CPI·고용·GDP·PCE는 석 달 앞까지 공식 일정 · 국내 실적·IR = DART 기업설명회 공시(시총 2천억↑·기업 메뉴 종목) · 미국 실적은 회사가 확정한 날짜만(금요일마다 채움) · 금리·만기는 공식 일정 확인 · 받은 시각 ${esc(C.fetched_at||"-")}${(C.errors||[]).length?" · 일부 실패: "+esc(C.errors.join(", ")):""} · ⭐보유 ☆관심</div>`;
 }
 function autoBoard(){
   const A=D.automation; if(!A||A.error)return "";

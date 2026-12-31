@@ -1165,7 +1165,7 @@ def automation(now, data, allp):
     src.append({"name": "해외 시세 (Yahoo)", "ok": bool(m.get("us")), "note": f"{len(m.get('us') or [])}개"})
     src.append({"name": "보유 종목 현재가 (네이버)", "ok": bool((data.get("risk") or {}).get("positions")), "note": (data.get("risk") or {}).get("at", "")})
     c = data.get("calendar") or {}
-    src.append({"name": "일정 (ForexFactory·DART·Nasdaq)", "ok": bool(c.get("events")) and not c.get("errors"), "note": ", ".join(c.get("errors") or [])})
+    src.append({"name": "일정 (ForexFactory·BEA·DART·Nasdaq)", "ok": bool(c.get("events")) and not c.get("errors"), "note": ", ".join(c.get("errors") or [])})
     n = (data.get("research") or {}).get("naver") or {}
     src.append({"name": "네이버 리서치", "ok": bool(n.get("n_total")), "note": n.get("made_at", "")})
     src.append({"name": "텔레그램 채널", "ok": bool(allp), "note": f"{len(data.get('channel_stats') or [])}개 채널"})

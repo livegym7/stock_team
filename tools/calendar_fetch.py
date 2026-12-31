@@ -4,7 +4,8 @@
   - 경제지표: ForexFactory 주간 캘린더(공개 JSON, 이번 주) — 미국·중국·한국·일본·유로 '중요(High)' 지표, 한국시간으로 변환
   - 국내 실적·IR: DART 공시 '기업설명회(IR)개최' (최근 30일 공시 → 문서에서 개최 일시 읽음), 시총 2천억↑·기업 메뉴 종목만
   - 미국 실적: Nasdaq 실적 캘린더(공개 API) — 빅테크·반도체 + 관심종목(US)
-  - 직접 확인한 일정: config/calendar.toml (FOMC·금통위·만기 등, 출처 기재)
+  - 미국 GDP·PCE: 미국 경제분석국 공식 일정 파일 · 국내 만기: 거래소 규칙으로 계산 (2026-12-31)
+  - 직접 확인한 일정: config/calendar.toml (FOMC·금통위·CPI·고용·휴장·주요 실적, 출처 기재) — 나스닥이 12/21부터 응답하지 않아 미국 실적은 여기에 확정된 것만 넣는다
 사용법:
     python3 tools/calendar_fetch.py            # 오늘 이미 받았으면 건너뜀
     python3 tools/calendar_fetch.py --force
@@ -134,7 +135,10 @@ def kr_ir(now, days=30):
     hits, page = [], 1
     bgn = (now - timedelta(days=days)).strftime("%Y%m%d")
     while True:
-        r = dart.api_json("list.json", bgn_de=bgn, end_de=now.strftime("%Y%m%d"), pblntf_ty="I", page_count=100, page_no=page)
+        # 기업설명회 안내는 '시장조치/안내'(I003)에만 있다. 거래소공시 전체(I)를 받으면 한 달 71쪽이라 120초를 넘겨 12/21부터 매일 실패했음 → 5쪽 (2026-12-31)
+        r = dart.api_json("list.json", bgn_de=bgn, end_de=now.strftime("%Y%m%d"), pblntf_detail_ty="I003", page_count=100, page_no=page)
+        if r.get("status") not in ("000", "013"):
+            raise RuntimeError(f"DART {r.get('status')}")
         for x in r.get("list", []):
             code = x.get("stock_code") or ""
             if "기업설명회" in x["report_nm"] and code and ((uni.get(code) or {}).get("market_cap_eok", 0) >= 2000 or code in comp):
@@ -156,7 +160,8 @@ def kr_ir(now, days=30):
                 cache[no] = {"date": f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else None,
                              "time": (m.group(4) or "") if m else "", "what": what.group(1).strip() if what else ""}
             except Exception:
-                cache[no] = {"date": None}
+                continue   # 못 읽은 공시는 적어 두지 않고 다음에 다시
+            IR_CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")   # 도중에 시간이 넘어도 읽은 만큼 남김
             time.sleep(0.2)
         c = cache[no]
         if c.get("date"):
@@ -168,11 +173,44 @@ def kr_ir(now, days=30):
     return out, None
 
 
+def bea(now, days=120):
+    """미국 GDP·PCE 발표일 (미국 경제분석국 공식 일정 파일, 2026-12-31)."""
+    d = get_json("https://apps.bea.gov/API/signup/release_dates.json")
+    out = []
+    for key, name, rx in (("Gross Domestic Product", "미국 GDP(성장률) 발표", "GDP"), ("Personal Income and Outlays", "미국 PCE 물가 · 개인소득 발표", "PCE")):
+        for x in (d.get(key) or {}).get("release_dates") or []:
+            t = datetime.fromisoformat(x).astimezone(KST)
+            if now <= t <= now + timedelta(days=days):
+                out.append({"date": t.strftime("%Y-%m-%d"), "time": t.strftime("%H:%M"), "kind": "macro", "name": name, "match": rx,
+                            "source": "미국 경제분석국(BEA) 공식 일정", "id": f"bea:{rx}:{t:%Y%m%d}"})
+    return out, None
+
+
+def expiry(now, months=6):
+    """국내 옵션 만기(매월 둘째 목요일) · 3·6·9·12월은 선물·옵션 동시 만기 (거래소 규칙으로 계산, 2026-12-31)."""
+    out, y, m = [], now.year, now.month
+    for _ in range(months):
+        d = datetime(y, m, 1)
+        d += timedelta(days=(3 - d.weekday()) % 7 + 7)
+        both = m % 3 == 0
+        out.append({"date": d.strftime("%Y-%m-%d"), "kind": "market", "name": f"국내 {'선물·옵션 동시' if both else '옵션'} 만기일 ({m}월 둘째 목요일)",
+                    "why": "분기 동시 만기 — 프로그램 매매로 변동성이 커질 수 있음" if both else "장 막판 수급 변동 가능",
+                    "source": "거래소 규칙(매월 둘째 목요일, 그날이 휴장이면 앞당겨짐)", "id": f"exp:{y}{m:02d}"})
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out, None
+
+
 def manual():
     out = []
     for e in (load_toml("calendar.toml") or {}).get("events", []):
         out.append({**e, "id": "m:" + e["date"] + ":" + e["name"]})
     return out
+
+
+def merge_same(events):
+    """직접 넣은 일정·공식 일정(match가 있는 것)과 같은 날 같은 지표를 ForexFactory가 예상치와 함께 주면 그쪽만 남긴다."""
+    ff = [e for e in events if e["id"].startswith("ff:")]
+    return [e for e in events if not (e.get("match") and any(x["date"] == e["date"] and re.search(e["match"], x.get("name_en", "")) for x in ff))]
 
 
 def build(force=False):
@@ -184,9 +222,10 @@ def build(force=False):
     errs = []
     keep_from = (now - timedelta(days=40)).strftime("%Y-%m-%d")
     # 지난 경제지표·실적도 한 달은 남긴다 (달력에서 지난 날짜도 보도록). 이번에 다시 받은 것이 우선
-    ev = {e["id"]: e for e in old.get("events", []) if e.get("date", "") >= keep_from and not e["id"].startswith("m:")}
+    ev = {e["id"]: e for e in old.get("events", []) if e.get("date", "") >= keep_from and not e["id"].startswith(("m:", "exp:"))}
+    ok = dict(old.get("ok") or {})   # 출처마다 마지막으로 제대로 받은 날 (selfcheck가 며칠째 멈췄는지 봄)
     import threading
-    for fn, limit in ((macro, 30), (us_earnings, 90), (kr_ir, 120)):   # 칸마다 전체 시간 상한 (2026-12-21 — 한 곳이 멈춰 웹 배포 전체가 25분 제한에 잘렸음)
+    for fn, limit in ((macro, 30), (expiry, 5), (bea, 20), (us_earnings, 90), (kr_ir, 120)):   # 칸마다 전체 시간 상한 (2026-12-21 — 한 곳이 멈춰 웹 배포 전체가 25분 제한에 잘렸음)
         box = {}
 
         def run(fn=fn, box=box):
@@ -200,12 +239,14 @@ def build(force=False):
         rows, err = box.get("r") or ([], f"{fn.__name__}: {limit}초 넘어 건너뜀(지난 값 유지)")
         if err:
             errs.append(err)
+        else:
+            ok[fn.__name__] = now.strftime("%Y-%m-%d")
         for r in rows:
             ev[r["id"]] = r
     for r in manual():
         ev[r["id"]] = r
-    data = {"fetched_at": now.strftime("%Y-%m-%d %H:%M"), "errors": errs,
-            "events": sorted(ev.values(), key=lambda e: (e["date"], e.get("time", "")))}
+    data = {"fetched_at": now.strftime("%Y-%m-%d %H:%M"), "errors": errs, "ok": ok,
+            "events": sorted(merge_same(list(ev.values())), key=lambda e: (e["date"], e.get("time", "")))}
     EV.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     return data
 

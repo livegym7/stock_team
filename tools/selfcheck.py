@@ -172,6 +172,21 @@ def daily(send=False, force=False):
     return rep
 
 
+def calendar_stale(now):
+    """일정이 조용히 멈췄는지 (2026-12-31 — 국내 IR 수집이 12/21부터 매일 실패하고 직접 넣은 일정도 바닥났는데 아무 알림이 없었음).
+    국내 IR은 DART 키가 있는 아침 데스크만 받으므로 5일까지는 봐준다. 돌려주는 것: {고장 이름: 까닭}."""
+    from datetime import timedelta
+    f = DATA / "calendar" / "events.json"
+    d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    out, ok = {}, d.get("ok") or {}
+    if ok.get("kr_ir", "") < (now - timedelta(days=5)).strftime("%Y-%m-%d"):
+        out["일정(국내 IR)"] = f"마지막 성공 {ok.get('kr_ir') or '없음'}"
+    a, b = now.strftime("%Y-%m-%d"), (now + timedelta(days=45)).strftime("%Y-%m-%d")
+    if not any(e["id"].startswith("m:") and a <= e["date"] <= b for e in d.get("events", [])):
+        out["일정(직접 확인분)"] = "앞으로 45일 치가 비었음"
+    return out
+
+
 def build(send=False):
     """화면 데이터 만들기(web_build)가 조용히 실패한 칸이 있는지 본다 (2026-12-01, 토큰 0).
     web_build가 남긴 data/cache/build_health.json을 읽어, ① 핵심 칸(국내 지수·보유 종목·감시 목록·채널 글)이 비었거나
@@ -182,12 +197,13 @@ def build(send=False):
     h = json.loads(f.read_text(encoding="utf-8"))
     core = h.get("core") or []
     twice = sorted(k for k, n in (h.get("streak") or {}).items() if n >= 2 and k not in core)
-    bad = sorted(core) + twice
-    nt = h.get("notified") or {}
     now = datetime.now(KST)
+    cal = calendar_stale(now)
+    bad = sorted(core) + twice + sorted(cal)
+    nt = h.get("notified") or {}
     recent = nt.get("at") and (now - datetime.fromisoformat(nt["at"])).total_seconds() < 6 * 3600
     need = bool(bad) and bad != nt.get("bad") and (bool(set(core) - set(nt.get("bad") or [])) or not recent)
-    rep = {"at": h.get("at"), "core": h.get("core_names") or [], "twice": twice, "errors": len(h.get("errors") or []), "slow": h.get("slow"), "notify": need}
+    rep = {"at": h.get("at"), "core": h.get("core_names") or [], "twice": twice, "calendar": cal, "errors": len(h.get("errors") or []), "slow": h.get("slow"), "notify": need}
     if not bad and nt.get("bad"):
         h["notified"] = None   # 다 나았으면 기록을 지워, 다시 고장 나면 또 알린다
         f.write_text(json.dumps(h, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -198,6 +214,8 @@ def build(send=False):
             lines.append("• 핵심 자료가 비었습니다: " + ", ".join(h.get("core_names") or core))
         if twice:
             lines.append("• 2회 연속 실패: " + ", ".join(f"{k}({why.get(k, '빈 값')[:40]})" for k in twice[:8]))
+        if cal:
+            lines.append("• 일정이 새로 들어오지 않습니다: " + ", ".join(f"{k} {v}" for k, v in cal.items()))
         lines.append("화면은 그대로 올라갔고, 실패한 칸은 지난 값이거나 비어 있습니다. Claude에게 '점검 알림 확인해줘'라고 하면 원인을 찾습니다.")
         try:
             from telegram_send import send as tg

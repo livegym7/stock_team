@@ -1,48 +1,258 @@
-# 다가오는 일정 (Claude가 관리, 시각은 한국시간). 웹 '오늘'·'규칙·일정'과 아침 브리핑에 쓰인다.
-# 날짜는 공식 일정 기준으로 확인한 것만 넣고 출처를 적는다. 지난 일정은 자동으로 숨겨진다.
-# kind: macro(거시) · policy(정책) · market(시장 구조) · earnings(실적)
+# 다가오는 일정 (Claude가 관리, 시각은 한국시간). 웹 '오늘'·더보기 › 일정과 체크포인트에 쓰인다.
+# 날짜는 공식 일정 기준으로 확인한 것만 넣고 출처를 적는다. 지난 일정은 한 달 뒤 지운다.
+# kind: macro(거시) · policy(정책) · market(시장 구조) · earnings_us(미국 실적) · earnings_kr(국내 실적)
+# match = 같은 날 ForexFactory가 같은 지표를 주면(그 주 월요일부터) 이 줄을 숨기고 예상치가 있는 그쪽만 보여 준다(영어 이름 정규식).
+# 국내 만기일·미국 GDP·PCE는 tools/calendar_fetch.py가 자동으로 넣으므로 적지 않는다.
+# 채우는 때: 금요일 주간 리뷰(다음 2주 확정 실적 · 석 달 앞 지표). 연간 일정(FOMC·금통위·휴장)은 해마다 12월.
 
 [[events]]
-date = "2026-11-10"
-time = "22:30"
-name = "미국 10월 CPI(소비자물가) 발표"
-kind = "macro"
-why = "금리 기대를 바꾸는 물가 지표 — 기술주·환율에 영향"
-source = "BLS 발표 일정(2차 확인: 경제 캘린더 여러 곳 일치)"
-
-[[events]]
-date = "2026-11-12"
-name = "국내 옵션 만기일 (11월 둘째 목요일)"
+date = "2026-12-31"
+name = "국내 증시 휴장 (연말 휴장)"
 kind = "market"
-why = "장 막판 수급 변동 가능"
-source = "거래소 규칙(매월 둘째 목요일)"
+why = "다음 거래일은 1월 4일"
+source = "한국거래소 발표(SBS Biz 12월 보도)"
 
 [[events]]
-date = "2026-11-26"
-name = "한국은행 금융통화위원회 (올해 마지막 기준금리 결정)"
+date = "2027-01-01"
+name = "국내·미국 증시 휴장 (신정)"
+kind = "market"
+why = ""
+source = "공휴일"
+
+[[events]]
+date = "2027-01-04"
+time = "10:00"
+name = "국내증시 10시 개장 (2027년 첫 거래일, 평소보다 1시간 늦음)"
+kind = "market"
+why = "마감은 15시 30분 그대로, 파생상품은 9시 45분에 엶"
+source = "한국거래소 발표(비즈워치 2026-12-17)"
+
+[[events]]
+date = "2027-01-07"
+name = "CES 2027 (미국 1/6~9, 라스베이거스)"
+kind = "market"
+why = "AI·로봇·반도체 신제품과 발표"
+source = "ces.tech 공식"
+
+[[events]]
+date = "2027-01-14"
+time = "15:00"
+name = "TSMC 4분기 실적 설명회"
+kind = "earnings_us"
+why = "AI 반도체 수요·설비투자 계획 — 메모리·기판·장비에 영향"
+source = "TSMC 투자자 페이지(대만 14:00)"
+
+[[events]]
+date = "2027-01-28"
+time = "04:00"
+name = "미국 FOMC 금리 결정 (1/26~27)"
+kind = "policy"
+why = "연준 금리 — 글로벌 위험자산 방향"
+source = "federalreserve.gov 2027 일정"
+match = "Federal Funds Rate"
+
+[[events]]
+date = "2027-03-18"
+time = "03:00"
+name = "미국 FOMC 금리 결정 (3/16~17, 점도표 포함)"
+kind = "policy"
+why = "연준 금리 — 글로벌 위험자산 방향"
+source = "federalreserve.gov 2027 일정"
+match = "Federal Funds Rate"
+
+[[events]]
+date = "2027-04-29"
+time = "03:00"
+name = "미국 FOMC 금리 결정 (4/27~28)"
+kind = "policy"
+why = "연준 금리 — 글로벌 위험자산 방향"
+source = "federalreserve.gov 2027 일정"
+match = "Federal Funds Rate"
+
+[[events]]
+date = "2027-06-10"
+time = "03:00"
+name = "미국 FOMC 금리 결정 (6/8~9, 점도표 포함)"
+kind = "policy"
+why = "연준 금리 — 글로벌 위험자산 방향"
+source = "federalreserve.gov 2027 일정"
+match = "Federal Funds Rate"
+
+[[events]]
+date = "2027-07-29"
+time = "03:00"
+name = "미국 FOMC 금리 결정 (7/27~28)"
+kind = "policy"
+why = "연준 금리 — 글로벌 위험자산 방향"
+source = "federalreserve.gov 2027 일정"
+match = "Federal Funds Rate"
+
+[[events]]
+date = "2027-09-16"
+time = "03:00"
+name = "미국 FOMC 금리 결정 (9/14~15, 점도표 포함)"
+kind = "policy"
+why = "연준 금리 — 글로벌 위험자산 방향"
+source = "federalreserve.gov 2027 일정"
+match = "Federal Funds Rate"
+
+[[events]]
+date = "2027-10-28"
+time = "03:00"
+name = "미국 FOMC 금리 결정 (10/26~27)"
+kind = "policy"
+why = "연준 금리 — 글로벌 위험자산 방향"
+source = "federalreserve.gov 2027 일정"
+match = "Federal Funds Rate"
+
+[[events]]
+date = "2027-11-18"
+time = "04:00"
+name = "미국 FOMC 금리 결정 (11/16~17, 점도표 포함)"
+kind = "policy"
+why = "연준 금리 — 글로벌 위험자산 방향"
+source = "federalreserve.gov 2027 일정"
+match = "Federal Funds Rate"
+
+[[events]]
+date = "2027-01-14"
+name = "한국은행 금융통화위원회 (기준금리 결정)"
 kind = "policy"
 why = "원화·금리 민감 업종(은행·건설·성장주) 영향"
-source = "SBS Biz 등 보도(한국은행 연간 일정)"
+source = "한국은행 2027년 통화정책방향 회의 일정"
 
 [[events]]
-date = "2026-12-10"
-name = "국내 선물·옵션 동시 만기일 (12월 둘째 목요일)"
-kind = "market"
-why = "분기 동시 만기 — 프로그램 매매로 변동성 커질 수 있음"
-source = "거래소 규칙"
-
-[[events]]
-date = "2026-12-10"
-time = "04:00"
-name = "미국 FOMC 금리 결정 (12/8~9 회의, 점도표 포함)"
+date = "2027-02-25"
+name = "한국은행 금융통화위원회 (기준금리 결정)"
 kind = "policy"
-why = "연준 금리·내년 전망(점도표) — 글로벌 위험자산 방향"
-source = "federalreserve.gov 2026 일정"
+why = "원화·금리 민감 업종(은행·건설·성장주) 영향"
+source = "한국은행 2027년 통화정책방향 회의 일정"
 
 [[events]]
-date = "2026-12-10"
+date = "2027-04-09"
+name = "한국은행 금융통화위원회 (기준금리 결정)"
+kind = "policy"
+why = "원화·금리 민감 업종(은행·건설·성장주) 영향"
+source = "한국은행 2027년 통화정책방향 회의 일정"
+
+[[events]]
+date = "2027-05-27"
+name = "한국은행 금융통화위원회 (기준금리 결정)"
+kind = "policy"
+why = "원화·금리 민감 업종(은행·건설·성장주) 영향"
+source = "한국은행 2027년 통화정책방향 회의 일정"
+
+[[events]]
+date = "2027-07-15"
+name = "한국은행 금융통화위원회 (기준금리 결정)"
+kind = "policy"
+why = "원화·금리 민감 업종(은행·건설·성장주) 영향"
+source = "한국은행 2027년 통화정책방향 회의 일정"
+
+[[events]]
+date = "2027-08-26"
+name = "한국은행 금융통화위원회 (기준금리 결정)"
+kind = "policy"
+why = "원화·금리 민감 업종(은행·건설·성장주) 영향"
+source = "한국은행 2027년 통화정책방향 회의 일정"
+
+[[events]]
+date = "2027-10-15"
+name = "한국은행 금융통화위원회 (기준금리 결정)"
+kind = "policy"
+why = "원화·금리 민감 업종(은행·건설·성장주) 영향"
+source = "한국은행 2027년 통화정책방향 회의 일정"
+
+[[events]]
+date = "2027-11-25"
+name = "한국은행 금융통화위원회 (기준금리 결정)"
+kind = "policy"
+why = "원화·금리 민감 업종(은행·건설·성장주) 영향"
+source = "한국은행 2027년 통화정책방향 회의 일정"
+
+[[events]]
+date = "2027-01-13"
 time = "22:30"
-name = "미국 11월 CPI 발표"
+name = "미국 CPI(소비자물가) 발표 (12월분)"
 kind = "macro"
-why = "FOMC 직후 물가 확인"
-source = "BLS 발표 일정(2차 확인)"
+why = "금리 기대를 바꾸는 물가 지표 — 기술주·환율에 영향"
+source = "미국 노동통계국(BLS) 2027 일정"
+match = "CPI"
+
+[[events]]
+date = "2027-02-11"
+time = "22:30"
+name = "미국 CPI(소비자물가) 발표 (1월분)"
+kind = "macro"
+why = "금리 기대를 바꾸는 물가 지표 — 기술주·환율에 영향"
+source = "미국 노동통계국(BLS) 2027 일정"
+match = "CPI"
+
+[[events]]
+date = "2027-03-10"
+time = "22:30"
+name = "미국 CPI(소비자물가) 발표 (2월분)"
+kind = "macro"
+why = "금리 기대를 바꾸는 물가 지표 — 기술주·환율에 영향"
+source = "미국 노동통계국(BLS) 2027 일정"
+match = "CPI"
+
+[[events]]
+date = "2027-04-13"
+time = "21:30"
+name = "미국 CPI(소비자물가) 발표 (3월분)"
+kind = "macro"
+why = "금리 기대를 바꾸는 물가 지표 — 기술주·환율에 영향"
+source = "미국 노동통계국(BLS) 2027 일정"
+match = "CPI"
+
+[[events]]
+date = "2027-01-08"
+time = "22:30"
+name = "미국 고용보고서 발표 (12월분)"
+kind = "macro"
+why = "비농업 고용·실업률 — 금리 기대에 영향"
+source = "미국 노동통계국(BLS) 2027 일정"
+match = "Non-Farm Employment Change$|Unemployment Rate"
+
+[[events]]
+date = "2027-04-02"
+time = "21:30"
+name = "미국 고용보고서 발표 (3월분)"
+kind = "macro"
+why = "비농업 고용·실업률 — 금리 기대에 영향"
+source = "미국 노동통계국(BLS) 2027 일정"
+match = "Non-Farm Employment Change$|Unemployment Rate"
+
+[[events]]
+date = "2027-02-08"
+name = "국내 증시 휴장 (설 연휴)"
+kind = "market"
+why = ""
+source = "월력요항 2027(우주항공청) 기준 공휴일"
+
+[[events]]
+date = "2027-02-09"
+name = "국내 증시 휴장 (설날 대체공휴일)"
+kind = "market"
+why = ""
+source = "월력요항 2027(우주항공청) 기준 공휴일"
+
+[[events]]
+date = "2027-02-05"
+time = "22:30"
+name = "미국 고용보고서 발표 (1월분)"
+kind = "macro"
+why = "비농업 고용·실업률 — 금리 기대에 영향"
+source = "미국 노동통계국(BLS) 2027 일정"
+match = "Non-Farm Employment Change$|Unemployment Rate"
+
+[[events]]
+date = "2027-03-05"
+time = "22:30"
+name = "미국 고용보고서 발표 (2월분)"
+kind = "macro"
+why = "비농업 고용·실업률 — 금리 기대에 영향"
+source = "미국 노동통계국(BLS) 2027 일정"
+match = "Non-Farm Employment Change$|Unemployment Rate"
+

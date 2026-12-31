@@ -78,8 +78,8 @@ tokens = "0"
 check = "alerts"
 
 [[tasks]]
-name = "일정 수집 (경제지표·IR·미국 실적)"
-when = "웹 갱신 때 하루 1번"
+name = "일정 수집 (경제지표·국내 IR·만기·직접 확인분)"
+when = "하루 1번 (국내 IR은 평일 07시 하루 대화가 올림)"
 due = "07:20"
 runner = "build"
 tokens = "0"

@@ -1,367 +1,15 @@
 {
- "fetched_at": "2026-12-29 06:49",
+ "fetched_at": "2026-12-31 15:55",
  "errors": [
-  "미국 실적: 연속 실패로 중단",
-  "kr_ir: 120초 넘어 건너뜀(지난 값 유지)"
+  "미국 실적: 연속 실패로 중단"
  ],
+ "ok": {
+  "macro": "2026-12-31",
+  "expiry": "2026-12-31",
+  "bea": "2026-12-31",
+  "kr_ir": "2026-12-31"
+ },
  "events": [
-  {
-   "date": "2026-11-10",
-   "time": "22:30",
-   "name": "미국 10월 CPI(소비자물가) 발표",
-   "kind": "macro",
-   "why": "금리 기대를 바꾸는 물가 지표 — 기술주·환율에 영향",
-   "source": "BLS 발표 일정(2차 확인: 경제 캘린더 여러 곳 일치)",
-   "id": "m:2026-11-10:미국 10월 CPI(소비자물가) 발표"
-  },
-  {
-   "date": "2026-11-12",
-   "name": "국내 옵션 만기일 (11월 둘째 목요일)",
-   "kind": "market",
-   "why": "장 막판 수급 변동 가능",
-   "source": "거래소 규칙(매월 둘째 목요일)",
-   "id": "m:2026-11-12:국내 옵션 만기일 (11월 둘째 목요일)"
-  },
-  {
-   "date": "2026-11-19",
-   "time": "",
-   "kind": "earnings_kr",
-   "name": "신라젠 기업설명회(IR)",
-   "detail": "",
-   "source": "DART 공시",
-   "code": "215600",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106900258",
-   "id": "ir:215600:2026-11-19"
-  },
-  {
-   "date": "2026-11-19",
-   "time": "",
-   "kind": "earnings_kr",
-   "name": "이수스페셜티케미컬 기업설명회(IR)",
-   "detail": "주요 경영현황 설명 및 Q&amp;A",
-   "source": "DART 공시",
-   "code": "457190",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116802251",
-   "id": "ir:457190:2026-11-19"
-  },
-  {
-   "date": "2026-11-19",
-   "time": "",
-   "kind": "earnings_kr",
-   "name": "이엔에프테크놀로지 기업설명회(IR)",
-   "detail": "",
-   "source": "DART 공시",
-   "code": "102710",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118900491",
-   "id": "ir:102710:2026-11-19"
-  },
-  {
-   "date": "2026-11-19",
-   "time": "",
-   "kind": "earnings_kr",
-   "name": "한국알콜 기업설명회(IR)",
-   "detail": "",
-   "source": "DART 공시",
-   "code": "017890",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118900434",
-   "id": "ir:017890:2026-11-19"
-  },
-  {
-   "date": "2026-11-19",
-   "time": "",
-   "kind": "earnings_kr",
-   "name": "태광 기업설명회(IR)",
-   "detail": "",
-   "source": "DART 공시",
-   "code": "023160",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118900170",
-   "id": "ir:023160:2026-11-19"
-  },
-  {
-   "date": "2026-11-19",
-   "time": "",
-   "kind": "earnings_kr",
-   "name": "서진시스템 기업설명회(IR)",
-   "detail": "",
-   "source": "DART 공시",
-   "code": "178320",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118900145",
-   "id": "ir:178320:2026-11-19"
-  },
-  {
-   "date": "2026-11-19",
-   "time": "",
-   "kind": "earnings_kr",
-   "name": "RFHIC 기업설명회(IR)",
-   "detail": "",
-   "source": "DART 공시",
-   "code": "218410",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119900107",
-   "id": "ir:218410:2026-11-19"
-  },
-  {
-   "date": "2026-11-19",
-   "time": "",
-   "kind": "earnings_kr",
-   "name": "RF머트리얼즈 기업설명회(IR)",
-   "detail": "",
-   "source": "DART 공시",
-   "code": "327260",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119900104",
-   "id": "ir:327260:2026-11-19"
-  },
-  {
-   "date": "2026-11-19",
-   "time": "",
-   "kind": "earnings_kr",
-   "name": "매드업 기업설명회(IR)",
-   "detail": "",
-   "source": "DART 공시",
-   "code": "0039P0",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118900085",
-   "id": "ir:0039P0:2026-11-19"
-  },
-  {
-   "date": "2026-11-19",
-   "time": "04:00",
-   "kind": "policy",
-   "name": "미국 FOMC 의사록",
-   "name_en": "FOMC Meeting Minutes",
-   "detail": "",
-   "source": "ForexFactory 경제 캘린더",
-   "id": "ff:USD:FOMC Meeting Minutes:20261119"
-  },
-  {
-   "date": "2026-11-19",
-   "time": "09:00",
-   "kind": "earnings_kr",
-   "name": "미래에셋생명 기업설명회(IR)",
-   "detail": "2026년 3분기 경영실적에 대한 설명 및 질의응답",
-   "source": "DART 공시",
-   "code": "085620",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109800652",
-   "id": "ir:085620:2026-11-19"
-  },
-  {
-   "date": "2026-11-19",
-   "time": "13:30",
-   "kind": "earnings_kr",
-   "name": "에코프로머티 기업설명회(IR)",
-   "detail": "2026년도 3분기 경영실적 및 영업현황 등",
-   "source": "DART 공시",
-   "code": "450080",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111800800",
-   "id": "ir:450080:2026-11-19"
-  },
-  {
-   "date": "2026-11-19",
-   "time": "14:00",
-   "kind": "earnings_kr",
-   "name": "한화비전 기업설명회(IR)",
-   "detail": "주요 경영현황 및 사업전망 등 설명 / Q&amp;A",
-   "source": "DART 공시",
-   "code": "489790",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112800503",
-   "id": "ir:489790:2026-11-19"
-  },
-  {
-   "date": "2026-11-19",
-   "time": "14:00",
-   "kind": "earnings_kr",
-   "name": "현대모비스 기업설명회(IR)",
-   "detail": "최근 경영현황 및 전략, 주요 관심사항 등",
-   "source": "DART 공시",
-   "code": "012330",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118800292",
-   "id": "ir:012330:2026-11-19"
-  },
-  {
-   "date": "2026-11-19",
-   "time": "15:30",
-   "kind": "earnings_kr",
-   "name": "우진 기업설명회(IR)",
-   "detail": "국내 주요 기관투자자 대상 3분기 실적 리뷰, 주요 사업 현황 설명 및 질의응답 진행",
-   "source": "DART 공시",
-   "code": "105840",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116800349",
-   "id": "ir:105840:2026-11-19"
-  },
-  {
-   "date": "2026-11-20",
-   "time": "",
-   "kind": "earnings_kr",
-   "name": "에스티팜 기업설명회(IR)",
-   "detail": "",
-   "source": "DART 공시",
-   "code": "237690",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117900524",
-   "id": "ir:237690:2026-11-20"
-  },
-  {
-   "date": "2026-11-20",
-   "time": "",
-   "kind": "earnings_kr",
-   "name": "나무가 기업설명회(IR)",
-   "detail": "",
-   "source": "DART 공시",
-   "code": "190510",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119900494",
-   "id": "ir:190510:2026-11-20"
-  },
-  {
-   "date": "2026-11-20",
-   "time": "",
-   "kind": "earnings_kr",
-   "name": "루닛 기업설명회(IR)",
-   "detail": "",
-   "source": "DART 공시",
-   "code": "328130",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120900707",
-   "id": "ir:328130:2026-11-20"
-  },
-  {
-   "date": "2026-11-20",
-   "time": "",
-   "kind": "earnings_kr",
-   "name": "성호전자 기업설명회(IR)",
-   "detail": "",
-   "source": "DART 공시",
-   "code": "043260",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120900351",
-   "id": "ir:043260:2026-11-20"
-  },
-  {
-   "date": "2026-11-20",
-   "time": "",
-   "kind": "earnings_kr",
-   "name": "클래시스 기업설명회(IR)",
-   "detail": "",
-   "source": "DART 공시",
-   "code": "214150",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120900339",
-   "id": "ir:214150:2026-11-20"
-  },
-  {
-   "date": "2026-11-20",
-   "time": "",
-   "kind": "earnings_kr",
-   "name": "선익시스템 기업설명회(IR)",
-   "detail": "",
-   "source": "DART 공시",
-   "code": "171090",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120900313",
-   "id": "ir:171090:2026-11-20"
-  },
-  {
-   "date": "2026-11-20",
-   "time": "",
-   "kind": "earnings_kr",
-   "name": "세나테크놀로지 기업설명회(IR)",
-   "detail": "",
-   "source": "DART 공시",
-   "code": "061090",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116900232",
-   "id": "ir:061090:2026-11-20"
-  },
-  {
-   "date": "2026-11-20",
-   "time": "",
-   "kind": "earnings_kr",
-   "name": "갤럭시아머니트리 기업설명회(IR)",
-   "detail": "",
-   "source": "DART 공시",
-   "code": "094480",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119900091",
-   "id": "ir:094480:2026-11-20"
-  },
-  {
-   "date": "2026-11-20",
-   "time": "09:30",
-   "kind": "earnings_kr",
-   "name": "한미약품 기업설명회(IR)",
-   "detail": "3분기 실적 및 주요 R&amp;D 파이프라인 설명, Q&amp;A",
-   "source": "DART 공시",
-   "code": "128940",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116802492",
-   "id": "ir:128940:2026-11-20"
-  },
-  {
-   "date": "2026-11-20",
-   "time": "09:30",
-   "kind": "earnings_kr",
-   "name": "DB증권 기업설명회(IR)",
-   "detail": "2026년 3분기 경영실적 및 주요 경영현황 설명",
-   "source": "DART 공시",
-   "code": "016610",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120800197",
-   "id": "ir:016610:2026-11-20"
-  },
-  {
-   "date": "2026-11-20",
-   "time": "13:10",
-   "kind": "earnings_kr",
-   "name": "현대모비스 기업설명회(IR)",
-   "detail": "최근 경영현황 및 전략, 주요 관심사항 등",
-   "source": "DART 공시",
-   "code": "012330",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119800372",
-   "id": "ir:012330:2026-11-20"
-  },
-  {
-   "date": "2026-11-20",
-   "time": "13:15",
-   "kind": "earnings_kr",
-   "name": "가온전선 기업설명회(IR)",
-   "detail": "주요 사업 현황 및 성장 전략 및 질의응답",
-   "source": "DART 공시",
-   "code": "000500",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116800983",
-   "id": "ir:000500:2026-11-20"
-  },
-  {
-   "date": "2026-11-20",
-   "time": "13:30",
-   "kind": "earnings_kr",
-   "name": "한화비전 기업설명회(IR)",
-   "detail": "주요 경영현황 및 사업전망 등 설명 / Q&amp;A",
-   "source": "DART 공시",
-   "code": "489790",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112800505",
-   "id": "ir:489790:2026-11-20"
-  },
-  {
-   "date": "2026-11-20",
-   "time": "14:30",
-   "kind": "earnings_kr",
-   "name": "코스맥스 기업설명회(IR)",
-   "detail": "2026년 3분기 실적 및 주요 사업 현황 설명",
-   "source": "DART 공시",
-   "code": "192820",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119800347",
-   "id": "ir:192820:2026-11-20"
-  },
-  {
-   "date": "2026-11-20",
-   "time": "15:05",
-   "kind": "earnings_kr",
-   "name": "현대건설 기업설명회(IR)",
-   "detail": "경영현황 및 계획, Q&amp;A",
-   "source": "DART 공시",
-   "code": "000720",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109800423",
-   "id": "ir:000720:2026-11-20"
-  },
-  {
-   "date": "2026-11-20",
-   "time": "17:00",
-   "kind": "earnings_kr",
-   "name": "하나마이크론 기업설명회(IR)",
-   "detail": "",
-   "source": "DART 공시",
-   "code": "067310",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120900354",
-   "id": "ir:067310:2026-11-20"
-  },
   {
    "date": "2026-11-23",
    "time": "",
@@ -1008,14 +656,6 @@
    "code": "061090",
    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123900190",
    "id": "ir:061090:2026-11-26"
-  },
-  {
-   "date": "2026-11-26",
-   "name": "한국은행 금융통화위원회 (올해 마지막 기준금리 결정)",
-   "kind": "policy",
-   "why": "원화·금리 민감 업종(은행·건설·성장주) 영향",
-   "source": "SBS Biz 등 보도(한국은행 연간 일정)",
-   "id": "m:2026-11-26:한국은행 금융통화위원회 (올해 마지막 기준금리 결정)"
   },
   {
    "date": "2026-11-26",
@@ -1954,11 +1594,11 @@
   },
   {
    "date": "2026-12-10",
-   "name": "국내 선물·옵션 동시 만기일 (12월 둘째 목요일)",
    "kind": "market",
-   "why": "분기 동시 만기 — 프로그램 매매로 변동성 커질 수 있음",
-   "source": "거래소 규칙",
-   "id": "m:2026-12-10:국내 선물·옵션 동시 만기일 (12월 둘째 목요일)"
+   "name": "국내 선물·옵션 동시 만기일 (12월 둘째 목요일)",
+   "why": "분기 동시 만기 — 프로그램 매매로 변동성이 커질 수 있음",
+   "source": "거래소 규칙(매월 둘째 목요일, 그날이 휴장이면 앞당겨짐)",
+   "id": "exp:202612"
   },
   {
    "date": "2026-12-10",
@@ -1992,15 +1632,6 @@
   },
   {
    "date": "2026-12-10",
-   "time": "04:00",
-   "name": "미국 FOMC 금리 결정 (12/8~9 회의, 점도표 포함)",
-   "kind": "policy",
-   "why": "연준 금리·내년 전망(점도표) — 글로벌 위험자산 방향",
-   "source": "federalreserve.gov 2026 일정",
-   "id": "m:2026-12-10:미국 FOMC 금리 결정 (12/8~9 회의, 점도표 포함)"
-  },
-  {
-   "date": "2026-12-10",
    "time": "04:30",
    "kind": "policy",
    "name": "미국 FOMC 기자회견",
@@ -2019,6 +1650,17 @@
    "code": "012330",
    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800422",
    "id": "ir:012330:2026-12-10"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "15:00",
+   "kind": "earnings_kr",
+   "name": "교촌에프앤비 기업설명회(IR)",
+   "detail": "2026년 3분기 경영실적 및 당사 주요 경영사항 Q&amp;A",
+   "source": "DART 공시",
+   "code": "339770",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208800444",
+   "id": "ir:339770:2026-12-10"
   },
   {
    "date": "2026-12-10",
@@ -2059,15 +1701,6 @@
    "detail": "예상 3.7% · 이전 3.7%",
    "source": "ForexFactory 경제 캘린더",
    "id": "ff:USD:CPI y/y:20261210"
-  },
-  {
-   "date": "2026-12-10",
-   "time": "22:30",
-   "name": "미국 11월 CPI 발표",
-   "kind": "macro",
-   "why": "FOMC 직후 물가 확인",
-   "source": "BLS 발표 일정(2차 확인)",
-   "id": "m:2026-12-10:미국 11월 CPI 발표"
   },
   {
    "date": "2026-12-11",
@@ -2418,6 +2051,25 @@
    "id": "ff:JPY:BOJ Gov Ueda Speaks:20261224"
   },
   {
+   "date": "2026-12-28",
+   "time": "10:00",
+   "kind": "earnings_kr",
+   "name": "포스코인터내셔널 기업설명회(IR)",
+   "detail": "인도네시아 Andaman 가스전 지분인수 관련 사업전략 및 향후 추진 계획 설명, 질의응답",
+   "source": "DART 공시",
+   "code": "047050",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800121",
+   "id": "ir:047050:2026-12-28"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "국내 증시 휴장 (연말 휴장)",
+   "kind": "market",
+   "why": "다음 거래일은 1월 4일",
+   "source": "한국거래소 발표(SBS Biz 12월 보도)",
+   "id": "m:2026-12-31:국내 증시 휴장 (연말 휴장)"
+  },
+  {
    "date": "2026-12-31",
    "time": "04:00",
    "kind": "policy",
@@ -2426,6 +2078,458 @@
    "detail": "",
    "source": "ForexFactory 경제 캘린더",
    "id": "ff:USD:FOMC Meeting Minutes:20261231"
+  },
+  {
+   "date": "2027-01-01",
+   "name": "국내·미국 증시 휴장 (신정)",
+   "kind": "market",
+   "why": "",
+   "source": "공휴일",
+   "id": "m:2027-01-01:국내·미국 증시 휴장 (신정)"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "",
+   "kind": "earnings_kr",
+   "name": "우리금융지주 기업설명회(IR)",
+   "detail": "투자자 관심사항 등",
+   "source": "DART 공시",
+   "code": "316140",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800621",
+   "id": "ir:316140:2027-01-04"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "",
+   "kind": "earnings_kr",
+   "name": "한미반도체 기업설명회(IR)",
+   "detail": "",
+   "source": "DART 공시",
+   "code": "042700",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800075",
+   "id": "ir:042700:2027-01-04"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "10:00",
+   "name": "국내증시 10시 개장 (2027년 첫 거래일, 평소보다 1시간 늦음)",
+   "kind": "market",
+   "why": "마감은 15시 30분 그대로, 파생상품은 9시 45분에 엶",
+   "source": "한국거래소 발표(비즈워치 2026-12-17)",
+   "id": "m:2027-01-04:국내증시 10시 개장 (2027년 첫 거래일, 평소보다 1시간 늦음)"
+  },
+  {
+   "date": "2027-01-06",
+   "time": "",
+   "kind": "earnings_kr",
+   "name": "KB금융 기업설명회(IR)",
+   "detail": "2026년 3분기 실적 및 시장 주요 관심사항",
+   "source": "DART 공시",
+   "code": "105560",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800215",
+   "id": "ir:105560:2027-01-06"
+  },
+  {
+   "date": "2027-01-06",
+   "time": "15:30",
+   "kind": "earnings_kr",
+   "name": "현대제철 기업설명회(IR)",
+   "detail": "2026년 3분기 실적 및 주요경영현황 질의응답 진행",
+   "source": "DART 공시",
+   "code": "004020",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230800819",
+   "id": "ir:004020:2027-01-06"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "",
+   "kind": "earnings_kr",
+   "name": "기업은행 기업설명회(IR)",
+   "detail": "영업현황 및 투자자 관심사항 등",
+   "source": "DART 공시",
+   "code": "024110",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231800394",
+   "id": "ir:024110:2027-01-07"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "",
+   "kind": "earnings_kr",
+   "name": "신한지주 기업설명회(IR)",
+   "detail": "투자자 관심사항 및 영업현황 등",
+   "source": "DART 공시",
+   "code": "055550",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800222",
+   "id": "ir:055550:2027-01-07"
+  },
+  {
+   "date": "2027-01-07",
+   "name": "CES 2027 (미국 1/6~9, 라스베이거스)",
+   "kind": "market",
+   "why": "AI·로봇·반도체 신제품과 발표",
+   "source": "ces.tech 공식",
+   "id": "m:2027-01-07:CES 2027 (미국 1/6~9, 라스베이거스)"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "22:30",
+   "name": "미국 고용보고서 발표 (12월분)",
+   "kind": "macro",
+   "why": "비농업 고용·실업률 — 금리 기대에 영향",
+   "source": "미국 노동통계국(BLS) 2027 일정",
+   "match": "Non-Farm Employment Change$|Unemployment Rate",
+   "id": "m:2027-01-08:미국 고용보고서 발표 (12월분)"
+  },
+  {
+   "date": "2027-01-13",
+   "time": "22:30",
+   "name": "미국 CPI(소비자물가) 발표 (12월분)",
+   "kind": "macro",
+   "why": "금리 기대를 바꾸는 물가 지표 — 기술주·환율에 영향",
+   "source": "미국 노동통계국(BLS) 2027 일정",
+   "match": "CPI",
+   "id": "m:2027-01-13:미국 CPI(소비자물가) 발표 (12월분)"
+  },
+  {
+   "date": "2027-01-14",
+   "kind": "market",
+   "name": "국내 옵션 만기일 (1월 둘째 목요일)",
+   "why": "장 막판 수급 변동 가능",
+   "source": "거래소 규칙(매월 둘째 목요일, 그날이 휴장이면 앞당겨짐)",
+   "id": "exp:202701"
+  },
+  {
+   "date": "2027-01-14",
+   "name": "한국은행 금융통화위원회 (기준금리 결정)",
+   "kind": "policy",
+   "why": "원화·금리 민감 업종(은행·건설·성장주) 영향",
+   "source": "한국은행 2027년 통화정책방향 회의 일정",
+   "id": "m:2027-01-14:한국은행 금융통화위원회 (기준금리 결정)"
+  },
+  {
+   "date": "2027-01-14",
+   "time": "15:00",
+   "name": "TSMC 4분기 실적 설명회",
+   "kind": "earnings_us",
+   "why": "AI 반도체 수요·설비투자 계획 — 메모리·기판·장비에 영향",
+   "source": "TSMC 투자자 페이지(대만 14:00)",
+   "id": "m:2027-01-14:TSMC 4분기 실적 설명회"
+  },
+  {
+   "date": "2027-01-28",
+   "time": "04:00",
+   "name": "미국 FOMC 금리 결정 (1/26~27)",
+   "kind": "policy",
+   "why": "연준 금리 — 글로벌 위험자산 방향",
+   "source": "federalreserve.gov 2027 일정",
+   "match": "Federal Funds Rate",
+   "id": "m:2027-01-28:미국 FOMC 금리 결정 (1/26~27)"
+  },
+  {
+   "date": "2027-01-28",
+   "time": "22:30",
+   "kind": "macro",
+   "name": "미국 GDP(성장률) 발표",
+   "match": "GDP",
+   "source": "미국 경제분석국(BEA) 공식 일정",
+   "id": "bea:GDP:20270128"
+  },
+  {
+   "date": "2027-01-28",
+   "time": "22:30",
+   "kind": "macro",
+   "name": "미국 PCE 물가 · 개인소득 발표",
+   "match": "PCE",
+   "source": "미국 경제분석국(BEA) 공식 일정",
+   "id": "bea:PCE:20270128"
+  },
+  {
+   "date": "2027-02-05",
+   "time": "22:30",
+   "name": "미국 고용보고서 발표 (1월분)",
+   "kind": "macro",
+   "why": "비농업 고용·실업률 — 금리 기대에 영향",
+   "source": "미국 노동통계국(BLS) 2027 일정",
+   "match": "Non-Farm Employment Change$|Unemployment Rate",
+   "id": "m:2027-02-05:미국 고용보고서 발표 (1월분)"
+  },
+  {
+   "date": "2027-02-08",
+   "name": "국내 증시 휴장 (설 연휴)",
+   "kind": "market",
+   "why": "",
+   "source": "월력요항 2027(우주항공청) 기준 공휴일",
+   "id": "m:2027-02-08:국내 증시 휴장 (설 연휴)"
+  },
+  {
+   "date": "2027-02-09",
+   "name": "국내 증시 휴장 (설날 대체공휴일)",
+   "kind": "market",
+   "why": "",
+   "source": "월력요항 2027(우주항공청) 기준 공휴일",
+   "id": "m:2027-02-09:국내 증시 휴장 (설날 대체공휴일)"
+  },
+  {
+   "date": "2027-02-11",
+   "kind": "market",
+   "name": "국내 옵션 만기일 (2월 둘째 목요일)",
+   "why": "장 막판 수급 변동 가능",
+   "source": "거래소 규칙(매월 둘째 목요일, 그날이 휴장이면 앞당겨짐)",
+   "id": "exp:202702"
+  },
+  {
+   "date": "2027-02-11",
+   "time": "22:30",
+   "name": "미국 CPI(소비자물가) 발표 (1월분)",
+   "kind": "macro",
+   "why": "금리 기대를 바꾸는 물가 지표 — 기술주·환율에 영향",
+   "source": "미국 노동통계국(BLS) 2027 일정",
+   "match": "CPI",
+   "id": "m:2027-02-11:미국 CPI(소비자물가) 발표 (1월분)"
+  },
+  {
+   "date": "2027-02-25",
+   "name": "한국은행 금융통화위원회 (기준금리 결정)",
+   "kind": "policy",
+   "why": "원화·금리 민감 업종(은행·건설·성장주) 영향",
+   "source": "한국은행 2027년 통화정책방향 회의 일정",
+   "id": "m:2027-02-25:한국은행 금융통화위원회 (기준금리 결정)"
+  },
+  {
+   "date": "2027-02-25",
+   "time": "22:30",
+   "kind": "macro",
+   "name": "미국 GDP(성장률) 발표",
+   "match": "GDP",
+   "source": "미국 경제분석국(BEA) 공식 일정",
+   "id": "bea:GDP:20270225"
+  },
+  {
+   "date": "2027-02-25",
+   "time": "22:30",
+   "kind": "macro",
+   "name": "미국 PCE 물가 · 개인소득 발표",
+   "match": "PCE",
+   "source": "미국 경제분석국(BEA) 공식 일정",
+   "id": "bea:PCE:20270225"
+  },
+  {
+   "date": "2027-03-05",
+   "time": "22:30",
+   "name": "미국 고용보고서 발표 (2월분)",
+   "kind": "macro",
+   "why": "비농업 고용·실업률 — 금리 기대에 영향",
+   "source": "미국 노동통계국(BLS) 2027 일정",
+   "match": "Non-Farm Employment Change$|Unemployment Rate",
+   "id": "m:2027-03-05:미국 고용보고서 발표 (2월분)"
+  },
+  {
+   "date": "2027-03-10",
+   "time": "22:30",
+   "name": "미국 CPI(소비자물가) 발표 (2월분)",
+   "kind": "macro",
+   "why": "금리 기대를 바꾸는 물가 지표 — 기술주·환율에 영향",
+   "source": "미국 노동통계국(BLS) 2027 일정",
+   "match": "CPI",
+   "id": "m:2027-03-10:미국 CPI(소비자물가) 발표 (2월분)"
+  },
+  {
+   "date": "2027-03-11",
+   "kind": "market",
+   "name": "국내 선물·옵션 동시 만기일 (3월 둘째 목요일)",
+   "why": "분기 동시 만기 — 프로그램 매매로 변동성이 커질 수 있음",
+   "source": "거래소 규칙(매월 둘째 목요일, 그날이 휴장이면 앞당겨짐)",
+   "id": "exp:202703"
+  },
+  {
+   "date": "2027-03-18",
+   "time": "03:00",
+   "name": "미국 FOMC 금리 결정 (3/16~17, 점도표 포함)",
+   "kind": "policy",
+   "why": "연준 금리 — 글로벌 위험자산 방향",
+   "source": "federalreserve.gov 2027 일정",
+   "match": "Federal Funds Rate",
+   "id": "m:2027-03-18:미국 FOMC 금리 결정 (3/16~17, 점도표 포함)"
+  },
+  {
+   "date": "2027-03-31",
+   "time": "21:30",
+   "kind": "macro",
+   "name": "미국 GDP(성장률) 발표",
+   "match": "GDP",
+   "source": "미국 경제분석국(BEA) 공식 일정",
+   "id": "bea:GDP:20270331"
+  },
+  {
+   "date": "2027-03-31",
+   "time": "21:30",
+   "kind": "macro",
+   "name": "미국 PCE 물가 · 개인소득 발표",
+   "match": "PCE",
+   "source": "미국 경제분석국(BEA) 공식 일정",
+   "id": "bea:PCE:20270331"
+  },
+  {
+   "date": "2027-04-02",
+   "time": "21:30",
+   "name": "미국 고용보고서 발표 (3월분)",
+   "kind": "macro",
+   "why": "비농업 고용·실업률 — 금리 기대에 영향",
+   "source": "미국 노동통계국(BLS) 2027 일정",
+   "match": "Non-Farm Employment Change$|Unemployment Rate",
+   "id": "m:2027-04-02:미국 고용보고서 발표 (3월분)"
+  },
+  {
+   "date": "2027-04-08",
+   "kind": "market",
+   "name": "국내 옵션 만기일 (4월 둘째 목요일)",
+   "why": "장 막판 수급 변동 가능",
+   "source": "거래소 규칙(매월 둘째 목요일, 그날이 휴장이면 앞당겨짐)",
+   "id": "exp:202704"
+  },
+  {
+   "date": "2027-04-09",
+   "name": "한국은행 금융통화위원회 (기준금리 결정)",
+   "kind": "policy",
+   "why": "원화·금리 민감 업종(은행·건설·성장주) 영향",
+   "source": "한국은행 2027년 통화정책방향 회의 일정",
+   "id": "m:2027-04-09:한국은행 금융통화위원회 (기준금리 결정)"
+  },
+  {
+   "date": "2027-04-13",
+   "time": "21:30",
+   "name": "미국 CPI(소비자물가) 발표 (3월분)",
+   "kind": "macro",
+   "why": "금리 기대를 바꾸는 물가 지표 — 기술주·환율에 영향",
+   "source": "미국 노동통계국(BLS) 2027 일정",
+   "match": "CPI",
+   "id": "m:2027-04-13:미국 CPI(소비자물가) 발표 (3월분)"
+  },
+  {
+   "date": "2027-04-29",
+   "time": "03:00",
+   "name": "미국 FOMC 금리 결정 (4/27~28)",
+   "kind": "policy",
+   "why": "연준 금리 — 글로벌 위험자산 방향",
+   "source": "federalreserve.gov 2027 일정",
+   "match": "Federal Funds Rate",
+   "id": "m:2027-04-29:미국 FOMC 금리 결정 (4/27~28)"
+  },
+  {
+   "date": "2027-04-29",
+   "time": "21:30",
+   "kind": "macro",
+   "name": "미국 GDP(성장률) 발표",
+   "match": "GDP",
+   "source": "미국 경제분석국(BEA) 공식 일정",
+   "id": "bea:GDP:20270429"
+  },
+  {
+   "date": "2027-04-29",
+   "time": "21:30",
+   "kind": "macro",
+   "name": "미국 PCE 물가 · 개인소득 발표",
+   "match": "PCE",
+   "source": "미국 경제분석국(BEA) 공식 일정",
+   "id": "bea:PCE:20270429"
+  },
+  {
+   "date": "2027-05-13",
+   "kind": "market",
+   "name": "국내 옵션 만기일 (5월 둘째 목요일)",
+   "why": "장 막판 수급 변동 가능",
+   "source": "거래소 규칙(매월 둘째 목요일, 그날이 휴장이면 앞당겨짐)",
+   "id": "exp:202705"
+  },
+  {
+   "date": "2027-05-27",
+   "name": "한국은행 금융통화위원회 (기준금리 결정)",
+   "kind": "policy",
+   "why": "원화·금리 민감 업종(은행·건설·성장주) 영향",
+   "source": "한국은행 2027년 통화정책방향 회의 일정",
+   "id": "m:2027-05-27:한국은행 금융통화위원회 (기준금리 결정)"
+  },
+  {
+   "date": "2027-06-10",
+   "time": "03:00",
+   "name": "미국 FOMC 금리 결정 (6/8~9, 점도표 포함)",
+   "kind": "policy",
+   "why": "연준 금리 — 글로벌 위험자산 방향",
+   "source": "federalreserve.gov 2027 일정",
+   "match": "Federal Funds Rate",
+   "id": "m:2027-06-10:미국 FOMC 금리 결정 (6/8~9, 점도표 포함)"
+  },
+  {
+   "date": "2027-07-15",
+   "name": "한국은행 금융통화위원회 (기준금리 결정)",
+   "kind": "policy",
+   "why": "원화·금리 민감 업종(은행·건설·성장주) 영향",
+   "source": "한국은행 2027년 통화정책방향 회의 일정",
+   "id": "m:2027-07-15:한국은행 금융통화위원회 (기준금리 결정)"
+  },
+  {
+   "date": "2027-07-29",
+   "time": "03:00",
+   "name": "미국 FOMC 금리 결정 (7/27~28)",
+   "kind": "policy",
+   "why": "연준 금리 — 글로벌 위험자산 방향",
+   "source": "federalreserve.gov 2027 일정",
+   "match": "Federal Funds Rate",
+   "id": "m:2027-07-29:미국 FOMC 금리 결정 (7/27~28)"
+  },
+  {
+   "date": "2027-08-26",
+   "name": "한국은행 금융통화위원회 (기준금리 결정)",
+   "kind": "policy",
+   "why": "원화·금리 민감 업종(은행·건설·성장주) 영향",
+   "source": "한국은행 2027년 통화정책방향 회의 일정",
+   "id": "m:2027-08-26:한국은행 금융통화위원회 (기준금리 결정)"
+  },
+  {
+   "date": "2027-09-16",
+   "time": "03:00",
+   "name": "미국 FOMC 금리 결정 (9/14~15, 점도표 포함)",
+   "kind": "policy",
+   "why": "연준 금리 — 글로벌 위험자산 방향",
+   "source": "federalreserve.gov 2027 일정",
+   "match": "Federal Funds Rate",
+   "id": "m:2027-09-16:미국 FOMC 금리 결정 (9/14~15, 점도표 포함)"
+  },
+  {
+   "date": "2027-10-15",
+   "name": "한국은행 금융통화위원회 (기준금리 결정)",
+   "kind": "policy",
+   "why": "원화·금리 민감 업종(은행·건설·성장주) 영향",
+   "source": "한국은행 2027년 통화정책방향 회의 일정",
+   "id": "m:2027-10-15:한국은행 금융통화위원회 (기준금리 결정)"
+  },
+  {
+   "date": "2027-10-28",
+   "time": "03:00",
+   "name": "미국 FOMC 금리 결정 (10/26~27)",
+   "kind": "policy",
+   "why": "연준 금리 — 글로벌 위험자산 방향",
+   "source": "federalreserve.gov 2027 일정",
+   "match": "Federal Funds Rate",
+   "id": "m:2027-10-28:미국 FOMC 금리 결정 (10/26~27)"
+  },
+  {
+   "date": "2027-11-18",
+   "time": "04:00",
+   "name": "미국 FOMC 금리 결정 (11/16~17, 점도표 포함)",
+   "kind": "policy",
+   "why": "연준 금리 — 글로벌 위험자산 방향",
+   "source": "federalreserve.gov 2027 일정",
+   "match": "Federal Funds Rate",
+   "id": "m:2027-11-18:미국 FOMC 금리 결정 (11/16~17, 점도표 포함)"
+  },
+  {
+   "date": "2027-11-25",
+   "name": "한국은행 금융통화위원회 (기준금리 결정)",
+   "kind": "policy",
+   "why": "원화·금리 민감 업종(은행·건설·성장주) 영향",
+   "source": "한국은행 2027년 통화정책방향 회의 일정",
+   "id": "m:2027-11-25:한국은행 금융통화위원회 (기준금리 결정)"
   }
  ]
 }
