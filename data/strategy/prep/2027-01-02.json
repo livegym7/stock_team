@@ -1,0 +1,6821 @@
+{
+ "made_at": "2027-01-02 09:10",
+ "weeks": 4,
+ "regime": {
+  "date": "20261230",
+  "close": 5177.8,
+  "r1w": 0.1,
+  "r1m": -0.8,
+  "r3m": -24.6,
+  "r6m": -38.3,
+  "r12m": 26.1,
+  "above20": false,
+  "gap20": -0.7,
+  "slope20": 1.2,
+  "aligned": false,
+  "off_high": -44.8,
+  "light": "yellow",
+  "source": "네이버 코스피 일봉(비공식) · 20일선 · 정배열"
+ },
+ "market": {
+  "markets": [
+   {
+    "market": "KOSPI",
+    "price": 5177.8,
+    "change_pct": -1.16,
+    "status": "CLOSE",
+    "at": "2026-12-30 20:15",
+    "deal_date": "20261230",
+    "individual_eok": 11490.0,
+    "foreign_eok": -2408.0,
+    "institution_eok": -9307.0,
+    "program_eok": 241.0,
+    "up": 548,
+    "down": 318,
+    "high52": 84,
+    "low52": 37,
+    "trading_value_eok": 109550
+   },
+   {
+    "market": "KOSDAQ",
+    "price": 779.11,
+    "change_pct": 2.27,
+    "status": "CLOSE",
+    "at": "2026-12-30 20:15",
+    "deal_date": "20261230",
+    "individual_eok": -3047.0,
+    "foreign_eok": 695.0,
+    "institution_eok": 2137.0,
+    "program_eok": 1119.0,
+    "up": 1201,
+    "down": 475,
+    "high52": 25,
+    "low52": 17,
+    "trading_value_eok": 87516
+   }
+  ],
+  "industries_up": [
+   {
+    "no": 285,
+    "name": "방송과엔터테인먼트",
+    "change_pct": 6.08,
+    "n": 59,
+    "up": 38,
+    "down": 10
+   },
+   {
+    "no": 287,
+    "name": "소프트웨어",
+    "change_pct": 5.28,
+    "n": 81,
+    "up": 62,
+    "down": 9
+   },
+   {
+    "no": 261,
+    "name": "제약",
+    "change_pct": 5.27,
+    "n": 172,
+    "up": 145,
+    "down": 15
+   },
+   {
+    "no": 288,
+    "name": "건강관리기술",
+    "change_pct": 4.94,
+    "n": 13,
+    "up": 10,
+    "down": 3
+   },
+   {
+    "no": 334,
+    "name": "무역회사와판매업체",
+    "change_pct": 4.33,
+    "n": 8,
+    "up": 6,
+    "down": 1
+   },
+   {
+    "no": 323,
+    "name": "해운사",
+    "change_pct": 4.26,
+    "n": 11,
+    "up": 10,
+    "down": 0
+   },
+   {
+    "no": 316,
+    "name": "건강관리업체및서비스",
+    "change_pct": 4.09,
+    "n": 29,
+    "up": 22,
+    "down": 6
+   },
+   {
+    "no": 328,
+    "name": "전문소매",
+    "change_pct": 3.74,
+    "n": 4,
+    "up": 4,
+    "down": 0
+   }
+  ],
+  "industries_down": [
+   {
+    "no": 306,
+    "name": "전기장비",
+    "change_pct": -1.28,
+    "n": 39,
+    "up": 21,
+    "down": 14
+   },
+   {
+    "no": 301,
+    "name": "은행",
+    "change_pct": -1.3,
+    "n": 11,
+    "up": 2,
+    "down": 9
+   },
+   {
+    "no": 336,
+    "name": "다각화된통신서비스",
+    "change_pct": -1.57,
+    "n": 3,
+    "up": 1,
+    "down": 2
+   },
+   {
+    "no": 330,
+    "name": "생명보험",
+    "change_pct": -1.76,
+    "n": 3,
+    "up": 1,
+    "down": 2
+   },
+   {
+    "no": 276,
+    "name": "복합기업",
+    "change_pct": -1.93,
+    "n": 25,
+    "up": 13,
+    "down": 10
+   },
+   {
+    "no": 282,
+    "name": "전자장비와기기",
+    "change_pct": -1.94,
+    "n": 104,
+    "up": 70,
+    "down": 26
+   },
+   {
+    "no": 279,
+    "name": "건설",
+    "change_pct": -2.14,
+    "n": 74,
+    "up": 40,
+    "down": 23
+   },
+   {
+    "no": 278,
+    "name": "반도체와반도체장비",
+    "change_pct": -2.4,
+    "n": 180,
+    "up": 101,
+    "down": 68
+   }
+  ],
+  "themes_up": [
+   {
+    "no": 467,
+    "name": "모더나(MODERNA)",
+    "change_pct": 8.74,
+    "n": 6,
+    "up": 6,
+    "down": 0
+   },
+   {
+    "no": 55,
+    "name": "보안주(정보)",
+    "change_pct": 6.86,
+    "n": 52,
+    "up": 48,
+    "down": 3
+   },
+   {
+    "no": 543,
+    "name": "의료AI",
+    "change_pct": 6.77,
+    "n": 28,
+    "up": 24,
+    "down": 3
+   },
+   {
+    "no": 575,
+    "name": "지역화폐",
+    "change_pct": 5.84,
+    "n": 5,
+    "up": 5,
+    "down": 0
+   },
+   {
+    "no": 597,
+    "name": "오가노이드",
+    "change_pct": 5.6,
+    "n": 10,
+    "up": 10,
+    "down": 0
+   },
+   {
+    "no": 523,
+    "name": "리튬",
+    "change_pct": 5.56,
+    "n": 21,
+    "up": 19,
+    "down": 1
+   },
+   {
+    "no": 241,
+    "name": "바이오시밀러(복제 바이오의약품)",
+    "change_pct": 5.46,
+    "n": 21,
+    "up": 20,
+    "down": 1
+   },
+   {
+    "no": 376,
+    "name": "유전자 치료제/분석",
+    "change_pct": 5.26,
+    "n": 41,
+    "up": 36,
+    "down": 5
+   }
+  ],
+  "source": "네이버 증권(비공식) · 시간외(NXT) 시세가 섞일 수 있음"
+ },
+ "overseas": [
+  {
+   "name": "EWY 한국 ETF",
+   "symbol": "EWY",
+   "price": 123.33,
+   "change_pct": -0.32,
+   "at": null
+  },
+  {
+   "name": "S&P 500",
+   "symbol": "^GSPC",
+   "price": 7265.61,
+   "change_pct": -0.9,
+   "at": null
+  },
+  {
+   "name": "나스닥 종합",
+   "symbol": "^IXIC",
+   "price": 24493.17,
+   "change_pct": -0.96,
+   "at": null
+  },
+  {
+   "name": "나스닥100 선물",
+   "symbol": "NQ=F",
+   "price": 27471.0,
+   "change_pct": -1.25,
+   "at": null
+  },
+  {
+   "name": "필라델피아 반도체",
+   "symbol": "^SOX",
+   "price": 9339.92,
+   "change_pct": -1.6,
+   "at": null
+  },
+  {
+   "name": "원/달러 환율",
+   "symbol": "KRW=X",
+   "price": 1326.8,
+   "change_pct": -0.51,
+   "at": null
+  },
+  {
+   "name": "미 10년물 국채 금리(%)",
+   "symbol": "^TNX",
+   "price": 5.2,
+   "change_pct": 2.85,
+   "at": null
+  },
+  {
+   "name": "VIX 변동성 지수",
+   "symbol": "^VIX",
+   "price": 17.69,
+   "change_pct": 5.17,
+   "at": null
+  },
+  {
+   "name": "WTI 원유",
+   "symbol": "CL=F",
+   "price": 80.64,
+   "change_pct": 5.61,
+   "at": null
+  }
+ ],
+ "econ": [
+  {
+   "at": "2026-12-28 22:30",
+   "country": "US",
+   "flag": "🇺🇸",
+   "title": "Goods Trade Balance Adv",
+   "ko": "무역수지",
+   "importance": 0,
+   "actual": -162.7,
+   "forecast": -147.2,
+   "previous": -149.5,
+   "unit": "$",
+   "scale": "B",
+   "surprise": "below",
+   "done": true
+  },
+  {
+   "at": "2026-12-29 00:30",
+   "country": "US",
+   "flag": "🇺🇸",
+   "title": "Dallas Fed Manufacturing Index",
+   "ko": "Dallas Fed Manufacturing Index",
+   "importance": 0,
+   "actual": -1.9,
+   "forecast": null,
+   "previous": 6.8,
+   "unit": "",
+   "scale": "",
+   "surprise": null,
+   "done": true
+  },
+  {
+   "at": "2026-12-30 23:45",
+   "country": "US",
+   "flag": "🇺🇸",
+   "title": "Chicago PMI",
+   "ko": "시카고 PMI",
+   "importance": 0,
+   "actual": 53.9,
+   "forecast": 56,
+   "previous": 57.4,
+   "unit": "",
+   "scale": "",
+   "surprise": "below",
+   "done": true
+  },
+  {
+   "at": "2026-12-31 08:00",
+   "country": "KR",
+   "flag": "🇰🇷",
+   "title": "Inflation Rate YoY",
+   "ko": "물가상승률(전년비)",
+   "importance": 0,
+   "actual": 2.9,
+   "forecast": 2.68,
+   "previous": 2.7,
+   "unit": "%",
+   "scale": "",
+   "surprise": "above",
+   "done": true
+  },
+  {
+   "at": "2026-12-31 10:30",
+   "country": "CN",
+   "flag": "🇨🇳",
+   "title": "NBS Manufacturing PMI",
+   "ko": "제조업 PMI",
+   "importance": 1,
+   "actual": 49.5,
+   "forecast": 49.5,
+   "previous": 49.4,
+   "unit": "",
+   "scale": "",
+   "surprise": "inline",
+   "done": true
+  },
+  {
+   "at": "2026-12-31 22:30",
+   "country": "US",
+   "flag": "🇺🇸",
+   "title": "Initial Jobless Claims",
+   "ko": "신규 실업수당 청구",
+   "importance": 0,
+   "actual": 188,
+   "forecast": 190,
+   "previous": 182,
+   "unit": "",
+   "scale": "K",
+   "surprise": "below",
+   "done": true
+  },
+  {
+   "at": "2027-01-01 09:00",
+   "country": "KR",
+   "flag": "🇰🇷",
+   "title": "Exports YoY",
+   "ko": "수출(전년비)",
+   "importance": 0,
+   "actual": 103.3,
+   "forecast": 87.9,
+   "previous": 100.2,
+   "unit": "%",
+   "scale": "",
+   "surprise": "above",
+   "done": true
+  },
+  {
+   "at": "2027-01-04 09:30",
+   "country": "KR",
+   "flag": "🇰🇷",
+   "title": "S&P Global Manufacturing PMI",
+   "ko": "제조업 PMI",
+   "importance": 0,
+   "actual": null,
+   "forecast": null,
+   "previous": null,
+   "unit": "",
+   "scale": "",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-04 10:45",
+   "country": "CN",
+   "flag": "🇨🇳",
+   "title": "RatingDog Manufacturing PMI",
+   "ko": "제조업 PMI",
+   "importance": 1,
+   "actual": null,
+   "forecast": 51.1,
+   "previous": null,
+   "unit": "",
+   "scale": "",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-06 00:00",
+   "country": "US",
+   "flag": "🇺🇸",
+   "title": "JOLTs Job Openings",
+   "ko": "구인 건수(JOLTS)",
+   "importance": 1,
+   "actual": null,
+   "forecast": 7.74,
+   "previous": 7.739,
+   "unit": "",
+   "scale": "M",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-06 00:00",
+   "country": "US",
+   "flag": "🇺🇸",
+   "title": "ISM Manufacturing Employment",
+   "ko": "ISM Manufacturing Employment",
+   "importance": 0,
+   "actual": null,
+   "forecast": null,
+   "previous": 54.2,
+   "unit": "",
+   "scale": "",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-06 00:00",
+   "country": "US",
+   "flag": "🇺🇸",
+   "title": "ISM Manufacturing PMI",
+   "ko": "ISM 제조업 지수",
+   "importance": 1,
+   "actual": null,
+   "forecast": 55,
+   "previous": 55.4,
+   "unit": "",
+   "scale": "",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-06 14:00",
+   "country": "JP",
+   "flag": "🇯🇵",
+   "title": "Consumer Confidence",
+   "ko": "Consumer Confidence",
+   "importance": 1,
+   "actual": null,
+   "forecast": null,
+   "previous": 34.5,
+   "unit": "",
+   "scale": "",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-06 19:00",
+   "country": "EU",
+   "flag": "🇪🇺",
+   "title": "Inflation Rate YoY Flash",
+   "ko": "물가상승률(전년비)",
+   "importance": 1,
+   "actual": null,
+   "forecast": 3.7,
+   "previous": 3.7,
+   "unit": "%",
+   "scale": "",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-07 12:00",
+   "country": "CN",
+   "flag": "🇨🇳",
+   "title": "Exports YoY",
+   "ko": "수출(전년비)",
+   "importance": 1,
+   "actual": null,
+   "forecast": null,
+   "previous": 30.2,
+   "unit": "%",
+   "scale": "",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-07 12:00",
+   "country": "CN",
+   "flag": "🇨🇳",
+   "title": "Imports YoY",
+   "ko": "수입(전년비)",
+   "importance": 1,
+   "actual": null,
+   "forecast": null,
+   "previous": 41.8,
+   "unit": "%",
+   "scale": "",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-07 12:00",
+   "country": "CN",
+   "flag": "🇨🇳",
+   "title": "Balance of Trade",
+   "ko": "무역수지",
+   "importance": 1,
+   "actual": null,
+   "forecast": null,
+   "previous": 117.54,
+   "unit": "$",
+   "scale": "B",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-07 22:30",
+   "country": "US",
+   "flag": "🇺🇸",
+   "title": "Initial Jobless Claims",
+   "ko": "신규 실업수당 청구",
+   "importance": 0,
+   "actual": null,
+   "forecast": null,
+   "previous": 188,
+   "unit": "",
+   "scale": "K",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-07 22:30",
+   "country": "US",
+   "flag": "🇺🇸",
+   "title": "Goods Trade Balance",
+   "ko": "무역수지",
+   "importance": 0,
+   "actual": null,
+   "forecast": null,
+   "previous": -149.68,
+   "unit": "$",
+   "scale": "B",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-08 00:00",
+   "country": "US",
+   "flag": "🇺🇸",
+   "title": "Durable Goods Orders Ex Transp MoM Final",
+   "ko": "내구재 주문",
+   "importance": 0,
+   "actual": null,
+   "forecast": null,
+   "previous": 0.5,
+   "unit": "%",
+   "scale": "",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-08 00:00",
+   "country": "US",
+   "flag": "🇺🇸",
+   "title": "ISM Services PMI",
+   "ko": "ISM 서비스업 지수",
+   "importance": 1,
+   "actual": null,
+   "forecast": 55,
+   "previous": 55.8,
+   "unit": "",
+   "scale": "",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-08 22:30",
+   "country": "US",
+   "flag": "🇺🇸",
+   "title": "Non Farm Payrolls",
+   "ko": "비농업 고용",
+   "importance": 1,
+   "actual": null,
+   "forecast": 67,
+   "previous": -6,
+   "unit": "",
+   "scale": "K",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-08 22:30",
+   "country": "US",
+   "flag": "🇺🇸",
+   "title": "Unemployment Rate",
+   "ko": "실업률",
+   "importance": 1,
+   "actual": null,
+   "forecast": 4.1,
+   "previous": 4,
+   "unit": "%",
+   "scale": "",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-09 00:00",
+   "country": "US",
+   "flag": "🇺🇸",
+   "title": "Michigan Consumer Sentiment Prel",
+   "ko": "미시간대 소비심리",
+   "importance": 1,
+   "actual": null,
+   "forecast": 55,
+   "previous": 55.7,
+   "unit": "",
+   "scale": "",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-09 01:00",
+   "country": "US",
+   "flag": "🇺🇸",
+   "title": "United States-NY Fed Consumer Expectation-NY Fed Inflation Expectation 1yr *",
+   "ko": "United States-NY Fed Consumer Expectation-NY Fed Inflation Expectation 1yr *",
+   "importance": 0,
+   "actual": null,
+   "forecast": null,
+   "previous": 3.49,
+   "unit": "%",
+   "scale": "",
+   "surprise": null,
+   "done": false
+  },
+  {
+   "at": "2027-01-09 10:30",
+   "country": "CN",
+   "flag": "🇨🇳",
+   "title": "Inflation Rate YoY",
+   "ko": "물가상승률(전년비)",
+   "importance": 1,
+   "actual": null,
+   "forecast": null,
+   "previous": 0.6,
+   "unit": "%",
+   "scale": "",
+   "surprise": null,
+   "done": false
+  }
+ ],
+ "macro_extra": {
+  "made_at": "2027-01-02 09:11",
+  "exports": {
+   "rows": [
+    {
+     "key": "Exports YoY",
+     "name": "수출 증가율(전년 대비)",
+     "last": {
+      "date": "2027-01-01",
+      "period": "Dec. 2026",
+      "actual": 103.3,
+      "forecast": 87.9,
+      "previous": 100.2
+     },
+     "series": [
+      {
+       "period": "Dec. 2025",
+       "actual": 13.4,
+       "forecast": 9
+      },
+      {
+       "period": "Jan. 2026",
+       "actual": 33.9,
+       "forecast": 29.9
+      },
+      {
+       "period": "Feb. 2026",
+       "actual": 29.4,
+       "forecast": 24
+      },
+      {
+       "period": "Mar. 2026",
+       "actual": 50.5,
+       "forecast": 44.9
+      },
+      {
+       "period": "Apr. 2026",
+       "actual": 47.8,
+       "forecast": 45.3
+      },
+      {
+       "period": "May. 2026",
+       "actual": 52.9,
+       "forecast": 48.4
+      },
+      {
+       "period": "Jun. 2026",
+       "actual": 70.4,
+       "forecast": 61
+      },
+      {
+       "period": "Jul. 2026",
+       "actual": 63.3,
+       "forecast": 59
+      },
+      {
+       "period": "Aug. 2026",
+       "actual": 68.7,
+       "forecast": 62.6
+      },
+      {
+       "period": "Sep. 2026",
+       "actual": 83.5,
+       "forecast": 61.7
+      },
+      {
+       "period": "Oct. 2026",
+       "actual": 93.7,
+       "forecast": 93.2
+      },
+      {
+       "period": "Nov. 2026",
+       "actual": 100.2,
+       "forecast": 96.8
+      },
+      {
+       "period": "Dec. 2026",
+       "actual": 103.3,
+       "forecast": 87.9
+      }
+     ],
+     "next": null
+    },
+    {
+     "key": "Balance of Trade",
+     "name": "무역수지(십억 달러)",
+     "last": {
+      "date": "2027-01-01",
+      "period": "Dec. 2026",
+      "actual": 61.58,
+      "forecast": 53.05,
+      "previous": 48.61
+     },
+     "series": [
+      {
+       "period": "Dec. 2025",
+       "actual": 12.18,
+       "forecast": 10
+      },
+      {
+       "period": "Jan. 2026",
+       "actual": 8.69,
+       "forecast": 4.6
+      },
+      {
+       "period": "Feb. 2026",
+       "actual": 15.54,
+       "forecast": 10
+      },
+      {
+       "period": "Mar. 2026",
+       "actual": 26.61,
+       "forecast": 21.2
+      },
+      {
+       "period": "Apr. 2026",
+       "actual": 23.64,
+       "forecast": 23
+      },
+      {
+       "period": "May. 2026",
+       "actual": 26.8,
+       "forecast": 24.3
+      },
+      {
+       "period": "Jun. 2026",
+       "actual": 35.91,
+       "forecast": 32.58
+      },
+      {
+       "period": "Jul. 2026",
+       "actual": 30.65,
+       "forecast": 29.59
+      },
+      {
+       "period": "Aug. 2026",
+       "actual": 34.79,
+       "forecast": 30.74
+      },
+      {
+       "period": "Sep. 2026",
+       "actual": 49.85,
+       "forecast": 38.15
+      },
+      {
+       "period": "Oct. 2026",
+       "actual": 42.5,
+       "forecast": 37.24
+      },
+      {
+       "period": "Nov. 2026",
+       "actual": 48.61,
+       "forecast": 48.03
+      },
+      {
+       "period": "Dec. 2026",
+       "actual": 61.58,
+       "forecast": 53.05
+      }
+     ],
+     "next": null
+    },
+    {
+     "key": "Export Prices YoY",
+     "name": "수출물가(전년 대비)",
+     "last": {
+      "date": "2026-12-14",
+      "period": "Nov. 2026",
+      "actual": 30.7,
+      "forecast": null,
+      "previous": 37.3
+     },
+     "series": [
+      {
+       "period": "Nov. 2025",
+       "actual": 6.8,
+       "forecast": null
+      },
+      {
+       "period": "Dec. 2025",
+       "actual": 5,
+       "forecast": null
+      },
+      {
+       "period": "Jan. 2026",
+       "actual": 7.8,
+       "forecast": null
+      },
+      {
+       "period": "Feb. 2026",
+       "actual": 11.1,
+       "forecast": null
+      },
+      {
+       "period": "Mar. 2026",
+       "actual": 29.5,
+       "forecast": null
+      },
+      {
+       "period": "Apr. 2026",
+       "actual": 41.3,
+       "forecast": null
+      },
+      {
+       "period": "May. 2026",
+       "actual": 47.1,
+       "forecast": null
+      },
+      {
+       "period": "Jun. 2026",
+       "actual": 48.7,
+       "forecast": null
+      },
+      {
+       "period": "Jul. 2026",
+       "actual": 48.9,
+       "forecast": null
+      },
+      {
+       "period": "Aug. 2026",
+       "actual": 42.7,
+       "forecast": null
+      },
+      {
+       "period": "Sep. 2026",
+       "actual": 41.3,
+       "forecast": null
+      },
+      {
+       "period": "Oct. 2026",
+       "actual": 37.3,
+       "forecast": null
+      },
+      {
+       "period": "Nov. 2026",
+       "actual": 30.7,
+       "forecast": null
+      }
+     ],
+     "next": "2027-01-12"
+    },
+    {
+     "key": "Imports YoY",
+     "name": "수입 증가율(전년 대비)",
+     "last": {
+      "date": "2027-01-01",
+      "period": "Dec. 2026",
+      "actual": 39,
+      "forecast": 35,
+      "previous": 42.4
+     },
+     "series": [
+      {
+       "period": "Dec. 2025",
+       "actual": 4.6,
+       "forecast": 2.5
+      },
+      {
+       "period": "Jan. 2026",
+       "actual": 11.7,
+       "forecast": 14.6
+      },
+      {
+       "period": "Feb. 2026",
+       "actual": 7.8,
+       "forecast": 13
+      },
+      {
+       "period": "Mar. 2026",
+       "actual": 13.9,
+       "forecast": 18
+      },
+      {
+       "period": "Apr. 2026",
+       "actual": 16.7,
+       "forecast": 14.5
+      },
+      {
+       "period": "May. 2026",
+       "actual": 20.7,
+       "forecast": 21.5
+      },
+      {
+       "period": "Jun. 2026",
+       "actual": 30,
+       "forecast": 26.3
+      },
+      {
+       "period": "Jul. 2026",
+       "actual": 26.4,
+       "forecast": 26.6
+      },
+      {
+       "period": "Aug. 2026",
+       "actual": 22.4,
+       "forecast": 24.7
+      },
+      {
+       "period": "Sep. 2026",
+       "actual": 26,
+       "forecast": 21.5
+      },
+      {
+       "period": "Oct. 2026",
+       "actual": 36,
+       "forecast": 39.9
+      },
+      {
+       "period": "Nov. 2026",
+       "actual": 42.4,
+       "forecast": 38.9
+      },
+      {
+       "period": "Dec. 2026",
+       "actual": 39,
+       "forecast": 35
+      }
+     ],
+     "next": null
+    }
+   ],
+   "source": "TradingView 경제 캘린더(비공식) · 원자료 산업통상자원부·한국은행 · 예상 = 시장 컨센서스"
+  },
+  "export_news": {
+   "items": [
+    {
+     "time": "2027-01-02T06:19",
+     "press": "한국공공정책신문",
+     "title": "한국, 수출 1조 달러 시대 개막, 2026년 역대 최대 실적 달성",
+     "q": "화장품 수출 월간"
+    },
+    {
+     "time": "2027-01-02T04:34",
+     "press": "AMEET MEDIA",
+     "title": "한국 수출 1조1931억달러 신기록…반도체만 5342억",
+     "q": "관세청 1~20일 수출"
+    },
+    {
+     "time": "2027-01-02T02:00",
+     "press": "elec4",
+     "title": "한국 수출 첫 1조 달러 돌파…반도체 208% 증가",
+     "q": "화장품 수출 월간"
+    },
+    {
+     "time": "2027-01-02T01:49",
+     "press": "현대경제",
+     "title": "대한민국 수출 1조달러 시대 돌파…반도체 5342억달러 ‘신기록’",
+     "q": "화장품 수출 월간"
+    },
+    {
+     "time": "2027-01-01T20:45",
+     "press": "AMEET MEDIA",
+     "title": "한국 수출 1조1931억달러 최대…반도체가 45%",
+     "q": "관세청 1~10일 수출"
+    },
+    {
+     "time": "2027-01-01T17:03",
+     "press": "포커스온경제",
+     "title": "한국 수출 1조1931억달러⋯반도체 한 품목으로 5000억달러 넘겼다",
+     "q": "화장품 수출 월간"
+    },
+    {
+     "time": "2027-01-01T11:42",
+     "press": "AMEET MEDIA",
+     "title": "작년 수출 1조1931억달러 최대…반도체 208% 급증",
+     "q": "관세청 1~10일 수출"
+    },
+    {
+     "time": "2027-01-01T10:40",
+     "press": "토큰포스트",
+     "title": "[수출 잠정치] 12월 한 달 수출 1413억 달러…반도체가 절반 가까이 채웠다",
+     "q": "관세청 1~10일 수출"
+    },
+    {
+     "time": "2026-12-31T09:13",
+     "press": "",
+     "title": "[2026 경제 결산 ⑦] 수출은 사상 최대인데 왜 살기는 더 어려워졌나…한국 경제의 역설",
+     "q": "관세청 1~20일 수출"
+    },
+    {
+     "time": "2026-12-29T22:32",
+     "press": "토큰포스트",
+     "title": "국내 수출, 12월 87.9% 증가 전망",
+     "q": "관세청 1~20일 수출"
+    },
+    {
+     "time": "2026-12-29T17:45",
+     "press": "자본시장뉴스",
+     "title": "아이스크림 수출 1억2068만달러…미국서 29.7% 증가",
+     "q": "관세청 1~10일 수출"
+    },
+    {
+     "time": "2026-12-29T16:17",
+     "press": "한겨레",
+     "title": "300원짜리 300배 뻥튀겨 수출입실적 조작…4666억 무역범죄 적발",
+     "q": "관세청 1~10일 수출"
+    },
+    {
+     "time": "2026-12-29T14:51",
+     "press": "아주경제",
+     "title": "[2027 경제전망③] 내년 수출 증가분 90%가 반도체…제조업 체감경기는 '한파'",
+     "q": "관세청 1~20일 수출"
+    }
+   ],
+   "source": "구글 뉴스 RSS 제목(2차 자료) — 관세청 10일 단위·품목별 수출은 공식 자료를 직접 받지 못해 제목으로만 봄"
+  },
+  "memory": {
+   "rows": [
+    {
+     "item": "DDR5 16Gb (2Gx8) 4800/5600",
+     "name": "D램 DDR5 16Gb 현물",
+     "usd": 47.729,
+     "chg_pct": -1.38,
+     "w1_pct": -2.9,
+     "m1_pct": -18.4
+    },
+    {
+     "item": "DDR4 16Gb (2Gx8) 3200",
+     "name": "D램 DDR4 16Gb 현물",
+     "usd": 60.625,
+     "chg_pct": -1.82,
+     "w1_pct": -6.6,
+     "m1_pct": -18.4
+    },
+    {
+     "item": "DDR4 8Gb (1Gx8) 3200",
+     "name": "D램 DDR4 8Gb 현물",
+     "usd": 37.4,
+     "chg_pct": -0.53,
+     "w1_pct": -1.8,
+     "m1_pct": -9.5
+    },
+    {
+     "item": "DDR5 RDIMM 32GB 4800/5600",
+     "name": "서버 모듈 DDR5 RDIMM 32GB",
+     "usd": 1235.0,
+     "chg_pct": -6.44,
+     "w1_pct": -6.4,
+     "m1_pct": -24.9
+    },
+    {
+     "item": "512Gb TLC",
+     "name": "낸드 웨이퍼 512Gb TLC",
+     "usd": 9.236,
+     "chg_pct": -1.48,
+     "w1_pct": -1.5,
+     "m1_pct": -33.0
+    },
+    {
+     "item": "256Gb TLC",
+     "name": "낸드 웨이퍼 256Gb TLC",
+     "usd": 10.893,
+     "chg_pct": -5.86,
+     "w1_pct": -5.9,
+     "m1_pct": -40.0
+    }
+   ],
+   "updated": "Dec.31 2026",
+   "hist_days": 18,
+   "source": "DRAMeXchange 현물가 평균(달러, 비공식) · chg = 직전 회차 대비 · 1주·1개월 변화는 이 도구가 날마다 쌓은 기록 기준(쌓이기 전에는 빈칸)"
+  },
+  "liquidity": {
+   "as_of": "20261125",
+   "rows": [
+    {
+     "name": "고객 예탁금(조 원)",
+     "now": 83.5,
+     "d1": 1.5,
+     "m1_pct": -5.4,
+     "pos_1y": 12,
+     "read": "주식 살 대기 자금"
+    },
+    {
+     "name": "신용융자 잔고(조 원)",
+     "now": 25.4,
+     "d1": -0.5,
+     "m1_pct": -13.4,
+     "pos_1y": 0,
+     "read": "빚내서 산 주식 — 높으면 급락 때 매물"
+    },
+    {
+     "name": "예탁금 대비 신용(%)",
+     "now": 30.4,
+     "pos_1y": 50,
+     "read": "레버리지 정도"
+    },
+    {
+     "name": "반대매매(억 원)",
+     "now": 84,
+     "pos_1y": 4,
+     "read": "강제 청산 — 급증 뒤 바닥이 나오기도 함"
+    }
+   ],
+   "source": "금융투자협회 종합통계(freesis) · 1년 위치 = 1년 최저 0% ~ 최고 100%"
+  }
+ },
+ "views": {
+  "days": 7,
+  "n": 21,
+  "topics": [
+   {
+    "topic": "로봇",
+    "n": 3,
+    "who_n": 3,
+    "stance": {
+     "긍정": 3,
+     "부정": 0,
+     "중립": 0,
+     "경계": 0
+    },
+    "pro": [
+     {
+      "date": "2026-12-28",
+      "who": "모건스탠리 (bornlupin 요약)",
+      "view": "글로벌 로봇 하드웨어 연매출이 2030년 4,500억달러에서 2050년 약 25조달러까지 커진다고 봅니다.",
+      "reason": "2020년대 후반부터 시장 성장이 본격화한다는 판단입니다.",
+      "horizon": "장기"
+     },
+     {
+      "date": "2026-12-28",
+      "who": "하나증권 박찬솔 (뉴스1 인용)",
+      "view": "로보티즈가 테슬라 양산 수혜로 2028년 기업가치 10조원 이상이 가능하다고 봅니다.",
+      "reason": "우즈벡 공장 기반 휴머노이드 액추에이터 생산을 근거로 듭니다.",
+      "horizon": "장기"
+     },
+     {
+      "date": "2026-12-30",
+      "who": "NH투자증권 윤진호 (butler_works 요약)",
+      "view": "CES 이후 로보틱스 수급이 대형주로 이동한다고 봅니다.",
+      "reason": "현대차·기아 실적 기여 가시화와 LG전자 사업가치 산정",
+      "horizon": "단기"
+     }
+    ],
+    "con": [],
+    "neutral": []
+   },
+   {
+    "topic": "메모리",
+    "n": 2,
+    "who_n": 2,
+    "stance": {
+     "긍정": 1,
+     "부정": 0,
+     "중립": 1,
+     "경계": 0
+    },
+    "pro": [
+     {
+      "date": "2026-12-27",
+      "who": "ADATA 천리바이 회장 (bornlupin 요약)",
+      "view": "2027년 DRAM 가격과 수요가 놀랍게 성장하고 NAND는 하반기에 다시 호황을 맞을 것으로 봅니다.",
+      "reason": "주문 수요가 실제 공급량을 크게 넘는다는 판단입니다.",
+      "horizon": "중기"
+     }
+    ],
+    "con": [],
+    "neutral": [
+     {
+      "date": "2026-12-29",
+      "who": "메리츠증권 김선우 (bornlupin 요약)",
+      "view": "서버 DDR5 현물가 하락폭이 12/21부터 크게 줄었고 주간 최저가가 전주와 같아 하락세가 안정화됐다고 봅니다."
+     }
+    ]
+   },
+   {
+    "topic": "반도체",
+    "n": 2,
+    "who_n": 2,
+    "stance": {
+     "긍정": 2,
+     "부정": 0,
+     "중립": 0,
+     "경계": 0
+    },
+    "pro": [
+     {
+      "date": "2026-12-27",
+      "who": "하나증권 김록호·박규연 (nje2e 요약)",
+      "view": "연초 글로벌 펀드 설정 수급을 기대하며 반도체 저가 매집 전략이 유효하다고 봅니다.",
+      "reason": "악재가 11월 주가에 이미 반영됐고 주주환원 기대가 있다는 판단입니다.",
+      "horizon": "단기"
+     },
+     {
+      "date": "2026-12-28",
+      "who": "UBS (bornlupin 요약)",
+      "view": "2027년 반도체 업황은 어렵지만 단기적으로 긍정적이고 수출규제 우려에 따른 장비주 하락은 과도하다고 봅니다.",
+      "reason": "재고 사이클 후반부와 AI 투자 관심이 수요 펀더멘털로 이동한다는 판단입니다.",
+      "horizon": "단기"
+     }
+    ],
+    "con": [],
+    "neutral": []
+   },
+   {
+    "topic": "미국 증시",
+    "n": 1,
+    "who_n": 1,
+    "stance": {
+     "긍정": 1,
+     "부정": 0,
+     "중립": 0,
+     "경계": 0
+    },
+    "pro": [
+     {
+      "date": "2026-12-26",
+      "who": "BofA 글로벌 기술적 전략 (bornlupin 요약)",
+      "view": "대통령 임기 3년 차 1분기에 나스닥100이 과거 10번 모두 올라 2027년 1분기 반등 가능성에 주목했습니다.",
+      "reason": "2019년 1분기와 유사한 환경이라는 판단입니다.",
+      "horizon": "중기"
+     }
+    ],
+    "con": [],
+    "neutral": []
+   },
+   {
+    "topic": "2027 코스피",
+    "n": 1,
+    "who_n": 1,
+    "stance": {
+     "긍정": 1,
+     "부정": 0,
+     "중립": 0,
+     "경계": 0
+    },
+    "pro": [
+     {
+      "date": "2026-12-27",
+      "who": "씨티 외 증권사 7곳 (nje2e 정리)",
+      "view": "씨티는 코스피 목표 7,500을 제시했고 증권사 7곳의 연중 범위는 4,500~9,300입니다.",
+      "reason": "반도체 영업이익이 코스피의 79%라는 점이 근거입니다.",
+      "horizon": "장기"
+     }
+    ],
+    "con": [],
+    "neutral": []
+   },
+   {
+    "topic": "미국 소프트웨어",
+    "n": 1,
+    "who_n": 1,
+    "stance": {
+     "긍정": 1,
+     "부정": 0,
+     "중립": 0,
+     "경계": 0
+    },
+    "pro": [
+     {
+      "date": "2026-12-28",
+      "who": "웰스파고 (bornlupin 요약)",
+      "view": "2027년에도 소프트웨어 선별 투자를 유지하며 사이버보안과 AI 인프라를 최선호로 꼽았습니다.",
+      "reason": "AI가 소프트웨어 경쟁 구도를 재편한다는 판단입니다.",
+      "horizon": "장기"
+     }
+    ],
+    "con": [],
+    "neutral": []
+   },
+   {
+    "topic": "2027 시장",
+    "n": 1,
+    "who_n": 1,
+    "stance": {
+     "긍정": 1,
+     "부정": 0,
+     "중립": 0,
+     "경계": 0
+    },
+    "pro": [
+     {
+      "date": "2026-12-28",
+      "who": "모건스탠리 닉 사본 (bornlupin 요약)",
+      "view": "2027년에도 AI가 글로벌 시장의 핵심 성장 동력이며 전력 부족·자금조달·수익성이 위험이라고 봅니다.",
+      "reason": "11대 투자 주제 중 7개가 AI라는 점을 근거로 듭니다.",
+      "horizon": "장기"
+     }
+    ],
+    "con": [],
+    "neutral": []
+   },
+   {
+    "topic": "HBM",
+    "n": 1,
+    "who_n": 1,
+    "stance": {
+     "긍정": 1,
+     "부정": 0,
+     "중립": 0,
+     "경계": 0
+    },
+    "pro": [
+     {
+      "date": "2026-12-29",
+      "who": "카운터포인트리서치 (bornlupin 요약)",
+      "view": "2028년 AI 서버용 ASIC의 HBM 비트 수요가 2024년의 35배에 이른다고 봅니다.",
+      "reason": "AI 추론 서비스 확대가 맞춤형 반도체 수요를 키운다는 판단입니다.",
+      "horizon": "장기"
+     }
+    ],
+    "con": [],
+    "neutral": []
+   },
+   {
+    "topic": "전력·산업재",
+    "n": 1,
+    "who_n": 1,
+    "stance": {
+     "긍정": 1,
+     "부정": 0,
+     "중립": 0,
+     "경계": 0
+    },
+    "pro": [
+     {
+      "date": "2026-12-29",
+      "who": "제프리스 (nje2e 요약)",
+      "view": "2027년 전력·산업재 섹터에서 스페이스X가 가장 중요한 기업이라며 목표가 210달러를 제시했습니다.",
+      "reason": "대규모 데이터센터 확장 계획을 근거로 듭니다.",
+      "horizon": "장기"
+     }
+    ],
+    "con": [],
+    "neutral": []
+   },
+   {
+    "topic": "시장 국면",
+    "n": 1,
+    "who_n": 1,
+    "stance": {
+     "긍정": 0,
+     "부정": 0,
+     "중립": 1,
+     "경계": 0
+    },
+    "pro": [],
+    "con": [],
+    "neutral": [
+     {
+      "date": "2026-12-29",
+      "who": "시황맨 (shmstory)",
+      "view": "양도세 회피 매물이 매수로 돌아서 연초 코스닥 종목 장세를 대비할 때지만, 금융투자 매도가 연초까지 이어지는 점은 부담으로 봅니다."
+     }
+    ]
+   },
+   {
+    "topic": "방산",
+    "n": 1,
+    "who_n": 1,
+    "stance": {
+     "긍정": 0,
+     "부정": 0,
+     "중립": 1,
+     "경계": 0
+    },
+    "pro": [],
+    "con": [],
+    "neutral": [
+     {
+      "date": "2026-12-29",
+      "who": "신한투자증권 이동헌 (butler_works 요약)",
+      "view": "쿠바 타격이 방산 기업 실적에 주는 직접 영향은 제한적이라고 봅니다."
+     }
+    ]
+   },
+   {
+    "topic": "중국 신약",
+    "n": 1,
+    "who_n": 1,
+    "stance": {
+     "긍정": 1,
+     "부정": 0,
+     "중립": 0,
+     "경계": 0
+    },
+    "pro": [
+     {
+      "date": "2026-12-29",
+      "who": "미국외교협회 전문가 (TNBfolio 인용)",
+      "view": "중국 신약 라이선스 계약은 앞으로 6개월 안에는 둔화가 없을 것으로 봅니다.",
+      "reason": "정책이 명확히 바뀌면 2027년 하반기에 영향이 나타날 수 있다는 단서를 달았습니다.",
+      "horizon": "중기"
+     }
+    ],
+    "con": [],
+    "neutral": []
+   },
+   {
+    "topic": "TSMC·반도체",
+    "n": 1,
+    "who_n": 1,
+    "stance": {
+     "긍정": 1,
+     "부정": 0,
+     "중립": 0,
+     "경계": 0
+    },
+    "pro": [
+     {
+      "date": "2026-12-30",
+      "who": "모건스탠리 (Jstockclass 요약)",
+      "view": "2027년 AI 수요가 꺾이지 않는다고 봅니다.",
+      "reason": "웨이퍼 캐파 제약 대비 주문 수요 초과와 설비투자 증가",
+      "horizon": "중기"
+     }
+    ],
+    "con": [],
+    "neutral": []
+   },
+   {
+    "topic": "반도체 사이클",
+    "n": 1,
+    "who_n": 1,
+    "stance": {
+     "긍정": 0,
+     "부정": 0,
+     "중립": 0,
+     "경계": 1
+    },
+    "pro": [],
+    "con": [
+     {
+      "date": "2026-12-30",
+      "who": "에버코어 (shmstory 요약)",
+      "view": "반도체 사이클 후반이고 2027년 조정을 경고합니다.",
+      "reason": "AI 투자 증가율 26년 113%에서 27년 46%로 둔화",
+      "horizon": "중기"
+     }
+    ],
+    "neutral": []
+   },
+   {
+    "topic": "2027년 시장",
+    "n": 1,
+    "who_n": 1,
+    "stance": {
+     "긍정": 0,
+     "부정": 0,
+     "중립": 1,
+     "경계": 0
+    },
+    "pro": [],
+    "con": [],
+    "neutral": [
+     {
+      "date": "2026-12-30",
+      "who": "one_going 본인",
+      "view": "반도체가 쉬는 시기에 다른 업종 기회가 많았다고 봅니다."
+     }
+    ]
+   },
+   {
+    "topic": "코스닥 1월",
+    "n": 1,
+    "who_n": 1,
+    "stance": {
+     "긍정": 1,
+     "부정": 0,
+     "중립": 0,
+     "경계": 0
+    },
+    "pro": [
+     {
+      "date": "2026-12-30",
+      "who": "nje2e 운영자 본인",
+      "view": "1월 코스닥은 주요 섹터 중심 종목 장세가 이어질 가능성을 봅니다.",
+      "reason": "양도세 회피 물량 마무리와 연초 기대심리",
+      "horizon": "단기"
+     }
+    ],
+    "con": [],
+    "neutral": []
+   },
+   {
+    "topic": "태양광",
+    "n": 1,
+    "who_n": 1,
+    "stance": {
+     "긍정": 1,
+     "부정": 0,
+     "중립": 0,
+     "경계": 0
+    },
+    "pro": [
+     {
+      "date": "2026-12-30",
+      "who": "한화투자증권 김예인 (butler_works 요약)",
+      "view": "중국 감산과 국내 계통 접속 확대로 국내 셀·모듈 업체 수혜를 전망합니다.",
+      "reason": "저가 경쟁 완화와 저탄소 모듈 우대 정책",
+      "horizon": "중기"
+     }
+    ],
+    "con": [],
+    "neutral": []
+   }
+  ],
+  "note": "채널 글쓴이의 개인 견해(2차 자료). 같은 사람이 여러 번 말한 것은 한 목소리다(who_n 참고). 견해만으로 스트림을 올리거나 내리지 않는다 — 해설의 '왜'와 '반대 해석' 재료로만 쓴다."
+ },
+ "talk": {
+  "weeks": [
+   "12/07",
+   "12/14",
+   "12/21",
+   "12/28"
+  ],
+  "groups": [
+   {
+    "name": "증권",
+    "weeks": [
+     248,
+     237,
+     131,
+     65
+    ],
+    "chg_pct": -50,
+    "updown": {
+     "상향": 33,
+     "하향": 58
+    }
+   },
+   {
+    "name": "반도체(메모리·대형)",
+    "weeks": [
+     73,
+     95,
+     62,
+     25
+    ],
+    "chg_pct": -60,
+    "updown": {
+     "하향": 9,
+     "상향": 3
+    }
+   },
+   {
+    "name": "로봇",
+    "weeks": [
+     79,
+     56,
+     49,
+     22
+    ],
+    "chg_pct": -55,
+    "updown": {
+     "상향": 11,
+     "하향": 4
+    }
+   },
+   {
+    "name": "바이오",
+    "weeks": [
+     52,
+     53,
+     47,
+     23
+    ],
+    "chg_pct": -51,
+    "updown": {
+     "하향": 5,
+     "상향": 4
+    }
+   },
+   {
+    "name": "IT/소프트웨어",
+    "weeks": [
+     58,
+     60,
+     36,
+     12
+    ],
+    "chg_pct": -67,
+    "updown": {
+     "상향": 1,
+     "하향": 1
+    }
+   },
+   {
+    "name": "지주사",
+    "weeks": [
+     45,
+     38,
+     33,
+     10
+    ],
+    "chg_pct": -70,
+    "updown": {
+     "하향": 7,
+     "상향": 5
+    }
+   },
+   {
+    "name": "건설",
+    "weeks": [
+     27,
+     42,
+     29,
+     11
+    ],
+    "chg_pct": -62,
+    "updown": {
+     "상향": 6,
+     "하향": 8
+    }
+   },
+   {
+    "name": "조선",
+    "weeks": [
+     34,
+     35,
+     19,
+     3
+    ],
+    "chg_pct": -84,
+    "updown": {
+     "상향": 3,
+     "하향": 1
+    }
+   },
+   {
+    "name": "헬스케어",
+    "weeks": [
+     21,
+     24,
+     26,
+     4
+    ],
+    "chg_pct": -85,
+    "updown": {
+     "상향": 1,
+     "하향": 2
+    }
+   },
+   {
+    "name": "2차전지",
+    "weeks": [
+     23,
+     18,
+     20,
+     5
+    ],
+    "chg_pct": -75,
+    "updown": {
+     "하향": 2
+    }
+   },
+   {
+    "name": "자동차",
+    "weeks": [
+     21,
+     25,
+     9,
+     3
+    ],
+    "chg_pct": -67,
+    "updown": {
+     "하향": 1,
+     "상향": 2
+    }
+   },
+   {
+    "name": "화장품",
+    "weeks": [
+     15,
+     25,
+     13,
+     4
+    ],
+    "chg_pct": -69,
+    "updown": {
+     "상향": 2,
+     "하향": 2
+    }
+   },
+   {
+    "name": "전력기기",
+    "weeks": [
+     17,
+     21,
+     12,
+     6
+    ],
+    "chg_pct": -50,
+    "updown": {
+     "하향": 3,
+     "상향": 1
+    }
+   },
+   {
+    "name": "음식료",
+    "weeks": [
+     16,
+     20,
+     12,
+     6
+    ],
+    "chg_pct": -50,
+    "updown": {
+     "하향": 1,
+     "상향": 2
+    }
+   },
+   {
+    "name": "우주/방산",
+    "weeks": [
+     15,
+     17,
+     13,
+     6
+    ],
+    "chg_pct": -54,
+    "updown": {
+     "상향": 2
+    }
+   },
+   {
+    "name": "반도체 장비",
+    "weeks": [
+     11,
+     18,
+     10,
+     8
+    ],
+    "chg_pct": -20,
+    "updown": {
+     "하향": 1,
+     "상향": 1
+    }
+   },
+   {
+    "name": "운송/물류",
+    "weeks": [
+     23,
+     14,
+     8,
+     1
+    ],
+    "chg_pct": -88,
+    "updown": {
+     "상향": 3
+    }
+   },
+   {
+    "name": "반도체 기판·전자부품",
+    "weeks": [
+     17,
+     17,
+     9,
+     2
+    ],
+    "chg_pct": -78,
+    "updown": {
+     "상향": 1,
+     "하향": 4
+    }
+   },
+   {
+    "name": "철강/비철금속",
+    "weeks": [
+     13,
+     14,
+     11,
+     3
+    ],
+    "chg_pct": -73,
+    "updown": {
+     "하향": 2,
+     "상향": 1
+    }
+   },
+   {
+    "name": "K-엔터",
+    "weeks": [
+     15,
+     14,
+     7,
+     3
+    ],
+    "chg_pct": -57,
+    "updown": {
+     "상향": 2
+    }
+   },
+   {
+    "name": "통신장비",
+    "weeks": [
+     14,
+     16,
+     4,
+     3
+    ],
+    "chg_pct": -25,
+    "updown": {}
+   },
+   {
+    "name": "유통",
+    "weeks": [
+     8,
+     15,
+     8,
+     5
+    ],
+    "chg_pct": -38,
+    "updown": {
+     "하향": 8
+    }
+   },
+   {
+    "name": "통신서비스",
+    "weeks": [
+     16,
+     14,
+     6,
+     0
+    ],
+    "chg_pct": -100,
+    "updown": {
+     "하향": 1,
+     "상향": 1
+    }
+   },
+   {
+    "name": "화학",
+    "weeks": [
+     15,
+     9,
+     10,
+     2
+    ],
+    "chg_pct": -80,
+    "updown": {
+     "하향": 2,
+     "상향": 2
+    }
+   },
+   {
+    "name": "게임",
+    "weeks": [
+     7,
+     11,
+     7,
+     11
+    ],
+    "chg_pct": 57,
+    "updown": {
+     "하향": 2,
+     "상향": 2
+    }
+   }
+  ],
+  "pool": [
+   {
+    "name": "삼성전자",
+    "weeks": [
+     60,
+     77,
+     48,
+     18
+    ],
+    "chg_pct": -62
+   },
+   {
+    "name": "SK하이닉스",
+    "weeks": [
+     35,
+     45,
+     35,
+     12
+    ],
+    "chg_pct": -66
+   },
+   {
+    "name": "GS건설",
+    "weeks": [
+     6,
+     5,
+     3,
+     0
+    ],
+    "chg_pct": -100
+   },
+   {
+    "name": "삼성E&A",
+    "weeks": [
+     2,
+     6,
+     1,
+     3
+    ],
+    "chg_pct": 200
+   },
+   {
+    "name": "코스맥스",
+    "weeks": [
+     4,
+     4,
+     2,
+     1
+    ],
+    "chg_pct": -50
+   },
+   {
+    "name": "에이피알",
+    "weeks": [
+     3,
+     3,
+     2,
+     2
+    ],
+    "chg_pct": 0
+   },
+   {
+    "name": "티엘비",
+    "weeks": [
+     4,
+     3,
+     2,
+     0
+    ],
+    "chg_pct": -100
+   },
+   {
+    "name": "IPARK현대산업개발",
+    "weeks": [
+     3,
+     2,
+     2,
+     1
+    ],
+    "chg_pct": -50
+   },
+   {
+    "name": "아모레퍼시픽",
+    "weeks": [
+     1,
+     3,
+     1,
+     0
+    ],
+    "chg_pct": -100
+   },
+   {
+    "name": "계룡건설",
+    "weeks": [
+     2,
+     2,
+     1,
+     0
+    ],
+    "chg_pct": -100
+   },
+   {
+    "name": "엑시콘",
+    "weeks": [
+     1,
+     1,
+     0,
+     0
+    ],
+    "chg_pct": null
+   },
+   {
+    "name": "한국콜마",
+    "weeks": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "chg_pct": null
+   },
+   {
+    "name": "펌텍코리아",
+    "weeks": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "chg_pct": null
+   }
+  ],
+  "source": "텔레그램 채널 글(2차 자료), 중복 제외, 종목이 붙은 글만"
+ },
+ "earnings": {
+  "flow_31d": [
+   {
+    "sector": "반도체와반도체장비",
+    "big": null,
+    "up": 0,
+    "down": 1,
+    "new": 34,
+    "avg_change_pct": -42.1,
+    "stocks": [
+     "영광와이케이엠씨",
+     "한솔아이원스",
+     "다원넥스뷰",
+     "하나마이크론",
+     "칩스앤미디어",
+     "에프에스티"
+    ]
+   },
+   {
+    "sector": "제약",
+    "big": null,
+    "up": 1,
+    "down": 3,
+    "new": 22,
+    "avg_change_pct": -2.0,
+    "stocks": [
+     "HK이노엔",
+     "대웅제약",
+     "유한양행",
+     "에이치엘지노믹스",
+     "리가켐바이오",
+     "삼성제약"
+    ]
+   },
+   {
+    "sector": "화장품",
+    "big": null,
+    "up": 2,
+    "down": 2,
+    "new": 20,
+    "avg_change_pct": -1.1,
+    "stocks": [
+     "실리콘투",
+     "아로마티카",
+     "LG생활건강",
+     "달바글로벌",
+     "에이피알",
+     "제닉"
+    ]
+   },
+   {
+    "sector": "지주회사",
+    "big": "소재·산업재",
+    "up": 6,
+    "down": 8,
+    "new": 9,
+    "avg_change_pct": -15.3,
+    "stocks": [
+     "SK",
+     "CJ",
+     "LG",
+     "한화",
+     "SK스퀘어",
+     "삼성물산"
+    ]
+   },
+   {
+    "sector": "건설",
+    "big": null,
+    "up": 6,
+    "down": 6,
+    "new": 11,
+    "avg_change_pct": -3.2,
+    "stocks": [
+     "삼성E&A",
+     "한미글로벌",
+     "GS건설",
+     "금호건설",
+     "아이에스동서",
+     "현대건설"
+    ]
+   },
+   {
+    "sector": "화학",
+    "big": null,
+    "up": 2,
+    "down": 3,
+    "new": 17,
+    "avg_change_pct": -8.4,
+    "stocks": [
+     "금호석유화학",
+     "이수스페셜티케미컬",
+     "대한유화",
+     "동화기업",
+     "한국석유",
+     "롯데정밀화학"
+    ]
+   },
+   {
+    "sector": "엔터·콘텐츠",
+    "big": "소비재",
+    "up": 2,
+    "down": 1,
+    "new": 19,
+    "avg_change_pct": 1.2,
+    "stocks": [
+     "와이지엔터테인먼트",
+     "스튜디오드래곤",
+     "디어유",
+     "에스엠",
+     "JYP Ent.",
+     "하이브"
+    ]
+   },
+   {
+    "sector": "유통",
+    "big": "소비재",
+    "up": 0,
+    "down": 9,
+    "new": 11,
+    "avg_change_pct": -18.8,
+    "stocks": [
+     "롯데쇼핑",
+     "신세계",
+     "현대백화점",
+     "F&F",
+     "이마트",
+     "영원무역"
+    ]
+   },
+   {
+    "sector": "신약개발",
+    "big": "바이오·헬스케어",
+    "up": 4,
+    "down": 0,
+    "new": 15,
+    "avg_change_pct": 23.5,
+    "stocks": [
+     "한올바이오파마",
+     "디앤디파마텍",
+     "인제니아테라퓨틱스(Reg.S)",
+     "메디포스트",
+     "이엔셀",
+     "아이엠바이오로직스"
+    ]
+   },
+   {
+    "sector": "자동차 부품",
+    "big": "자동차",
+    "up": 4,
+    "down": 1,
+    "new": 14,
+    "avg_change_pct": 9.7,
+    "stocks": [
+     "현대모비스",
+     "현대위아",
+     "네오오토",
+     "에스엘",
+     "한온시스템"
+    ]
+   },
+   {
+    "sector": "철강·비철금속",
+    "big": "소재·산업재",
+    "up": 1,
+    "down": 0,
+    "new": 17,
+    "avg_change_pct": 10.0,
+    "stocks": [
+     "포스코인터내셔널",
+     "POSCO홀딩스",
+     "현대제철",
+     "MH머트리얼즈",
+     "고려아연",
+     "세아베스틸지주"
+    ]
+   },
+   {
+    "sector": "증권",
+    "big": null,
+    "up": 0,
+    "down": 11,
+    "new": 6,
+    "avg_change_pct": -16.2,
+    "stocks": [
+     "한국금융지주",
+     "삼성증권",
+     "미래에셋증권",
+     "NH투자증권",
+     "키움증권",
+     "메리츠금융지주"
+    ]
+   },
+   {
+    "sector": "메모리",
+    "big": "반도체",
+    "up": 0,
+    "down": 4,
+    "new": 12,
+    "avg_change_pct": -16.3,
+    "stocks": [
+     "삼성전자",
+     "SK하이닉스"
+    ]
+   },
+   {
+    "sector": "게임",
+    "big": "인터넷·소프트웨어",
+    "up": 2,
+    "down": 4,
+    "new": 10,
+    "avg_change_pct": -11.4,
+    "stocks": [
+     "NC",
+     "컴투스",
+     "더블유게임즈",
+     "시프트업",
+     "카카오게임즈",
+     "넷마블"
+    ]
+   },
+   {
+    "sector": "IT서비스",
+    "big": null,
+    "up": 0,
+    "down": 1,
+    "new": 14,
+    "avg_change_pct": -7.9,
+    "stocks": [
+     "쿠콘",
+     "케이쓰리아이",
+     "KG이니시스",
+     "뱅크웨어글로벌",
+     "다날",
+     "이지스"
+    ]
+   },
+   {
+    "sector": "기계·로봇",
+    "big": "소재·산업재",
+    "up": 4,
+    "down": 1,
+    "new": 9,
+    "avg_change_pct": 5.4,
+    "stocks": [
+     "로보티즈",
+     "에스피지",
+     "한국피아이엠",
+     "씨메스로보틱스",
+     "레인보우로보틱스",
+     "에스비비테크"
+    ]
+   },
+   {
+    "sector": "AI·데이터센터",
+    "big": "인터넷·소프트웨어",
+    "up": 6,
+    "down": 0,
+    "new": 6,
+    "avg_change_pct": 22.0,
+    "stocks": [
+     "삼성에스디에스",
+     "NHN",
+     "노타",
+     "래블업",
+     "엘리스",
+     "마키나락스"
+    ]
+   },
+   {
+    "sector": "건강관리장비와용품",
+    "big": null,
+    "up": 0,
+    "down": 1,
+    "new": 11,
+    "avg_change_pct": -40.0,
+    "stocks": [
+     "한스바이오메드",
+     "제이피아이헬스케어",
+     "레이저옵텍",
+     "메쥬",
+     "피앤에스로보틱스",
+     "디오"
+    ]
+   },
+   {
+    "sector": "통신",
+    "big": "소재·산업재",
+    "up": 1,
+    "down": 1,
+    "new": 10,
+    "avg_change_pct": -8.9,
+    "stocks": [
+     "SK텔레콤",
+     "KT",
+     "LG유플러스",
+     "우리넷",
+     "인텔리안테크"
+    ]
+   },
+   {
+    "sector": "조선",
+    "big": "조선·해운",
+    "up": 2,
+    "down": 1,
+    "new": 9,
+    "avg_change_pct": -6.0,
+    "stocks": [
+     "HD현대",
+     "삼성중공업",
+     "한화오션",
+     "HD현대중공업",
+     "동방선기",
+     "한국카본"
+    ]
+   }
+  ],
+  "flow_7d": [
+   {
+    "sector": "게임",
+    "up": 1,
+    "down": 1,
+    "new": 6
+   },
+   {
+    "sector": "유통",
+    "up": 0,
+    "down": 4,
+    "new": 1
+   },
+   {
+    "sector": "철강·비철금속",
+    "up": 0,
+    "down": 0,
+    "new": 5
+   },
+   {
+    "sector": "소프트웨어",
+    "up": 0,
+    "down": 0,
+    "new": 3
+   },
+   {
+    "sector": "원자력",
+    "up": 0,
+    "down": 1,
+    "new": 1
+   },
+   {
+    "sector": "메모리",
+    "up": 0,
+    "down": 1,
+    "new": 1
+   },
+   {
+    "sector": "화장품",
+    "up": 0,
+    "down": 1,
+    "new": 1
+   },
+   {
+    "sector": "기계·로봇",
+    "up": 0,
+    "down": 0,
+    "new": 2
+   },
+   {
+    "sector": "통신장비",
+    "up": 0,
+    "down": 0,
+    "new": 2
+   },
+   {
+    "sector": "완성차",
+    "up": 0,
+    "down": 0,
+    "new": 2
+   },
+   {
+    "sector": "IT서비스",
+    "up": 0,
+    "down": 0,
+    "new": 2
+   },
+   {
+    "sector": "반도체 소재·부품",
+    "up": 0,
+    "down": 1,
+    "new": 0
+   },
+   {
+    "sector": "지주회사",
+    "up": 0,
+    "down": 1,
+    "new": 0
+   },
+   {
+    "sector": "건설",
+    "up": 1,
+    "down": 0,
+    "new": 0
+   },
+   {
+    "sector": "식품",
+    "up": 1,
+    "down": 0,
+    "new": 0
+   },
+   {
+    "sector": "건강관리장비와용품",
+    "up": 0,
+    "down": 0,
+    "new": 1
+   },
+   {
+    "sector": "신약개발",
+    "up": 0,
+    "down": 0,
+    "new": 1
+   },
+   {
+    "sector": "우주항공과국방",
+    "up": 0,
+    "down": 0,
+    "new": 1
+   },
+   {
+    "sector": "기계",
+    "up": 0,
+    "down": 0,
+    "new": 1
+   },
+   {
+    "sector": "비철금속",
+    "up": 0,
+    "down": 0,
+    "new": 1
+   }
+  ],
+  "totals_31d": {
+   "up": 53,
+   "down": 73
+  },
+  "pool": [
+   {
+    "name": "티엘비",
+    "reports_31d": 1,
+    "up": 1,
+    "down": 0,
+    "last": [
+     {
+      "t": "2026-12-06",
+      "broker": "대신증권",
+      "dir": "상향",
+      "before": 60000,
+      "after": 63000
+     }
+    ],
+    "consensus": {
+     "now": 59250,
+     "n": 8,
+     "chg_pct": 0.6,
+     "since": "2026-12-03"
+    },
+    "earnings": {
+     "period": null,
+     "op": 166.0,
+     "op_est": 165.0,
+     "op_surprise": 0.6,
+     "op_yoy": 91.8,
+     "verdict": "부합",
+     "time": "2026-11-30 00:13"
+    }
+   },
+   {
+    "name": "심텍",
+    "reports_31d": 2,
+    "up": 0,
+    "down": 0,
+    "last": [
+     {
+      "t": "2026-12-14",
+      "broker": "한국IR협의회",
+      "dir": null,
+      "before": null,
+      "after": null
+     },
+     {
+      "t": "2026-12-21",
+      "broker": "한국IR협의회",
+      "dir": "신규",
+      "before": null,
+      "after": null
+     }
+    ],
+    "consensus": {
+     "now": 190000,
+     "n": 8,
+     "chg_pct": 0.0,
+     "since": "2026-12-03"
+    },
+    "earnings": {
+     "period": "2026.3Q",
+     "op": 1018.0,
+     "op_est": 851.0,
+     "op_surprise": 19.6,
+     "op_yoy": 721.6,
+     "verdict": "서프라이즈",
+     "time": "2026-11-03 16:00"
+    }
+   },
+   {
+    "name": "SK하이닉스",
+    "reports_31d": 3,
+    "up": 0,
+    "down": 1,
+    "last": [
+     {
+      "t": "2026-12-10",
+      "broker": "삼성증권",
+      "dir": "하향",
+      "before": 3000000,
+      "after": 2200000
+     },
+     {
+      "t": "2026-12-02",
+      "broker": "미래에셋증권",
+      "dir": "유지",
+      "before": null,
+      "after": 3100000
+     },
+     {
+      "t": "2026-12-24",
+      "broker": "하나증권",
+      "dir": "유지",
+      "before": null,
+      "after": 2800000
+     }
+    ],
+    "consensus": {
+     "now": 2737692,
+     "n": 13,
+     "chg_pct": -1.6,
+     "since": "2026-12-03"
+    },
+    "earnings": {
+     "period": "2026.3Q",
+     "op": 830000.0,
+     "op_est": null,
+     "op_surprise": null,
+     "op_yoy": 632.1,
+     "verdict": null,
+     "time": "2026-10-28 08:28"
+    }
+   },
+   {
+    "name": "삼성전자",
+    "reports_31d": 13,
+    "up": 0,
+    "down": 3,
+    "last": [
+     {
+      "t": "2026-12-10",
+      "broker": "삼성증권",
+      "dir": "하향",
+      "before": 400000,
+      "after": 360000
+     },
+     {
+      "t": "2026-12-14",
+      "broker": "키움증권",
+      "dir": "하향",
+      "before": 290000,
+      "after": 270000
+     },
+     {
+      "t": "2026-12-28",
+      "broker": "iM증권",
+      "dir": "하향",
+      "before": 370000,
+      "after": 290000
+     }
+    ],
+    "consensus": {
+     "now": 427857,
+     "n": 14,
+     "chg_pct": -6.2,
+     "since": "2026-12-03"
+    },
+    "earnings": {
+     "period": "2026.3Q",
+     "op": 1070000.0,
+     "op_est": null,
+     "op_surprise": null,
+     "op_yoy": 783.1,
+     "verdict": null,
+     "time": "2026-10-29 09:51"
+    }
+   },
+   {
+    "name": "하나머티리얼즈",
+    "reports_31d": 0,
+    "up": 0,
+    "down": 0,
+    "last": [],
+    "consensus": {
+     "now": 83000,
+     "n": 3,
+     "chg_pct": 0.0,
+     "since": "2026-12-03"
+    },
+    "earnings": null
+   },
+   {
+    "name": "엑시콘",
+    "reports_31d": 0,
+    "up": 0,
+    "down": 0,
+    "last": [],
+    "consensus": null,
+    "earnings": {
+     "period": "2026.3Q",
+     "op": 151.0,
+     "op_est": null,
+     "op_surprise": null,
+     "op_yoy": null,
+     "verdict": null,
+     "time": "2026-11-13 14:07"
+    }
+   },
+   {
+    "name": "코스맥스",
+    "reports_31d": 1,
+    "up": 1,
+    "down": 0,
+    "last": [
+     {
+      "t": "2026-12-14",
+      "broker": "NH투자증권",
+      "dir": "상향",
+      "before": 385000,
+      "after": 410000
+     }
+    ],
+    "consensus": {
+     "now": 392389,
+     "n": 18,
+     "chg_pct": 0.4,
+     "since": "2026-12-03"
+    },
+    "earnings": null
+   },
+   {
+    "name": "펌텍코리아",
+    "reports_31d": 1,
+    "up": 0,
+    "down": 0,
+    "last": [
+     {
+      "t": "2026-12-08",
+      "broker": "유안타증권",
+      "dir": "유지",
+      "before": null,
+      "after": 108000
+     }
+    ],
+    "consensus": {
+     "now": 97111,
+     "n": 9,
+     "chg_pct": 0.0,
+     "since": "2026-12-03"
+    },
+    "earnings": {
+     "period": "2026.3Q",
+     "op": 251.0,
+     "op_est": 218.0,
+     "op_surprise": 15.1,
+     "op_yoy": 64.0,
+     "verdict": "서프라이즈",
+     "time": "2026-11-09 15:57"
+    }
+   },
+   {
+    "name": "한국콜마",
+    "reports_31d": 0,
+    "up": 0,
+    "down": 0,
+    "last": [],
+    "consensus": {
+     "now": 163588,
+     "n": 17,
+     "chg_pct": 0.0,
+     "since": "2026-12-03"
+    },
+    "earnings": null
+   },
+   {
+    "name": "아모레퍼시픽",
+    "reports_31d": 0,
+    "up": 0,
+    "down": 0,
+    "last": [],
+    "consensus": {
+     "now": 184167,
+     "n": 6,
+     "chg_pct": 0.0,
+     "since": "2026-12-03"
+    },
+    "earnings": null
+   },
+   {
+    "name": "에이피알",
+    "reports_31d": 2,
+    "up": 0,
+    "down": 0,
+    "last": [
+     {
+      "t": "2026-12-06",
+      "broker": "IBK투자증권",
+      "dir": "유지",
+      "before": null,
+      "after": 500000
+     },
+     {
+      "t": "2026-12-08",
+      "broker": "유안타증권",
+      "dir": "유지",
+      "before": null,
+      "after": 435000
+     }
+    ],
+    "consensus": {
+     "now": 465750,
+     "n": 20,
+     "chg_pct": 0.0,
+     "since": "2026-12-03"
+    },
+    "earnings": null
+   },
+   {
+    "name": "IPARK현대산업개발",
+    "reports_31d": 1,
+    "up": 1,
+    "down": 0,
+    "last": [
+     {
+      "t": "2026-12-08",
+      "broker": "유안타증권",
+      "dir": "상향",
+      "before": 34000,
+      "after": 36000
+     }
+    ],
+    "consensus": {
+     "now": 32600,
+     "n": 5,
+     "chg_pct": 2.7,
+     "since": "2026-12-03"
+    },
+    "earnings": {
+     "period": null,
+     "op": 1658.0,
+     "op_est": null,
+     "op_surprise": null,
+     "op_yoy": null,
+     "verdict": null,
+     "time": "2026-11-13 16:02"
+    }
+   },
+   {
+    "name": "삼성E&A",
+    "reports_31d": 4,
+    "up": 3,
+    "down": 0,
+    "last": [
+     {
+      "t": "2026-12-17",
+      "broker": "하나증권",
+      "dir": "상향",
+      "before": 73000,
+      "after": 81000
+     },
+     {
+      "t": "2026-12-29",
+      "broker": "신한투자증권",
+      "dir": "상향",
+      "before": 79000,
+      "after": 85000
+     },
+     {
+      "t": "2026-12-08",
+      "broker": "유안타증권",
+      "dir": "상향",
+      "before": 77000,
+      "after": 85000
+     }
+    ],
+    "consensus": {
+     "now": 130789,
+     "n": 19,
+     "chg_pct": 0.9,
+     "since": "2026-12-03"
+    },
+    "earnings": {
+     "period": "2026.3Q",
+     "op": 5006.0,
+     "op_est": 2492.0,
+     "op_surprise": 100.9,
+     "op_yoy": 183.6,
+     "verdict": "서프라이즈",
+     "time": "2026-10-22 11:34"
+    }
+   },
+   {
+    "name": "GS건설",
+    "reports_31d": 2,
+    "up": 2,
+    "down": 0,
+    "last": [
+     {
+      "t": "2026-12-07",
+      "broker": "한화투자증권",
+      "dir": "상향",
+      "before": 45000,
+      "after": 48000
+     },
+     {
+      "t": "2026-12-15",
+      "broker": "삼성증권",
+      "dir": "상향",
+      "before": 31000,
+      "after": 41000
+     }
+    ],
+    "consensus": {
+     "now": 43200,
+     "n": 15,
+     "chg_pct": 0.1,
+     "since": "2026-12-03"
+    },
+    "earnings": null
+   },
+   {
+    "name": "계룡건설",
+    "reports_31d": 0,
+    "up": 0,
+    "down": 0,
+    "last": [],
+    "consensus": null,
+    "earnings": null
+   }
+  ],
+  "source": "채널 리포트 요약(2차) 31일 · 컨센서스 = 증권사별 최근 목표가 평균 · 실적 = 채널 잠정실적 공시"
+ },
+ "price_money": {
+  "pool": [
+   {
+    "name": "티엘비",
+    "code": "356860",
+    "price": 45100.0,
+    "date": "20261230",
+    "rs": 77,
+    "rs_chg4w": 0,
+    "r1w": 1.1,
+    "r1m": 6.7,
+    "r3m": -1.6,
+    "off_high": -33.3,
+    "above20": true,
+    "above50": true,
+    "f5_eok": null,
+    "i5_eok": null,
+    "f_streak": null,
+    "i_streak": null
+   },
+   {
+    "name": "심텍",
+    "code": "222800",
+    "price": 98500.0,
+    "date": "20261230",
+    "rs": 45,
+    "rs_chg4w": -40,
+    "r1w": -4.8,
+    "r1m": -12.2,
+    "r3m": -34.5,
+    "off_high": -46.1,
+    "above20": false,
+    "above50": false,
+    "f5_eok": -19,
+    "i5_eok": -100,
+    "f_streak": -1,
+    "i_streak": 1
+   },
+   {
+    "name": "SK하이닉스",
+    "code": "000660",
+    "price": 1129000.0,
+    "date": "20261230",
+    "rs": 25,
+    "rs_chg4w": -51,
+    "r1w": -3.5,
+    "r1m": -9.6,
+    "r3m": -36.7,
+    "off_high": -62.2,
+    "above20": false,
+    "above50": false,
+    "f5_eok": 791,
+    "i5_eok": 6801,
+    "f_streak": 1,
+    "i_streak": -2
+   },
+   {
+    "name": "삼성전자",
+    "code": "005930",
+    "price": 176500.0,
+    "date": "20261230",
+    "rs": 22,
+    "rs_chg4w": -42,
+    "r1w": -0.6,
+    "r1m": -7.6,
+    "r3m": -34.5,
+    "off_high": -52.9,
+    "above20": false,
+    "above50": false,
+    "f5_eok": -4674,
+    "i5_eok": 9739,
+    "f_streak": -2,
+    "i_streak": -1
+   },
+   {
+    "name": "하나머티리얼즈",
+    "code": "166090",
+    "price": 42800.0,
+    "date": "20261230",
+    "rs": 16,
+    "rs_chg4w": -28,
+    "r1w": 2.1,
+    "r1m": -6.2,
+    "r3m": -28.4,
+    "off_high": -51.3,
+    "above20": true,
+    "above50": false,
+    "f5_eok": null,
+    "i5_eok": null,
+    "f_streak": null,
+    "i_streak": null
+   },
+   {
+    "name": "엑시콘",
+    "code": "092870",
+    "price": 71100.0,
+    "date": "20261230",
+    "rs": 99,
+    "rs_chg4w": 0,
+    "r1w": 18.9,
+    "r1m": 14.7,
+    "r3m": 45.7,
+    "off_high": -4.8,
+    "above20": true,
+    "above50": true,
+    "f5_eok": null,
+    "i5_eok": null,
+    "f_streak": null,
+    "i_streak": null
+   },
+   {
+    "name": "코스맥스",
+    "code": "192820",
+    "price": 329000.0,
+    "date": "20261230",
+    "rs": 94,
+    "rs_chg4w": 1,
+    "r1w": -5.7,
+    "r1m": 2.0,
+    "r3m": 22.3,
+    "off_high": -10.6,
+    "above20": false,
+    "above50": true,
+    "f5_eok": 148,
+    "i5_eok": -76,
+    "f_streak": 4,
+    "i_streak": -4
+   },
+   {
+    "name": "펌텍코리아",
+    "code": "251970",
+    "price": 77400.0,
+    "date": "20261230",
+    "rs": 93,
+    "rs_chg4w": -2,
+    "r1w": 4.6,
+    "r1m": -4.3,
+    "r3m": 24.8,
+    "off_high": -8.7,
+    "above20": true,
+    "above50": true,
+    "f5_eok": null,
+    "i5_eok": null,
+    "f_streak": null,
+    "i_streak": null
+   },
+   {
+    "name": "한국콜마",
+    "code": "161890",
+    "price": 124200.0,
+    "date": "20261230",
+    "rs": 82,
+    "rs_chg4w": -9,
+    "r1w": -5.5,
+    "r1m": -4.7,
+    "r3m": -14.7,
+    "off_high": -25.1,
+    "above20": false,
+    "above50": true,
+    "f5_eok": 136,
+    "i5_eok": -158,
+    "f_streak": 10,
+    "i_streak": -10
+   },
+   {
+    "name": "아모레퍼시픽",
+    "code": "090430",
+    "price": 134500.0,
+    "date": "20261230",
+    "rs": 68,
+    "rs_chg4w": -8,
+    "r1w": -1.1,
+    "r1m": -2.6,
+    "r3m": -3.0,
+    "off_high": -20.4,
+    "above20": false,
+    "above50": false,
+    "f5_eok": 15,
+    "i5_eok": -43,
+    "f_streak": 1,
+    "i_streak": 1
+   },
+   {
+    "name": "에이피알",
+    "code": "278470",
+    "price": 303000.0,
+    "date": "20261230",
+    "rs": 37,
+    "rs_chg4w": -8,
+    "r1w": 7.4,
+    "r1m": -1.3,
+    "r3m": -17.0,
+    "off_high": -36.2,
+    "above20": true,
+    "above50": true,
+    "f5_eok": -150,
+    "i5_eok": 380,
+    "f_streak": -2,
+    "i_streak": 3
+   },
+   {
+    "name": "IPARK현대산업개발",
+    "code": "294870",
+    "price": 27500.0,
+    "date": "20261230",
+    "rs": 87,
+    "rs_chg4w": 8,
+    "r1w": 4.0,
+    "r1m": 17.5,
+    "r3m": 18.8,
+    "off_high": -1.1,
+    "above20": true,
+    "above50": true,
+    "f5_eok": 13,
+    "i5_eok": 23,
+    "f_streak": 3,
+    "i_streak": 2
+   },
+   {
+    "name": "삼성E&A",
+    "code": "028050",
+    "price": 68200.0,
+    "date": "20261230",
+    "rs": 95,
+    "rs_chg4w": 2,
+    "r1w": -4.3,
+    "r1m": 11.1,
+    "r3m": 42.4,
+    "off_high": -7.6,
+    "above20": true,
+    "above50": true,
+    "f5_eok": 18,
+    "i5_eok": -769,
+    "f_streak": -1,
+    "i_streak": -7
+   },
+   {
+    "name": "GS건설",
+    "code": "006360",
+    "price": 31800.0,
+    "date": "20261230",
+    "rs": 79,
+    "rs_chg4w": 7,
+    "r1w": 3.2,
+    "r1m": 10.0,
+    "r3m": -6.7,
+    "off_high": -29.1,
+    "above20": true,
+    "above50": true,
+    "f5_eok": 48,
+    "i5_eok": 121,
+    "f_streak": -1,
+    "i_streak": 2
+   },
+   {
+    "name": "계룡건설",
+    "code": "013580",
+    "price": 29800.0,
+    "date": "20261230",
+    "rs": 90,
+    "rs_chg4w": 0,
+    "r1w": 10.6,
+    "r1m": 16.0,
+    "r3m": 36.7,
+    "off_high": -10.5,
+    "above20": true,
+    "above50": true,
+    "f5_eok": null,
+    "i5_eok": null,
+    "f_streak": null,
+    "i_streak": null
+   }
+  ],
+  "sectors": [
+   {
+    "group": "신재생에너지",
+    "n": 3,
+    "r1": -0.53,
+    "r5": 23.71,
+    "r20": 18.2,
+    "f1": -157,
+    "f5": -26,
+    "i1": 212,
+    "i5": 1127,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "상사",
+    "n": 1,
+    "r1": 6.41,
+    "r5": 17.97,
+    "r20": 20.04,
+    "f1": -2,
+    "f5": -8,
+    "i1": 144,
+    "i5": 343,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "전자부품/장비",
+    "n": 1,
+    "r1": 4.83,
+    "r5": 14.35,
+    "r20": 16.57,
+    "f1": -2,
+    "f5": 53,
+    "i1": 37,
+    "i5": 59,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "화학",
+    "n": 2,
+    "r1": 1.94,
+    "r5": 11.83,
+    "r20": 28.73,
+    "f1": -65,
+    "f5": -240,
+    "i1": 111,
+    "i5": 392,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "바이오",
+    "n": 22,
+    "r1": 5.26,
+    "r5": 10.37,
+    "r20": 12.58,
+    "f1": -418,
+    "f5": 479,
+    "i1": 1900,
+    "i5": 3929,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "헬스케어",
+    "n": 4,
+    "r1": 3.17,
+    "r5": 9.09,
+    "r20": 2.91,
+    "f1": -6,
+    "f5": 74,
+    "i1": 50,
+    "i5": 32,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "K-엔터",
+    "n": 3,
+    "r1": 7.67,
+    "r5": 8.24,
+    "r20": 2.75,
+    "f1": 114,
+    "f5": 182,
+    "i1": 231,
+    "i5": 318,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "2차전지",
+    "n": 12,
+    "r1": 3.67,
+    "r5": 7.8,
+    "r20": 9.23,
+    "f1": 485,
+    "f5": 3555,
+    "i1": 872,
+    "i5": 241,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "광통신",
+    "n": 2,
+    "r1": -0.93,
+    "r5": 7.12,
+    "r20": 13.39,
+    "f1": 28,
+    "f5": 94,
+    "i1": -12,
+    "i5": 131,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "게임",
+    "n": 5,
+    "r1": 1.65,
+    "r5": 6.56,
+    "r20": 1.94,
+    "f1": -2,
+    "f5": -33,
+    "i1": 31,
+    "i5": 89,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "원전",
+    "n": 4,
+    "r1": -0.27,
+    "r5": 6.23,
+    "r20": 10.13,
+    "f1": -59,
+    "f5": 230,
+    "i1": -13,
+    "i5": 1051,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "우주/방산",
+    "n": 6,
+    "r1": -1.29,
+    "r5": 6.02,
+    "r20": 10.61,
+    "f1": 56,
+    "f5": 534,
+    "i1": 29,
+    "i5": 1898,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "에너지",
+    "n": 1,
+    "r1": 0.71,
+    "r5": 6.0,
+    "r20": -3.88,
+    "f1": 21,
+    "f5": 11,
+    "i1": -11,
+    "i5": 45,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "유리기판",
+    "n": 1,
+    "r1": 2.04,
+    "r5": 5.89,
+    "r20": -4.37,
+    "f1": 17,
+    "f5": 70,
+    "i1": 4,
+    "i5": -2,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "전력기기",
+    "n": 10,
+    "r1": -1.22,
+    "r5": 5.52,
+    "r20": 11.26,
+    "f1": -1,
+    "f5": 903,
+    "i1": -153,
+    "i5": 745,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "반도체 소재·부품",
+    "n": 4,
+    "r1": 1.84,
+    "r5": 5.0,
+    "r20": -2.83,
+    "f1": 12,
+    "f5": 140,
+    "i1": 109,
+    "i5": 118,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "유통",
+    "n": 6,
+    "r1": 2.41,
+    "r5": 4.99,
+    "r20": 6.88,
+    "f1": -38,
+    "f5": -160,
+    "i1": 101,
+    "i5": 315,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "기타자본재",
+    "n": 2,
+    "r1": 2.13,
+    "r5": 4.78,
+    "r20": -3.93,
+    "f1": 24,
+    "f5": 84,
+    "i1": 18,
+    "i5": 24,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "음식료",
+    "n": 8,
+    "r1": 0.44,
+    "r5": 4.19,
+    "r20": 2.27,
+    "f1": -29,
+    "f5": -114,
+    "i1": 26,
+    "i5": 246,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "의류/패션",
+    "n": 4,
+    "r1": 0.45,
+    "r5": 3.67,
+    "r20": 2.38,
+    "f1": 7,
+    "f5": 25,
+    "i1": -7,
+    "i5": 14,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "IT/소프트웨어",
+    "n": 5,
+    "r1": 0.35,
+    "r5": 3.65,
+    "r20": 9.08,
+    "f1": -94,
+    "f5": -385,
+    "i1": -89,
+    "i5": 669,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "로봇",
+    "n": 17,
+    "r1": 0.63,
+    "r5": 3.62,
+    "r20": 18.58,
+    "f1": -61,
+    "f5": -725,
+    "i1": 189,
+    "i5": 4502,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "증권",
+    "n": 7,
+    "r1": -0.0,
+    "r5": 3.46,
+    "r20": -0.27,
+    "f1": -194,
+    "f5": -1324,
+    "i1": 126,
+    "i5": 892,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "건설기계",
+    "n": 3,
+    "r1": 0.61,
+    "r5": 3.38,
+    "r20": 2.39,
+    "f1": 13,
+    "f5": 91,
+    "i1": -3,
+    "i5": 6,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "호텔/레저",
+    "n": 1,
+    "r1": 0.81,
+    "r5": 3.07,
+    "r20": 0.07,
+    "f1": 11,
+    "f5": 12,
+    "i1": -1,
+    "i5": 4,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "철강/비철금속",
+    "n": 5,
+    "r1": 2.34,
+    "r5": 2.96,
+    "r20": 13.56,
+    "f1": 25,
+    "f5": -341,
+    "i1": 326,
+    "i5": 640,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "은행",
+    "n": 11,
+    "r1": -0.9,
+    "r5": 2.77,
+    "r20": -3.25,
+    "f1": 27,
+    "f5": 139,
+    "i1": -104,
+    "i5": 780,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "조선",
+    "n": 8,
+    "r1": 0.7,
+    "r5": 2.64,
+    "r20": 9.62,
+    "f1": 187,
+    "f5": 375,
+    "i1": -157,
+    "i5": 181,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "디스플레이",
+    "n": 1,
+    "r1": 0.71,
+    "r5": 2.32,
+    "r20": 3.07,
+    "f1": 16,
+    "f5": 33,
+    "i1": -13,
+    "i5": -7,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "스테이블코인",
+    "n": 1,
+    "r1": 3.85,
+    "r5": 1.96,
+    "r20": -3.85,
+    "f1": 23,
+    "f5": -58,
+    "i1": 36,
+    "i5": 51,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "기타금융",
+    "n": 1,
+    "r1": 0.22,
+    "r5": 1.94,
+    "r20": 1.83,
+    "f1": 4,
+    "f5": 1,
+    "i1": -2,
+    "i5": 22,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "통신서비스",
+    "n": 3,
+    "r1": -0.49,
+    "r5": 1.92,
+    "r20": 8.34,
+    "f1": 36,
+    "f5": 257,
+    "i1": -33,
+    "i5": 115,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "운송/물류",
+    "n": 8,
+    "r1": 1.77,
+    "r5": 1.9,
+    "r20": -0.96,
+    "f1": 190,
+    "f5": 921,
+    "i1": 46,
+    "i5": -223,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "건설",
+    "n": 7,
+    "r1": -2.56,
+    "r5": 1.61,
+    "r20": 12.77,
+    "f1": 4,
+    "f5": 89,
+    "i1": -169,
+    "i5": 122,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "자동차",
+    "n": 5,
+    "r1": -1.3,
+    "r5": 1.42,
+    "r20": 10.92,
+    "f1": 37,
+    "f5": 140,
+    "i1": -42,
+    "i5": 58,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "반도체 설계·유통",
+    "n": 2,
+    "r1": -0.24,
+    "r5": 1.36,
+    "r20": -9.56,
+    "f1": 13,
+    "f5": 69,
+    "i1": 3,
+    "i5": 8,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "부동산",
+    "n": 1,
+    "r1": -1.31,
+    "r5": 1.34,
+    "r20": 7.87,
+    "f1": 1,
+    "f5": 9,
+    "i1": 0,
+    "i5": -2,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "화장품",
+    "n": 8,
+    "r1": 1.75,
+    "r5": 0.96,
+    "r20": -5.17,
+    "f1": -36,
+    "f5": 204,
+    "i1": 81,
+    "i5": -17,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "통신장비",
+    "n": 1,
+    "r1": 0.11,
+    "r5": 0.57,
+    "r20": 18.09,
+    "f1": 9,
+    "f5": 30,
+    "i1": -4,
+    "i5": -3,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "유틸리티",
+    "n": 2,
+    "r1": -0.59,
+    "r5": 0.55,
+    "r20": -1.7,
+    "f1": 1,
+    "f5": 122,
+    "i1": -7,
+    "i5": 140,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "기타",
+    "n": 53,
+    "r1": -0.49,
+    "r5": 0.39,
+    "r20": -0.59,
+    "f1": 28,
+    "f5": 1481,
+    "i1": -1095,
+    "i5": -6236,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "보험",
+    "n": 8,
+    "r1": -0.82,
+    "r5": -0.05,
+    "r20": 1.93,
+    "f1": -5,
+    "f5": -485,
+    "i1": 72,
+    "i5": 1074,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "지주사",
+    "n": 12,
+    "r1": -2.22,
+    "r5": -0.35,
+    "r20": -4.58,
+    "f1": 409,
+    "f5": -536,
+    "i1": -1001,
+    "i5": 977,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "반도체 테스트·후공정",
+    "n": 5,
+    "r1": 0.05,
+    "r5": -0.45,
+    "r20": -7.06,
+    "f1": 2,
+    "f5": 116,
+    "i1": 22,
+    "i5": -121,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "생활용품",
+    "n": 1,
+    "r1": -0.21,
+    "r5": -1.36,
+    "r20": -3.98,
+    "f1": 20,
+    "f5": 83,
+    "i1": -25,
+    "i5": -86,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "반도체(메모리·대형)",
+    "n": 3,
+    "r1": -2.24,
+    "r5": -1.87,
+    "r20": -10.61,
+    "f1": -2714,
+    "f5": -3810,
+    "i1": -8759,
+    "i5": 16516,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "반도체 장비",
+    "n": 12,
+    "r1": -0.03,
+    "r5": -1.92,
+    "r20": -6.97,
+    "f1": 106,
+    "f5": -211,
+    "i1": 25,
+    "i5": 17,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "반도체 기판·전자부품",
+    "n": 6,
+    "r1": -2.83,
+    "r5": -3.02,
+    "r20": -5.86,
+    "f1": -624,
+    "f5": -417,
+    "i1": -1687,
+    "i5": -2161,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "운송인프라",
+    "n": 1,
+    "r1": -0.11,
+    "r5": -3.34,
+    "r20": -4.43,
+    "f1": -2,
+    "f5": 14,
+    "i1": -9,
+    "i5": -78,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   },
+   {
+    "group": "미디어/엔터",
+    "n": 1,
+    "r1": -0.83,
+    "r5": -6.53,
+    "r20": -9.51,
+    "f1": 18,
+    "f5": -17,
+    "i1": -47,
+    "i5": -74,
+    "f20": null,
+    "i20": null,
+    "cap_eok": null
+   }
+  ],
+  "source": "가격 네이버 일봉(비공식) · RS = 시총 2천억↑ 종목 중 백분위(12/6/3개월 가중) · 수급 시총 상위 300 외국인·기관 추정 금액(억) 2027-01-02 09:09"
+ },
+ "digests": [
+  {
+   "date": "2026-12-28",
+   "kind": "채널 정리",
+   "file": "reports/2026-12-28/channels_1748.md",
+   "text": "💡 Claude 의견\n코스피는 -2.05%로 마감했고 하이닉스가 하락의 40%를 만들었습니다\n🔄 18시 정리: 마감 숫자, 미국의 쿠바 타격, 양도세·배당락 수급 시각, 유통주 목표가 하향이 새로 들어왔습니다.\n📚 오늘의 채널 종합\n1️⃣ 코스피 -2.05%와 반도체 수출규제 우려 · 부정 🆕\n코스피가 반도체 약세로 -2.05% 마감했고 수출통제법은 서명 없이 발효될 수 있어 불확실성이 남았습니다.\n2️⃣ 내 종목 · 코스맥스 정리 기록, 하이닉스 손절가 아래 · 엇갈림 🆕\n코스맥스는 규칙대로 정리됐고 하이닉스는 손절가 아래 4.1%인 채 처리 기록이 없습니다.\n3️⃣ 미국의 쿠바 타격과 지정학 변수 · 엇갈림 🆕\n미국이 쿠바 드론 시설을 타격했지만 추가 공습은 계획하지 않는다고 전해져 시장 영향은 제한적으로 보입니다.\n4️⃣ 하이닉스 HBM4E 조기 양산과 메모리 가격 전망 · 엇갈림 🆕\n하이닉스가 장중 -3.9%로 코스피 하락의 3분의 1을 만들었고 직접 원인은 확인되지 않았습니다.\n5️⃣ 오늘 급등 테마: 희토류·보안주·유전자 분석 · 중립 🆕\nAI 신약·희토류·보안주 테마가 급등했고 AI 신약은 앤트로픽 발표와 JPM 헬스케어 기대가 배경 후보입니다.\n6️⃣ 현대차 급락과 로보티즈 급등: 로봇·자동차 · 엇갈림 🆕\n현대차는 지수 기여가 가장 큰 급락이고 로보티즈는 하나증권 전망으로 급등해 로봇 안에서도 갈렸습니다.\n7️⃣ 시장 전망·시각 · 엇갈림 🆕\nshmstory는 산타 랠리와 트럼프 서명을 변수로 짚었고 국민연금은 연말 한시 조치를 종료하며 소비자심리는 8개월 최저입니다."
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "리포트 정리",
+   "file": "reports/2026-12-28/report_live_1748.md",
+   "text": "💡 Claude 의견\n오늘 리포트 19건 가운데 유통주를 중심으로 목표가 하향 6건이 나왔습니다.\n🔵 유통 · 4건 · 롯데쇼핑 170,000→120,000 · 신세계 410,000→380,000 · 현대백화점 130,000→110,000 (한화) · 롯데쇼핑 대신 140,000→100,000 🆕\n🔵 원전·반도체 소재 · 2건 · 한전기술 160,000→130,000 (대신) · 티씨케이 380,000→250,000 (유진) 🆕\n🆕 신규 커버리지 · 3건 · RF시스템즈 (교보) · 지슨 (신한) · 나이스정보통신 (IBK) 🆕\n📌 주요 종목\n①🔵 롯데쇼핑 · 한화 (17:11)"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "채널 정리",
+   "file": "reports/2026-12-29/channels_1748.md",
+   "text": "💡 Claude 의견\n중국 감산 소식에 태양광·2차전지가 급등했고 상승이 여러 업종으로 퍼졌습니다\n🔄 18시 정리: 삼성에스디에스 4,403억원 계약이 새로 들어왔고, 보유 종목 값을 18:26 기준으로 고쳤습니다.\n📚 오늘의 채널 종합\n1️⃣ 태양광·ESS·2차전지 급등: 중국 감산과 미국 규제 · 긍정\n중국이 태양광·배터리 생산을 줄이겠다고 하고 미국은 중국산 전력망 장비를 막으려 해, 한국 업체에 유리한 그림이 겹친 날입니다.\n2️⃣ 제약·바이오 급등: 키트루다 피하주사 급여와 수주 · 긍정\n바이오가 코스닥 상승의 3분의 1을 만들었지만, 크게 오른 종목 가운데 원인이 확인된 것은 일부입니다.\n3️⃣ 반도체: 반등 속 수출규제·중국 경쟁 변수 · 엇갈림\n반도체가 코스피 상승에 가장 크게 기여했지만, 어제 급락을 일부 되돌린 것이고 규제 변수는 그대로입니다.\n4️⃣ 방산·우주: 한화시스템 AI 수주와 성장펀드 확대 · 긍정\n한화시스템의 국방 AI 과제와 국민성장펀드의 우주항공 추가가 같은 날 나와 업종이 함께 올랐습니다.\n5️⃣ 로봇·AI 신규상장주 강세, 보안주는 되돌림 · 엇갈림\n새로 상장한 AI·로봇주로 자금이 몰렸고, 연일 오르던 보안주에서는 차익 매물이 나왔습니다.\n6️⃣ 시장 전망·시각: 연말 수급과 1월 코스닥 · 엇갈림\n1월 코스닥 강세를 기대하는 시각이 많지만, 배당락 뒤 기관 매도가 부담이라는 데도 의견이 모입니다.\n7️⃣ 내 종목 · 엇갈림 🆕\n오늘 산 두 종목은 급등 업종 안에 있고, 하이닉스는 지수 보유 개념으로 두겠다는 이유가 기록됐습니다."
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "리포트 정리",
+   "file": "reports/2026-12-29/report_live_1748.md",
+   "text": "💡 Claude 의견\n오늘 리포트 29건 가운데 상향 3건·하향 2건이고 SK스퀘어 하향이 하이닉스 하락을 반영했습니다.\n🔵 지주·반도체 · 1건 · SK스퀘어 2,280,000→1,300,000 (NH투자)\n🔴 건설·식품 · 2건 · 삼성E&A 79,000→85,000 (신한) · 동원산업 47,000→54,000 (흥국)\n🆕 기계·장비 · 1건 · 서진시스템 (SK증권) 매수 유지 70,000\n🔵 게임 · 1건 · 넷마블 목표가 하향 35,000 (대신) · 펄어비스는 상향 34,000 (대신)\n⚪ 손해보험·생명보험 · 4건 · 준비금 규제 완화로 배당 재개 기대: 하나·다올·한화 긍정, NH는 주가에 선반영됐다며 선별 접근 · 현대해상·한화생명이 자주 꼽힘\n📌 주요 종목\n①🔵 SK스퀘어 · NH투자 (07:53)"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "채널 정리",
+   "file": "reports/2026-12-30/channels_1749.md",
+   "text": "💡 Claude 의견\n코스피 -1.16%로 마감했고 하락은 삼성전자·하이닉스 두 종목이 전부였습니다\n🔄 15시 정리 대비 하이닉스 9조 원대 장비 취득 공시, 삼성SDI·HD현대일렉트릭 계약, LG화학·파트론 목표가 하향, 오늘 신규 매수 2종목이 추가됐습니다.\n📚 오늘의 채널 종합\n1️⃣ 반도체: 하이닉스·삼성전자가 코스피 하락 전부 차지 · 부정 🆕\n신한투자증권의 목표가 대폭 하향이 겹쳐 두 종목이 지수 하락을 만들었고 하이닉스는 대규모 장비 취득을 공시했습니다.\n2️⃣ 순환매: 2차전지·바이오·의료AI·신규상장 · 긍정 🆕\n코스닥 순환매가 마감까지 이어졌고 삼성바이오로직스는 임단협 타결과 미국 규제 완화가 이유로 정리됩니다.\n3️⃣ 미국장 약세와 AI 해킹: 금리 5%대·청문회·제미나이 · 부정 🆕\n금리 5%대와 AI 청문회 예고, 제미나이 해킹으로 미국장이 내렸고 보안주만 올라 국내 보안주도 반등했습니다.\n4️⃣ 국내 계약·공시: 방산·IT서비스·제조장비 · 긍정 🆕\n방산·IT서비스·건설 계약이 이어졌고 미국의 대만 무기 보류에 따른 한국·일본 방산 거론이 추가됐습니다.\n5️⃣ 로봇·CES 2027: 대형주 쏠림 전망 · 엇갈림 🆕\nCES를 앞두고 로봇 수급이 공급망 중소형주에서 대형주로 옮겨 간다는 전망과 중국 수출 통제가 함께 나옵니다.\n6️⃣ 시장 전망·시각 · 엇갈림\n연초 코스닥 순환매 기대와 연초 수급 부담이 함께 거론되고, 반도체 쏠림이 풀릴 때를 보는 시각도 있습니다.\n7️⃣ 내 종목 · 중립 🆕\n오늘 한국정보인증·인터엑스 매수가 기록됐고 새로 손절가·3R에 걸린 종목은 없습니다."
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "리포트 정리",
+   "file": "reports/2026-12-30/report_live_1749.md",
+   "text": "💡 Claude 의견\n오늘 리포트 22건 가운데 상향 2건·하향 6건이고 신한의 대형주 하향과 KB의 화학·부품 하향이 눈에 띕니다.\n🔵 반도체·소재 · 2건 · SK하이닉스 3,000,000→1,900,000 · 삼성전자 450,000→320,000 (신한)\n🔵 화학·부품 · 2건 · LG화학 470,000→400,000 · 파트론 9,000→4,000 (KB) 🆕\n🔵 금속·광고 · 2건 · 풍산 93,000→91,000 (신한) · 이노션 25,000→23,000 (NH)\n🔴 유통·기판 · 2건 · 이마트 96,000 상향 (키움) · 티엘비 47,000→56,000 (메리츠)\n⚪ 은행 · 3건 · 11월 예대금리차 반등했으나 수신금리 급등으로 4분기 NIM 3~4bp 하락 예상 (LS·한화투자·BNK)\n🔴 기계·로봇 · 3건 · CES 2027 로보틱스 구역 신설, CES 뒤 대형주로 수급 이동 전망 (KB·NH·유진)\n⚪ 인터넷·소프트웨어 · 3건 · 카카오 44,000 · NAVER 300,000 · 노타 38,000 유지 (BNK)\n📌 주요 종목\n①🔵 SK하이닉스 · 신한 (07:36)"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "채널 정리",
+   "file": "reports/2026-12-31/channels_1749.md",
+   "text": "💡 Claude 의견\n미국 3일 연속 하락과 매파 의사록 속 반도체 약세, 새해 첫 거래일 부담\n🔄 15시 정리 뒤 이란 공격 검토, MATCH Act 규제 범위, 엔비디아의 삼성전기 기판 투자, 계약·공시가 추가됐습니다.\n📚 오늘의 채널 종합\n1️⃣ 미국장 3일 연속 하락: FOMC 의사록 매파 · 부정 🆕\n의사록이 추가 인상을 열어 둬 미국 3대 지수가 사흘째 내렸고 10년물 금리는 5%대입니다.\n2️⃣ 반도체·메모리: 미 규제 발효 앞두고 약세, 가격은 엇갈림 · 엇갈림 🆕\n삼성전자·SK하이닉스가 12/30 코스피 하락의 대부분을 만들었고 미국 칩 통제법은 1/2 발효 예정입니다.\n3️⃣ 사이버보안 급등: 제미나이 코드 유출과 AI 해킹 경계 · 긍정 🆕\nAI 해킹 우려로 보안주가 집단 급등했고 원인은 제미나이 코드 유출과 보안 전망 보도입니다.\n4️⃣ 바이오·의료AI·신규상장 순환매 · 긍정\n코스닥 순환매가 바이오·의료AI·유전자 분석·신규상장으로 이어졌고 원인이 확인된 종목은 일부입니다.\n5️⃣ 2차전지·ESS: 에코프로 계열 급등 · 긍정\n에코프로머티 +18%, 에코프로비엠 +9.4% 등 2차전지가 올랐지만 급등 원인은 확인되지 않았습니다.\n6️⃣ 내 종목 · 중립\n손절가 아래이거나 이익선에 걸린 종목은 처리 기록이나 이유 기록 상태 그대로입니다.\n7️⃣ 어제에서 이어지는 것 · 중립\nCES 2027 전 로봇 수급 이동과 새해 첫 거래일 수급이 아직 안 끝났습니다."
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "리포트 정리",
+   "file": "reports/2026-12-31/report_live_1749.md",
+   "text": "💡 Claude 의견\n오늘 리포트성 글은 3건이며 새 목표가 변경은 없고 메리츠 전기전자 코멘트가 새로 들어왔습니다.\n📌 주요 종목\n※ 판단은 본인이 합니다."
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "채널 정리",
+   "file": "reports/2027-01-01/channels_1748.md",
+   "text": "💡 Claude 의견\n연간 수출 +68.2% 역대 최대, 휴장 뒤 첫 거래일 1/4이 확인 자리입니다\n🔄 14:48 정리 대비 연간 수출·무역흑자 집계, shmstory 15:48 이란 발언 변화, 캐나다 관세, 코스닥 1월 계절성, 테슬라코리아 가격 인상이 추가됐습니다.\n📚 오늘의 채널 종합\n1️⃣ 반도체·메모리: 12월 수출 역대 최고, 규제·가격은 엇갈림 · 엇갈림 🆕\n12월 메모리 수출이 물량·단가 모두 역대 최고였지만 통제법 발효와 낸드·PC용 가격 약세가 같이 나왔습니다.\n2️⃣ 미국 새해 약세: 유가·구리·금리 · 부정 🆕\n미국이 4거래일 연속 내렸고 이란 공격 검토에 따른 유가 급등, 구리 관세, 5%대 금리가 한꺼번에 부담이었습니다.\n3️⃣ 사이버보안: AI 해킹 경계 확산 · 긍정\nAI 해킹 우려가 미국·유럽 정부와 기업 경고로 번져 보안 업종 투자 논리가 커졌지만 국내 보안주는 이미 많이 올랐습니다.\n4️⃣ 시장 전망·시각: 긴축 강도와 2027 AI · 엇갈림 🆕\n1분기 추가 인상은 전망이 모이고, 인상 횟수와 AI 투자 지속성은 의견이 갈립니다.\n5️⃣ 내 종목 점검 (휴장, 12/30 종가 기준) · 중립\n휴장이라 새 가격은 없고 12/30 종가 기준 상태는 직전 정리와 같습니다.\n6️⃣ 어제에서 이어지는 것 · 중립\nCES 전 로봇 수급 이동과 새해 첫 거래일 수급은 오늘도 안 끝났고 1/4(월)에 확인합니다."
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "리포트 정리",
+   "file": "reports/2027-01-01/report_live_1748.md",
+   "text": "💡 Claude 의견\n오늘 리포트성 글은 메리츠 수출 코멘트 2건과 주간 인기 보고서 목록이고 목표가 변경은 없습니다.\n📌 주요 종목\n①⚪ 프로브카드·PCB · 메리츠 (13:54)"
+  }
+ ],
+ "hot_topics": [
+  {
+   "time": "2026-12-27T12:51",
+   "channels": 3,
+   "type": "other",
+   "stocks": [],
+   "head": "매매관련 좋은문장 모아놓은건데"
+  },
+  {
+   "time": "2026-12-27T13:48",
+   "channels": 3,
+   "type": "report",
+   "stocks": [],
+   "head": "[메리츠증권 전기전자/IT부품 양승수]"
+  },
+  {
+   "time": "2026-12-28T15:03",
+   "channels": 3,
+   "type": "company",
+   "stocks": [],
+   "head": "속보: 금융당국이 양자컴퓨터의 해킹 위협에 대비해 전 금융권의 암호체계를 양자내성암호(PQC)로 전환한다."
+  },
+  {
+   "time": "2026-12-29T12:50",
+   "channels": 3,
+   "type": "company",
+   "stocks": [
+    "현우산업"
+   ],
+   "head": "✅ 현우산업, 보스턴다이내믹스 공급망 진입"
+  }
+ ],
+ "report_points": [
+  {
+   "name": "티엘비",
+   "n_31d": 1,
+   "up": 1,
+   "down": 0,
+   "reports": [
+    {
+     "t": "2026-12-06",
+     "broker": "대신증권",
+     "dir": "상향",
+     "before": 60000,
+     "after": 63000,
+     "title": "깜짝 실적의 연속! 4Q 확대, 2027년 점프!",
+     "points": [
+      "4Q26 매출(1,212억원) +29.0%(qoq/+67.1% yoy) 증가, 10개 분기 연속 전분기대비 성장세 예상",
+      "4Q26 영업이익(245억원) +47.6%(qoq/+185.4% yoy) 증가, 국내 PCB 기업 가운데 차별화된 실적 성장세 진행"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "심텍",
+   "n_31d": 2,
+   "up": 0,
+   "down": 0,
+   "reports": [
+    {
+     "t": "2026-12-21",
+     "broker": "한국IR협의회",
+     "dir": "신규",
+     "before": null,
+     "after": null,
+     "title": "업황 및 실적 호조세 지속 중",
+     "points": [
+      "AI 산업 수요 호조 및 기판 공급 부족에 따른 단가 인상으로 2026년과 2027년 큰 폭의 실적 호조 지속 전망",
+      "AI 서버향 신규 메모리 기판인 SOCAMM PCB의 고성장과 시설투자를 통한 공급망 내 독보적 1위 지위 유지 기대"
+     ]
+    },
+    {
+     "t": "2026-12-14",
+     "broker": "한국IR협의회",
+     "dir": null,
+     "before": null,
+     "after": null,
+     "title": "「AI」 메모리 모듈 PCB와 패키지 기판 제조사",
+     "points": [
+      "반도체 및 통신기기용 인쇄회로기판(PCB) 전문 제조 기업으로, 메모리 모듈 PCB 및 패키지 서브스트레이트를 주력으로 영위",
+      "2026년 3분기 누계 연결 매출액 14,729억원과 영업이익 1,784억원을 기록하며 YoY 대폭적인 실적 턴어라운드 달성"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SK하이닉스",
+   "n_31d": 3,
+   "up": 0,
+   "down": 1,
+   "reports": [
+    {
+     "t": "2026-12-24",
+     "broker": "하나증권",
+     "dir": "유지",
+     "before": null,
+     "after": 2800000,
+     "title": "무난한 실적. 미중 갈등 예의주시 필요",
+     "points": [
+      "B2C 수요 부진과 중국 CSP 투자 제약으로 4분기 출하량이 기존 전망치를 소폭 하회할 것으로 예상되나, HBM 비중 확대와 장기 공급계약에 힘입어 메모리 가격 강세는 유지될 전망",
+      "미중 반도체 갈등으로 인한 중국 공장 장비 제약은 수요뿐 아니라 공급도 함께 제한하며, 주가는 이미 다운사이클을 선반영한 수준으로 준수한 주주환원 및 자사주 매입에 따른 하방 경직성 확보"
+     ]
+    },
+    {
+     "t": "2026-12-10",
+     "broker": "삼성증권",
+     "dir": "하향",
+     "before": 3000000,
+     "after": 2200000,
+     "title": "[2027년 AI 연간 전망] Searching for the next catalyst - 익숙해진 성장, ",
+     "points": [
+      "이익성장률 둔화와 업황 피크아웃 우려 반영으로 '27년 P/B 적용",
+      "시장의 피크아웃 우려와 이익성장률 모멘텀 감소 감안"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "삼성전자",
+   "n_31d": 13,
+   "up": 0,
+   "down": 3,
+   "reports": [
+    {
+     "t": "2026-12-29",
+     "broker": "교보증권",
+     "dir": "유지",
+     "before": null,
+     "after": 500000,
+     "title": "4Q26 Preview 눈높이를 낮춰도 역대 최대 실적",
+     "points": [
+      "4Q26 연결 매출액 212.7조원, 영업이익 125.7조원으로 HBM4 및 고용량 DDR5 판매 확대에 힘입어 분기 최대 실적 경신 전망",
+      "투자의견 Buy와 목표주가 500,000원을 유지하며 북미 AI 서버 수요 지속 및 2027년 1월 발표 예정인 차기 주주환원 정책 기대"
+     ]
+    },
+    {
+     "t": "2026-12-28",
+     "broker": "iM증권",
+     "dir": "하향",
+     "before": 370000,
+     "after": 290000,
+     "title": "타이밍보다는 밸류에이션으로 접근",
+     "points": [
+      "'28년 중심의 이익 추정치 하향과 목표 PBR 하향을 반영해 목표주가 하향",
+      "데이터센터 투자 지연·대중국 수출 규제 강화·현물가 하락으로 투자심리가 흔들린 가운데 컨센서스도 '28년 중심으로 하향"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "코스맥스",
+   "n_31d": 1,
+   "up": 1,
+   "down": 0,
+   "reports": [
+    {
+     "t": "2026-12-14",
+     "broker": "NH투자증권",
+     "dir": "상향",
+     "before": 385000,
+     "after": 410000,
+     "title": "MAXimum Growth",
+     "points": [
+      "K-뷰티 수출 호조와 색조 화장품 회복에 힘입어 코스맥스의 성장률이 두드러지는 구간 진입",
+      "별도법인 실적 가시성 확대 및 밸류에이션 상승을 반영해 투자의견 Buy 유지 및 목표주가 410,000원으로 상향"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "펌텍코리아",
+   "n_31d": 1,
+   "up": 0,
+   "down": 0,
+   "reports": [
+    {
+     "t": "2026-12-08",
+     "broker": "유안타증권",
+     "dir": "유지",
+     "before": null,
+     "after": 108000,
+     "title": "계절성 없는 성장, 증설로 이어간다",
+     "points": [
+      "4분기 매출액 1,350억원과 영업이익 256억원 추정으로 견조한 수주 흐름 속 계절성 없는 고성장 지속 전망",
+      "인디 브랜드 수요 급증에 따른 용기 부족 수혜와 신규 공장 증설을 통해 2027년 이후 성장 동력 확보"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "에이피알",
+   "n_31d": 2,
+   "up": 0,
+   "down": 0,
+   "reports": [
+    {
+     "t": "2026-12-08",
+     "broker": "유안타증권",
+     "dir": "유지",
+     "before": null,
+     "after": 435000,
+     "title": "브랜드·사업·채널, 세 갈래 확장",
+     "points": [
+      "4분기 성수기 수요 견조 및 환손실 부담 완화로 분기 최대 실적 경신 전망",
+      "닥터멜락신 인수 및 병원용 의료기기 출시를 통한 브랜드·사업 다각화 본격화"
+     ]
+    },
+    {
+     "t": "2026-12-06",
+     "broker": "IBK투자증권",
+     "dir": "유지",
+     "before": null,
+     "after": 500000,
+     "title": "외형 성장에 더해지는 사업 포트폴리오 확장",
+     "points": [
+      "미국과 유럽 등 글로벌 시장 내 높은 브랜드 경쟁력을 바탕으로 4분기에도 강력한 외형 성장이 지속될 전망",
+      "닥터멜락신 인수를 통한 브랜드 포트폴리오 다변화와 피부미용 의료기기 시장 진출로 밸류에이션 재평가 기대"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "IPARK현대산업개발",
+   "n_31d": 1,
+   "up": 1,
+   "down": 0,
+   "reports": [
+    {
+     "t": "2026-12-08",
+     "broker": "유안타증권",
+     "dir": "상향",
+     "before": 34000,
+     "after": 36000,
+     "title": "마진은 올라왔고, 이제는 매출이 올라올 차례다!",
+     "points": [
+      "서울원, 천안, 운정 등 주요 사업장 및 복정역세권 착공 본격화로 2027년부터 외형 성장과 이익 턴어라운드가 가속화될 전망",
+      "연간 수주 목표 10.1조원 상향과 자사주 소각 및 배당 확대 등 주주환원 강화에 힘입어 투자의견 BUY 유지 및 목표주가 36,000원으로 상향"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "삼성E&A",
+   "n_31d": 4,
+   "up": 3,
+   "down": 0,
+   "reports": [
+    {
+     "t": "2026-12-29",
+     "broker": "신한투자증권",
+     "dir": "상향",
+     "before": 79000,
+     "after": 85000,
+     "title": "선순환의 시작",
+     "points": [
+      "수주 전망 상향과 신규수주 확대기 평균을 반영한 타겟멀티플 상향(기존 0.39배→0.49배)",
+      "3Q에 이어 4Q26에도 관계사 매출 증가와 공기 단축 및 원가 절감에 따른 발주처 인센티브 반영으로 실적 개선 전망"
+     ]
+    },
+    {
+     "t": "2026-12-24",
+     "broker": "유안타증권",
+     "dir": "유지",
+     "before": null,
+     "after": 85000,
+     "title": "가이던스 달성은 무난! 다음은 2027년 수주!",
+     "points": [
+      "2026년 4분기 연결 영업이익은 4,345억원(+56.6% YoY)으로 시장 컨센서스에 부합하며 연간 가이던스를 충족할 전망",
+      "2026년 신규 수주는 19조원 가이던스를 무난히 달성하고 대형 프로젝트 수주 결과가 집중되는 2027년 상반기부터 추가 리레이팅 기대"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GS건설",
+   "n_31d": 2,
+   "up": 2,
+   "down": 0,
+   "reports": [
+    {
+     "t": "2026-12-15",
+     "broker": "삼성증권",
+     "dir": "상향",
+     "before": 31000,
+     "after": 41000,
+     "title": "동해 AIDC, 일회성 수주를 넘어 포트폴리오 전환의 계기",
+     "points": [
+      "기존 에너지·건설 사업 역량을 활용해 AI 산업의 구조적 성장에 참여 가능한 신사업 진출",
+      "동해는 데이터센터의 핵심 병목인 전력·부지·인허가·공사 기간 문제를 동시에 완화 가능"
+     ]
+    },
+    {
+     "t": "2026-12-07",
+     "broker": "한화투자증권",
+     "dir": "상향",
+     "before": 45000,
+     "after": 48000,
+     "title": "GS건설을 사는 첫 번째 이유",
+     "points": [
+      "내년 실적 턴어라운드에 대한 기대감 점차 확대",
+      "대형건설사 중 2027년 이익 증가율이 가장 높을 것으로 예상"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "영광와이케이엠씨",
+   "n_31d": 2,
+   "up": 0,
+   "down": 0,
+   "reports": [
+    {
+     "t": "2026-12-21",
+     "broker": "하나증권",
+     "dir": null,
+     "before": null,
+     "after": null,
+     "title": "수직계열화 기반의 고수익 구조 + CAPA 확장 모멘텀",
+     "points": [
+      "반도체·디스플레이 초정밀 가공부터 특수표면처리까지 수직계열화를 구축해 독점적 해자와 고마진 구조를 확보함",
+      "핵심 고객사 물량 대응을 위한 3·4공장 증설로 생산능력이 2배 확대되며 2028년 이후 매출 2,000억원 달성 가시성이 높음"
+     ]
+    },
+    {
+     "t": "2026-12-11",
+     "broker": "리딩투자증권",
+     "dir": "유지",
+     "before": null,
+     "after": 14000,
+     "title": "폭발하는 장비 수요에 공격적인 CAPA 증설로 대응",
+     "points": [
+      "반도체 및 디스플레이 장비 부품 수요 급증에 대응하기 위해 공모자금 기반 3·4공장 매입 등 생산능력(CAPA) 2배 증설을 추진 중",
+      "고객사 초과 수요 확보와 신규 노광장비 부품 공급 가시화로 2027년부터 본격적인 실적 퀀텀점프 기대"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "한솔아이원스",
+   "n_31d": 2,
+   "up": 0,
+   "down": 0,
+   "reports": [
+    {
+     "t": "2026-12-24",
+     "broker": "유안타증권",
+     "dir": null,
+     "before": null,
+     "after": null,
+     "title": "2027년 캐파 증설 본격화",
+     "points": [
+      "안성 신공장, 오창 공장 및 발안 공장 선제 증설을 통해 식각·증착 부품과 세정·코팅 캐파를 대폭 늘리며 2027년부터 외형 성장 가시화",
+      "2027년 연간 매출 약 3,200~3,300억원 및 영업이익률 18~20%, 2028년 연간 매출 4,000억원 초과 달성이 기대되며 장기적 주주환원 기조 지속 계획"
+     ]
+    },
+    {
+     "t": "2026-12-13",
+     "broker": "IBK투자증권",
+     "dir": null,
+     "before": null,
+     "after": null,
+     "title": "가공부터 코팅까지 한 큐에",
+     "points": [
+      "식각 및 증착 장비 부품 가공과 표면 세정·코팅 서비스를 일괄 제공하는 독보적 생산 경쟁력 보유",
+      "안성 및 오창 공장에 총 2,170억 원 규모의 증설을 진행 중으로 2027년부터 강력한 실적 성장 본격화 예상"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "HK이노엔",
+   "n_31d": 5,
+   "up": 1,
+   "down": 0,
+   "reports": [
+    {
+     "t": "2026-12-21",
+     "broker": "DB증권",
+     "dir": "유지",
+     "before": null,
+     "after": 57000,
+     "title": "12/21 이명선 위원 HK이노엔 리포트 송부의 건",
+     "points": [
+      "일본 및 유럽 지역 기술이전 계약 체결로 케이캡의 글로벌 주요 지역 출시 발판 마련",
+      "2027년에도 케이캡 중심의 견조한 실적 성장세와 미국 승인 등 추가 마일스톤 유입 기대"
+     ]
+    },
+    {
+     "t": "2026-12-18",
+     "broker": "다올투자증권",
+     "dir": "유지",
+     "before": null,
+     "after": 67000,
+     "title": "금일 발간자료 송부드립니다.",
+     "points": [
+      "이탈리아 메나리니와 유럽 47개국 대상 최대 5.3억유로(약 7,631억원) 규모의 케이캡 기술이전 계약 체결로 역대 최대 규모 달성",
+      "글로벌 주요 시장 진출 기반을 확보한 가운데 단기적으로 2027년 1월 미국 FDA 허가에 주목하며 투자의견 BUY 및 적정주가 6.7만원 유지"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "대웅제약",
+   "n_31d": 2,
+   "up": 0,
+   "down": 1,
+   "reports": [
+    {
+     "t": "2026-12-11",
+     "broker": "현대차증권",
+     "dir": "하향",
+     "before": 180000,
+     "after": 160000,
+     "title": "차 떼고 포 떼는 4분기",
+     "points": [
+      "미국향 나보타 선제적 선적이 반영된 분기가 빠지면서 향후 2개 분기 정도 미국향 선적 물량 감소가 불가피해 실적 추정치 하향",
+      "펙수클루 코프로모션 파트너와의 계약 종료로 유통 재고 소진이 진행되며 출하량 감소로 매출이 큰 폭 감소해 실적 추정치 하향"
+     ]
+    },
+    {
+     "t": "2026-12-11",
+     "broker": "대신증권",
+     "dir": null,
+     "before": null,
+     "after": null,
+     "title": "회복의 조건",
+     "points": [
+      "투자의견 매수와 목표주가 140,000원으로 커버리지를 개시하며 나보타 소송 불확실성 완화 및 주력 제품 실적 정상화 기대",
+      "펙수클루의 국내 직접판매 전환과 글로벌 진출, 베르시포로신 임상 2상 결과에 따른 중장기 기업가치 재평가 전망"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "실리콘투",
+   "n_31d": 4,
+   "up": 0,
+   "down": 0,
+   "reports": [
+    {
+     "t": "2026-12-23",
+     "broker": "다올투자증권",
+     "dir": null,
+     "before": null,
+     "after": null,
+     "title": "AI 시대일수록 중요해질 회사",
+     "points": [
+      "AI 에이전트 확산으로 구매 경로가 변화하더라도 해외 자가 창고 기반의 실물 유통 인프라는 AI 대체 불가 영역으로 중장기 경쟁력 유효",
+      "마진 방어보다 점유율 확대를 우선시함에 따라 단기 수익성 둔화 및 연속 RCPS 발행에 따른 희석 부담은 상존"
+     ]
+    },
+    {
+     "t": "2026-12-14",
+     "broker": "교보증권",
+     "dir": "유지",
+     "before": null,
+     "after": 63000,
+     "title": "유럽은 물류망 확장, 중남미는 선점",
+     "points": [
+      "유럽 내 물류망 확충을 통한 배송 비용 절감 및 현지 이커머스 본격화 기대",
+      "높은 진입 장벽의 중남미 시장에서 인프라 선점 효과 및 차세대 성장 동력 확보"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "아로마티카",
+   "n_31d": 3,
+   "up": 0,
+   "down": 0,
+   "reports": [
+    {
+     "t": "2026-12-09",
+     "broker": "NH투자증권",
+     "dir": null,
+     "before": null,
+     "after": null,
+     "title": "뿌리 깊은 성장",
+     "points": [
+      "두피와 모발을 피부처럼 관리하는 스킨니피케이션(Skinification) 트렌드 확산에 맞춰 로즈마리 중심 두피케어 제품군으로 프리미엄 글로벌 시장 공략 본격화",
+      "아마존 온라인 성과를 기반으로 타겟, 얼타 뷰티 등 글로벌 대형 오프라인 유통망 입점이 급증하며 해외 매출 고성장 및 점진적 마진 개선 기대"
+     ]
+    },
+    {
+     "t": "2026-12-04",
+     "broker": "상상인증권",
+     "dir": null,
+     "before": null,
+     "after": null,
+     "title": "[탐방노트] 제품과 채널의 동반 확장",
+     "points": [
+      "자체 생산 기반의 헤어케어 전문 브랜드사로 히어로 SKU 다변화와 해외 오프라인 유통망 확장을 통해 성장 가속화 전망",
+      "4분기 연말 쇼핑 시즌 효과로 해외 매출 재성장이 기대되며 고수익 오프라인 비중 확대로 내년 본격적인 수익성 개선 예상"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SK",
+   "n_31d": 5,
+   "up": 2,
+   "down": 1,
+   "reports": [
+    {
+     "t": "2026-12-21",
+     "broker": "iM증권",
+     "dir": "하향",
+     "before": null,
+     "after": 700000,
+     "title": "중복상장 우려 해소 및 개정 상법 수혜",
+     "points": [
+      "SK에코플랜트의 100% 완전자회사 편입을 통해 중복상장 우려를 해소하고 지주회사 할인율 축소 및 밸류에이션 리레이팅이 기대됨",
+      "개정 상법의 감사위원 3% 룰 강화와 분리선출 확대로 독립적 감사기구 역할이 강화되어 지배구조 개선 효과가 클 것으로 전망"
+     ]
+    },
+    {
+     "t": "2026-12-17",
+     "broker": "NH투자증권",
+     "dir": "유지",
+     "before": null,
+     "after": 680000,
+     "title": "주주환원 강화 기대",
+     "points": [
+      "자사주 대규모 소각과 기업가치 제고 계획 공시 예정 등으로 신규 주주환원 정책 강화 기대",
+      "계열사 배당 및 상표권 수익 증가와 SK실트론 매각, 에코플랜트 완전자회사화 등 포트폴리오 재편 지속 전망"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CJ",
+   "n_31d": 5,
+   "up": 1,
+   "down": 1,
+   "reports": [
+    {
+     "t": "2026-12-22",
+     "broker": "BNK투자증권",
+     "dir": "유지",
+     "before": null,
+     "after": 180000,
+     "title": "돋보이는 비상장자회사 가치",
+     "points": [
+      "CJ올리브영과 CJ푸드빌 등 비상장자회사의 가치와 성장성이 돋보이며 순자산가치 구조상 할인 요인이 낮음",
+      "투자의견 매수와 목표주가 180,000원을 유지하며 지배구조 개편 및 자회사 가치 반영에 따른 수혜 기대"
+     ]
+    },
+    {
+     "t": "2026-12-17",
+     "broker": "미래에셋증권",
+     "dir": "상향",
+     "before": null,
+     "after": 161000,
+     "title": "주주에 한층 유리해진 합병 시나리오",
+     "points": [
+      "공정가액 시행에 따른 올리브영 합병 시나리오 주주 보호 및 할인율 축소 기대",
+      "NAV 목표 할인율 하향 조정을 반영해 목표주가를 161,000원으로 5.9% 상향"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "한미글로벌",
+   "n_31d": 3,
+   "up": 0,
+   "down": 2,
+   "reports": [
+    {
+     "t": "2026-12-17",
+     "broker": "현대차증권",
+     "dir": "하향",
+     "before": 29000,
+     "after": 26000,
+     "title": "AI가 끌어올릴 마지막 수혜주",
+     "points": [
+      "목표주가 산식상 12m Fwd. EPS 2,105원 적용으로 직전 보고서 T/P 기준 EPS 2,693 대비 하향",
+      "T/P가 29,000원에서 26,000원으로 조정되며 Cons. 28,500 대비 -8.8% 수준으로 하향"
+     ]
+    },
+    {
+     "t": "2026-12-17",
+     "broker": "한화투자증권",
+     "dir": "유지",
+     "before": null,
+     "after": 31000,
+     "title": "미국 Otak 매각 관련 코멘트",
+     "points": [
+      "미국 자회사 Otak 지분 전량을 약 509.7억 원에 매각하여 약 362억 원의 매각차익 확보 및 미래 성장사업 투자 재원 마련",
+      "하이테크 및 데이터센터 부문의 견조한 실적과 독자적 SMR·원전 사업 확대를 바탕으로 투자의견 Buy 및 목표주가 31,000원 유지"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "금호석유화학",
+   "n_31d": 2,
+   "up": 1,
+   "down": 0,
+   "reports": [
+    {
+     "t": "2026-12-22",
+     "broker": "신한투자증권",
+     "dir": "상향",
+     "before": 130000,
+     "after": 150000,
+     "title": "NB 라텍스도 돌아설 차례",
+     "points": [
+      "NB 라텍스 수출단가가 2025년 저점인 톤당 728달러에서 2026년 톤당 1,052달러로 44.4% 상승",
+      "10~11월 NB 라텍스 수출물량이 15만 2천톤으로 전년 동기 대비 20.7% 증가"
+     ]
+    },
+    {
+     "t": "2026-12-17",
+     "broker": "IBK투자증권",
+     "dir": "유지",
+     "before": null,
+     "after": 153000,
+     "title": "가장 나쁜 분기가 가장 좋은 신호였다",
+     "points": [
+      "4분기 영업이익 265억원으로 흑자전환하며 실적 턴어라운드가 시작될 전망",
+      "내년 1분기에는 원재료 가격 안정과 제품 스프레드 확대로 타이어용 합성고무가 증익을 견인할 것으로 예상"
+     ]
+    }
+   ]
+  }
+ ],
+ "channel_themes": [
+  {
+   "group": "바이오",
+   "talk": 21,
+   "talk_prev": 21,
+   "talk_chg": 0,
+   "up": 0,
+   "down": 0,
+   "stocks": [
+    "프로티나",
+    "토모큐브",
+    "지아이이노베이션",
+    "유한양행"
+   ],
+   "r5": 10.37,
+   "r20": 12.58,
+   "money5": 4408,
+   "tag": "🤫 조용히 오름 (말 적음)"
+  },
+  {
+   "group": "게임",
+   "talk": 10,
+   "talk_prev": 3,
+   "talk_chg": 233,
+   "up": 1,
+   "down": 1,
+   "stocks": [
+    "크래프톤",
+    "컴투스",
+    "넷마블",
+    "카카오게임즈"
+   ],
+   "r5": 6.56,
+   "r20": 1.94,
+   "money5": 56,
+   "tag": "🔥 말·주가·수급 모두 ↑ (주도 후보)"
+  },
+  {
+   "group": "상사",
+   "talk": 5,
+   "talk_prev": 4,
+   "talk_chg": 25,
+   "up": 0,
+   "down": 0,
+   "stocks": [
+    "포스코인터내셔널"
+   ],
+   "r5": 17.97,
+   "r20": 20.04,
+   "money5": 335,
+   "tag": "🤫 조용히 오름 (말 적음)"
+  },
+  {
+   "group": "반도체 소재·부품",
+   "talk": 5,
+   "talk_prev": 6,
+   "talk_chg": -17,
+   "up": 0,
+   "down": 0,
+   "stocks": [
+    "엘티씨",
+    "켐트로닉스",
+    "솔브레인",
+    "그린리소스"
+   ],
+   "r5": 5.0,
+   "r20": -2.83,
+   "money5": 258,
+   "tag": "🤫 조용히 오름 (말 적음)"
+  },
+  {
+   "group": "음식료",
+   "talk": 5,
+   "talk_prev": 4,
+   "talk_chg": 25,
+   "up": 1,
+   "down": 0,
+   "stocks": [
+    "동원산업",
+    "CJ프레시웨이",
+    "풀무원"
+   ],
+   "r5": 4.19,
+   "r20": 2.27,
+   "money5": 132,
+   "tag": "🤫 조용히 오름 (말 적음)"
+  },
+  {
+   "group": "2차전지",
+   "talk": 5,
+   "talk_prev": 8,
+   "talk_chg": -38,
+   "up": 0,
+   "down": 0,
+   "stocks": [
+    "포스코퓨처엠",
+    "삼성SDI",
+    "엠플러스",
+    "LG에너지솔루션"
+   ],
+   "r5": 7.8,
+   "r20": 9.23,
+   "money5": 3796,
+   "tag": "🤫 조용히 오름 (말 적음)"
+  },
+  {
+   "group": "전력기기",
+   "talk": 5,
+   "talk_prev": 7,
+   "talk_chg": -29,
+   "up": 0,
+   "down": 0,
+   "stocks": [
+    "서진시스템",
+    "LS에코에너지",
+    "LS",
+    "LS ELECTRIC"
+   ],
+   "r5": 5.52,
+   "r20": 11.26,
+   "money5": 1648,
+   "tag": "🤫 조용히 오름 (말 적음)"
+  },
+  {
+   "group": "유통",
+   "talk": 4,
+   "talk_prev": 2,
+   "talk_chg": 100,
+   "up": 0,
+   "down": 3,
+   "stocks": [
+    "현대백화점",
+    "신세계",
+    "롯데쇼핑",
+    "이마트"
+   ],
+   "r5": 4.99,
+   "r20": 6.88,
+   "money5": 155,
+   "tag": "🤫 조용히 오름 (말 적음)"
+  },
+  {
+   "group": "우주/방산",
+   "talk": 4,
+   "talk_prev": 6,
+   "talk_chg": -33,
+   "up": 0,
+   "down": 0,
+   "stocks": [
+    "한화시스템",
+    "RF시스템즈",
+    "나라스페이스테크놀로지",
+    "한화에어로스페이스"
+   ],
+   "r5": 6.02,
+   "r20": 10.61,
+   "money5": 2432,
+   "tag": "🤫 조용히 오름 (말 적음)"
+  },
+  {
+   "group": "신재생에너지",
+   "talk": 4,
+   "talk_prev": 4,
+   "talk_chg": 0,
+   "up": 0,
+   "down": 0,
+   "stocks": [
+    "한화솔루션",
+    "디티에스",
+    "금양그린파워",
+    "OCI홀딩스"
+   ],
+   "r5": 23.71,
+   "r20": 18.2,
+   "money5": 1101,
+   "tag": "🤫 조용히 오름 (말 적음)"
+  },
+  {
+   "group": "헬스케어",
+   "talk": 3,
+   "talk_prev": 12,
+   "talk_chg": -75,
+   "up": 0,
+   "down": 0,
+   "stocks": [
+    "비트컴퓨터",
+    "씨어스",
+    "메디아나",
+    "바이오플러스"
+   ],
+   "r5": 9.09,
+   "r20": 2.91,
+   "money5": 106,
+   "tag": "🤫 조용히 오름 (말 적음)"
+  },
+  {
+   "group": "에너지",
+   "talk": 3,
+   "talk_prev": 4,
+   "talk_chg": -25,
+   "up": 0,
+   "down": 0,
+   "stocks": [
+    "S-Oil",
+    "흥구석유",
+    "강원에너지"
+   ],
+   "r5": 6.0,
+   "r20": -3.88,
+   "money5": 56,
+   "tag": "🤫 조용히 오름 (말 적음)"
+  },
+  {
+   "group": "전자부품/장비",
+   "talk": 2,
+   "talk_prev": 6,
+   "talk_chg": -67,
+   "up": 0,
+   "down": 0,
+   "stocks": [
+    "슈프리마",
+    "현우산업"
+   ],
+   "r5": 14.35,
+   "r20": 16.57,
+   "money5": 112,
+   "tag": "🤫 조용히 오름 (말 적음)"
+  },
+  {
+   "group": "기타자본재",
+   "talk": 2,
+   "talk_prev": 2,
+   "talk_chg": 0,
+   "up": 0,
+   "down": 0,
+   "stocks": [
+    "아스트",
+    "나이스정보통신"
+   ],
+   "r5": 4.78,
+   "r20": -3.93,
+   "money5": 108,
+   "tag": "🤫 조용히 오름 (말 적음)"
+  },
+  {
+   "group": "화학",
+   "talk": 2,
+   "talk_prev": 3,
+   "talk_chg": -33,
+   "up": 0,
+   "down": 0,
+   "stocks": [
+    "금호석유화학",
+    "롯데케미칼",
+    "대한유화"
+   ],
+   "r5": 11.83,
+   "r20": 28.73,
+   "money5": 152,
+   "tag": "🤫 조용히 오름 (말 적음)"
+  },
+  {
+   "group": "원전",
+   "talk": 1,
+   "talk_prev": 14,
+   "talk_chg": -93,
+   "up": 0,
+   "down": 0,
+   "stocks": [
+    "두산에너빌리티"
+   ],
+   "r5": 6.23,
+   "r20": 10.13,
+   "money5": 1281,
+   "tag": "🤫 조용히 오름 (말 적음)"
+  },
+  {
+   "group": "K-엔터",
+   "talk": 1,
+   "talk_prev": 5,
+   "talk_chg": -80,
+   "up": 0,
+   "down": 0,
+   "stocks": [
+    "하이브"
+   ],
+   "r5": 8.24,
+   "r20": 2.75,
+   "money5": 500,
+   "tag": "🤫 조용히 오름 (말 적음)"
+  },
+  {
+   "group": "증권",
+   "talk": 44,
+   "talk_prev": 62,
+   "talk_chg": -29,
+   "up": 1,
+   "down": 6,
+   "stocks": [
+    "대신증권",
+    "NH투자증권",
+    "한화투자증권",
+    "SK증권"
+   ],
+   "r5": 3.46,
+   "r20": -0.27,
+   "money5": -432,
+   "tag": ""
+  },
+  {
+   "group": "반도체(메모리·대형)",
+   "talk": 20,
+   "talk_prev": 38,
+   "talk_chg": -47,
+   "up": 0,
+   "down": 1,
+   "stocks": [
+    "삼성전자",
+    "SK하이닉스"
+   ],
+   "r5": -1.87,
+   "r20": -10.61,
+   "money5": 12706,
+   "tag": "🧊 관심 식는 중"
+  },
+  {
+   "group": "로봇",
+   "talk": 15,
+   "talk_prev": 30,
+   "talk_chg": -50,
+   "up": 0,
+   "down": 0,
+   "stocks": [
+    "현대차",
+    "현대모비스",
+    "한국피아이엠",
+    "클로봇"
+   ],
+   "r5": 3.62,
+   "r20": 18.58,
+   "money5": 3777,
+   "tag": ""
+  }
+ ],
+ "research": [],
+ "card_digest": {
+  "made_at": "2027-01-02 09:11",
+  "days": 7,
+  "n": 0,
+  "sectors": []
+ },
+ "memos": [
+  {
+   "date": "2026-12-28",
+   "text": "# 2026-12-28 스트림 메모\n- 시장: 코스피 5,139.09(-2.05%)·코스닥 737.70(+0.06%, 네이버 16:15, 20:15 확정 전). 외국인 +5,278억·기관 +1조 7,010억·개인 -2조 1,719억이고 국면은 노랑(20일선 아래 1.6%)입니다.\n- 스트림(약함): 반도체 대형주가 미국 대중 반도체 수출규제 우려에 약했습니다. SK하이닉스 -4.4%가 지수 하락의 40%였고 HBM4E 조기 양산 공식 발표도 가격을 지키지 못했습니다 (헤럴드경제 16:09, 일봉 15:30).\n- 스트림(강함): AI 보안(안랩 +14.5%·이글루), AI 신약 곡괭이(소마젠 +29.8%·마크로젠), 로봇(로보티즈 +7%대)이 코스닥을 받쳤습니다. 보안은 AI 해킹 보도 지속, AI 신약은 앤트로픽 발표·JPM 헬스케어 기대가 배경 후보이고 희토류는 원인 확인 안 됨입니다 (채널 요약, 2차 자료).\n- 기업: 셀트리온은 트룩시마 일본 허가 보도로 장중 +5%대였으나 종가는 평단 아래로 되돌렸고 이익선에 잠정으로 걸려 있습니다. 코스맥스는 20일선 이탈 자동주문으로 09:57에 정리돼 +2.06R입니다. 롯데쇼핑·현대백화점·신세계는 목표가 하향이 이어졌고 티씨케이도 380,000→250,000 하향입니다.\n- 새로 나온 것: 트럼프가 수출통제현대화법에 서명하지 않되 시행은 막지 않겠다고 했고 서명 없이도 법이 발효될 수 있다는 해설이 나왔습니다 (채널 요약).\n- 반대 신호: 외국인은 지수가 밀린 날에도 순매수였고 안랩 거래대금이 5,034억으로 시총 4조대 종목이 코스닥 상승을 이끌었습니다 (네이버 17:52).\n"
+  },
+  {
+   "date": "2026-12-29",
+   "text": "# 2026-12-29 스트림 메모\n- 시장: 코스피 5,238.44(+1.93%)·코스닥 761.80(+3.27%, 네이버 16:15, 20:15 확정 전). 외국인 -4,095억·기관 -898억·개인 +5,173억(코스피)이고 배당락일에 개인이 받았습니다.\n- 스트림(강함): ESS·태양광(HD현대에너지솔루션·서진시스템 상한가)은 미국 에너지부 전력망 장비 규제안 사전 공개가 배경으로 거론됐습니다. 우주항공은 한화시스템 자율전투 AI·나라스페이스 위성 계약이 원인입니다 (채널 요약, 공시 14:01).\n- 스트림(약함): 반도체 대형주는 하이닉스가 15:30 종가 1,162,000원으로 반등했지만 손절가 아래이고 외국인 순매도가 이어졌습니다 (네이버 일봉).\n- 기업: OCI홀딩스·스피어 신규 매수가 15시대 기록됐고 서진시스템은 SK증권 목표가 70,000 의견 뒤 +29.9%였습니다. 한화솔루션은 IBK기업은행 전력대금 정산 협력이 보도됐습니다 (뉴스 12:12).\n- 새로 나온 것: 미 국방부의 CXMT 군사기업 명단 제외와 서버 DRAM 현물가 하락폭 둔화(메리츠), 미 전력망 규제안이 새 쟁점입니다 (채널 요약).\n- 반대 신호: 신규상장·ESS·2차전지가 함께 +10%↑라 순환매 성격이 강하고, 외국인·기관이 동반 순매도인데 개인만 받는 장입니다 (네이버 17:51).\n"
+  },
+  {
+   "date": "2026-12-30",
+   "text": "# 2026-12-30 스트림 메모\n- 시장: 코스피 5,177.80(-1.16%)·코스닥 779.11(+2.27%) 마감, 외국인 -2,397억·기관 -9,288억을 개인 +1.1조가 받았고 코스피 종가는 20일선 아래 0.7%로 신호등은 노랑입니다 (네이버 16:15).\n- 스트림: 메인 AI 인프라는 약합니다. 삼성전자·SK하이닉스가 코스피 하락의 대부분을 만들었고 신한투자증권이 목표가를 각각 29%·37% 내렸습니다 (뉴스1 09:06, 2차 자료). 반면 마이크론 매도는 정책·사이클 기억 탓이고 HBM 2027년 매진이라는 해석이 있어(shmstory 13:42, 개인 의견) 이익 쪽 무효 신호는 아직 아닙니다.\n- 스트림: 코스닥은 보안주(지니언스 +20.8%)·의료AI·유전자 치료제·신규상장이 올랐고 제미나이 코드 유출과 연말 코스닥 강세 기대가 이유로 거론됩니다 (네이버 테마 17:49, 채널 요약). 이익 근거가 약한 테마라 스트림으로 올리지 않고 관찰만 합니다.\n- 기업: 삼성바이오로직스 +9%대(노사 합의·유럽 CMO 계약 2,738억·미국 바이오시밀러 규제 완화), 에코프로머티 +17.8%(원인 확인 안 됨), LIG디펜스 장거리공대공유도탄 1,163억, 티엘비 메리츠 목표가 47,000→56,000(4Q26 영업이익 244억 전망).\n- 새로 나온 것: 호남 반도체 국가산단 그린벨트 해제 절차 착수, 오라클의 OpenAI 칩 구매용 160억 달러 차입, 미국 바이오시밀러 규제 완화 3법 시행.\n- 반대 신호: 코스피는 약한데 코스닥·바이오가 강해 대형주 수급이 순환 장세로 옮겨 가는지 확인이 필요하고, 내일 12/31 중국 장비 허가 만료와 연말 외국인 수급이 변수입니다.\n"
+  },
+  {
+   "date": "2026-12-31",
+   "text": "# 2026-12-31 스트림 메모\n- 시장: 12/31 국내장은 휴장으로 보이고 마지막 마감은 12/30 코스피 5,177.80(-1.16%)·코스닥 779.11(+2.27%)입니다. 외국인 -2,408억·기관 -9,307억을 개인 +1.15조가 받았고 신호등은 노랑(20일선 아래 0.7%)입니다 (네이버 12/30 20:15).\n- 스트림(약함): 반도체 대형주가 미국 칩 통제법 1/2 발효와 미국장 3일 연속 하락(S&P 500 -0.84%·필라델피아 반도체 -1.49%)에 눌려 있습니다. 새해 첫 거래일에 외국인 수급 반응이 첫 확인입니다 (야후 12/30, 채널 요약, 2차 자료).\n- 스트림(강함 후보): 보안·의료AI·유전자 분석·신규상장이 12/30 +10%↑ 종목을 냈습니다. 보안은 제미나이 코드 유출·AI 해킹 보도가 거론되지만 이익 근거가 약해 스트림으로 올리지 않고 관찰합니다 (네이버 테마 20:20).\n- 기업: 인터엑스 +23.8%(내 목록), 에코프로머티 +18%는 원인 확인 안 됨입니다. 두산퓨얼셀 310억·포스코DX 2,014억 계약이 새로 나왔고 파트론은 KB 목표가 9,000→4,000 하향입니다 (채널 요약, 2차 자료).\n- 새로 나온 것: 미국 정제 구리 관세 2027년 15%·2028년 30% 확정, 카운터포인트의 ASIC용 HBM 2028년 35배 전망, NSA 양자내성암호 전환 소식입니다 (채널 요약).\n- 반대 신호: 코스피가 약한데 코스닥이 강해 순환매 성격이 큽니다. 미국 10년물 5.056%와 FOMC 의사록 매파가 연초 위험 선호를 누를 수 있습니다 (야후 12/30).\n"
+  },
+  {
+   "date": "2027-01-01",
+   "text": "# 2027-01-01 스트림 메모\n- 시장: 새해 휴장이라 새 가격은 없고 마지막 마감은 12/30 코스피 5,177.80(-1.16%)·코스닥 779.11(+2.27%)입니다. 신호등은 노랑(20일선 아래 0.7%)입니다 (네이버 12/30).\n- 스트림(강함): 메모리·AI 인프라의 이익 근거가 공식 통계로 확인됐습니다. 12월 수출 1,413억 달러(+103.3%), 반도체 744.5억 달러(+258.5%), 디램 수출단가 +376%(전년 대비)입니다 (TNBfolio 14:48, ked_epic_ai TRASS 요약 10:42, 2차 자료).\n- 스트림(주의): 낸드 수출단가 전월 대비 -22%, PC용 DDR5 고정가 -9.8%, 미국 대중 반도체 통제법 1/1 발효와 중국 단계적 보복 시각이 같이 나왔습니다 (maddingStock 05:37, one_going 19:41).\n- 기업: 메리츠 요약에서 프로브카드 12월 수출 +159.9%(단가 -33.1% 전월 대비), PCB 수출 +51.5%로 역대 최고 수준입니다. 삼성SDI는 스텔란티스의 인디애나 합작 지분 49%를 인수해 단독 운영하고 ESS 전환이 핵심입니다 (nje2e 13:54·10:40).\n- 새로 나온 것: 정제 구리 관세 2027년 15%·2028년 30%, 캐나다산 승용차 관세 35%, 미국 내 공장 신·증설 기업 자동차 관세 10% 제도가 새 쟁점입니다 (maddingStock 14:04·12:15·17:13).\n- 반대 신호: 미국은 4거래일 연속 하락에 10년물 5.2%인데 한국 수출은 역대 최대라 1/4 개장 수급이 어느 쪽을 따르는지가 첫 확인입니다 (ked_epic_ai 08:42).\n"
+  }
+ ],
+ "opinions": [],
+ "calendar": [
+  {
+   "date": "2027-01-08",
+   "time": "22:30",
+   "name": "미국 고용보고서 발표 (12월분)",
+   "kind": "macro",
+   "why": "비농업 고용·실업률 — 금리 기대에 영향",
+   "source": "미국 노동통계국(BLS) 2027 일정",
+   "match": "Non-Farm Employment Change$|Unemployment Rate",
+   "id": "m:2027-01-08:미국 고용보고서 발표 (12월분)"
+  },
+  {
+   "date": "2027-01-13",
+   "time": "22:30",
+   "name": "미국 CPI(소비자물가) 발표 (12월분)",
+   "kind": "macro",
+   "why": "금리 기대를 바꾸는 물가 지표 — 기술주·환율에 영향",
+   "source": "미국 노동통계국(BLS) 2027 일정",
+   "match": "CPI",
+   "id": "m:2027-01-13:미국 CPI(소비자물가) 발표 (12월분)"
+  },
+  {
+   "date": "2027-01-14",
+   "time": "15:00",
+   "name": "TSMC 4분기 실적 설명회",
+   "kind": "earnings_us",
+   "why": "AI 반도체 수요·설비투자 계획 — 메모리·기판·장비에 영향",
+   "source": "TSMC 투자자 페이지(대만 14:00)",
+   "id": "m:2027-01-14:TSMC 4분기 실적 설명회"
+  }
+ ],
+ "previous": {
+  "made_at": "2026-12-26 11:30",
+  "title": "스트림 다섯은 이어 가고, 바이오 대형은 폐기 대기입니다 — 셀트리온 추정이 폐기선 아래로 내려왔습니다",
+  "conclusion": "스트림 다섯은 이어 가고, 바이오 대형은 폐기 대기입니다 — 셀트리온 추정이 폐기선 아래로 내려왔습니다",
+  "themes": [
+   {
+    "id": "T1",
+    "name": "AI 인프라 공급 병목 — 메모리 대형 · 기판 (수출은 사상 최고, 2027년 추정은 처음 내려감)",
+    "stage": "확산",
+    "conviction": 2,
+    "invalid": "D램 고정가 2개월 연속 하락(12월 고정가가 첫 확인) 또는 낸드 하락이 D램 고정가로 번짐 · 삼성전자 4분기 잠정 영업이익 116조 미만(컨센서스 129.0조의 90%) · 삼성전자 2027년 영업이익 컨센서스 616.5조가 1개월 안에 5% 이상 하향 · 티엘비 4분기 영업이익 184억 미만 또는 기판 판가 인상 철회 · 하이퍼스케일러 설비투자 가이던스 하향 · (가격은 하나만) 삼성전자 17만 원 종가 이탈",
+    "thesis": "AI 서버용 메모리와 기판은 2027년까지 공급이 수요를 못 따라간다는 가설입니다. 12월 1~20일 반도체 수출은 +237%로 단가까지 사상 최고였습니다. 하지만 삼성전자 2027년 영업이익 추정이 처음 내려갔고(−1.5%) TrendForce는 2027년 D램을 소폭 공급과잉으로 고쳤습니다. 이익 쪽 무효선은 아직 안 걸렸습니다.",
+    "companies": [
+     "티엘비",
+     "심텍",
+     "SK하이닉스",
+     "삼성전자",
+     "하나머티리얼즈",
+     "엑시콘",
+     "티에스이"
+    ]
+   },
+   {
+    "id": "T2",
+    "name": "K-뷰티 수출 — ODM · 용기 (12월 1~20일 +41.4%, 이익 추정은 멈추고 가격은 쉼)",
+    "stage": "확산",
+    "conviction": 2,
+    "invalid": "월 화장품 수출 증가율이 2개월 연속 +20% 미만 · 코스맥스 4분기 영업이익 599억 미만 · 에이피알을 뺀 업종 올해 영업이익 컨센서스 증가율이 12월 말 네이버 월말 기록 기준으로 +40% 아래(3분기 실제치 계산으로는 이미 +39.5%라, 월말 기록이 +40% 아래면 미루지 않고 바로 무효) · (가격은 하나만) 코스맥스 60일선(280,925원) 종가 이탈",
+    "thesis": "미국 · 유럽 수출이 늘고 그 이익이 생산 능력을 쥔 ODM과 용기 회사에 쌓인다는 가설입니다. 12월 1~20일 수출은 +41.4%로 1~10일(+50%↑)보다 낮아졌지만 무효선 +20%의 두 배입니다. 올해 영업이익 추정은 석 달째 멈췄고 업종 강도는 44위까지 내려왔습니다. 업종 증가율 +40% 선은 12/31 기록이 판정합니다.",
+    "companies": [
+     "코스맥스",
+     "펌텍코리아",
+     "한국콜마",
+     "아모레퍼시픽",
+     "에이피알",
+     "코스메카코리아",
+     "실리콘투"
+    ]
+   },
+   {
+    "id": "T3",
+    "name": "국내 건설 · 플랜트 — 반도체 공장 · 데이터센터 + 공공 (업종 강도 40위 → 22위, 이번 주 강세는 정책 쪽)",
+    "stage": "초기",
+    "conviction": 2,
+    "invalid": "삼성E&A 올해 영업이익 컨센서스 1조 3,500억 아래 · 삼성E&A 4분기 영업이익 3,650억 미만(컨센서스 4,304억의 85%) · 동해 데이터센터 도급 계약 공시가 2027-03 말까지 없음 · 멕시코 · 카타르 수주 모두 실패 · 대우건설 · HDC · 삼성E&A를 뺀 업종 증가율이 +30% 아래 · (가격은 하나만) 삼성E&A 60일선(55,168원) 종가 이탈",
+    "thesis": "반도체 공장 · 데이터센터 · 플랜트 물량을 쥔 설계 · 조달 · 시공 회사에 이익이 쌓인다는 가설입니다. 업종 5일 +7.9% · 20일 +27.7%로 강도가 22위까지 올랐지만, 이번 주 강세는 2차 공공기관 이전 · 체코 원전 같은 정책 쪽이었습니다. 이익이 가장 확실한 삼성E&A는 1주 −2.2%로 기준가 위에서 쉬고 있습니다.",
+    "companies": [
+     "IPARK현대산업개발",
+     "삼성E&A",
+     "GS건설",
+     "계룡건설",
+     "현대건설",
+     "DL이앤씨",
+     "대우건설"
+    ]
+   },
+   {
+    "id": "T4",
+    "name": "항공 — 2027년 연료비 정상화 (약화 유지: 대한항공 60일선 아래 그대로)",
+    "stage": "초기",
+    "conviction": 1,
+    "invalid": "(폐기) 대한항공 4분기 영업이익 적자 · 항공유 스프레드가 55달러 위에 머물러 2027년 상반기 추정 하향 · (승격 조건) 대한항공 2027년 영업이익 컨센서스 상향이 2호 연속 확인(지금 2조 1,702억, 1개월 평균 −2.0%) · (가격은 하나만) 대한항공 60일선(29,949원, 12/24) 종가 이탈 — 12/18부터 걸림(약화)",
+    "thesis": "2027년 연료비가 내려가 항공사 이익이 정상화된다는 가설입니다. 이번 주 대한항공 종가 29,650원이 60일선(30,070원) 아래로 내려가 가격 조건이 걸렸고, WTI는 1주 +5.0%로 81.05달러입니다. 이익 쪽 무효 조건은 걸리지 않아 폐기하지 않고 약화로 적습니다. 제주항공은 올해 추정이 한 달 새 +25.2% 올랐습니다.",
+    "companies": [
+     "대한항공",
+     "제주항공",
+     "HMM",
+     "한진칼"
+    ]
+   },
+   {
+    "id": "T5",
+    "name": "바이오 대형 — 상업화 매출 (폐기 대기: 셀트리온 추정 1조 9,034억으로 폐기선 아래, 12/31 기록이 판정)",
+    "stage": "폐기 대기",
+    "conviction": 1,
+    "invalid": "(폐기) 12월 말 월말 기록에서 셀트리온 올해 영업이익 컨센서스가 1조 9,065억 이하(12/4에 1회 닿음 · 허용 오차 없음) · SK바이오팜 오파칼림 FDA 보류가 2027년 상반기까지 안 풀림 · (다음 호부터 바꿀 조건) 셀트리온 4분기 잠정 영업이익 5,477억 미만(6,086억의 90%) · (승격 조건) 상위 5종목을 뺀 업종 이익 증가율 +20% 이상 · (가격은 하나만) 셀트리온 60일선(195,305원) 종가 이탈",
+    "thesis": "고마진 바이오시밀러 신제품과 위탁생산이 이익을 끈다는 가설입니다. 폐기 조건은 '12월 말 월말 기록에서 셀트리온 올해 영업이익 추정 1조 9,065억 이하'입니다. 12/21 기록 1조 9,034억, 12/24 1조 9,010억으로 이미 그 아래라, 12/31 기록이 같으면 미루지 않고 다음 호에서 폐기합니다.",
+    "companies": [
+     "셀트리온",
+     "SK바이오팜",
+     "삼성바이오로직스"
+    ]
+   },
+   {
+    "id": "T6",
+    "name": "전력기기 — 미국 송전망 · 데이터센터 수주잔고 (약화 유지: 효성 추정 한 번 더 내려 무효선까지 1.7%)",
+    "stage": "초기",
+    "conviction": 1,
+    "invalid": "(폐기) 대형 3사 올해 영업이익 컨센서스가 10/30 값 대비 5% 이상 하향(12/26: 효성 −3.4% · LS +0.1% · HD현대일렉트릭 −0.4%, 효성 무효선 약 10,424억) · 효성중공업 4분기 영업이익 2,800억 미만(추정 4,012억의 70%) · 미국 데이터센터 수주 취소 · 연기 공시 · (승격 조건) 12월 컨센서스 상향 + 4분기 실적이 추정 이상 · (가격은 하나만) LS ELECTRIC 60일선(150,430원) 종가 위 안착 여부 — 12/24 155,800원으로 위",
+    "thesis": "미국 송전망 · 데이터센터 투자가 초고압 변압기 수주잔고로 쌓인다는 가설입니다. 효성중공업 올해 영업이익 추정이 10,639억 → 10,600억으로 한 번 더 내려가 무효선(약 10,424억)까지 1.7%입니다. 업종 강도는 15위에서 25위로 내려왔고, 미 에너지부의 외국산 장비 차단 규칙 제안은 아직 컨센서스를 올릴 재료로 보기 어렵습니다.",
+    "companies": [
+     "효성중공업",
+     "LS ELECTRIC",
+     "HD현대일렉트릭",
+     "가온전선",
+     "일진전기"
+    ]
+   }
+  ],
+  "watch": [
+   {
+    "name": "⚡ 가격이 앞선 업종: 통신장비 (강도 1위)",
+    "status": "⚠️ 가격만 오름",
+    "why": "6G 주파수 경매 기대(하나 12/18)와 LIG아큐버 12/21 정식 신호가 있었습니다. 업종 5일 −8.45%로 되밀렸고 리더 이익은 적자 추정입니다"
+   },
+   {
+    "name": "⚡ 가격이 앞선 업종: IT/소프트웨어 · 보안 (강도 2위)",
+    "status": "⚠️ 가격만 오름",
+    "why": "관세청 해킹 · 4대 은행 유출 · PQC 전환 소식에 지니언스 +13.7% 등 신고가가 이어졌습니다(12/24). 업종 이익은 +3.0%(E)입니다"
+   },
+   {
+    "name": "⚡ 가격이 앞선 업종: 우주/방산 · 증권 · 철강/비철금속 (3 · 4 · 5위)",
+    "status": "⚪ 이익은 작거나 확인 전",
+    "why": "방산은 천궁-II 중동 수출 기대, 증권은 자본시장 개혁 · 거래대금, 비철은 희토류 보복 우려가 끌었습니다. 비철은 12/24 −6.4%로 되돌렸습니다"
+   },
+   {
+    "name": "반대편: 2차전지 · 반도체 소부장 · 화장품",
+    "status": "🔵 가격 약함 · 추정 하향",
+    "why": "2차전지는 LG화학 2027년 추정 −12.2%(9/30 → 11/23)이고 5일 −6.29%입니다. 반도체 장비 · 소재 · 테스트는 수출통제법 우려로 5일 −6.5~−8.8%였습니다"
+   }
+  ],
+  "checkpoints": [
+   "다음 주 코스피 — 20일선(약 5,210) 종가 이탈이면 빨강, 20일선이 60일선 위로 올라서면 초록 쪽",
+   "12/29 미국 AI 칩 수출통제 서명 · 중국 대응, 12/31 삼성 · SK 중국 공장 장비 반입 허가 만료(T1)",
+   "12/31 컨센서스 월말 기록 — 셀트리온 1조 9,065억(폐기 판정) · 화장품 업종 +40% · 효성 10,424억 · 삼성E&A 1조 3,500억 · 삼성전자 2027년 585.7조",
+   "12/31 12월 D램 · 낸드 고정가, 1/1 12월 수출(화장품 +20% 선 · 반도체 단가)",
+   "먼저 볼 3종목: 삼성E&A 새 쉬는 구간 · 티엘비 기준가 49,400원 · 코스맥스 새 기준가 368,000원",
+   "보유: SK하이닉스 손절가 1,198,760원 · 코스맥스 3R 처리 · 셀트리온 손절가까지 4.1%"
+  ],
+  "scorecard": [
+   {
+    "made": "2026-12-19",
+    "hypothesis": "제11호 '준비' 3종목(한국콜마 → 티엘비 → 삼성E&A)",
+    "status": "틀림",
+    "numbers": "12/18 → 12/24: 한국콜마 −4.7% · 티엘비 −1.9% · 삼성E&A −2.2% (코스피 +1.9%)",
+    "note": "세 종목 모두 시장보다 약했고 정식 신호는 없었습니다"
+   },
+   {
+    "made": "2026-12-19",
+    "hypothesis": "제11호 체크포인트: 20일선(약 5,120) 종가 이탈이면 빨강",
+    "status": "맞음",
+    "numbers": "12/22 −2.21%에도 5,173.41로 20일선 위 · 노랑 유지",
+    "note": "20일선 바로 위에서 버텼습니다"
+   },
+   {
+    "made": "2026-12-19",
+    "hypothesis": "제11호 T1 · T2 '12/21 수출에서 반도체 단가 · 화장품 +40% 선'",
+    "status": "맞음",
+    "numbers": "반도체 +237.3% · 단가 최고 · 화장품 +41.4%",
+    "note": "화장품은 +40% 선을 겨우 넘었고 증가율은 줄고 있습니다"
+   },
+   {
+    "made": "2026-12-19",
+    "hypothesis": "제11호 T5 '12월 말 기록에서 셀트리온 1조 9,065억 이하이면 폐기'",
+    "status": "진행",
+    "numbers": "12/21 기록 1조 9,034억 · 12/24 1조 9,010억",
+    "note": "폐기선 아래이고 12/31 기록이 확정합니다"
+   },
+   {
+    "made": "2026-12-19",
+    "hypothesis": "제11호 T6 '약화' — 가격만 회복, 이익 근거 없음",
+    "status": "맞음",
+    "numbers": "강도 15위 → 25위 · 효성 추정 10,639억 → 10,600억",
+    "note": "가격 회복이 이어지지 않았습니다"
+   },
+   {
+    "made": "2026-11-14",
+    "hypothesis": "제4호 메인 · 서브(건설 · 항공 · 반도체) 6주 채점",
+    "status": "진행",
+    "numbers": "11/14 → 12/24: 건설 강도 22위 · 대한항공 60일선 아래 · 반도체 대형 60일선 아래",
+    "note": "건설 1승 · 항공 · 반도체는 1패 쪽입니다"
+   }
+  ],
+  "sector_scorecard": [
+   {
+    "group": "건설",
+    "talk": 0,
+    "profit": 2,
+    "price": 2,
+    "money": 1,
+    "total": 5,
+    "stage": "초기",
+    "action": "준비(삼성E&A)",
+    "note": "강도 22위(지난 호 40위) · 20일 +27.7% · GS건설 1.4조 계약 · 정책 테마 섞임"
+   },
+   {
+    "group": "반도체 기판·전자부품",
+    "talk": 0,
+    "profit": 2,
+    "price": 0,
+    "money": 1,
+    "total": 3,
+    "stage": "확산",
+    "action": "준비(티엘비)",
+    "note": "강도 40위(지난 호 29위) · 티엘비 2027년 추정 +7.6% · 심텍 추정 멈춤"
+   },
+   {
+    "group": "화장품",
+    "talk": 0,
+    "profit": 2,
+    "price": 0,
+    "money": 1,
+    "total": 3,
+    "stage": "확산",
+    "action": "관찰",
+    "note": "강도 44위(지난 호 32위) · 12월 1~20일 수출 +41.4% · 추정 멈춤"
+   },
+   {
+    "group": "전력기기",
+    "talk": 0,
+    "profit": 0,
+    "price": 1,
+    "money": 1,
+    "total": 2,
+    "stage": "초기",
+    "action": "관찰",
+    "note": "강도 25위(지난 호 15위) · 효성 추정 −3.4% · 무효선까지 1.7%"
+   },
+   {
+    "group": "반도체(메모리·대형)",
+    "talk": 0,
+    "profit": 1,
+    "price": 0,
+    "money": 0,
+    "total": 1,
+    "stage": "확산",
+    "action": "관찰",
+    "note": "강도 41위 · 수출 단가 최고 · 삼성전자 2027년 추정 −1.5%"
+   },
+   {
+    "group": "바이오",
+    "talk": 1,
+    "profit": 0,
+    "price": 1,
+    "money": 1,
+    "total": 3,
+    "stage": "폐기 대기",
+    "action": "관찰",
+    "note": "강도 21위 · 셀트리온 추정 폐기선 아래 · 삼성에피스홀딩스 +15%"
+   },
+   {
+    "group": "운송/물류",
+    "talk": 0,
+    "profit": 1,
+    "price": 0,
+    "money": 1,
+    "total": 2,
+    "stage": "초기",
+    "action": "관찰",
+    "note": "강도 29위 · 대한항공 60일선 아래"
+   },
+   {
+    "group": "통신장비",
+    "talk": 1,
+    "profit": 0,
+    "price": 2,
+    "money": 0,
+    "total": 3,
+    "stage": "–",
+    "action": "관찰",
+    "note": "⚡ 강도 1위 · 리더 적자 추정 · 5일 −8.45%"
+   },
+   {
+    "group": "IT/소프트웨어",
+    "talk": 1,
+    "profit": 0,
+    "price": 2,
+    "money": 1,
+    "total": 4,
+    "stage": "–",
+    "action": "관찰",
+    "note": "⚡ 강도 2위 · 보안 · PQC · 업종 올해 +3.0%(E)"
+   },
+   {
+    "group": "우주/방산",
+    "talk": 1,
+    "profit": 1,
+    "price": 2,
+    "money": 1,
+    "total": 5,
+    "stage": "–",
+    "action": "관찰",
+    "note": "⚡ 강도 3위 · 5일 +11.5% · 천궁-II 수출 기대"
+   },
+   {
+    "group": "증권",
+    "talk": 0,
+    "profit": 1,
+    "price": 2,
+    "money": 0,
+    "total": 3,
+    "stage": "–",
+    "action": "관찰",
+    "note": "⚡ 강도 4위 · 20일 +22.7% · 목표가 하향 103 · 상향 47"
+   },
+   {
+    "group": "철강/비철금속",
+    "talk": 0,
+    "profit": 0,
+    "price": 2,
+    "money": 0,
+    "total": 2,
+    "stage": "–",
+    "action": "관찰",
+    "note": "⚡ 강도 5위 · 희토류 · 12/24 −6.4% 되돌림"
+   },
+   {
+    "group": "원전",
+    "talk": 1,
+    "profit": 0,
+    "price": 2,
+    "money": 1,
+    "total": 4,
+    "stage": "–",
+    "action": "관찰",
+    "note": "강도 9위 · 20일 +26% · 업종 이익 증가율 −47%"
+   },
+   {
+    "group": "로봇",
+    "talk": 1,
+    "profit": 0,
+    "price": 2,
+    "money": 1,
+    "total": 4,
+    "stage": "–",
+    "action": "관찰",
+    "note": "강도 16위 · 5일 +13.9% · 기관 +8,223억 · 대표 종목 적자 추정"
+   },
+   {
+    "group": "2차전지",
+    "talk": 0,
+    "profit": 0,
+    "price": 0,
+    "money": 0,
+    "total": 0,
+    "stage": "–",
+    "action": "회피",
+    "note": "강도 49위 · LG화학 2027년 추정 −12.2% · 5일 −6.29%"
+   }
+  ],
+  "pool": [
+   {
+    "name": "삼성E&A",
+    "code": "028050",
+    "theme": "T3",
+    "role": "선도 · 먼저 볼 순서 1",
+    "rs": 96,
+    "r1w": -2.2,
+    "off_high": -3.9,
+    "setup": "12/18 기준가 넘은 뒤 위 · 쉬는 구간 없음",
+    "watch_for": "새 쉬는 구간 · 4분기 3,650억 선",
+    "action": "준비",
+    "fund": 2
+   },
+   {
+    "name": "티엘비",
+    "code": "356860",
+    "theme": "T1",
+    "role": "기판 · 먼저 볼 순서 2",
+    "rs": 78,
+    "r1w": -1.9,
+    "off_high": -33.8,
+    "setup": "돌파 대기 (기준가 49,400 · 10.4%)",
+    "watch_for": "49,400 · 4분기 184억 선",
+    "action": "준비",
+    "fund": 3
+   },
+   {
+    "name": "코스맥스",
+    "code": "192820",
+    "theme": "T2",
+    "role": "ODM 1위 ⭐보유 · 먼저 볼 순서 3",
+    "rs": 95,
+    "r1w": -1.4,
+    "off_high": -6.7,
+    "setup": "돌파 대기 (새 기준가 368,000 · 7.1%)",
+    "watch_for": "보유: 3R 354,020원 처리 기록 없음 · 4분기 599억 선",
+    "action": "관찰",
+    "fund": 2
+   },
+   {
+    "name": "한국콜마",
+    "code": "161890",
+    "theme": "T2",
+    "role": "ODM 2위",
+    "rs": 88,
+    "r1w": -4.7,
+    "off_high": -21.9,
+    "setup": "돌파 대기 (기준가 145,000 · 11.9%, 20일선 아래)",
+    "watch_for": "20일선 회복 · 분기 이익",
+    "action": "관찰",
+    "fund": 2
+   },
+   {
+    "name": "아모레퍼시픽",
+    "code": "090430",
+    "theme": "T2",
+    "role": "브랜드 대형",
+    "rs": null,
+    "r1w": -1.5,
+    "off_high": -20.2,
+    "setup": "이탈 (20 · 60일선 아래)",
+    "watch_for": "60일선 회복 · 분기 이익",
+    "action": "관찰",
+    "fund": 2
+   },
+   {
+    "name": "SK하이닉스",
+    "code": "000660",
+    "theme": "T1",
+    "role": "메모리 대형 ⭐보유",
+    "rs": 43,
+    "r1w": -4.0,
+    "off_high": -60.7,
+    "setup": "이탈 (20 · 60일선 아래)",
+    "watch_for": "보유: 확정 종가가 손절가 1,198,760원 아래(2.0%)",
+    "action": "관찰",
+    "fund": 3
+   },
+   {
+    "name": "삼성전자",
+    "code": "005930",
+    "theme": "T1",
+    "role": "메모리 대형",
+    "rs": 32,
+    "r1w": 3.4,
+    "off_high": -50.9,
+    "setup": "20일선 부근 · 60일선 아래",
+    "watch_for": "12월 고정가 · 4분기 잠정 116조",
+    "action": "관찰",
+    "fund": 2
+   },
+   {
+    "name": "심텍",
+    "code": "222800",
+    "theme": "T1",
+    "role": "기판",
+    "rs": null,
+    "r1w": -8.2,
+    "off_high": -45.1,
+    "setup": "이탈 (20 · 60일선 아래)",
+    "watch_for": "60일선 118,733원 · 추정 상향 재개",
+    "action": "관찰",
+    "fund": 3
+   },
+   {
+    "name": "하나머티리얼즈",
+    "code": "166090",
+    "theme": "T1",
+    "role": "소재·부품",
+    "rs": null,
+    "r1w": -5.9,
+    "off_high": -52.9,
+    "setup": "이탈 (20 · 60일선 아래)",
+    "watch_for": "4분기 293억",
+    "action": "관찰",
+    "fund": 3
+   },
+   {
+    "name": "엑시콘",
+    "code": "092870",
+    "theme": "T1",
+    "role": "테스트",
+    "rs": 99,
+    "r1w": -0.2,
+    "off_high": -13.3,
+    "setup": "돌파 대기 (기준가 74,700 · 15.3%)",
+    "watch_for": "펀더 1/3 · 계약 공시",
+    "action": "관찰",
+    "fund": 1
+   },
+   {
+    "name": "티에스이",
+    "code": "131290",
+    "theme": "T1",
+    "role": "테스트 부품",
+    "rs": null,
+    "r1w": -11.2,
+    "off_high": -53.1,
+    "setup": "이탈",
+    "watch_for": "–",
+    "action": "회피",
+    "fund": 2
+   },
+   {
+    "name": "펌텍코리아",
+    "code": "251970",
+    "theme": "T2",
+    "role": "용기",
+    "rs": null,
+    "r1w": -5.2,
+    "off_high": -15.8,
+    "setup": "이탈 (20 · 60일선 아래)",
+    "watch_for": "거래대금 100억 관문",
+    "action": "관찰",
+    "fund": 3
+   },
+   {
+    "name": "에이피알",
+    "code": "278470",
+    "theme": "T2",
+    "role": "브랜드",
+    "rs": null,
+    "r1w": -0.4,
+    "off_high": -40.1,
+    "setup": "이탈 (20 · 60일선 아래)",
+    "watch_for": "4분기 2,152억 컨센서스",
+    "action": "관찰",
+    "fund": 2
+   },
+   {
+    "name": "코스메카코리아",
+    "code": "241710",
+    "theme": "T2",
+    "role": "ODM 3위",
+    "rs": null,
+    "r1w": -4.9,
+    "off_high": -28.2,
+    "setup": "20일선 아래 · 60일선 위",
+    "watch_for": "–",
+    "action": "회피",
+    "fund": 2
+   },
+   {
+    "name": "실리콘투",
+    "code": "257720",
+    "theme": "T2",
+    "role": "유통",
+    "rs": null,
+    "r1w": -7.4,
+    "off_high": -51.2,
+    "setup": "이탈",
+    "watch_for": "–",
+    "action": "회피",
+    "fund": 2
+   },
+   {
+    "name": "IPARK현대산업개발",
+    "code": "294870",
+    "theme": "T3",
+    "role": "주택",
+    "rs": null,
+    "r1w": 7.8,
+    "off_high": -0.7,
+    "setup": "12/21 기준가 넘은 뒤 위",
+    "watch_for": "거래대금 100억 관문 · 4분기 1,775억",
+    "action": "관찰",
+    "fund": 2
+   },
+   {
+    "name": "GS건설",
+    "code": "006360",
+    "theme": "T3",
+    "role": "데이터센터 · 주택",
+    "rs": 81,
+    "r1w": 8.3,
+    "off_high": -27.5,
+    "setup": "돌파 대기 (기준가 33,900 · 4.3%)",
+    "watch_for": "펀더 점수 미확인 · 동해 본계약",
+    "action": "관찰",
+    "fund": 2
+   },
+   {
+    "name": "계룡건설",
+    "code": "013580",
+    "theme": "T3",
+    "role": "공공주택",
+    "rs": null,
+    "r1w": 8.7,
+    "off_high": -14.0,
+    "setup": "셋업 없음 (20 · 60일선 위)",
+    "watch_for": "LH 공급계약 · 공공기관 이전",
+    "action": "관찰",
+    "fund": 1
+   },
+   {
+    "name": "현대건설",
+    "code": "000720",
+    "theme": "T3",
+    "role": "원전 · 주택",
+    "rs": null,
+    "r1w": 11.8,
+    "off_high": -54.2,
+    "setup": "20 · 60일선 위",
+    "watch_for": "–",
+    "action": "회피",
+    "fund": 3
+   },
+   {
+    "name": "DL이앤씨",
+    "code": "375500",
+    "theme": "T3",
+    "role": "플랜트 · 주택",
+    "rs": null,
+    "r1w": 6.2,
+    "off_high": -51.6,
+    "setup": "20일선 위 · 60일선 아래",
+    "watch_for": "–",
+    "action": "회피",
+    "fund": 0
+   },
+   {
+    "name": "대우건설",
+    "code": "047040",
+    "theme": "T3",
+    "role": "주택 · 해외",
+    "rs": null,
+    "r1w": 4.1,
+    "off_high": -70.4,
+    "setup": "20일선 위 · 60일선 아래",
+    "watch_for": "–",
+    "action": "회피",
+    "fund": 2
+   },
+   {
+    "name": "대한항공",
+    "code": "003490",
+    "theme": "T4",
+    "role": "대형 항공",
+    "rs": null,
+    "r1w": 0.0,
+    "off_high": -12.5,
+    "setup": "이탈 (20 · 60일선 아래)",
+    "watch_for": "60일선 29,949원 회복 · 2027년 컨센서스",
+    "action": "관찰",
+    "fund": 1
+   },
+   {
+    "name": "제주항공",
+    "code": "089590",
+    "theme": "T4",
+    "role": "저비용 항공",
+    "rs": 97,
+    "r1w": -6.1,
+    "off_high": -17.4,
+    "setup": "돌파 대기 (기준가 11,650 · 21.1%)",
+    "watch_for": "첫 눌림 뒤 베이스",
+    "action": "관찰",
+    "fund": 2
+   },
+   {
+    "name": "셀트리온",
+    "code": "068270",
+    "theme": "T5",
+    "role": "바이오시밀러 ⭐보유",
+    "rs": 83,
+    "r1w": 0.5,
+    "off_high": -11.4,
+    "setup": "돌파 대기 (기준가 227,500 · 7.3%, 20일선 아래)",
+    "watch_for": "보유: 손절가 203,320원(4.1%) · 12/31 폐기 판정",
+    "action": "관찰",
+    "fund": 2
+   },
+   {
+    "name": "SK바이오팜",
+    "code": "326030",
+    "theme": "T5",
+    "role": "상업화 신약",
+    "rs": null,
+    "r1w": -0.7,
+    "off_high": -35.5,
+    "setup": "20일선 아래 · 60일선 위",
+    "watch_for": "FDA 보류 해제",
+    "action": "관찰",
+    "fund": 3
+   },
+   {
+    "name": "효성중공업",
+    "code": "298040",
+    "theme": "T6",
+    "role": "초고압 변압기",
+    "rs": null,
+    "r1w": -0.3,
+    "off_high": -53.8,
+    "setup": "베이스 형성 중 (20 · 60일선 위)",
+    "watch_for": "무효선 10,424억(여유 1.7%)",
+    "action": "관찰",
+    "fund": 2
+   },
+   {
+    "name": "LS ELECTRIC",
+    "code": "010120",
+    "theme": "T6",
+    "role": "배전 · 데이터센터",
+    "rs": null,
+    "r1w": 0.3,
+    "off_high": -53.5,
+    "setup": "베이스 형성 중 (20 · 60일선 위)",
+    "watch_for": "60일선 150,430원 안착",
+    "action": "관찰",
+    "fund": 2
+   },
+   {
+    "name": "레인보우로보틱스",
+    "code": "277810",
+    "theme": "–",
+    "role": "로봇 ⭐보유",
+    "rs": null,
+    "r1w": 1.1,
+    "off_high": -45.1,
+    "setup": "20일선 아래 · 60일선 위",
+    "watch_for": "보유: 손절가 485,760원(9.5%) · CES 1/6~9",
+    "action": "관찰",
+    "fund": 0
+   },
+   {
+    "name": "LG씨엔에스",
+    "code": "064400",
+    "theme": "–",
+    "role": "IT 서비스 ⭐보유",
+    "rs": 92,
+    "r1w": 7.8,
+    "off_high": -31.7,
+    "setup": "12/24 60일 신고가 넘음 (20 · 60일선 위)",
+    "watch_for": "보유: 손절가 87,676원(16.3%)",
+    "action": "관찰",
+    "fund": 1
+   }
+  ]
+ },
+ "pool": [
+  {
+   "name": "티엘비",
+   "code": "356860",
+   "role": "기판(메모리 모듈 · 소캠) · 먼저 볼 순서 2 · 준비",
+   "group": "반도체 기판·전자부품",
+   "action": "준비",
+   "fund": 3,
+   "theme": "T1",
+   "theme_name": "🌳 AI 인프라 공급 병목"
+  },
+  {
+   "name": "심텍",
+   "code": "222800",
+   "role": "기판(패키지 · 모듈)",
+   "group": "반도체 기판·전자부품",
+   "action": "관찰",
+   "fund": 2,
+   "theme": "T1",
+   "theme_name": "🌳 AI 인프라 공급 병목"
+  },
+  {
+   "name": "SK하이닉스",
+   "code": "000660",
+   "role": "메모리 대형(HBM) ⭐보유",
+   "group": "반도체(메모리·대형)",
+   "action": "관찰",
+   "fund": 2,
+   "theme": "T1",
+   "theme_name": "🌳 AI 인프라 공급 병목"
+  },
+  {
+   "name": "삼성전자",
+   "code": "005930",
+   "role": "메모리 대형",
+   "group": "반도체(메모리·대형)",
+   "action": "관찰",
+   "fund": 2,
+   "theme": "T1",
+   "theme_name": "🌳 AI 인프라 공급 병목"
+  },
+  {
+   "name": "하나머티리얼즈",
+   "code": "166090",
+   "role": "소재·부품(실리콘 부품)",
+   "group": "반도체 소재·부품",
+   "action": "관찰",
+   "fund": 3,
+   "theme": "T1",
+   "theme_name": "🌳 AI 인프라 공급 병목"
+  },
+  {
+   "name": "엑시콘",
+   "code": "092870",
+   "role": "테스트(SSD 테스터)",
+   "group": "반도체 테스트·후공정",
+   "action": "관찰",
+   "fund": 1,
+   "theme": "T1",
+   "theme_name": "🌳 AI 인프라 공급 병목"
+  },
+  {
+   "name": "코스맥스",
+   "code": "192820",
+   "role": "ODM 1위 ⭐보유 · 먼저 볼 순서 3",
+   "group": "화장품",
+   "action": "관찰",
+   "fund": 2,
+   "theme": "T2",
+   "theme_name": "🌳 K-뷰티 수출"
+  },
+  {
+   "name": "펌텍코리아",
+   "code": "251970",
+   "role": "용기",
+   "group": "포장재",
+   "action": "관찰",
+   "fund": 2,
+   "theme": "T2",
+   "theme_name": "🌳 K-뷰티 수출"
+  },
+  {
+   "name": "한국콜마",
+   "code": "161890",
+   "role": "ODM 2위",
+   "group": "화장품",
+   "action": "관찰",
+   "fund": 2,
+   "theme": "T2",
+   "theme_name": "🌳 K-뷰티 수출"
+  },
+  {
+   "name": "아모레퍼시픽",
+   "code": "090430",
+   "role": "브랜드 대형",
+   "group": "화장품",
+   "action": "관찰",
+   "fund": 2,
+   "theme": "T2",
+   "theme_name": "🌳 K-뷰티 수출"
+  },
+  {
+   "name": "에이피알",
+   "code": "278470",
+   "role": "브랜드(기기 · 화장품)",
+   "group": "화장품",
+   "action": "관찰",
+   "fund": 2,
+   "theme": "T2",
+   "theme_name": "🌳 K-뷰티 수출"
+  },
+  {
+   "name": "IPARK현대산업개발",
+   "code": "294870",
+   "role": "주택(원가율 개선)",
+   "group": "건설",
+   "action": "관찰",
+   "fund": 2,
+   "theme": "T3",
+   "theme_name": "🌳 국내 건설 · 플랜트"
+  },
+  {
+   "name": "삼성E&A",
+   "code": "028050",
+   "role": "선도(반도체 공장 · 플랜트) · 먼저 볼 순서 1 · 준비",
+   "group": "건설",
+   "action": "준비",
+   "fund": 2,
+   "theme": "T3",
+   "theme_name": "🌳 국내 건설 · 플랜트"
+  },
+  {
+   "name": "GS건설",
+   "code": "006360",
+   "role": "데이터센터 · 주택",
+   "group": "건설",
+   "action": "관찰",
+   "fund": 2,
+   "theme": "T3",
+   "theme_name": "🌳 국내 건설 · 플랜트"
+  },
+  {
+   "name": "계룡건설",
+   "code": "013580",
+   "role": "공공주택",
+   "group": "건설",
+   "action": "관찰",
+   "fund": 1,
+   "theme": "T3",
+   "theme_name": "🌳 국내 건설 · 플랜트"
+  }
+ ],
+ "trades": {
+  "positions": [
+   {
+    "name": "레인보우로보틱스",
+    "code": "277810",
+    "qty": 2,
+    "avg_price": 528000,
+    "price": 559000.0,
+    "r_multiple": 0.73,
+    "stop": 485760,
+    "to_stop_pct": -13.1
+   },
+   {
+    "name": "셀트리온",
+    "code": "068270",
+    "qty": 4,
+    "avg_price": 221000,
+    "price": 232000.0,
+    "r_multiple": 0.62,
+    "stop": 203320,
+    "to_stop_pct": -12.4
+   },
+   {
+    "name": "SK하이닉스",
+    "code": "000660",
+    "qty": 1,
+    "avg_price": 1303000,
+    "price": 1129000.0,
+    "r_multiple": -1.67,
+    "stop": 1198760,
+    "to_stop_pct": 6.2
+   },
+   {
+    "name": "LG씨엔에스",
+    "code": "064400",
+    "qty": 5,
+    "avg_price": 95300,
+    "price": 107200.0,
+    "r_multiple": 1.56,
+    "stop": 87676,
+    "to_stop_pct": -18.2
+   },
+   {
+    "name": "OCI홀딩스",
+    "code": "010060",
+    "qty": 4,
+    "avg_price": 235000,
+    "price": 234000.0,
+    "r_multiple": -0.05,
+    "stop": 216200,
+    "to_stop_pct": -7.6
+   },
+   {
+    "name": "스피어",
+    "code": "347700",
+    "qty": 32,
+    "avg_price": 31150,
+    "price": 31600.0,
+    "r_multiple": 0.18,
+    "stop": 28658,
+    "to_stop_pct": -9.3
+   },
+   {
+    "name": "한국정보인증",
+    "code": "053300",
+    "qty": 77,
+    "avg_price": 10490,
+    "price": 10550.0,
+    "r_multiple": 0.07,
+    "stop": 9651,
+    "to_stop_pct": -8.5
+   },
+   {
+    "name": "인터엑스",
+    "code": "480200",
+    "qty": 51,
+    "avg_price": 18200,
+    "price": 18500.0,
+    "r_multiple": 0.21,
+    "stop": 16744,
+    "to_stop_pct": -9.5
+   }
+  ],
+  "cr_won": null,
+  "stats": {
+   "n": 15,
+   "win": 3,
+   "avg_r": -0.5,
+   "sum_r": -7.46,
+   "pnl_won": -1686196,
+   "rule_ok": 13
+  },
+  "closed_recent": [
+   {
+    "name": "코스맥스",
+    "code": "192820",
+    "open": "2026-11-23",
+    "close": "2026-12-28",
+    "qty": 3,
+    "avg": 285500,
+    "pnl_won": 126030,
+    "r": 1.84,
+    "setup": null,
+    "fp": null,
+    "group": "화장품",
+    "exits": [
+     "1주 319,500 (체결통보(키움), 지지부진해서 물량 일부 덜어냄)",
+     "2주 332,500 (체결통보(키움), 20일선 이탈 — 종가 전에 자동주문이 체결)"
+    ],
+    "rule_ok": true
+   },
+   {
+    "name": "삼현",
+    "code": "437730",
+    "open": "2026-11-24",
+    "close": "2026-12-16",
+    "qty": 15,
+    "avg": 63000,
+    "pnl_won": 264126,
+    "r": 3.49,
+    "setup": null,
+    "fp": null,
+    "group": "로봇",
+    "exits": [
+     "4주 78,700 (3R 도달, 일부 물량 익절 (체결통보 키움))",
+     "11주 81,500 (체결통보(키움), 자동감시 주문(트레일링 스탑으로 추정)이 의도와 다르게 체결)"
+    ],
+    "rule_ok": true
+   },
+   {
+    "name": "심텍",
+    "code": "222800",
+    "open": "2026-11-23",
+    "close": "2026-12-15",
+    "qty": 9,
+    "avg": 104600,
+    "pnl_won": -82265,
+    "r": -1.09,
+    "setup": null,
+    "fp": null,
+    "group": "반도체 기판·전자부품",
+    "exits": [
+     "9주 95,700 (체결통보(키움), 손절선에서 컷)"
+    ],
+    "rule_ok": true
+   },
+   {
+    "name": "비나텍",
+    "code": "126340",
+    "open": "2026-12-01",
+    "close": "2026-12-04",
+    "qty": 8,
+    "avg": 121500,
+    "pnl_won": -76636,
+    "r": -0.99,
+    "setup": null,
+    "fp": null,
+    "group": "전력기기",
+    "exits": [
+     "8주 112,200 (오픈AI 매출 저조 뉴스로 시장 전반 하락, -1R 손절 (한때 20% 가까이 수익권))"
+    ],
+    "rule_ok": true
+   },
+   {
+    "name": "JYP Ent.",
+    "code": "035900",
+    "open": "2026-11-12",
+    "close": "2026-12-02",
+    "qty": 22,
+    "avg": 45050,
+    "pnl_won": 85720,
+    "r": 1.08,
+    "setup": null,
+    "fp": null,
+    "group": null,
+    "exits": [
+     "22주 49,050 (교체매매: 보유 종목 중 상대적으로 힘이 약하고 주도 섹터가 아니라 판단)"
+    ],
+    "rule_ok": true
+   },
+   {
+    "name": "동국제약",
+    "code": "086450",
+    "open": "2026-11-19",
+    "close": "2026-11-26",
+    "qty": 37,
+    "avg": 26400,
+    "pnl_won": -81797,
+    "r": -1.05,
+    "setup": null,
+    "fp": null,
+    "group": "바이오",
+    "exits": [
+     "37주 24,250 (체결통보(키움), 손절가 근처 체결)"
+    ],
+    "rule_ok": true
+   },
+   {
+    "name": "삼성전자",
+    "code": "005930",
+    "open": "2026-11-23",
+    "close": "2026-11-25",
+    "qty": 5,
+    "avg": 180700,
+    "pnl_won": -74578,
+    "r": -1.03,
+    "setup": null,
+    "fp": null,
+    "group": "반도체(메모리·대형)",
+    "exits": [
+     "5주 166,200 (체결통보(키움), 손절가 근처 체결)"
+    ],
+    "rule_ok": true
+   },
+   {
+    "name": "원익홀딩스",
+    "code": "030530",
+    "open": "2026-11-18",
+    "close": "2026-11-20",
+    "qty": 28,
+    "avg": 35300,
+    "pnl_won": -82073,
+    "r": -1.04,
+    "setup": null,
+    "fp": null,
+    "group": "반도체 장비",
+    "exits": [
+     "28주 32,450 (손절가 근처 체결 (키움 체결통보))"
+    ],
+    "rule_ok": true
+   }
+  ],
+  "review": {
+   "at": "2027-01-02 09:11",
+   "n": 15,
+   "win_rate": 20,
+   "expectancy_r": -0.5,
+   "sum_r": -7.46,
+   "pnl_won": -1686196,
+   "max_loss_streak": 10,
+   "current_loss_streak": 0,
+   "rule_ok_pct": 87,
+   "worse_than_stop": 2,
+   "same_day_clusters": [
+    {
+     "date": "2026-11-02",
+     "names": [
+      "삼성전자",
+      "티에프이"
+     ],
+     "sum_r": -2.09
+    },
+    {
+     "date": "2026-11-04",
+     "names": [
+      "심텍",
+      "한화솔루션",
+      "삼성SDI"
+     ],
+     "sum_r": -4.52
+    },
+    {
+     "date": "2026-11-11",
+     "names": [
+      "NAVER",
+      "티에프이"
+     ],
+     "sum_r": -2.06
+    },
+    {
+     "date": "2026-11-23",
+     "names": [
+      "삼성전자",
+      "심텍",
+      "코스맥스"
+     ],
+     "sum_r": -0.28
+    }
+   ],
+   "by_regime": {
+    "yellow": {
+     "n": 1,
+     "avg_r": -0.99,
+     "win": 0
+    },
+    "red": {
+     "n": 14,
+     "avg_r": -0.46,
+     "win": 3
+    }
+   },
+   "by_fp": {},
+   "by_group": {},
+   "equity_r": [
+    {
+     "date": "2026-11-05",
+     "name": "삼성전자",
+     "r": -1.05,
+     "cum": -1.05
+    },
+    {
+     "date": "2026-11-05",
+     "name": "티에프이",
+     "r": -1.04,
+     "cum": -2.09
+    },
+    {
+     "date": "2026-11-05",
+     "name": "심텍",
+     "r": -1.03,
+     "cum": -3.12
+    },
+    {
+     "date": "2026-11-06",
+     "name": "한화솔루션",
+     "r": -1.57,
+     "cum": -4.69
+    },
+    {
+     "date": "2026-11-06",
+     "name": "삼성SDI",
+     "r": -1.92,
+     "cum": -6.61
+    },
+    {
+     "date": "2026-11-13",
+     "name": "NAVER",
+     "r": -1.03,
+     "cum": -7.64
+    },
+    {
+     "date": "2026-11-18",
+     "name": "티에프이",
+     "r": -1.03,
+     "cum": -8.67
+    },
+    {
+     "date": "2026-11-20",
+     "name": "원익홀딩스",
+     "r": -1.04,
+     "cum": -9.71
+    },
+    {
+     "date": "2026-11-25",
+     "name": "삼성전자",
+     "r": -1.03,
+     "cum": -10.74
+    },
+    {
+     "date": "2026-11-26",
+     "name": "동국제약",
+     "r": -1.05,
+     "cum": -11.79
+    },
+    {
+     "date": "2026-12-02",
+     "name": "JYP Ent.",
+     "r": 1.08,
+     "cum": -10.71
+    },
+    {
+     "date": "2026-12-04",
+     "name": "비나텍",
+     "r": -0.99,
+     "cum": -11.7
+    },
+    {
+     "date": "2026-12-15",
+     "name": "심텍",
+     "r": -1.09,
+     "cum": -12.79
+    },
+    {
+     "date": "2026-12-16",
+     "name": "삼현",
+     "r": 3.49,
+     "cum": -9.3
+    },
+    {
+     "date": "2026-12-28",
+     "name": "코스맥스",
+     "r": 1.84,
+     "cum": -7.46
+    }
+   ],
+   "r_hist": [
+    {
+     "label": "−2R↓",
+     "n": 0,
+     "win": false
+    },
+    {
+     "label": "−2~−1R",
+     "n": 11,
+     "win": false
+    },
+    {
+     "label": "−1~0R",
+     "n": 1,
+     "win": false
+    },
+    {
+     "label": "0~1R",
+     "n": 0,
+     "win": true
+    },
+    {
+     "label": "1~3R",
+     "n": 2,
+     "win": true
+    },
+    {
+     "label": "3R↑",
+     "n": 1,
+     "win": true
+    }
+   ],
+   "big_wins": 1,
+   "avg_hold_days": 8.9,
+   "trades": [
+    {
+     "name": "코스맥스",
+     "code": "192820",
+     "open": "2026-11-23",
+     "close": "2026-12-28",
+     "qty": 3,
+     "avg": 285500,
+     "pnl_won": 126030,
+     "r": 1.84,
+     "setup": null,
+     "fp": null,
+     "group": "화장품",
+     "exits": [
+      "1주 319,500 (체결통보(키움), 지지부진해서 물량 일부 덜어냄)",
+      "2주 332,500 (체결통보(키움), 20일선 이탈 — 종가 전에 자동주문이 체결)"
+     ],
+     "rule_ok": true,
+     "regime_at_entry": "red",
+     "hold_days": 35
+    },
+    {
+     "name": "삼현",
+     "code": "437730",
+     "open": "2026-11-24",
+     "close": "2026-12-16",
+     "qty": 15,
+     "avg": 63000,
+     "pnl_won": 264126,
+     "r": 3.49,
+     "setup": null,
+     "fp": null,
+     "group": "로봇",
+     "exits": [
+      "4주 78,700 (3R 도달, 일부 물량 익절 (체결통보 키움))",
+      "11주 81,500 (체결통보(키움), 자동감시 주문(트레일링 스탑으로 추정)이 의도와 다르게 체결)"
+     ],
+     "rule_ok": true,
+     "regime_at_entry": "red",
+     "hold_days": 22
+    },
+    {
+     "name": "심텍",
+     "code": "222800",
+     "open": "2026-11-23",
+     "close": "2026-12-15",
+     "qty": 9,
+     "avg": 104600,
+     "pnl_won": -82265,
+     "r": -1.09,
+     "setup": null,
+     "fp": null,
+     "group": "반도체 기판·전자부품",
+     "exits": [
+      "9주 95,700 (체결통보(키움), 손절선에서 컷)"
+     ],
+     "rule_ok": true,
+     "regime_at_entry": "red",
+     "hold_days": 22
+    },
+    {
+     "name": "비나텍",
+     "code": "126340",
+     "open": "2026-12-01",
+     "close": "2026-12-04",
+     "qty": 8,
+     "avg": 121500,
+     "pnl_won": -76636,
+     "r": -0.99,
+     "setup": null,
+     "fp": null,
+     "group": "전력기기",
+     "exits": [
+      "8주 112,200 (오픈AI 매출 저조 뉴스로 시장 전반 하락, -1R 손절 (한때 20% 가까이 수익권))"
+     ],
+     "rule_ok": true,
+     "regime_at_entry": "yellow",
+     "hold_days": 3
+    },
+    {
+     "name": "JYP Ent.",
+     "code": "035900",
+     "open": "2026-11-12",
+     "close": "2026-12-02",
+     "qty": 22,
+     "avg": 45050,
+     "pnl_won": 85720,
+     "r": 1.08,
+     "setup": null,
+     "fp": null,
+     "group": null,
+     "exits": [
+      "22주 49,050 (교체매매: 보유 종목 중 상대적으로 힘이 약하고 주도 섹터가 아니라 판단)"
+     ],
+     "rule_ok": true,
+     "regime_at_entry": "red",
+     "hold_days": 20
+    },
+    {
+     "name": "동국제약",
+     "code": "086450",
+     "open": "2026-11-19",
+     "close": "2026-11-26",
+     "qty": 37,
+     "avg": 26400,
+     "pnl_won": -81797,
+     "r": -1.05,
+     "setup": null,
+     "fp": null,
+     "group": "바이오",
+     "exits": [
+      "37주 24,250 (체결통보(키움), 손절가 근처 체결)"
+     ],
+     "rule_ok": true,
+     "regime_at_entry": "red",
+     "hold_days": 7
+    },
+    {
+     "name": "삼성전자",
+     "code": "005930",
+     "open": "2026-11-23",
+     "close": "2026-11-25",
+     "qty": 5,
+     "avg": 180700,
+     "pnl_won": -74578,
+     "r": -1.03,
+     "setup": null,
+     "fp": null,
+     "group": "반도체(메모리·대형)",
+     "exits": [
+      "5주 166,200 (체결통보(키움), 손절가 근처 체결)"
+     ],
+     "rule_ok": true,
+     "regime_at_entry": "red",
+     "hold_days": 2
+    },
+    {
+     "name": "원익홀딩스",
+     "code": "030530",
+     "open": "2026-11-18",
+     "close": "2026-11-20",
+     "qty": 28,
+     "avg": 35300,
+     "pnl_won": -82073,
+     "r": -1.04,
+     "setup": null,
+     "fp": null,
+     "group": "반도체 장비",
+     "exits": [
+      "28주 32,450 (손절가 근처 체결 (키움 체결통보))"
+     ],
+     "rule_ok": true,
+     "regime_at_entry": "red",
+     "hold_days": 2
+    },
+    {
+     "name": "티에프이",
+     "code": "425420",
+     "open": "2026-11-11",
+     "close": "2026-11-18",
+     "qty": 19,
+     "avg": 78700,
+     "pnl_won": -123139,
+     "r": -1.03,
+     "setup": null,
+     "fp": null,
+     "group": null,
+     "exits": [
+      "19주 72,400 (손절가 도달, 매도)"
+     ],
+     "rule_ok": true,
+     "regime_at_entry": "red",
+     "hold_days": 7
+    },
+    {
+     "name": "NAVER",
+     "code": "035420",
+     "open": "2026-11-11",
+     "close": "2026-11-13",
+     "qty": 7,
+     "avg": 193900,
+     "pnl_won": -112322,
+     "r": -1.03,
+     "setup": null,
+     "fp": null,
+     "group": null,
+     "exits": [
+      "7주 178,300 (1R(처음 손절가) 도달, 장중 매도)"
+     ],
+     "rule_ok": true,
+     "regime_at_entry": "red",
+     "hold_days": 2
+    },
+    {
+     "name": "삼성SDI",
+     "code": "006400",
+     "open": "2026-11-04",
+     "close": "2026-11-06",
+     "qty": 5,
+     "avg": 546000,
+     "pnl_won": -418779,
+     "r": -1.92,
+     "setup": null,
+     "fp": null,
+     "group": null,
+     "exits": [
+      "5주 463,500 (장초반 갭하락, 손절가 아래 손절)"
+     ],
+     "rule_ok": false,
+     "regime_at_entry": "red",
+     "hold_days": 2
+    },
+    {
+     "name": "한화솔루션",
+     "code": "009830",
+     "open": "2026-11-04",
+     "close": "2026-11-06",
+     "qty": 105,
+     "avg": 28400,
+     "pnl_won": -374359,
+     "r": -1.57,
+     "setup": null,
+     "fp": null,
+     "group": null,
+     "exits": [
+      "105주 24,900 (장초반 갭하락, 손절가 아래 손절)"
+     ],
+     "rule_ok": false,
+     "regime_at_entry": "red",
+     "hold_days": 2
+    },
+    {
+     "name": "심텍",
+     "code": "222800",
+     "open": "2026-11-04",
+     "close": "2026-11-05",
+     "qty": 24,
+     "avg": 124500,
+     "pnl_won": -246872,
+     "r": -1.03,
+     "setup": null,
+     "fp": null,
+     "group": null,
+     "exits": [
+      "24주 114,500 (손절)"
+     ],
+     "rule_ok": true,
+     "regime_at_entry": "red",
+     "hold_days": 1
+    },
+    {
+     "name": "티에프이",
+     "code": "425420",
+     "open": "2026-11-02",
+     "close": "2026-11-05",
+     "qty": 39,
+     "avg": 76300,
+     "pnl_won": -248644,
+     "r": -1.04,
+     "setup": null,
+     "fp": null,
+     "group": null,
+     "exits": [
+      "39주 70,100 (손절)"
+     ],
+     "rule_ok": true,
+     "regime_at_entry": "red",
+     "hold_days": 3
+    },
+    {
+     "name": "삼성전자",
+     "code": "005930",
+     "open": "2026-11-02",
+     "close": "2026-11-05",
+     "qty": 13,
+     "avg": 221000,
+     "pnl_won": -240608,
+     "r": -1.05,
+     "setup": null,
+     "fp": null,
+     "group": null,
+     "exits": [
+      "13주 203,000 (손절)"
+     ],
+     "rule_ok": true,
+     "regime_at_entry": "red",
+     "hold_days": 3
+    }
+   ],
+   "lessons": [
+    "연속 손절 10건 (2026-11-05~2026-11-26, 합계 -11.79R). 연속 손실 뒤에는 포지션 수를 줄이는지 점검.",
+    "2026-11-02 같은 날 2종목 매수(삼성전자, 티에프이) → 합계 -2.09R. 같은 날 몰아 사면 시장 하락 하루에 CR이 한 번에 현실이 됨.",
+    "2026-11-04 같은 날 3종목 매수(심텍, 한화솔루션, 삼성SDI) → 합계 -4.52R. 같은 날 몰아 사면 시장 하락 하루에 CR이 한 번에 현실이 됨.",
+    "2026-11-11 같은 날 2종목 매수(NAVER, 티에프이) → 합계 -2.06R. 같은 날 몰아 사면 시장 하락 하루에 CR이 한 번에 현실이 됨.",
+    "2026-11-23 같은 날 3종목 매수(삼성전자, 심텍, 코스맥스) → 합계 -0.28R. 같은 날 몰아 사면 시장 하락 하루에 CR이 한 번에 현실이 됨.",
+    "손절가보다 더 잃은 거래 2건 (한화솔루션 -1.57R, 삼성SDI -1.92R). 갭하락·늦은 체결 — 실적·이벤트 전 보유 여부와 장 시작 직후 대응을 점검.",
+    "빨간불(🔴 코스피 20일선 아래 + 기울기도 아래)에서 진입한 14건 평균 -0.46R. 국면이 나쁠 때 결과가 나쁜지 계속 세어 본다(규칙 재검토 2027-01 재료)."
+   ],
+   "source": "data/trades/trades.jsonl · 신호등 = 진입일 코스피 종가 vs 20일선(네이버 일봉, 비공식) · 숫자만, 판단은 사용자"
+  }
+ },
+ "stream_dir": [
+  {
+   "id": "T1",
+   "name": "AI 인프라 공급 병목",
+   "k": "dn",
+   "run": 2,
+   "g": [
+    170,
+    572,
+    980,
+    710,
+    485
+   ],
+   "q": [
+    "2026.09",
+    "2026.12"
+   ],
+   "m": [
+    30.9,
+    66.5
+   ],
+   "rv": -0.3,
+   "n": 6,
+   "names": {
+    "up": [
+     "티엘비",
+     "심텍"
+    ],
+    "dn": [
+     "SK하이닉스",
+     "하나머티리얼즈"
+    ],
+    "cut": [
+     "삼성전자"
+    ]
+   }
+  },
+  {
+   "id": "T2",
+   "name": "K-뷰티 수출",
+   "k": "up",
+   "run": 0,
+   "g": [
+    37,
+    43,
+    65,
+    54,
+    81
+   ],
+   "q": [
+    "2026.09",
+    "2026.12"
+   ],
+   "m": [
+    9.3,
+    12.7
+   ],
+   "rv": 0.0,
+   "n": 5,
+   "names": {
+    "up": [
+     "펌텍코리아",
+     "한국콜마",
+     "아모레퍼시픽"
+    ],
+    "dn": [
+     "코스맥스",
+     "에이피알"
+    ],
+    "cut": []
+   }
+  },
+  {
+   "id": "T3",
+   "name": "국내 건설 · 플랜트",
+   "k": "flat",
+   "run": 1,
+   "g": [
+    8,
+    22,
+    18,
+    86,
+    84
+   ],
+   "q": [
+    "2026.09",
+    "2026.12"
+   ],
+   "m": [
+    5.6,
+    9.6
+   ],
+   "rv": 0.0,
+   "n": 4,
+   "names": {
+    "up": [
+     "IPARK현대산업개발",
+     "GS건설"
+    ],
+    "dn": [
+     "삼성E&A",
+     "계룡건설"
+    ],
+    "cut": []
+   }
+  },
+  {
+   "id": "T4",
+   "name": "항공",
+   "k": "dn",
+   "run": 1,
+   "g": [
+    -66,
+    -15,
+    -82,
+    351,
+    121
+   ],
+   "q": [
+    "2026.09",
+    "2026.12"
+   ],
+   "m": [
+    5.1,
+    9.2
+   ],
+   "rv": 0.7,
+   "n": 3,
+   "names": {
+    "up": [],
+    "dn": [
+     "대한항공",
+     "HMM"
+    ],
+    "cut": []
+   }
+  },
+  {
+   "id": "T5",
+   "name": "바이오 대형",
+   "k": "dn",
+   "run": 4,
+   "g": [
+    87,
+    50,
+    46,
+    28,
+    26
+   ],
+   "q": [
+    "2026.09",
+    "2026.12"
+   ],
+   "m": [
+    37.4,
+    38.8
+   ],
+   "rv": -0.2,
+   "n": 3,
+   "names": {
+    "up": [
+     "삼성바이오로직스"
+    ],
+    "dn": [
+     "셀트리온",
+     "SK바이오팜"
+    ],
+    "cut": []
+   }
+  },
+  {
+   "id": "T6",
+   "name": "전력기기",
+   "k": "flat",
+   "run": 0,
+   "g": [
+    70,
+    33,
+    54,
+    40,
+    44
+   ],
+   "q": [
+    "2026.09",
+    "2026.12"
+   ],
+   "m": [
+    13.5,
+    15.5
+   ],
+   "rv": -0.2,
+   "n": 5,
+   "names": {
+    "up": [
+     "효성중공업",
+     "가온전선"
+    ],
+    "dn": [
+     "LS ELECTRIC",
+     "HD현대일렉트릭",
+     "일진전기"
+    ],
+    "cut": []
+   }
+  }
+ ],
+ "narrative": "## 내러티브 스트림 (20261230 · 네이버 테마 219개 중 순위 · 이익 스트림과 따로, 표시만)\n- 보안: 주도 · 순위 22 → 2 → 1 → 1 → 1 → 1 · 15위 안 5주 · 20일 +20%↑ 65% · 5일 4.0% · 채널 글 비중 5.6 → 6.7% · 감시 목록 지니언스, 라온시큐어, 안랩\n- 양자: 지켜보기 · 순위 104 → 1 → 2 → 7 → 2 → 16 · 15위 안 0주 · 20일 +20%↑ 31% · 5일 -2.7% · 채널 글 비중 4.1 → 3.1% · 감시 목록 라온시큐어, 한국정보인증, 엑스게이트\n- 의료AI: 올라오는 중 · 순위 20 → 14 → 22 → 19 → 27 → 2 · 15위 안 1주 · 20일 +20%↑ 54% · 5일 9.3% · 채널 글 비중 1.4 → 2.6% · 감시 목록 쓰리빌리언, 루닛\n- 로봇: 밀리는 중 · 순위 25 → 30 → 23 → 16 → 20 → 39 · 15위 안 0주 · 20일 +20%↑ 25% · 5일 5.1% · 채널 글 비중 7.4 → 11.7% · 감시 목록 디케이티, 한국피아이엠, 삼현\n새 후보(2주 연속 15위 안): 희귀금속(희토류 등) 3위(2주) · 재택근무/스마트워크 4위(4주) · 바이오인식(생체인식) 6위(2주) · SI(시스템통합) 8위(5주) · AI 챗봇(챗GPT 등) 9위(3주)",
+ "note": "모든 숫자는 위 source 기준. 채널 글은 2차 자료. 주문 기능 없음. 매매 규칙은 2027-01-31까지 고정(docs/rules.md)."
+}
